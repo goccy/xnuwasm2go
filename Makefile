@@ -1,0 +1,90 @@
+XNU_WASM_REPO     ?= goccy/xnu-wasm
+XNU_WASM_VERSION  ?= v0.3.0
+# xnu-wasm attests its release assets from release.yml (the v* tag
+# workflow), never from build.yml.
+XNU_WASM_WORKFLOW ?= goccy/xnu-wasm/.github/workflows/release.yml
+
+TARBALL         := xnu_wasm2go.tar.gz
+SHA256SUMS      := xnu_wasm2go.sha256
+RELEASE_URL      = https://github.com/$(XNU_WASM_REPO)/releases/download/$(XNU_WASM_VERSION)
+ATTESTATION_API  = https://api.github.com/repos/$(XNU_WASM_REPO)/attestations
+
+# The files of this repository that are not the bundle's.
+OWN_FILES := .gitignore .github/workflows/ci.yml LICENSE Makefile README.md $(SHA256SUMS)
+
+.PHONY: bundle download verify verify-release verify-complete verify-attestation build
+
+## bundle: download the release's bundle, verify it, and leave the
+## extracted module tree in place. Run it whenever XNU_WASM_VERSION bumps.
+## verify-complete is about the tracked files, so it comes once the new ones
+## are added to git.
+bundle: download verify-release verify-attestation
+
+## download: fetch the bundle tarball and its sha256 manifest, remove the
+## files of the bundle in place (a newer one may have fewer), and extract
+## the new one into the repository root. The tarball is discarded once
+## unpacked.
+download:
+	curl -fSL --proto '=https' --tlsv1.2 -o $(TARBALL)          $(RELEASE_URL)/$(TARBALL)
+	curl -fSL --proto '=https' --tlsv1.2 -o $(SHA256SUMS).new   $(RELEASE_URL)/$(SHA256SUMS)
+	if [ -f $(SHA256SUMS) ]; then awk '{print $$2}' $(SHA256SUMS) | xargs rm -f; fi
+	mv $(SHA256SUMS).new $(SHA256SUMS)
+	tar xzf $(TARBALL)
+	rm -f $(TARBALL)
+
+## verify: every file of the bundle matches the manifest, the repository
+## has no file the manifest does not list besides its own, and the manifest
+## is a subject of the release's attestation. Any check failing aborts.
+verify: verify-release verify-complete verify-attestation
+
+## verify-release: every file the manifest lists matches its digest.
+## verify-attestation is what makes the manifest one to trust.
+verify-release:
+	@echo "==> verifying in-tree files against $(SHA256SUMS)"
+	@shasum -a 256 -c $(SHA256SUMS)
+
+## verify-complete: the tracked files are the manifest's and this
+## repository's own (OWN_FILES), and nothing else: a file the manifest does
+## not list would be part of the module without being verified.
+verify-complete:
+	@set -eu; \
+	tmp=$$(mktemp -d); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	{ awk '{print $$2}' $(SHA256SUMS) | sed 's|^\./||'; printf '%s\n' $(OWN_FILES); } | LC_ALL=C sort > "$$tmp/want"; \
+	git ls-files | LC_ALL=C sort > "$$tmp/have"; \
+	if ! diff "$$tmp/want" "$$tmp/have"; then \
+	  echo "the tracked files are not the bundle's and the repository's own (< missing, > not in the manifest)" >&2; \
+	  exit 1; \
+	fi; \
+	echo "==> the tracked files are the manifest's and the repository's own"
+
+## verify-attestation: the manifest is a signed subject of the SLSA
+## build-provenance attestation xnu-wasm's release.yml made for
+## XNU_WASM_VERSION, on a GitHub-hosted runner, which vouches through it
+## for the files verify-release compares with it. The attestation is
+## fetched anonymously from the public attestation API, and the manifest
+## verified against it offline with `gh attestation verify --bundle`. No
+## GitHub token is needed.
+verify-attestation:
+	@set -eu; \
+	tmpdir=$$(mktemp -d); \
+	bundle=$$tmpdir/bundle.jsonl; \
+	trap 'rm -rf "$$tmpdir"' EXIT; \
+	digest=$$(shasum -a 256 $(SHA256SUMS) | awk '{print $$1}'); \
+	echo "==> fetching the attestation of $(SHA256SUMS) (sha256:$$digest)"; \
+	curl -fsSL --proto '=https' --tlsv1.2 \
+	  "$(ATTESTATION_API)/sha256:$$digest" \
+	  | jq -c '.attestations[].bundle' > "$$bundle"; \
+	GH_TOKEN= GITHUB_TOKEN= gh attestation verify $(SHA256SUMS) \
+	  -R $(XNU_WASM_REPO) \
+	  --bundle "$$bundle" \
+	  --signer-workflow $(XNU_WASM_WORKFLOW) \
+	  --source-ref refs/tags/$(XNU_WASM_VERSION) \
+	  --deny-self-hosted-runners > /dev/null; \
+	echo "==> $(SHA256SUMS) is a subject of the $(XNU_WASM_VERSION) attestation"
+
+## build: sanity-build every package. The bundle is generated code, so a
+## successful `go build` confirms the tarball extracted into a working
+## module.
+build:
+	go build ./...
