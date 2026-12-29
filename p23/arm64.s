@@ -1,0 +1,5611 @@
+//go:build (linux || darwin) && arm64
+
+#include "textflag.h"
+#include "funcdata.h"
+
+#define Fn10036 github·com∕goccy∕xnuwasm2go∕p37·Fn10036
+#define Fn10139 github·com∕goccy∕xnuwasm2go∕p73·Fn10139
+#define Fn1044 github·com∕goccy∕xnuwasm2go∕p75·Fn1044
+#define Fn1049 github·com∕goccy∕xnuwasm2go∕p93·Fn1049
+#define Fn1050 github·com∕goccy∕xnuwasm2go∕p88·Fn1050
+#define Fn1057 github·com∕goccy∕xnuwasm2go∕p97·Fn1057
+#define Fn10625 github·com∕goccy∕xnuwasm2go∕p102·Fn10625
+#define Fn10626 github·com∕goccy∕xnuwasm2go∕p55·Fn10626
+#define Fn10729 github·com∕goccy∕xnuwasm2go∕p84·Fn10729
+#define Fn10755 github·com∕goccy∕xnuwasm2go∕p104·Fn10755
+#define Fn10806 github·com∕goccy∕xnuwasm2go∕p102·Fn10806
+#define Fn11270 github·com∕goccy∕xnuwasm2go∕p99·Fn11270
+#define Fn11291 github·com∕goccy∕xnuwasm2go∕p101·Fn11291
+#define Fn11308 github·com∕goccy∕xnuwasm2go∕p103·Fn11308
+#define Fn11346 github·com∕goccy∕xnuwasm2go∕p102·Fn11346
+#define Fn1138 github·com∕goccy∕xnuwasm2go∕p100·Fn1138
+#define Fn1139 github·com∕goccy∕xnuwasm2go∕p65·Fn1139
+#define Fn1140 github·com∕goccy∕xnuwasm2go∕p99·Fn1140
+#define Fn1146 github·com∕goccy∕xnuwasm2go∕p100·Fn1146
+#define Fn11493 github·com∕goccy∕xnuwasm2go∕p101·Fn11493
+#define Fn1154 github·com∕goccy∕xnuwasm2go∕p100·Fn1154
+#define Fn11683 github·com∕goccy∕xnuwasm2go∕p97·Fn11683
+#define Fn11688 github·com∕goccy∕xnuwasm2go∕p103·Fn11688
+#define Fn11689 github·com∕goccy∕xnuwasm2go∕p103·Fn11689
+#define Fn1177 github·com∕goccy∕xnuwasm2go∕p93·Fn1177
+#define Fn1186 github·com∕goccy∕xnuwasm2go∕p72·Fn1186
+#define Fn11890 github·com∕goccy∕xnuwasm2go∕p42·Fn11890
+#define Fn1194 github·com∕goccy∕xnuwasm2go∕p98·Fn1194
+#define Fn1195 github·com∕goccy∕xnuwasm2go∕p98·Fn1195
+#define Fn12001 github·com∕goccy∕xnuwasm2go∕p100·Fn12001
+#define Fn1203 github·com∕goccy∕xnuwasm2go∕p100·Fn1203
+#define Fn1205 github·com∕goccy∕xnuwasm2go∕p75·Fn1205
+#define Fn12075 github·com∕goccy∕xnuwasm2go∕p99·Fn12075
+#define Fn1209 github·com∕goccy∕xnuwasm2go∕p98·Fn1209
+#define Fn1210 github·com∕goccy∕xnuwasm2go∕p52·Fn1210
+#define Fn1219 github·com∕goccy∕xnuwasm2go∕p102·Fn1219
+#define Fn1221 github·com∕goccy∕xnuwasm2go∕p101·Fn1221
+#define Fn1222 github·com∕goccy∕xnuwasm2go∕p82·Fn1222
+#define Fn12418 github·com∕goccy∕xnuwasm2go∕p44·Fn12418
+#define Fn12443 github·com∕goccy∕xnuwasm2go∕p97·Fn12443
+#define Fn12455 github·com∕goccy∕xnuwasm2go∕p51·Fn12455
+#define Fn12461 github·com∕goccy∕xnuwasm2go∕p101·Fn12461
+#define Fn1251 github·com∕goccy∕xnuwasm2go∕p97·Fn1251
+#define Fn12537 github·com∕goccy∕xnuwasm2go∕p100·Fn12537
+#define Fn13198 github·com∕goccy∕xnuwasm2go∕p69·Fn13198
+#define Fn13452 github·com∕goccy∕xnuwasm2go∕p86·Fn13452
+#define Fn13454 github·com∕goccy∕xnuwasm2go∕p70·Fn13454
+#define Fn13491 github·com∕goccy∕xnuwasm2go∕p54·Fn13491
+#define Fn13492 github·com∕goccy∕xnuwasm2go∕p59·Fn13492
+#define Fn14109 github·com∕goccy∕xnuwasm2go∕p96·Fn14109
+#define Fn1415 github·com∕goccy∕xnuwasm2go∕p7·Fn1415
+#define Fn1422 github·com∕goccy∕xnuwasm2go∕p101·Fn1422
+#define Fn1423 github·com∕goccy∕xnuwasm2go∕p12·Fn1423
+#define Fn1447 github·com∕goccy∕xnuwasm2go∕p72·Fn1447
+#define Fn14511 github·com∕goccy∕xnuwasm2go∕p102·Fn14511
+#define Fn14686 github·com∕goccy∕xnuwasm2go∕p102·Fn14686
+#define Fn14687 github·com∕goccy∕xnuwasm2go∕p102·Fn14687
+#define Fn14689 github·com∕goccy∕xnuwasm2go∕p102·Fn14689
+#define Fn14690 github·com∕goccy∕xnuwasm2go∕p102·Fn14690
+#define Fn14696 github·com∕goccy∕xnuwasm2go∕p104·Fn14696
+#define Fn14701 github·com∕goccy∕xnuwasm2go∕p98·Fn14701
+#define Fn14739 github·com∕goccy∕xnuwasm2go∕p102·Fn14739
+#define Fn15028 github·com∕goccy∕xnuwasm2go∕p52·Fn15028
+#define Fn15566 github·com∕goccy∕xnuwasm2go∕p102·Fn15566
+#define Fn15586 github·com∕goccy∕xnuwasm2go∕p100·Fn15586
+#define Fn15616 github·com∕goccy∕xnuwasm2go∕p102·Fn15616
+#define Fn15617 github·com∕goccy∕xnuwasm2go∕p101·Fn15617
+#define Fn15618 github·com∕goccy∕xnuwasm2go∕p101·Fn15618
+#define Fn15620 github·com∕goccy∕xnuwasm2go∕p99·Fn15620
+#define Fn15623 github·com∕goccy∕xnuwasm2go∕p101·Fn15623
+#define Fn15625 github·com∕goccy∕xnuwasm2go∕p101·Fn15625
+#define Fn1565 github·com∕goccy∕xnuwasm2go∕p91·Fn1565
+#define Fn15669 github·com∕goccy∕xnuwasm2go∕p28·Fn15669
+#define Fn15670 github·com∕goccy∕xnuwasm2go∕p43·Fn15670
+#define Fn15675 github·com∕goccy∕xnuwasm2go∕p100·Fn15675
+#define Fn15717 github·com∕goccy∕xnuwasm2go∕p93·Fn15717
+#define Fn1572 github·com∕goccy∕xnuwasm2go∕p95·Fn1572
+#define Fn1573 github·com∕goccy∕xnuwasm2go∕p84·Fn1573
+#define Fn1582 github·com∕goccy∕xnuwasm2go∕p93·Fn1582
+#define Fn15950 github·com∕goccy∕xnuwasm2go∕p102·Fn15950
+#define Fn16098 github·com∕goccy∕xnuwasm2go∕p102·Fn16098
+#define Fn16155 github·com∕goccy∕xnuwasm2go∕p101·Fn16155
+#define Fn1718 github·com∕goccy∕xnuwasm2go∕p102·Fn1718
+#define Fn1719 github·com∕goccy∕xnuwasm2go∕p102·Fn1719
+#define Fn17447 github·com∕goccy∕xnuwasm2go∕p74·Fn17447
+#define Fn1838 github·com∕goccy∕xnuwasm2go∕p84·Fn1838
+#define Fn2118 github·com∕goccy∕xnuwasm2go∕p103·Fn2118
+#define Fn2119 github·com∕goccy∕xnuwasm2go∕p103·Fn2119
+#define Fn2131 github·com∕goccy∕xnuwasm2go∕p102·Fn2131
+#define Fn2238 github·com∕goccy∕xnuwasm2go∕p78·Fn2238
+#define Fn2284 github·com∕goccy∕xnuwasm2go∕p103·Fn2284
+#define Fn2333 github·com∕goccy∕xnuwasm2go∕p48·Fn2333
+#define Fn2334 github·com∕goccy∕xnuwasm2go∕p98·Fn2334
+#define Fn2566 github·com∕goccy∕xnuwasm2go∕p100·Fn2566
+#define Fn2567 github·com∕goccy∕xnuwasm2go∕p102·Fn2567
+#define Fn2577 github·com∕goccy∕xnuwasm2go∕p81·Fn2577
+#define Fn2591 github·com∕goccy∕xnuwasm2go∕p81·Fn2591
+#define Fn2603 github·com∕goccy∕xnuwasm2go∕p100·Fn2603
+#define Fn2608 github·com∕goccy∕xnuwasm2go∕p85·Fn2608
+#define Fn2625 github·com∕goccy∕xnuwasm2go∕p101·Fn2625
+#define Fn2626 github·com∕goccy∕xnuwasm2go∕p100·Fn2626
+#define Fn2629 github·com∕goccy∕xnuwasm2go∕p98·Fn2629
+#define Fn2709 github·com∕goccy∕xnuwasm2go∕p101·Fn2709
+#define Fn2711 github·com∕goccy∕xnuwasm2go∕p103·Fn2711
+#define Fn2724 github·com∕goccy∕xnuwasm2go∕p101·Fn2724
+#define Fn2729 github·com∕goccy∕xnuwasm2go∕p100·Fn2729
+#define Fn3003 github·com∕goccy∕xnuwasm2go∕p77·Fn3003
+#define Fn3304 github·com∕goccy∕xnuwasm2go∕p49·Fn3304
+#define Fn3314 github·com∕goccy∕xnuwasm2go∕p68·Fn3314
+#define Fn3435 github·com∕goccy∕xnuwasm2go∕p87·Fn3435
+#define Fn3462 github·com∕goccy∕xnuwasm2go∕p22·Fn3462
+#define Fn3463 github·com∕goccy∕xnuwasm2go∕p87·Fn3463
+#define Fn3492 github·com∕goccy∕xnuwasm2go∕p95·Fn3492
+#define Fn3522 github·com∕goccy∕xnuwasm2go∕p45·Fn3522
+#define Fn3535 github·com∕goccy∕xnuwasm2go∕p15·Fn3535
+#define Fn3540 github·com∕goccy∕xnuwasm2go∕p101·Fn3540
+#define Fn3546 github·com∕goccy∕xnuwasm2go∕p57·Fn3546
+#define Fn3657 github·com∕goccy∕xnuwasm2go∕p102·Fn3657
+#define Fn3679 github·com∕goccy∕xnuwasm2go∕p96·Fn3679
+#define Fn3683 github·com∕goccy∕xnuwasm2go∕p101·Fn3683
+#define Fn3707 github·com∕goccy∕xnuwasm2go∕p38·Fn3707
+#define Fn4217 github·com∕goccy∕xnuwasm2go∕p68·Fn4217
+#define Fn4249 github·com∕goccy∕xnuwasm2go∕p83·Fn4249
+#define Fn4251 github·com∕goccy∕xnuwasm2go∕p84·Fn4251
+#define Fn4268 github·com∕goccy∕xnuwasm2go∕p102·Fn4268
+#define Fn4271 github·com∕goccy∕xnuwasm2go∕p98·Fn4271
+#define Fn4304 github·com∕goccy∕xnuwasm2go∕p27·Fn4304
+#define Fn4317 github·com∕goccy∕xnuwasm2go∕p85·Fn4317
+#define Fn4455 github·com∕goccy∕xnuwasm2go∕p67·Fn4455
+#define Fn4584 github·com∕goccy∕xnuwasm2go∕p101·Fn4584
+#define Fn4602 github·com∕goccy∕xnuwasm2go∕p101·Fn4602
+#define Fn4607 github·com∕goccy∕xnuwasm2go∕p103·Fn4607
+#define Fn4636 github·com∕goccy∕xnuwasm2go∕p104·Fn4636
+#define Fn4640 github·com∕goccy∕xnuwasm2go∕p104·Fn4640
+#define Fn4644 github·com∕goccy∕xnuwasm2go∕p103·Fn4644
+#define Fn4652 github·com∕goccy∕xnuwasm2go∕p14·Fn4652
+#define Fn4670 github·com∕goccy∕xnuwasm2go∕p102·Fn4670
+#define Fn4672 github·com∕goccy∕xnuwasm2go∕p97·Fn4672
+#define Fn4676 github·com∕goccy∕xnuwasm2go∕p103·Fn4676
+#define Fn4677 github·com∕goccy∕xnuwasm2go∕p96·Fn4677
+#define Fn4787 github·com∕goccy∕xnuwasm2go∕p91·Fn4787
+#define Fn4873 github·com∕goccy∕xnuwasm2go∕p104·Fn4873
+#define Fn4914 github·com∕goccy∕xnuwasm2go∕p77·Fn4914
+#define Fn4915 github·com∕goccy∕xnuwasm2go∕p77·Fn4915
+#define Fn4924 github·com∕goccy∕xnuwasm2go∕p102·Fn4924
+#define Fn4925 github·com∕goccy∕xnuwasm2go∕p102·Fn4925
+#define Fn5077 github·com∕goccy∕xnuwasm2go∕p101·Fn5077
+#define Fn5314 github·com∕goccy∕xnuwasm2go∕p58·Fn5314
+#define Fn5324 github·com∕goccy∕xnuwasm2go∕p77·Fn5324
+#define Fn5330 github·com∕goccy∕xnuwasm2go∕p92·Fn5330
+#define Fn5359 github·com∕goccy∕xnuwasm2go∕p102·Fn5359
+#define Fn5378 github·com∕goccy∕xnuwasm2go∕p102·Fn5378
+#define Fn5788 github·com∕goccy∕xnuwasm2go∕p103·Fn5788
+#define Fn5947 github·com∕goccy∕xnuwasm2go∕p101·Fn5947
+#define Fn596 github·com∕goccy∕xnuwasm2go∕p48·Fn596
+#define Fn631 github·com∕goccy∕xnuwasm2go∕p101·Fn631
+#define Fn6321 github·com∕goccy∕xnuwasm2go∕p92·Fn6321
+#define Fn6345 github·com∕goccy∕xnuwasm2go∕p71·Fn6345
+#define Fn6450 github·com∕goccy∕xnuwasm2go∕p102·Fn6450
+#define Fn6451 github·com∕goccy∕xnuwasm2go∕p99·Fn6451
+#define Fn6454 github·com∕goccy∕xnuwasm2go∕p99·Fn6454
+#define Fn6459 github·com∕goccy∕xnuwasm2go∕p102·Fn6459
+#define Fn6469 github·com∕goccy∕xnuwasm2go∕p101·Fn6469
+#define Fn6470 github·com∕goccy∕xnuwasm2go∕p101·Fn6470
+#define Fn6544 github·com∕goccy∕xnuwasm2go∕p102·Fn6544
+#define Fn6572 github·com∕goccy∕xnuwasm2go∕p103·Fn6572
+#define Fn6644 github·com∕goccy∕xnuwasm2go∕p104·Fn6644
+#define Fn6645 github·com∕goccy∕xnuwasm2go∕p103·Fn6645
+#define Fn6649 github·com∕goccy∕xnuwasm2go∕p104·Fn6649
+#define Fn6666 github·com∕goccy∕xnuwasm2go∕p103·Fn6666
+#define Fn6668 github·com∕goccy∕xnuwasm2go∕p103·Fn6668
+#define Fn6991 github·com∕goccy∕xnuwasm2go∕p32·Fn6991
+#define Fn6992 github·com∕goccy∕xnuwasm2go∕p49·Fn6992
+#define Fn6995 github·com∕goccy∕xnuwasm2go∕p10·Fn6995
+#define Fn7281 github·com∕goccy∕xnuwasm2go∕p102·Fn7281
+#define Fn7326 github·com∕goccy∕xnuwasm2go∕p102·Fn7326
+#define Fn7327 github·com∕goccy∕xnuwasm2go∕p86·Fn7327
+#define Fn7346 github·com∕goccy∕xnuwasm2go∕p70·Fn7346
+#define Fn764 github·com∕goccy∕xnuwasm2go∕p101·Fn764
+#define Fn765 github·com∕goccy∕xnuwasm2go∕p67·Fn765
+#define Fn779 github·com∕goccy∕xnuwasm2go∕p102·Fn779
+#define Fn7798 github·com∕goccy∕xnuwasm2go∕p100·Fn7798
+#define Fn7813 github·com∕goccy∕xnuwasm2go∕p62·Fn7813
+#define Fn7818 github·com∕goccy∕xnuwasm2go∕p66·Fn7818
+#define Fn7848 github·com∕goccy∕xnuwasm2go∕p65·Fn7848
+#define Fn7915 github·com∕goccy∕xnuwasm2go∕p15·Fn7915
+#define Fn8015 github·com∕goccy∕xnuwasm2go∕p88·Fn8015
+#define Fn8019 github·com∕goccy∕xnuwasm2go∕p87·Fn8019
+#define Fn8295 github·com∕goccy∕xnuwasm2go∕p94·Fn8295
+#define Fn8299 github·com∕goccy∕xnuwasm2go∕p85·Fn8299
+#define Fn8445 github·com∕goccy∕xnuwasm2go∕p101·Fn8445
+#define Fn9739 github·com∕goccy∕xnuwasm2go∕p61·Fn9739
+#define Fn9891 github·com∕goccy∕xnuwasm2go∕p26·Fn9891
+#define Fn9896 github·com∕goccy∕xnuwasm2go∕p49·Fn9896
+#define Fn9918 github·com∕goccy∕xnuwasm2go∕p92·Fn9918
+#define Fn9971 github·com∕goccy∕xnuwasm2go∕p99·Fn9971
+#define Hp0 ·gcasmH0
+#define Hp1 ·gcasmH1
+#define Hp2 ·gcasmH2
+#define Hp3 ·gcasmH3
+#define Hp4 ·gcasmH4
+#define Hp5 ·gcasmH5
+#define Hp6 ·gcasmH6
+#define Hp7 ·gcasmH7
+#define Hp9 ·gcasmH9
+#define Tbnd ·gcasmTrapBounds
+#define Toob ·gcasmTrapMemoryOOB
+#define Tsig ·gcasmTrapIndirectSig
+#define Ty0 ·gcasmType0
+#define Ty1 ·gcasmType1
+
+TEXT ·Fn10034(SB), $800-24
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVW l1+16(FP), R2
+MOVW l2+20(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l1+16(FP), R2
+MOVW	l2+20(FP), R3
+MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R5;SUB	$480, R5, R6;MOVD	32(R0), R7;MOVD	R6, 64(R0);MOVD	24(R0), R8;CMP	R8, R1;BHS	T;ADD	$80, R1, R9;ADD	$16, R1, R10;MOVD	(R7)(R9), R11;MOVD	(R7)(R10), R10;CMP	R6, R8;BLS	T;SUB	$8, R5, R8;MOVD	ZR, (R7)(R8);SUB	$16, R5, R12;MOVD	ZR, (R7)(R12);MOVD	24(R0), R13;CMP	R13, R10;BHS	T;MOVD	R6, 384(RSP);MOVD	R9, 768(RSP);MOVD	R11, 352(RSP);MOVD	R8, 760(RSP);MOVD	R12, 752(RSP);MOVD	R4, 496(RSP);ADD	$8, R10, R13;MOVD	(R7)(R13), R13;MOVD	R13, (R7)(R12);ADD	$16, R10, R14;MOVD	(R7)(R14), R14;MOVD	R14, (R7)(R8);SUB	$24, R5, R14;MOVD	R14, 744(RSP);MOVD	ZR, (R7)(R14);ADD	$24, R10, R15;SUB	$32, R5, R16;MOVD	R16, 736(RSP);MOVD	ZR, (R7)(R16);MOVD	(R7)(R15), R15;MOVD	R15, (R7)(R16);ADD	$32, R10, R10;MOVD	(R7)(R10), R10;MOVD	R10, (R7)(R14);SUB	$15, R5, R10;MOVD	R10, 728(RSP);MOVB	(R7)(R10), R15;AND	$255, R13, R13;CMPW	$254, R13;BNE	a1;CMNW	$64, R15;BLT	a3;a1:;CMPW	$255, R13;BEQ	a2;MOVD	ZR, R13;JMP	a7;a2:;AND	$240, R15, R13;AND	$15, R15, R15;CMPW	$48, R13;CSET	NE, R13;CMPW	$2, R15;CSET	EQ, R17;TSTW	R13, R17;BNE	a3;CMPW	$1, R15;BEQ	a3;MOVD	ZR, R13;JMP	a7;a3:;ADD	$30, R1, R13;MOVBU	(R7)(R13), R13;TBZ	$1, R13, bg;MOVD	(R7)(R9), R13;CBNZ	R13, a5;ADD	$117, R1, R13;MOVBU	(R7)(R13), R13;TBNZ	$6, R13, a4;MOVD	ZR, R13;JMP	a6;a4:;ADD	$128, R1, R13;MOVHU	(R7)(R13), R13;JMP	a6;a5:;MOVD	24(R0), R15;CMP	R15, R13;BHS	T;ADD	$184, R13, R13;MOVHU	(R7)(R13), R13;a6:;AND	$65535, R13, R13;a7:;MOVD	R7, 776(RSP);MOVD	R5, 368(RSP);MOVW	R13, 192(RSP);SUB	$40, R5, R4;MOVD	R4, 720(RSP);MOVD	ZR, (R7)(R4);SUB	$48, R5, R4;MOVD	R4, 712(RSP);MOVD	ZR, (R7)(R4);SUB	$56, R5, R4;MOVD	R4, 704(RSP);MOVD	ZR, (R7)(R4);SUB	$64, R5, R4;MOVD	R4, 696(RSP);MOVD	ZR, (R7)(R4);SUB	$312, R5, R1;MOVD	R1, 688(RSP);MOVD	ZR, R2;MOVD	$248, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	368(RSP), R4;SUB	$320, R4, R5;MOVD	R5, 680(RSP);MOVD	776(RSP), R6;MOVW	ZR, (R6)(R5);SUB	$328, R4, R7;MOVD	R7, 672(RSP);MOVD	ZR, (R6)(R7);SUB	$336, R4, R8;MOVD	R8, 664(RSP);MOVD	ZR, (R6)(R8);SUB	$340, R4, R9;MOVD	R9, 656(RSP);MOVW	ZR, (R6)(R9)
+MOVD	l0+8(FP), R1
+MOVD	(R6)(R1), R10;CBNZ	R10, ac;ADD	$24, R1, R10;MOVW	(R6)(R10), R10
+MOVW	l2+20(FP), R11
+MOVW	l1+16(FP), R12
+ADD	R12, R11, R13;CMPW	R13, R10;BGE	ab;MOVD	·_consts+2528(SB), R2;MOVD	(R6)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R6)(R2);MOVD	768(RSP), R2;MOVD	(R6)(R2), R2;CBNZ	R2, a8
+MOVD	m+0(FP), R0
+JMP	a9;a8:
+MOVD	m+0(FP), R0
+MOVD	24(R0), R3;CMP	R3, R2;BHS	T;ADD	$2064, R2, R2;MOVD	(R6)(R2), R2;CBZ	R2, a9;CMP	R3, R2;BHS	T;ADD	$112, R2, R2;MOVD	(R6)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R6)(R2);a9:;CBZ	R1, aa;MOVD	496(RSP), R2;JMP	g9;aa:;MOVD	496(RSP), R1;JMP	g7;ab:
+MOVD	m+0(FP), R11
+MOVD	R12, R13;MOVD	496(RSP), R0
+MOVW	l2+20(FP), R12
+JMP	ah;ac:;ADD	$30, R1, R10;MOVHU	(R6)(R10), R10;TBNZ	$6, R10, ad
+MOVW	l2+20(FP), R12
+MOVW	l1+16(FP), R13
+MOVD	496(RSP), R0;JMP	af;ad:;ADD	$24, R1, R11;MOVW	(R6)(R11), R11
+MOVW	l2+20(FP), R12
+MOVW	l1+16(FP), R13
+ADD	R13, R12, R2;CMPW	R2, R11;BLT	ae;MOVD	496(RSP), R0;JMP	af;ae:;MOVD	496(RSP), R3;SUB	$1, R3, R3
+MOVD	m+0(FP), R0
+MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn12455(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, bf;MOVD	24(R3), R7;CMP	R7, R0;BHS	T;ADD	$30, R0, R8;MOVHU	(R4)(R8), R10;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9
+MOVW	l2+20(FP), R12
+MOVW	l1+16(FP), R13
+MOVD	R0, R1;MOVD	R4, R6;MOVD	R5, R0;MOVD	368(RSP), R4;MOVD	680(RSP), R5;af:
+MOVD	m+0(FP), R11
+MOVD	24(R11), R14;ADD	R13, R12, R15;CMP	R14, R1;BHS	T;ADD	$24, R1, R14;MOVW	(R6)(R14), R14;TBNZ	$0, R10, ag;CMPW	R15, R14;BGE	ah;MOVD	·_consts+2432(SB), R2;MOVD	(R6)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R6)(R2);CBNZ	R1, g5;JMP	bi;ag:;CMPW	R15, R14;BLT	be;ah:;MOVD	24(R11), R10;CMP	R10, R1;BHS	T;ADD	$116, R1, R10;MOVW	(R6)(R10), R14;ORR	$128, R14, R14;MOVW	R14, (R6)(R10);ADD	$16, R1, R10;MOVD	(R6)(R10), R10;MOVD	24(R11), R14;ADD	R13, R10, R13;CMP	R13, R14;BLS	T;MOVD	R10, 592(RSP);MOVD	R13, 232(RSP);MOVD	R1, 344(RSP);ADD	$8, R13, R14;MOVD	(R6)(R14), R14;MOVD	712(RSP), R15;MOVD	R14, (R6)(R15);ADD	$16, R13, R14;MOVD	(R6)(R14), R14;MOVD	720(RSP), R16;MOVD	R14, (R6)(R16);SUB	$48, R4, R2;MOVD	R2, 240(RSP);SUB	$340, R4, R14;MOVD	R14, 576(RSP);MOVW	(R6)(R2), R17;CBNZW	R17, ak;SUB	$44, R4, R17;MOVW	(R6)(R17), R17;CBNZW	R17, an;MOVW	(R6)(R16), R17;CBNZW	R17, an;SUB	$36, R4, R17;MOVW	(R6)(R17), R17;MOVD	$16777216, R19;CMPW	R19, R17;BNE	an;MOVD	24(R11), R17;MOVD	352(RSP), R19;CMP	R17, R19;BHS	T;ADD	$190, R19, R17;MOVBU	(R6)(R17), R17;TBZ	$3, R17, aj;CMP	$340, R4;BNE	ai;MOVD	ZR, R3;JMP	b3;ai:;MOVW	ZR, (R6)(R14);MOVD	ZR, R3;JMP	b3;aj:;MOVD	$22, R3;JMP	b3;ak:;AND	$255, R17, R19;CMPW	$254, R19;BNE	al;UBFX	$8, R17, $24, R3;UBFX	$8, R17, $8, R6;MOVB	R3, R3;CMPW	$191, R6;MOVD	$5, R6;MOVD	$14, R17;CSEL	HI, R6, R17, R6;CMNW	$64, R3;MOVD	$2, R3;CSEL	LT, R3, R6, R3;JMP	ap;al:;CMPW	$255, R19;BNE	an;UBFX	$8, R17, $4, R3;SUB	$1, R3, R3;CMPW	$5, R3;BHS	am;MOVD	24(R11), R17;MOVW	R3, R3;CMP	R17, R3;BHS	T;MOVD	·_consts+2304(SB), R17;ADD	R3, R17, R17;MOVBU	(R6)(R17), R3;JMP	ap;am:;MOVD	$14, R3;JMP	ap;an:;SUB	$1, R0, R4;MOVD	R4, 256(R11);MOVD	R11, R0;MOVD	$602028, R1;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, ao;MOVD	32(R4), R2;MOVD	368(RSP), R6;SUB	$33, R6, R7;MOVBU	(R2)(R7), R2;CMPW	$1, R2;MOVD	$2, R2;MOVD	$14, R7;CSEL	EQ, R2, R7, R3;MOVD	R4, R11;MOVD	R5, R0;JMP	ap;ao:;MOVD	R4, R11;MOVD	R5, R0;MOVD	$14, R3;ap:;MOVW	R3, 200(RSP);SUB	$1, R0, R2;MOVD	R2, 256(R11);MOVD	R11, R0;MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	352(RSP), R1;CMP	R2, R1;BHS	T;ADD	$2064, R1, R4;MOVD	256(R0), R5;MOVD	(R3)(R4), R4;CBZ	R4, b1;MOVW	200(RSP), R6;CMPW	$1, R6;BNE	aq;MOVD	$4, R6;JMP	as;aq:;CMPW	$2, R6;BNE	ar;MOVD	$8, R6;JMP	as;ar:;CMPW	$5, R6;BNE	at;MOVD	$20, R6;as:;ADD	R4, R6, R4;CMP	R4, R2;BLS	T;MOVW	(R3)(R4), R2;JMP	au;at:;MOVD	ZR, R2;au:;MOVW	R2, 188(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	368(RSP), R4;CMP	$340, R4;BNE	av;MOVW	188(RSP), R8;JMP	aw;av:;MOVD	576(RSP), R7;MOVW	188(RSP), R8;MOVW	R8, (R2)(R7);aw:;MOVD	·_consts+2312(SB), R7;MOVW	(R2)(R7), R7;CBNZW	R7, ax;MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	ZR, R3;JMP	b3;ax:;MOVD	240(RSP), R7;MOVBU	(R2)(R7), R9;CMPW	$254, R9;BNE	ay;SUB	$47, R4, R9;MOVB	(R2)(R9), R9;CMNW	$64, R9;BLT	az;MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	ZR, R3;JMP	b3;ay:;CMPW	$255, R9;BNE	b0;SUB	$47, R4, R9;MOVBU	(R2)(R9), R9;AND	$15, R9, R10;AND	$240, R9, R9;CMPW	$48, R9;CSET	NE, R9;CMPW	$2, R10;CSET	EQ, R11;TSTW	R11, R9;BNE	az;CMPW	$1, R10;BEQ	az;MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	ZR, R3;JMP	b3;az:;AND	$65280, R8, R9;UBFX	$8, R9, $24, R9;ORR	R8<<8, R9, R8;SUB	$46, R4, R9;MOVH	R8, (R2)(R9);MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	ZR, R3;JMP	b3;b0:;MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	ZR, R3;JMP	b3;b1:;SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	368(RSP), R4;CMP	$340, R4;BNE	b2;MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R3, R0;MOVD	R2, R6;MOVD	240(RSP), R2;MOVD	$22, R3;JMP	b3;b2:;MOVD	576(RSP), R7;MOVW	ZR, (R2)(R7);MOVD	344(RSP), R1;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	592(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	352(RSP), R19;MOVD	R2, R6;MOVD	R3, R0;MOVD	$22, R3;MOVD	240(RSP), R2;b3:;CBNZW	R3, bd;MOVD	24(R11), R14;CMP	R14, R10;BHS	T;ADD	$7, R10, R14;MOVBU	(R6)(R14), R14;CMPW	$255, R14;BNE	bc;MOVD	752(RSP), R10;MOVW	(R6)(R10), R14;SUB	$12, R4, R17;MOVD	R17, 768(RSP);MOVW	(R6)(R17), R20;MOVD	760(RSP), R21;MOVW	(R6)(R21), R22;SUB	$4, R4, R23;MOVD	R23, 648(RSP);MOVW	(R6)(R23), R24;ORR	R20, R14, R14;ORR	R22, R14, R14;ORR	R14, R24, R14;MOVW	R14, 212(RSP);CBZW	R14, b9;MOVD	·_consts+2608(SB), R20;MOVW	(R6)(R20), R20;CBZW	R20, b4;MOVD	736(RSP), R20;JMP	c4;b4:;SUB	$344, R4, R3;MOVD	R3, 744(RSP);MOVW	ZR, (R6)(R3);MOVD	(R6)(R10), R20;SUB	$360, R4, R22;MOVD	R22, 640(RSP);MOVD	R20, (R6)(R22);MOVD	(R6)(R21), R20;SUB	$352, R4, R24;MOVD	R24, 632(RSP);MOVD	R20, (R6)(R24);SUB	$368, R4, R20;MOVD	ZR, (R6)(R20);MOVD	$7708, R25;MOVH	R25, (R6)(R20);MOVD	·_consts+2312(SB), R20;MOVW	(R6)(R20), R20;CBNZW	R20, b5;MOVW	192(RSP), R20;MOVW	R20, (R6)(R3);b5:;MOVD	64(R11), R2;MOVD	R2, 376(RSP);SUB	$48, R2, R2;MOVD	R2, 320(RSP);MOVD	R2, 64(R11);SUB	$1, R0, R2;MOVD	R2, 256(R11);MOVD	R11, R0;MOVD	$2796152, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	640(RSP), R3;MOVBU	(R2)(R3), R4;MOVD	368(RSP), R5;SUB	$368, R5, R1;MOVD	256(R0), R6;SUB	$360, R5, R7;MOVD	R7, 424(RSP);CMPW	$254, R4;BNE	b6;SUB	$359, R5, R4;MOVB	(R2)(R4), R4;CMNW	$65, R4;BLE	b7;b6:;MOVD	·_consts+2624(SB), R3;MOVD	(R2)(R3), R2;CBZ	R2, fz;MOVD	R1, 608(RSP);JMP	fw;b7:;MOVD	24(R0), R4;MOVD	320(RSP), R8;CMP	R8, R4;BLS	T;MOVD	376(RSP), R4;SUB	$36, R4, R5;MOVD	R5, 640(RSP);MOVW	ZR, (R2)(R5);MOVD	(R2)(R1), R5;SUB	$32, R4, R7;MOVD	R5, (R2)(R7);MOVD	(R2)(R3), R3;SUB	$24, R4, R5;MOVD	R3, (R2)(R5);MOVD	632(RSP), R3;MOVD	(R2)(R3), R3;SUB	$16, R4, R5;MOVD	R3, (R2)(R5);MOVD	744(RSP), R3;MOVW	(R2)(R3), R3;SUB	$8, R4, R5;MOVD	R5, 744(RSP);MOVW	R3, (R2)(R5);SUB	$1, R6, R3;MOVD	R3, 256(R0);SUB	$32, R4, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p86·Fn10137(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBNZW	R0, ft;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	376(RSP), R4;SUB	$24, R4, R1;SUB	$36, R4, R4;MOVD	R3, R0;MOVD	352(RSP), R2;MOVD	R4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn10139(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, b8;MOVD	R4, R3;MOVD	R5, R4;JMP	ft;b8:;MOVD	32(R4), R2;MOVD	744(RSP), R3;MOVW	(R2)(R3), R3;MOVD	640(RSP), R6;MOVW	(R2)(R6), R2;CMPW	R3, R2;BEQ	fk;MOVD	R4, R3;MOVD	R5, R4;JMP	ft;b9:;MOVD	736(RSP), R20;MOVHU	(R6)(R20), R22;CMPW	$767, R22;BNE	ba;SUB	$28, R4, R22;MOVW	(R6)(R22), R22;CBNZW	R22, ba;MOVD	744(RSP), R22;MOVW	(R6)(R22), R22;MOVD	$16777216, R24;CMPW	R24, R22;BNE	ba;SUB	$20, R4, R22;MOVBU	(R6)(R22), R22;AND	$255, R22, R22;CMPW	$255, R22;BEQ	c4;ba:;MOVD	·_consts+2264(SB), R7;MOVW	(R6)(R7), R7;CMPW	$0, R7;BLE	bb;SUB	$1, R0, R6;MOVD	R6, 256(R11);MOVD	R11, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002112, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	344(RSP), R1;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R0;bb:;CBZ	R1, c0;MOVD	·_consts+2576(SB), R7;MOVW	(R6)(R7), R7;CBZW	R7, c2;ADD	$80, R1, R7;MOVD	(R6)(R7), R2;SUB	$1, R0, R7;MOVD	R7, 256(R11);MOVD	R11, R0;MOVD	$5, R3;MOVD	$34013194, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R0;JMP	c0;bc:;MOVW	R14, 184(RSP);SUB	$1, R0, R2;MOVD	R2, 256(R11);ADD	$8, R10, R1;MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0;MOVD	R0, 360(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	592(RSP), R2;ADD	$24, R2, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	352(RSP), R5;CMP	R3, R5;BHS	T;MOVD	256(R2), R6;ADD	$32, R5, R7;MOVD	(R4)(R7), R7;MOVD	368(RSP), R8;SUB	$376, R8, R9;MOVD	R7, (R4)(R9);SUB	$384, R8, R7;MOVD	R0, (R4)(R7);SUB	$392, R8, R7;MOVD	360(RSP), R9;MOVD	R9, (R4)(R7);SUB	$400, R8, R7;MOVW	184(RSP), R9;MOVW	R9, (R4)(R7);SUB	$1, R6, R6;MOVD	R6, 256(R2);SUB	$400, R8, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$16, R3;MOVD	$2002048, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	344(RSP), R1;CBZ	R1, bw;MOVD	·_consts+2576(SB), R8;MOVW	(R6)(R8), R8;CBZW	R8, by;ADD	$80, R1, R8;MOVD	(R6)(R8), R2;SUB	$1, R7, R7;MOVD	R7, 256(R0);MOVD	$5, R3;MOVD	$34013193, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	bw;bd:;CBZ	R1, bm;MOVD	·_consts+2576(SB), R7;MOVW	(R6)(R7), R7;CBZW	R7, bu;ADD	$80, R1, R7;MOVD	(R6)(R7), R2;SUB	$1, R0, R7;MOVD	R7, 256(R11);MOVD	R11, R0;MOVD	$5, R3;MOVD	$34013187, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R0;JMP	bm;be:;MOVD	·_consts+2432(SB), R2;MOVD	(R6)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R6)(R2);CBNZ	R1, bk;JMP	bi;bf:;MOVD	·_consts+2432(SB), R1;MOVD	(R4)(R1), R2;ADD	$1, R2, R2;MOVD	R2, (R4)(R1);MOVD	368(RSP), R4;MOVD	R3, R11;MOVD	R5, R0;JMP	bi;bg:;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$344445, R1;MOVD	$325215, R2;MOVD	$1600, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);bh:;HINT	$0;JMP	bh;bi:;MOVD	R4, 64(R11);MOVD	R0, 256(R11)
+RET	(R30)
+bj:;MOVD	368(RSP), R4;MOVD	R2, R11;MOVD	R0, R1;MOVD	R3, R0;bk:;SUB	$1, R0, R2;TBZ	$63, R2, bl;MOVD	R1, 568(RSP);MOVD	R11, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	568(RSP), R1
+MOVD	m+0(FP), R11
+MOVD	R0, R2;bl:;SUB	$1, R2, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, bj;MOVD	368(RSP), R4;MOVD	R2, R11;MOVD	R3, R0;JMP	bi;bm:;MOVD	ZR, R1;bn:;MOVD	·_consts+2264(SB), R3;MOVW	(R6)(R3), R3;CMPW	$0, R3;BLE	bq;MOVD	R1, 256(RSP);SUB	$1, R0, R2;MOVD	R2, 256(R11);SUB	$16, R4, R1;MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	368(RSP), R5;SUB	$448, R5, R6;MOVD	R0, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$448, R5, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$16, R3;MOVD	$2002480, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2264(SB), R3;MOVW	(R2)(R3), R3;MOVD	256(R0), R4;CMPW	$0, R3;BGT	bo;MOVD	256(RSP), R1;MOVD	R0, R11;MOVD	R2, R6;MOVD	R4, R0;MOVD	368(RSP), R4;JMP	bq;bo:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	368(RSP), R2;SUB	$32, R2, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	368(RSP), R5;SUB	$464, R5, R6;MOVD	R0, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$464, R5, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$16, R3;MOVD	$2002512, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2264(SB), R3;MOVW	(R2)(R3), R3;MOVD	256(R0), R4;CMPW	$0, R3;BGT	bp;MOVD	256(RSP), R1;MOVD	R0, R11;MOVD	R2, R6;MOVD	R4, R0;MOVD	368(RSP), R4;JMP	bq;bp:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	240(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	384(RSP), R5;MOVD	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$16, R3;MOVD	$2002544, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R2;MOVD	256(RSP), R1;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R2, R0;bq:;MOVD	·_consts+2560(SB), R2;MOVD	(R6)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R6)(R2);CBZ	R1, bi;ADD	$16, R1, R2;MOVD	24(R11), R3;CMP	R2, R3;BLS	T;MOVW	(R6)(R2), R3;SUB	$1, R3, R5;MOVW	R5, (R6)(R2);CBNZW	R3, br;SUB	$1, R0, R3;MOVD	R3, 256(R11);MOVD	R11, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn15617(SB);CALL Hp2(SB);JMP	bs;br:;CMPW	$1, R3;BNE	bi;SUB	$1, R0, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn6321(SB)
+MOVD	m+0(FP), R11
+MOVD	256(R11), R0;MOVD	368(RSP), R4;JMP	bi;bs:;JMP	bs;bt:;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R0, R1;MOVD	R3, R0;bu:;SUB	$1, R0, R3;TBZ	$63, R3, bv;MOVD	R1, 552(RSP);MOVD	R11, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	552(RSP), R1
+MOVD	m+0(FP), R11
+MOVD	R0, R3;bv:;SUB	$1, R3, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, bt;MOVD	32(R2), R6;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R3, R0;JMP	bm;bw:;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	ZR, R1;MOVD	R7, R0;JMP	bn;bx:;MOVD	R3, R7;MOVD	R0, R1;MOVD	R2, R0;by:;SUB	$1, R7, R2;TBZ	$63, R2, bz;MOVD	R1, 536(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	536(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+bz:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, bx;MOVD	32(R2), R6;MOVD	R2, R0;MOVD	R3, R7;JMP	bw;c0:;MOVD	ZR, R1;JMP	bn;c1:;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R0, R1;MOVD	R3, R0;c2:;SUB	$1, R0, R3;TBZ	$63, R3, c3;MOVD	R1, 432(RSP);MOVD	R11, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	432(RSP), R1
+MOVD	m+0(FP), R11
+MOVD	R0, R3;c3:;SUB	$1, R3, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, c1;MOVD	32(R2), R6;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R3, R0;JMP	c0;c4:;MOVBU	(R6)(R15), R22;CMPW	$255, R22;BNE	c6;MOVD	·_consts+2264(SB), R7;MOVW	(R6)(R7), R7;CMPW	$0, R7;BLE	c5;SUB	$1, R0, R6;MOVD	R6, 256(R11);MOVD	R11, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002208, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	344(RSP), R1;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R0;c5:;CBZ	R1, fg;MOVD	·_consts+2576(SB), R7;MOVW	(R6)(R7), R7;CBZW	R7, fi;ADD	$80, R1, R7;MOVD	(R6)(R7), R2;SUB	$1, R0, R7;MOVD	R7, 256(R11);MOVD	R11, R0;MOVD	$5, R3;MOVD	$34013210, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	240(RSP), R2;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R0;JMP	fg;c6:;MOVD	R6, 784(RSP);MOVD	R0, 624(RSP);SUB	$24, R12, R5;MOVW	R5, 164(RSP);SUB	$87, R4, R5;MOVD	R5, 744(RSP);SUB	$88, R4, R4;MOVD	R4, 640(RSP);MOVD	R11, R0;MOVD	688(RSP), R1;MOVD	ZR, R2;MOVD	$248, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	744(RSP), R4;MOVD	$1, R5;MOVD	784(RSP), R6;MOVB	R5, (R6)(R4);MOVW	164(RSP), R4;CMP	$0, R4;CSET	EQ, R5;MOVD	640(RSP), R7;MOVB	R5, (R6)(R7);CBNZ	R4, c7;MOVD	232(RSP), R2;MOVD	ZR, R3;JMP	c8;c7:;MOVD	232(RSP), R2;ADD	R4, R2, R3;ADD	$24, R3, R3;c8:;ADD	$24, R2, R2;CSEL	NE, R2, ZR, R2;MOVD	368(RSP), R4;SUB	$96, R4, R5;MOVD	R3, (R6)(R5);SUB	$104, R4, R3;MOVD	R2, (R6)(R3);MOVD	624(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p60·Fn10003(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;TBNZ	$31, R0, cd;MOVD	368(RSP), R7;SUB	$304, R7, R8;MOVD	(R3)(R8), R8;MOVD	R8, 600(RSP);CBZ	R8, cb;MOVW	212(RSP), R0;CBNZW	R0, ca;MOVD	·_consts+2264(SB), R8;MOVW	(R3)(R8), R8;CMPW	$0, R8;BLE	c9;SUB	$1, R4, R6;MOVD	R6, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002304, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R2;MOVD	368(RSP), R7;c9:;MOVD	344(RSP), R0;CBZ	R0, fc;MOVD	·_consts+2576(SB), R8;MOVW	(R3)(R8), R8;CBZW	R8, fe;ADD	$80, R0, R7;MOVD	(R3)(R7), R7;SUB	$1, R4, R8;MOVD	R8, 256(R2);MOVD	R0, R1;MOVD	$5, R3;MOVD	$34013194, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	R2, R0;MOVD	R7, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R2;MOVD	368(RSP), R7;JMP	fc;ca:;MOVD	24(R2), R5;CMP	R5, R8;BHS	T;ADD	$1, R8, R5;MOVBU	(R3)(R5), R5;UBFIZ	$3, R5, $8, R5;ADD	$2, R8, R6;JMP	cc;cb:;MOVD	ZR, R5;MOVD	ZR, R6;cc:;MOVD	R6, 248(RSP);MOVW	R5, 228(RSP);SUB	$1, R4, R4;MOVD	736(RSP), R5;MOVBU	(R3)(R5), R3;MOVB	R3, 163(RSP);MOVD	R4, 256(R2);MOVD	R2, R0;MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6649(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	352(RSP), R1;CMP	R2, R1;BHS	T;ADD	$144, R1, R2;MOVD	R2, 744(RSP);MOVD	256(R0), R4;MOVD	(R3)(R2), R3;CBNZ	R3, ck;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	ZR, R1;JMP	co;cd:;MOVD	·_consts+2264(SB), R7;MOVW	(R3)(R7), R7;CMPW	$0, R7;BLE	ce;SUB	$1, R4, R6;MOVD	R6, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002256, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R2;ce:;MOVD	344(RSP), R0;CBZ	R0, cf;MOVD	·_consts+2576(SB), R7;MOVW	(R3)(R7), R7;CBZW	R7, ch;ADD	$80, R0, R7;MOVD	(R3)(R7), R7;SUB	$1, R4, R8;MOVD	R8, 256(R2);MOVD	R0, R1;MOVD	$5, R3;MOVD	$34013211, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	R2, R0;MOVD	R7, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R2;cf:;MOVD	240(RSP), R2
+MOVD	m+0(FP), R11
+MOVD	R3, R6;MOVD	ZR, R1;MOVD	R4, R0;MOVD	368(RSP), R4;JMP	bn;cg:;MOVD	R3, R4;ch:;SUB	$1, R4, R1;TBZ	$63, R1, ci;MOVD	R0, 392(RSP);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	R0, R1;MOVD	392(RSP), R0;ci:;SUB	$1, R1, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, cg;MOVD	32(R2), R5;MOVD	R3, R4;MOVD	R5, R3;JMP	cf;cj:;MOVD	352(RSP), R1;MOVD	R2, R3;MOVD	744(RSP), R2;ck:;MOVD	R3, 264(RSP);SUB	$1, R4, R4;TBZ	$63, R4, cl;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	264(RSP), R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+cl:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	264(RSP), R1;CMP	R2, R1;BHS	T;ADD	$24, R1, R4;MOVD	(R3)(R4), R4;CMP	R2, R4;BHS	T;ADD	$1, R4, R5;MOVBU	(R3)(R5), R5;MOVD	256(R0), R6;CMPW	$30, R5;BNE	cm;SUB	$1, R6, R5;MOVD	R5, 256(R0);ADD	$8, R4, R2;MOVD	240(RSP), R1;MOVD	$16, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, cn;MOVD	R4, R0;MOVD	264(RSP), R1;MOVD	R5, R6;cm:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	264(RSP), R3;ADD	$56, R3, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, cj;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	ZR, R1;JMP	co;cn:;SUB	$1, R5, R3;MOVD	R3, 256(R4);MOVD	264(RSP), R3;ADD	$16, R3, R1;MOVD	R4, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	264(RSP), R1;co:;CBZ	R1, cp;MOVD	ZR, R4;JMP	d5;cp:;MOVD	368(RSP), R4;SUB	$344, R4, R5;SUB	$360, R4, R6;SUB	$352, R4, R7;SUB	$368, R4, R4;MOVD	ZR, (R2)(R4);MOVW	ZR, (R2)(R5);MOVD	712(RSP), R5;MOVD	(R2)(R5), R5;MOVD	R5, (R2)(R6);MOVD	720(RSP), R5;MOVD	(R2)(R5), R5;MOVD	R5, (R2)(R7);MOVD	$7708, R5;MOVH	R5, (R2)(R4);MOVD	352(RSP), R4;ADD	$184, R4, R4;MOVHU	(R2)(R4), R2;MOVW	R2, 172(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	368(RSP), R2;SUB	$368, R2, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVW	172(RSP), R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL Fn6992(SB);MOVD 40(RSP), R0;MOVD	R0, 312(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	312(RSP), R1;CBNZ	R1, cq;MOVD	32(R0), R9;MOVD	R2, R3;MOVD	ZR, R1;MOVD	ZR, R4;MOVD	R9, R2;JMP	d5;cq:;SUB	$1, R2, R2;MOVD	R2, 256(R0);ADD	$96, R1, R1;MOVD	R1, 688(RSP);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2640(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;TBNZ	$0, R3, cr;MOVD	312(RSP), R6;JMP	cs;cr:;MOVD	24(R0), R5;MOVD	312(RSP), R6;CMP	R5, R6;BHS	T;ADD	$888, R6, R5;MOVW	(R2)(R5), R7;ADD	$1, R7, R8;MOVW	R8, (R2)(R5);TBZ	$1, R3, cs;UBFIZ	$3, R7, $2, R3;ADD	R3<<3, R3, R3;ADD	R6, R3, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVD	R3, 336(RSP);ADD	$1624, R3, R1;MOVD	ZR, (R2)(R1);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;MOVD	336(RSP), R4;ADD	$1616, R4, R5;MOVD	R0, (R2)(R5);ADD	$1632, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1640, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1648, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1656, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1664, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1672, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1680, R4, R5;MOVD	ZR, (R2)(R5);SUB	$1, R3, R2;MOVD	R2, 256(R1);ADD	$1624, R4, R2;MOVD	R1, R0;MOVD	R2, R1;MOVD	$8, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn14696(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;MOVD	312(RSP), R6;cs:;MOVD	24(R0), R3;CMP	R3, R6;BHS	T;ADD	$117, R6, R5;MOVBU	(R2)(R5), R5;TBNZ	$6, R5, ct;MOVD	352(RSP), R1;MOVD	ZR, R5;MOVD	ZR, R3;JMP	d3;ct:;ADD	$128, R6, R5;MOVD	(R2)(R5), R7;CMP	R3, R7;BHS	T;ADD	$1, R7, R3;MOVBU	(R2)(R3), R3;CMPW	$18, R3;BEQ	cu;MOVD	352(RSP), R1;MOVD	ZR, R5;MOVD	ZR, R3;JMP	d3;cu:;MOVD	352(RSP), R1;CBNZ	R1, cv;MOVD	ZR, R3;JMP	d1;cv:;MOVD	R5, 736(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6649(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	744(RSP), R4;MOVD	(R2)(R4), R2;CBNZ	R2, cx;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;MOVD	352(RSP), R1;MOVD	736(RSP), R5;MOVD	312(RSP), R6;MOVD	ZR, R3;JMP	d1;cw:;MOVD	R4, R3;cx:;MOVD	R2, 280(RSP);SUB	$1, R3, R1;TBZ	$63, R1, cy;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	280(RSP), R2;MOVD	R0, R1
+MOVD	m+0(FP), R0
+cy:;SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	280(RSP), R1;CMP	R2, R1;BHS	T;ADD	$24, R1, R4;MOVD	(R3)(R4), R4;CMP	R2, R4;BHS	T;ADD	$1, R4, R5;MOVBU	(R3)(R5), R5;MOVD	256(R0), R6;CMPW	$30, R5;BNE	cz;ADD	$8, R4, R5;MOVBU	(R3)(R5), R5;CMPW	$254, R5;BNE	cz;ADD	$9, R4, R4;MOVB	(R3)(R4), R4;CMNW	$65, R4;BGT	cz;ADD	$264, R1, R4;MOVW	(R3)(R4), R3;TSTW	$7, R3;BEQ	d0;cz:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	280(RSP), R3;ADD	$56, R3, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, cw;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;MOVD	352(RSP), R1;MOVD	736(RSP), R5;MOVD	312(RSP), R6;MOVD	ZR, R3;JMP	d1;d0:;SUB	$1, R6, R3;MOVD	R3, 256(R0);ADD	$16, R1, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	280(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	352(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;MOVD	352(RSP), R1;MOVD	736(RSP), R5;MOVD	312(RSP), R6;MOVD	280(RSP), R3;d1:;CBNZ	R3, d2;MOVD	ZR, R5;MOVD	ZR, R3;JMP	d3;d2:;MOVD	(R2)(R5), R5;MOVD	24(R0), R7;CMP	R7, R5;BHS	T;MOVD	(R2)(R5), R7;MOVD	664(RSP), R8;MOVD	R7, (R2)(R8);ADD	$8, R5, R7;MOVD	(R2)(R7), R7;MOVD	672(RSP), R8;MOVD	R7, (R2)(R8);ADD	$16, R5, R5;MOVW	(R2)(R5), R5;MOVD	680(RSP), R7;MOVW	R5, (R2)(R7);MOVD	$1, R5;d3:;MOVD	R3, 520(RSP);MOVW	R5, 216(RSP);MOVD	·_consts+2640(SB), R7;MOVW	(R2)(R7), R7;TBZ	$0, R7, d4;ADD	$892, R6, R8;MOVW	(R2)(R8), R9;ADD	$1, R9, R10;MOVW	R10, (R2)(R8);TBZ	$1, R7, d4;UBFIZ	$3, R9, $2, R7;ADD	R7<<3, R7, R7;ADD	R6, R7, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	R7, 328(RSP);ADD	$1912, R7, R1;MOVD	ZR, (R2)(R1);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;MOVD	328(RSP), R4;ADD	$1904, R4, R5;MOVD	R0, (R2)(R5);ADD	$1920, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1928, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1936, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1944, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1952, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1960, R4, R5;MOVD	ZR, (R2)(R5);ADD	$1968, R4, R5;MOVD	ZR, (R2)(R5);SUB	$1, R3, R2;MOVD	R2, 256(R1);ADD	$1912, R4, R2;MOVD	R1, R0;MOVD	R2, R1;MOVD	$8, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn14696(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;d4:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	312(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6991(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	520(RSP), R1;MOVW	216(RSP), R4;d5:;MOVW	R4, 224(RSP);CBNZ	R1, dg;MOVD	·_consts+2656(SB), R9;MOVW	(R2)(R9), R9;CBZW	R9, dg;MOVD	·_consts+2672(SB), R9;MOVW	(R2)(R9), R9;CBZW	R9, dg;SUB	$1, R3, R3;MOVD	656(RSP), R4;MOVW	(R2)(R4), R2;MOVW	R2, 176(RSP);MOVD	R3, 256(R0);MOVD	$2796088, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;LDP	·_consts+2680(SB), (R3, R4);MOVW	(R2)(R4), R1;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CMPW	$2, R1;BHS	d6;MOVD	ZR, R1;JMP	d7;d6:;MOVD	R2, 776(RSP);MOVD	R4, 616(RSP);MOVD	R3, 512(RSP);MOVD	368(RSP), R3;SUB	$44, R3, R4;MOVW	(R2)(R4), R4;MOVD	240(RSP), R5;MOVW	(R2)(R5), R5;MOVD	720(RSP), R6;MOVW	(R2)(R6), R6;SUB	$36, R3, R3;MOVW	(R2)(R3), R3;MOVD	·_consts+2696(SB), R7;MOVW	(R2)(R7), R2;EOR	R5, R4, R4;EOR	R6, R4, R4;EOR	R4, R3, R3;MULW	R2, R3, R0;STPW (R0, R1), 8(RSP);CALL Hp3(SB);MOVW 16(RSP), R0;MOVWU	R0, R2
+MOVD	m+0(FP), R0
+MOVD	512(RSP), R3;MOVD	616(RSP), R4;MOVD	R2, R1;MOVD	776(RSP), R2;d7:;ADD	R1<<4, R3, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVD	(R2)(R3), R2;CBZ	R2, da;d8:;MOVD	R2, 296(RSP);SUB	$1, R4, R1;TBZ	$63, R1, d9;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	296(RSP), R2;MOVD	R0, R1
+MOVD	m+0(FP), R0
+d9:;SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	296(RSP), R4;CMP	R2, R4;BHS	T;ADD	$24, R4, R5;ADD	$48, R4, R6;MOVD	(R3)(R6), R6;MOVD	(R3)(R5), R5;CMP	R2, R6;BHS	T;MOVD	256(R0), R7;ADD	$184, R6, R6;MOVHU	(R3)(R6), R4;SUB	$1, R7, R6;MOVD	R6, 256(R0);ADD	$8, R5, R2;MOVD	240(RSP), R1;MOVW	176(RSP), R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn10141(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	256(R5), R6;CBNZW	R0, db;SUB	$1, R6, R2;MOVD	R2, 256(R5);MOVD	R5, R0;MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	296(RSP), R3;ADD	$248, R3, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, d8;da:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2796088, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	ZR, R1;JMP	df;db:;MOVD	296(RSP), R3;ADD	$16, R3, R1;MOVD	R1, 488(RSP);SUB	$1, R6, R3;MOVD	R3, 256(R5);MOVD	R5, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2796088, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p92·Fn10061(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, dc;MOVD	32(R3), R2;MOVD	R3, R0;MOVD	R4, R3;MOVD	296(RSP), R1;JMP	df;dc:;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	488(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, dd;MOVD	32(R3), R9;JMP	de;dd:;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6321(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R4;MOVD	R0, R3;de:;MOVD	R3, R0;MOVD	R4, R3;MOVD	ZR, R1;MOVD	R9, R2;df:;MOVW	224(RSP), R4;dg:;CBNZ	R1, dk;MOVD	·_consts+2656(SB), R9;MOVW	(R2)(R9), R9;CBZW	R9, dj;MOVD	·_consts+2672(SB), R9;MOVW	(R2)(R9), R9;CBZW	R9, dj;MOVD	368(RSP), R9;SUB	$200, R9, R10;MOVD	(R2)(R10), R10;CBNZ	R10, dh;MOVD	ZR, R11;JMP	di;dh:;MOVD	24(R0), R11;CMP	R11, R10;BHS	T;ADD	$1, R10, R11;MOVBU	(R2)(R11), R11;UBFIZ	$3, R11, $8, R11;di:;ADD	$2, R10, R12;SUB	$1, R3, R13;MOVD	R13, 256(R0);SUB	$16, R9, R2;SUB	$32, R9, R5;CMP	$0, R10;CSEL	NE, R12, ZR, R7;MOVD	352(RSP), R1;MOVD	248(RSP), R3;MOVW	228(RSP), R4;MOVD	240(RSP), R6;MOVD	R11, R8;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);STP (R5, R6), 48(RSP);STP (R7, R8), 64(RSP);CALL github·com∕goccy∕xnuwasm2go∕p29·Fn10063(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;dj:;MOVD	344(RSP), R1;CBNZ	R1, fa;JMP	f8;dk:;MOVD	R1, 304(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	304(RSP), R1;CMP	R2, R1;BHS	T;ADD	$24, R1, R4;MOVD	(R3)(R4), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R2;ADD	$8, R4, R5;MOVD	(R3)(R5), R5;MOVD	696(RSP), R6;MOVD	R5, (R3)(R6);ADD	$16, R4, R5;MOVD	(R3)(R5), R5;MOVD	704(RSP), R6;MOVD	R5, (R3)(R6);ADD	$24, R4, R4;ADD	$264, R1, R5;SUB	$1, R2, R2;MOVW	(R3)(R4), R4;MOVW	R4, 168(RSP);MOVW	(R3)(R5), R3;MOVW	R3, 220(RSP);MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	220(RSP), R1;TBZ	$2, R1, dl;MOVD	R0, R4;MOVD	368(RSP), R8;MOVD	R2, R10;JMP	em;dl:;MOVD	600(RSP), R3;CBZ	R3, dm;MOVD	32(R0), R7;MOVD	352(RSP), R8;ADD	$227, R8, R9;MOVBU	(R7)(R9), R10;ADD	$9, R10, R10;AND	$504, R10, R10;MOVW	228(RSP), R11;CMPW	R10, R11;BNE	ep;dm:;MOVD	368(RSP), R4;SUB	$64, R4, R1;MOVD	R1, 504(RSP);SUB	$1, R2, R5;MOVD	R5, 256(R0);SUB	$16, R4, R2;MOVD	R2, 688(RSP);MOVD	$16, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;CBZW	R0, dn;MOVD	368(RSP), R8;MOVD	ZR, R9;JMP	dv;dn:;MOVD	504(RSP), R8;MOVBU	(R5)(R8), R8;CMPW	$254, R8;BNE	dp;MOVD	368(RSP), R8;SUB	$63, R8, R9;MOVB	(R5)(R9), R9;CMNW	$65, R9;BLE	do;MOVD	$1, R9;JMP	dv;do:;MOVD	·_consts+2312(SB), R9;MOVW	(R5)(R9), R9;CBZW	R9, ds;MOVD	$1, R9;JMP	dv;dp:;CMPW	$255, R8;BNE	du;MOVD	368(RSP), R8;SUB	$63, R8, R9;MOVBU	(R5)(R9), R9;AND	$240, R9, R10;AND	$15, R9, R9;CMPW	$48, R10;BEQ	dq;CMPW	$2, R9;BNE	dq;MOVD	·_consts+2312(SB), R9;MOVW	(R5)(R9), R9;CBZW	R9, ds;MOVD	$1, R9;JMP	dv;dq:;CMPW	$1, R9;BEQ	dr;MOVD	$1, R9;JMP	dv;dr:;MOVD	·_consts+2312(SB), R9;MOVW	(R5)(R9), R9;CBNZW	R9, dt;ds:;MOVW	192(RSP), R9;MOVW	168(RSP), R10;CMPW	R10, R9;CSET	EQ, R9;JMP	dv;dt:;MOVD	$1, R9;JMP	dv;du:;MOVD	368(RSP), R8;MOVD	$1, R9;dv:;MOVD	256(R4), R10;CBNZW	R9, en;MOVW	220(RSP), R9;MOVD	$514, R11;AND	R11, R9, R11;CBNZW	R11, dw;MOVW	212(RSP), R13;JMP	dx;dw:;AND	$512, R9, R12;UBFX	$9, R12, $23, R12;MOVW	212(RSP), R13;CMPW	$0, R13;CSET	EQ, R14;BIC	R14, R12, R12;CBZW	R12, ej;dx:;MOVBU	163(RSP), R12;MOVD	R12, R14;MOVD	352(RSP), R1;ADD	$2312, R1, R15;MOVBU	(R5)(R15), R15;MOVB	R15, 162(RSP);CMPW	$255, R14;CSET	EQ, R16;MOVB	R16, 161(RSP);CBNZW	R13, ei;MOVD	·_consts+2344(SB), R7;MOVD	(R5)(R7), R7;MOVD	760(RSP), R11;MOVD	R7, (R5)(R11);MOVD	·_consts+2336(SB), R7;MOVD	(R5)(R7), R7;MOVD	752(RSP), R13;MOVD	R7, (R5)(R13);MOVD	688(RSP), R2;MOVW	(R5)(R2), R7;CBZW	R7, e0;AND	$255, R7, R6;CMPW	$254, R6;BNE	dy;UBFX	$8, R7, $24, R3;UBFX	$8, R7, $8, R5;MOVB	R3, R3;CMPW	$191, R5;MOVD	$5, R5;MOVD	$14, R6;CSEL	HI, R5, R6, R5;CMNW	$64, R3;MOVD	$2, R3;CSEL	LT, R3, R5, R3;JMP	e3;dy:;CMPW	$255, R6;BNE	e1;UBFX	$8, R7, $4, R3;SUB	$1, R3, R3;CMPW	$5, R3;BHS	dz;MOVD	24(R4), R6;MOVW	R3, R3;CMP	R6, R3;BHS	T;MOVD	·_consts+2304(SB), R6;ADD	R3, R6, R6;MOVBU	(R5)(R6), R3;JMP	e3;dz:;MOVD	$14, R3;JMP	e3;e0:;MOVD	768(RSP), R7;MOVW	(R5)(R7), R7;CBNZW	R7, e1;MOVW	(R5)(R11), R7;CBNZW	R7, e1;MOVD	648(RSP), R7;MOVW	(R5)(R7), R7;MOVD	$16777216, R11;CMPW	R11, R7;BEQ	ee;e1:;SUB	$1, R10, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	$602028, R1;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, e2;MOVD	32(R4), R2;MOVD	368(RSP), R6;SUB	$1, R6, R7;MOVBU	(R2)(R7), R2;CMPW	$1, R2;MOVD	$2, R2;MOVD	$14, R7;CSEL	EQ, R2, R7, R3;MOVD	352(RSP), R1;MOVD	R5, R10;JMP	e3;e2:;MOVD	352(RSP), R1;MOVD	R5, R10;MOVD	$14, R3;e3:;MOVW	R3, 196(RSP);SUB	$1, R10, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	352(RSP), R1;ADD	$2064, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, ed;MOVW	196(RSP), R5;CMPW	$1, R5;BNE	e4;MOVD	$4, R5;JMP	e6;e4:;CMPW	$2, R5;BNE	e5;MOVD	$8, R5;JMP	e6;e5:;CMPW	$5, R5;BNE	e7;MOVD	$20, R5;e6:;ADD	R3, R5, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVW	(R2)(R3), R2;JMP	e8;e7:;MOVD	ZR, R2;e8:;MOVW	R2, 204(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2312(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBNZW	R3, e9;MOVD	352(RSP), R1;MOVD	368(RSP), R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	ZR, R0;MOVD	R4, R10;MOVD	R2, R5;MOVD	688(RSP), R2
+MOVD	m+0(FP), R4
+JMP	eg;e9:;MOVD	688(RSP), R7;MOVBU	(R2)(R7), R8;CMPW	$254, R8;BNE	ea;MOVD	728(RSP), R8;MOVB	(R2)(R8), R8;CMNW	$64, R8;BLT	eb;MOVD	352(RSP), R1;MOVD	368(RSP), R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	ZR, R0;MOVD	R4, R10;MOVD	R2, R5;MOVD	R7, R2
+MOVD	m+0(FP), R4
+JMP	eg;ea:;CMPW	$255, R8;BNE	ec;MOVD	728(RSP), R8;MOVBU	(R2)(R8), R8;AND	$15, R8, R9;AND	$240, R8, R8;CMPW	$48, R8;CSET	NE, R8;CMPW	$2, R9;CSET	EQ, R10;TSTW	R10, R8;BNE	eb;CMPW	$1, R9;BEQ	eb;MOVD	352(RSP), R1;MOVD	368(RSP), R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	ZR, R0;MOVD	R4, R10;MOVD	R2, R5;MOVD	R7, R2
+MOVD	m+0(FP), R4
+JMP	eg;eb:;MOVW	204(RSP), R8;AND	$65280, R8, R9;UBFX	$8, R9, $24, R9;ORR	R8<<8, R9, R8;MOVD	368(RSP), R9;SUB	$14, R9, R11;MOVH	R8, (R2)(R11);MOVD	352(RSP), R1;MOVD	R9, R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	ZR, R0;MOVD	R4, R10;MOVD	R2, R5;MOVD	R7, R2
+MOVD	m+0(FP), R4
+JMP	eg;ec:;MOVD	352(RSP), R1;MOVD	368(RSP), R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	ZR, R0;MOVD	R4, R10;MOVD	R2, R5;MOVD	R7, R2
+MOVD	m+0(FP), R4
+JMP	eg;ed:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R10;MOVD	352(RSP), R1;MOVD	688(RSP), R2;MOVD	R0, R4;MOVD	368(RSP), R8;MOVW	220(RSP), R9;MOVBU	163(RSP), R12;MOVBU	162(RSP), R15;MOVBU	161(RSP), R16;MOVD	$22, R0;JMP	eg;ee:;ADD	$190, R1, R7;MOVBU	(R5)(R7), R7;TBZ	$3, R7, ef;MOVD	ZR, R0;JMP	eg;ef:;MOVD	$22, R0;eg:;CBNZW	R0, eh;TBNZ	$9, R9, em;AND	$255, R15, R7;AND	$255, R12, R11;AND	$1, R9, R9;SUB	$1, R10, R10;MOVD	R10, 256(R4);SUB	$336, R8, R8;CMPW	$0, R7;MOVD	$128, R7;CSEL	NE, R7, ZR, R7;CMPW	$255, R11;MOVD	$32, R10;CSEL	EQ, R10, ZR, R10;CMPW	$0, R9;CSEL	EQ, R10, ZR, R9;MOVW	224(RSP), R10;CMPW	$0, R10;CSEL	EQ, R9, ZR, R9;CSEL	NE, R8, ZR, R6;ORR	R7, R9, R7;MOVD	R4, R0;MOVD	240(RSP), R3;MOVD	R7, R4;MOVD	R16, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);MOVD R6, 48(RSP);CALL Fn10036(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	R0, R4;MOVD	368(RSP), R8;MOVD	R2, R10;JMP	em;eh:;MOVD	344(RSP), R0;CBZ	R0, f4;MOVD	·_consts+2576(SB), R7;MOVW	(R5)(R7), R7;CBZW	R7, f6;ADD	$80, R0, R7;MOVD	(R5)(R7), R2;SUB	$1, R10, R7;MOVD	R7, 256(R4);MOVD	R0, R1;MOVD	$5, R3;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	R4, R0;MOVD	$34013187, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R10;MOVD	R0, R4;MOVD	368(RSP), R8;JMP	f4;ei:;MOVW	R14, 208(RSP);MOVW	R11, 180(RSP);SUB	$1, R10, R8;MOVD	R8, 256(R4);MOVD	R4, R0;MOVD	688(RSP), R2;MOVD	248(RSP), R3;MOVW	228(RSP), R4;MOVD	$135, R5;MOVD	ZR, R6;MOVD	ZR, R7;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);MOVW R6, 48(RSP);MOVD R7, 56(RSP);CALL github·com∕goccy∕xnuwasm2go∕p38·Fn10026(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R8;MOVW	220(RSP), R9;AND	$1, R9, R9;MOVBU	162(RSP), R10;AND	$255, R10, R10;SUB	$1, R8, R8;MOVD	R8, 256(R0);MOVD	368(RSP), R8;SUB	$336, R8, R8;CMPW	$0, R9;MOVD	$64, R9;MOVD	$96, R11;CSEL	NE, R9, R11, R11;MOVW	224(RSP), R12;CMPW	$0, R12;CSEL	NE, R9, R11, R11;MOVW	208(RSP), R13;CMPW	$255, R13;CSEL	NE, R9, R11, R11;CMPW	$0, R12;CSEL	NE, R8, ZR, R6;MOVW	180(RSP), R8;CMPW	$0, R8;CSEL	NE, R9, R11, R8;CMPW	$0, R10;MOVD	$128, R9;CSEL	NE, R9, ZR, R9;ORR	R9, R8, R4;MOVD	352(RSP), R1;MOVD	688(RSP), R2;MOVD	240(RSP), R3;MOVBU	161(RSP), R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);MOVD R6, 48(RSP);CALL Fn10036(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	R0, R4;MOVD	368(RSP), R8;MOVD	R2, R10;JMP	em;ej:;CBNZW	R13, em;SUB	$200, R8, R3;MOVD	(R5)(R3), R3;MOVD	·_consts+2712(SB), R6;MOVW	(R5)(R6), R5;SUB	$1, R10, R6;MOVD	R6, 256(R4);CMPW	$0, R5;CSEL	NE, R3, ZR, R2;MOVD	R4, R0;MOVD	304(RSP), R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p77·Fn10038(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZ	R0, el;MOVD	R0, 272(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R0, R1;MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	256(R0), R4;MOVD	272(RSP), R1;CMP	R2, R1;BHS	T;ADD	$60, R1, R2;MOVW	(R3)(R2), R5;ADD	$1, R5, R5;MOVW	R5, (R3)(R2);MOVD	248(RSP), R2;CBZ	R2, ek;MOVW	228(RSP), R5;CMPW	$6, R5;BLO	ek;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;MOVW	(R3)(R2), R6;ADD	$4, R2, R2;MOVHU	(R3)(R2), R2;ADD	$80, R1, R7;MOVH	R2, (R3)(R7);ADD	$76, R1, R2;MOVW	R6, (R3)(R2);ADD	$82, R1, R2;MOVB	R5, (R3)(R2);ek:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	272(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p87·Fn10039(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	R0, R3;el:;MOVD	368(RSP), R8;MOVD	R4, R10;MOVD	R3, R4;em:;MOVD	344(RSP), R0;CBNZ	R0, f2;JMP	ez;en:;MOVD	·_consts+2264(SB), R7;MOVW	(R5)(R7), R7;CMPW	$0, R7;BLE	eo;SUB	$1, R10, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	368(RSP), R5;SUB	$432, R5, R6;MOVD	R0, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$432, R5, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002432, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R10;MOVD	R0, R4;MOVD	368(RSP), R8;eo:;MOVD	344(RSP), R0;CBZ	R0, ev;MOVD	·_consts+2576(SB), R7;MOVW	(R5)(R7), R7;CBZW	R7, ex;ADD	$80, R0, R7;MOVD	(R5)(R7), R2;SUB	$1, R10, R7;MOVD	R7, 256(R4);MOVD	R0, R1;MOVD	$5, R3;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	R4, R0;MOVD	$34013213, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R10;MOVD	R0, R4;MOVD	368(RSP), R8;JMP	ev;ep:;MOVD	·_consts+2264(SB), R8;MOVW	(R7)(R8), R8;CMPW	$0, R8;BLE	eq;MOVD	R9, 768(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	240(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	768(RSP), R5;MOVBU	(R3)(R5), R5;MOVD	368(RSP), R6;SUB	$404, R6, R7;MOVW	228(RSP), R8;SUB	$2, R8, R8;MOVW	R8, (R3)(R7);SUB	$408, R6, R7;MOVW	R5, (R3)(R7);SUB	$416, R6, R5;MOVD	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$416, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002368, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R2;eq:;MOVD	344(RSP), R1;CBZ	R1, er;MOVD	·_consts+2576(SB), R8;MOVW	(R7)(R8), R8;CBZW	R8, et;ADD	$80, R1, R8;MOVD	(R7)(R8), R7;SUB	$1, R2, R8;MOVD	R8, 256(R0);MOVD	R7, R2;MOVD	$5, R3;MOVD	$34013212, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R2;er:;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R7, R6;MOVD	304(RSP), R1;MOVD	R2, R0;MOVD	240(RSP), R2;JMP	bn;es:;MOVD	R3, R2;MOVD	R0, R1
+MOVD	m+0(FP), R0
+et:;SUB	$1, R2, R2;TBZ	$63, R2, eu;MOVD	R1, 464(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	464(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+eu:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, es;MOVD	32(R2), R7;MOVD	R2, R0;MOVD	R3, R2;JMP	er;ev:;MOVD	240(RSP), R2;MOVD	R8, R4
+MOVD	m+0(FP), R11
+MOVD	R5, R6;MOVD	304(RSP), R1;MOVD	R10, R0;JMP	bn;ew:;MOVD	R2, R4;MOVD	368(RSP), R8;MOVD	R3, R10;ex:;SUB	$1, R10, R1;TBZ	$63, R1, ey;MOVD	R0, 456(RSP);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	R0, R1;MOVD	456(RSP), R0;ey:;SUB	$1, R1, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, ew;MOVD	32(R2), R5;MOVD	R2, R4;MOVD	368(RSP), R8;MOVD	R3, R10;JMP	ev;ez:;SUB	$1, R10, R3;MOVD	R3, 256(R4);MOVD	304(RSP), R3;ADD	$16, R3, R1;MOVD	R4, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBNZW	R0, f0;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	304(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6321(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R4;MOVD	R2, R3;f0:;MOVD	R3, R11;MOVD	R4, R0;MOVD	368(RSP), R4;JMP	bi;f1:;MOVD	R2, R4;MOVD	368(RSP), R8;MOVD	R3, R10;f2:;SUB	$1, R10, R1;TBZ	$63, R1, f3;MOVD	R0, 440(RSP);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	R0, R1;MOVD	440(RSP), R0;f3:;SUB	$1, R1, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, f1;MOVD	R2, R4;MOVD	R3, R10;JMP	ez;f4:;MOVD	240(RSP), R2;MOVD	R8, R4
+MOVD	m+0(FP), R11
+MOVD	R5, R6;MOVD	304(RSP), R1;MOVD	R10, R0;JMP	bn;f5:;MOVD	R2, R4;MOVD	368(RSP), R8;MOVD	R3, R10;f6:;SUB	$1, R10, R1;TBZ	$63, R1, f7;MOVD	R0, 448(RSP);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	R0, R1;MOVD	448(RSP), R0;f7:;SUB	$1, R1, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, f5;MOVD	32(R2), R5;MOVD	R2, R4;MOVD	368(RSP), R8;MOVD	R3, R10;JMP	f4;f8:;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R3, R0;JMP	bi;f9:;MOVD	R0, R1;MOVD	R2, R0;fa:;SUB	$1, R3, R2;TBZ	$63, R2, fb;MOVD	R1, 480(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	480(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+fb:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, f9;MOVD	R2, R0;JMP	f8;fc:;MOVD	240(RSP), R2
+MOVD	m+0(FP), R11
+MOVD	R3, R6;MOVD	ZR, R1;MOVD	R4, R0;MOVD	R7, R4;JMP	bn;fd:;MOVD	368(RSP), R7;MOVD	R3, R4;fe:;SUB	$1, R4, R1;TBZ	$63, R1, ff;MOVD	R0, 472(RSP);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	R0, R1;MOVD	472(RSP), R0;ff:;SUB	$1, R1, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, fd;MOVD	32(R2), R5;MOVD	368(RSP), R7;MOVD	R3, R4;MOVD	R5, R3;JMP	fc;fg:;MOVD	ZR, R1;JMP	bn;fh:;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R0, R1;MOVD	R3, R0;fi:;SUB	$1, R0, R3;TBZ	$63, R3, fj;MOVD	R1, 400(RSP);MOVD	R11, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	400(RSP), R1
+MOVD	m+0(FP), R11
+MOVD	R0, R3;fj:;SUB	$1, R3, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, fh;MOVD	32(R2), R6;MOVD	240(RSP), R2;MOVD	368(RSP), R4
+MOVD	m+0(FP), R11
+MOVD	R3, R0;JMP	fg;fk:;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	$2796152, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;fl:;MOVD	$1, R1;fm:;MOVD	376(RSP), R7;MOVD	R7, 64(R0);CBZW	R1, fn;MOVD	344(RSP), R1;MOVD	368(RSP), R4;MOVD	680(RSP), R5;MOVD	672(RSP), R7;MOVD	664(RSP), R8;MOVD	656(RSP), R9;MOVD	752(RSP), R10;MOVD	R0, R11
+MOVW	l2+20(FP), R12
+MOVD	232(RSP), R13;MOVW	212(RSP), R14;MOVD	712(RSP), R15;MOVD	720(RSP), R16;MOVD	768(RSP), R17;MOVD	352(RSP), R19;MOVD	736(RSP), R20;MOVD	760(RSP), R21;MOVD	648(RSP), R23;MOVD	R2, R6;MOVD	R3, R0;MOVD	240(RSP), R2;JMP	c4;fn:;MOVD	·_consts+2264(SB), R7;MOVW	(R2)(R7), R7;CMPW	$0, R7;BLE	fo;SUB	$1, R3, R6;MOVD	R6, 256(R0);MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$2002160, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;fo:;MOVD	344(RSP), R1;CBZ	R1, fp;MOVD	·_consts+2576(SB), R7;MOVW	(R2)(R7), R7;CBZW	R7, fr;ADD	$80, R1, R7;MOVD	(R2)(R7), R2;SUB	$1, R3, R7;MOVD	R7, 256(R0);MOVD	$5, R3;MOVD	$34013209, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVD R5, 40(RSP);MOVW R6, 48(RSP);CALL Fn12443(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;fp:;MOVD	368(RSP), R4;MOVD	R0, R11;MOVD	R2, R6;MOVD	ZR, R1;MOVD	R3, R0;MOVD	240(RSP), R2;JMP	bn;fq:;MOVD	R0, R1;MOVD	R2, R0;fr:;SUB	$1, R3, R2;TBZ	$63, R2, fs;MOVD	R1, 408(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	408(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+fs:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, fq;MOVD	32(R2), R4;MOVD	R2, R0;MOVD	R4, R2;JMP	fp;ft:;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$2796152, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	424(RSP), R1;MOVD	ZR, R2;MOVD	352(RSP), R3;MOVD	ZR, R4;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);MOVW R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p46·Fn10012(SB);MOVD 48(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, fu;MOVD	32(R2), R7;MOVD	R2, R0;MOVD	R7, R2;MOVD	ZR, R1;JMP	fm;fu:;MOVD	R0, 528(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn6999(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	528(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p94·Fn7010(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;JMP	fl;fv:;MOVD	608(RSP), R1;MOVD	368(RSP), R5;MOVD	424(RSP), R7;MOVD	R4, R6;fw:;MOVD	R2, 288(RSP);SUB	$1, R6, R3;TBZ	$63, R3, fx;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	288(RSP), R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+fx:;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	288(RSP), R1;CMP	R2, R1;BHS	T;ADD	$40, R1, R6;MOVD	(R3)(R6), R6;MOVD	256(R0), R7;MOVD	352(RSP), R8;CMP	R8, R6;BNE	fy;ADD	$192, R1, R6;MOVBU	(R3)(R6), R6;TBZ	$0, R6, fy;ADD	$96, R1, R6;MOVW	(R3)(R6), R2;MOVD	744(RSP), R6;MOVW	(R3)(R6), R4;SUB	$1, R7, R6;MOVD	R6, 256(R0);ADD	$80, R1, R6;ADD	$100, R1, R5;MOVD	R6, R1;MOVD	424(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL github·com∕goccy∕xnuwasm2go∕p89·Fn10142(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, g3;MOVD	R6, R0;MOVD	288(RSP), R1;fy:;SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	288(RSP), R3;ADD	$56, R3, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, fv;MOVD	608(RSP), R1;MOVD	R4, R6;fz:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn6335(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, g0;MOVD	R3, R4;MOVD	R2, R3;JMP	ft;g0:;MOVD	24(R2), R4;CMP	R4, R0;BHS	T;MOVD	R0, 584(RSP);MOVD	32(R2), R4;ADD	$48, R0, R5;SUB	$1, R3, R3;ADD	$16, R0, R1;MOVD	(R4)(R5), R4;MOVD	R4, 416(RSP);MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, g1;MOVD	416(RSP), R2;MOVD	352(RSP), R5;CMP	R5, R2;BNE	ft;MOVD	R4, R5;MOVD	R3, R4;JMP	fk;g1:;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	584(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6321(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	416(RSP), R3;MOVD	352(RSP), R4;CMP	R4, R3;BNE	g2;MOVD	R0, R4;MOVD	R2, R5;JMP	fk;g2:;MOVD	R0, R3;MOVD	R2, R4;JMP	ft;g3:;SUB	$1, R7, R2;MOVD	R2, 256(R6);MOVD	R6, R0;MOVD	288(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;JMP	fk;g4:;MOVD	368(RSP), R4;MOVD	R2, R11;MOVD	R0, R1;MOVD	R3, R0;g5:;SUB	$1, R0, R2;TBZ	$63, R2, g6;MOVD	R1, 560(RSP);MOVD	R11, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	560(RSP), R1
+MOVD	m+0(FP), R11
+MOVD	R0, R2;g6:;SUB	$1, R2, R2;MOVD	R2, 256(R11);MOVD	R11, R0;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, g4;MOVD	368(RSP), R4;MOVD	R2, R11;MOVD	R3, R0;JMP	bi;g7:;MOVD	R0, R11;MOVD	R1, R0;JMP	bi;g8:;MOVD	368(RSP), R4;MOVD	R3, R2;MOVD	R0, R1
+MOVD	m+0(FP), R0
+g9:;SUB	$1, R2, R2;TBZ	$63, R2, ga;MOVD	R1, 544(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+ga:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, g8;MOVD	R2, R0;MOVD	368(RSP), R4;MOVD	R3, R1;JMP	g7;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn11167(SB), $880-52
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVW l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVW l3+32(FP), R4
+MOVD l4+40(FP), R5
+MOVD	256(R0), R6;TBZ	$63, R6, a0
+MOVW	R2, l1+16(FP)
+MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVW	l3+32(FP), R4
+MOVD	l4+40(FP), R5
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R7;SUB	$1152, R7, R8;MOVD	32(R0), R9;MOVD	R8, 64(R0);MOVD	24(R0), R10;CMP	R8, R10;BLS	T;MOVD	R7, 360(RSP);MOVD	R8, 352(RSP);SUB	$4, R7, R1;MOVW	R2, (R9)(R1);SUB	$8, R7, R1;MOVD	R1, 784(RSP);MOVW	ZR, (R9)(R1);SUB	$16, R7, R1;MOVD	R1, 776(RSP);MOVD	ZR, (R9)(R1);SUB	$24, R7, R1;MOVD	R1, 768(RSP);MOVD	ZR, (R9)(R1);SUB	$28, R7, R1;MOVD	$6, R2;MOVW	R2, (R9)(R1);SUB	$136, R7, R1;MOVD	R1, 760(RSP);MOVD	ZR, (R9)(R1);SUB	$144, R7, R1;MOVD	R1, 752(RSP);MOVD	ZR, (R9)(R1);SUB	$152, R7, R1;MOVD	R1, 744(RSP);MOVD	ZR, (R9)(R1);SUB	$160, R7, R1;MOVD	R1, 736(RSP);MOVD	ZR, (R9)(R1);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2724(SB);MOVD 24(RSP), R0;MOVD	R0, 320(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R4;MOVD	(R3)(R4), R4;CBNZ	R4, a1;MOVD	·_consts+760(SB), R5;MOVD	(R3)(R5), R4;a1:;MOVD	320(RSP), R5;CMP	R2, R5;BHS	T;ADD	$992, R5, R6;MOVD	256(R1), R7;MOVW	(R3)(R6), R6
+MOVD	l0+8(FP), R0
+CBNZ	R0, a2;MOVD	R1, R0;MOVD	360(RSP), R5;MOVD	$4, R1;JMP	e1;a2:;MOVD	R3, 792(RSP);MOVD	R7, 368(RSP);MOVW	R6, 152(RSP);MOVD	R4, 312(RSP);MOVD	360(RSP), R4;SUB	$40, R4, R5;MOVD	ZR, (R3)(R5);SUB	$48, R4, R5;MOVD	ZR, (R3)(R5);SUB	$56, R4, R5;MOVD	ZR, (R3)(R5);SUB	$128, R4, R5;MOVD	R5, 728(RSP);MOVD	ZR, (R3)(R5);SUB	$120, R4, R5;MOVD	R5, 720(RSP);MOVD	ZR, (R3)(R5);SUB	$112, R4, R5;MOVD	R5, 712(RSP);MOVD	ZR, (R3)(R5);SUB	$104, R4, R5;MOVD	R5, 704(RSP);MOVD	ZR, (R3)(R5);SUB	$96, R4, R5;MOVD	R5, 696(RSP);MOVD	ZR, (R3)(R5);SUB	$88, R4, R5;MOVD	R5, 688(RSP);MOVD	ZR, (R3)(R5);SUB	$80, R4, R5;MOVD	R5, 680(RSP);MOVD	ZR, (R3)(R5);SUB	$72, R4, R5;MOVD	R5, 672(RSP);MOVD	ZR, (R3)(R5);SUB	$768, R4, R4;MOVD	R1, R0;MOVD	R4, R1;MOVD	ZR, R2;MOVD	$608, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	360(RSP), R4;SUB	$772, R4, R5;MOVD	R5, 664(RSP);MOVD	792(RSP), R6;MOVW	ZR, (R6)(R5);MOVD	368(RSP), R5;SUB	$1, R5, R5
+MOVD	m+0(FP), R0
+MOVD	R5, 256(R0);SUB	$1120, R4, R1;MOVD	R1, 656(RSP);MOVD	$1000032, R2;MOVD	$800, R3;MOVD	$4, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	360(RSP), R5;SUB	$1120, R5, R6;MOVD	256(R0), R7;MOVD	(R4)(R6), R1;CBNZ	R1, a3;MOVD	$6, R1;JMP	e1;a3:;MOVD	R6, 648(RSP);MOVD	R1, 272(RSP);SUB	$1, R7, R6;MOVD	R6, 256(R0);SUB	$160, R5, R4;MOVD	R4, 640(RSP);MOVD	$100, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn596(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	32(R5), R6;MOVD	360(RSP), R7;SUB	$156, R7, R8;MOVD	256(R5), R9;MOVW	(R6)(R8), R10;CBNZW	R10, e0;CBZW	R0, e0;MOVW	R0, 204(RSP);MOVD	R8, 632(RSP);MOVD	736(RSP), R10;MOVBU	(R6)(R10), R11;MOVB	R11, 135(RSP);TBZ	$1, R11, a4;MOVD	784(RSP), R12;MOVD	$1, R13;MOVW	R13, (R6)(R12);a4:;SUB	$1, R9, R6;MOVD	R6, 256(R5);MOVD	R5, R0;MOVD	656(RSP), R1;MOVD	$1000032, R2;MOVD	$20480, R3;MOVD	$4, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	648(RSP), R8;MOVD	(R6)(R8), R1;CBNZ	R1, a5;SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	$800, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R7;MOVD	R4, R0;MOVD	360(RSP), R5;MOVD	$6, R1;JMP	e1;a5:;MOVD	R1, 432(RSP);SUB	$1, R7, R5;MOVD	R5, 256(R0);MOVD	$1178684999, R2;MOVD	$20480, R3;MOVD	ZR, R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn3002(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	256(R5), R6;CBNZ	R0, a6;SUB	$1, R6, R4;MOVD	R4, 256(R5);MOVD	R5, R0;MOVD	$1000032, R1;MOVD	432(RSP), R2;MOVD	$20480, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	$800, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R7;MOVD	R4, R0;MOVD	360(RSP), R5;MOVD	$6, R1;JMP	e1;a6:;MOVD	R0, 328(RSP);SUB	$1, R6, R6;MOVD	R6, 256(R5);MOVD	360(RSP), R6;SUB	$16, R6, R6;MOVD	R0, R1;MOVD	$2815, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	R5, R0;MOVD	R6, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, dz;MOVW	152(RSP), R8;AND	$1, R8, R8;MOVW	R8, 212(RSP);MOVW	204(RSP), R9;LSL	$3, R9, R3;SUB	$1, R7, R7;MOVD	R7, 256(R6);MOVD	ZR, R7;SUB	R9<<3, R7, R10;AND	$15, R10, R10;ORR	$32, R10, R2;MOVD	360(RSP), R10;SUB	$24, R10, R5;MOVD	R5, 624(RSP);MOVWU	R9, R9;CMPW	$0, R8;MOVD	$2597, R8;MOVD	$2596, R10;CSEL	NE, R8, R10, R8;MOVWU	R8, R8;ORR	R8<<32, R9, R4;MOVD	R6, R0;MOVD	328(RSP), R1;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, a7;MOVD	328(RSP), R1;MOVD	768(RSP), R10;JMP	aa;a7:;MOVD	24(R6), R9;MOVD	768(RSP), R10;MOVD	(R7)(R10), R2;MOVD	328(RSP), R1;CMP	R9, R1;BHS	T;ADD	$4, R1, R9;MOVBU	(R7)(R9), R9;MOVW	204(RSP), R11;UBFIZ	$3, R11, $29, R3;TBNZ	$0, R9, a8;CBZ	R3, aa;MOVD	R7, 864(RSP);MOVD	R8, 616(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	272(RSP), R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVD	328(RSP), R1
+MOVD	m+0(FP), R6
+MOVD	768(RSP), R10;MOVD	616(RSP), R8;MOVD	864(RSP), R7;JMP	aa;a8:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	272(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, a9;MOVD	328(RSP), R1;MOVD	768(RSP), R10;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;JMP	aa;a9:;MOVD	328(RSP), R1;MOVD	768(RSP), R10;MOVD	R5, R7;MOVD	R6, R8;MOVD	R4, R6;aa:;MOVBU	135(RSP), R9;TSTW	$2, R9;CSET	NE, R9;MOVD	752(RSP), R11;MOVD	(R7)(R11), R7;CBNZ	R7, ab;MOVD	R9, R4;JMP	am;ab:;MOVB	R9, 134(RSP);SUB	$1, R8, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	$2599, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, ac;MOVD	R6, R4;MOVD	R7, R5;MOVD	R8, R6;JMP	ae;ac:;MOVD	744(RSP), R4;MOVW	(R7)(R4), R5;MOVD	648(RSP), R9;MOVW	R5, (R7)(R9);MOVD	24(R6), R5;MOVD	768(RSP), R10;MOVD	(R7)(R10), R2;MOVD	328(RSP), R11;CMP	R5, R11;BHS	T;ADD	$4, R11, R5;MOVBU	(R7)(R5), R5;TBNZ	$0, R5, ad;MOVD	R7, 856(RSP);MOVD	R8, 608(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	656(RSP), R2;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	608(RSP), R6;MOVD	856(RSP), R5;JMP	ae;ad:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	656(RSP), R1;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, ae;ae:;MOVD	648(RSP), R7;MOVD	ZR, (R5)(R7);MOVD	752(RSP), R7;MOVD	(R5)(R7), R8;MOVD	ZR, (R5)(R7);MOVD	360(RSP), R7;SUB	$1080, R7, R9;MOVD	$1, R10;MOVD	R10, (R5)(R9);SUB	$1088, R7, R9;MOVD	ZR, (R5)(R9);SUB	$1096, R7, R9;MOVD	ZR, (R5)(R9);SUB	$1104, R7, R9;MOVD	ZR, (R5)(R9);SUB	$1112, R7, R7;MOVD	R8, (R5)(R7);MOVD	736(RSP), R7;MOVD	ZR, (R5)(R7);MOVD	744(RSP), R7;MOVD	ZR, (R5)(R7);MOVD	760(RSP), R7;MOVD	ZR, (R5)(R7);SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	272(RSP), R1;MOVD	$100, R2;MOVD	656(RSP), R3;MOVD	640(RSP), R4;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn596(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	32(R5), R6;MOVD	256(R5), R7;MOVD	632(RSP), R8;MOVW	(R6)(R8), R8;CBZW	R8, af;MOVD	768(RSP), R5;MOVD	328(RSP), R9;MOVD	R7, R8;MOVD	R6, R7
+MOVD	m+0(FP), R6
+JMP	ak;af:;CMPW	$0, R0;BGT	ag;MOVD	768(RSP), R5;MOVD	328(RSP), R9;MOVD	R7, R8;MOVD	R6, R7
+MOVD	m+0(FP), R6
+JMP	ak;ag:;MOVW	R0, 200(RSP);LSL	$3, R0, R3;SUB	$1, R7, R6;MOVD	R6, 256(R5);MOVD	ZR, R6;SUB	R0<<3, R6, R7;AND	$15, R7, R7;ORR	$32, R7, R2;MOVWU	R0, R7;MOVD	$11158325035008, R8;ORR	R8, R7, R4;MOVD	R5, R0;MOVD	328(RSP), R1;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, ah;MOVD	768(RSP), R5;MOVD	328(RSP), R9;JMP	ak;ah:;MOVD	24(R6), R4;MOVD	768(RSP), R5;MOVD	(R7)(R5), R2;MOVD	328(RSP), R9;CMP	R4, R9;BHS	T;ADD	$4, R9, R4;MOVBU	(R7)(R4), R4;MOVW	200(RSP), R10;UBFIZ	$3, R10, $29, R3;TBNZ	$0, R4, ai;CBZ	R3, ak;MOVD	R7, 848(RSP);MOVD	R8, 600(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	272(RSP), R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVD	768(RSP), R5
+MOVD	m+0(FP), R6
+MOVD	328(RSP), R9;MOVD	600(RSP), R8;MOVD	848(RSP), R7;JMP	ak;ai:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	272(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, aj;MOVD	328(RSP), R9;MOVD	R6, R8;MOVD	R5, R7;MOVD	768(RSP), R5;MOVD	R4, R6;JMP	ak;aj:;MOVD	328(RSP), R9;MOVD	R5, R7;MOVD	R6, R8;MOVD	768(RSP), R5;MOVD	R4, R6;ak:;MOVD	736(RSP), R4;MOVBU	(R7)(R4), R4;TBNZ	$1, R4, al;MOVBU	134(RSP), R4;JMP	am;al:;MOVBU	134(RSP), R4;ORR	$2, R4, R4;MOVD	784(RSP), R10;MOVW	R4, (R7)(R10);am:;MOVW	R4, 216(RSP);SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	$800, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	·_consts+112(SB), R6;MOVD	(R4)(R6), R4;MOVD	R4, 304(RSP);SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 148(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	304(RSP), R5;ADD	$80, R5, R1;MOVD	R1, 400(RSP);SUB	$1, R4, R4;MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	304(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn1446(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVW	148(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	320(RSP), R1;CBZ	R1, an;MOVD	·_consts+744(SB), R6;MOVD	(R4)(R6), R6;CMP	R6, R1;BEQ	an;SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p88·Fn1880(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	320(RSP), R1;an:;MOVD	R4, 792(RSP);MOVD	R5, 368(RSP);MOVW	152(RSP), R2;TBNZ	$0, R2, ar;MOVD	656(RSP), R1;MOVD	ZR, R2;MOVD	$176, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	320(RSP), R4;ADD	$1000, R4, R4;MOVD	792(RSP), R5;MOVD	(R5)(R4), R1;MOVD	368(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	656(RSP), R2;MOVD	$176, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	360(RSP), R6;SUB	$1040, R6, R7;MOVW	(R4)(R7), R7;MOVD	352(RSP), R8;MOVW	R7, (R4)(R8);SUB	$1020, R6, R7;MOVW	(R4)(R7), R7;SUB	$1132, R6, R8;MOVW	R7, (R4)(R8);SUB	$1036, R6, R7;MOVD	(R4)(R7), R7;SUB	$1148, R6, R8;MOVD	R7, (R4)(R8);SUB	$1028, R6, R7;MOVD	(R4)(R7), R7;SUB	$1140, R6, R8;MOVD	R7, (R4)(R8);SUB	$1068, R6, R7;MOVWU	(R4)(R7), R7;SUB	$1072, R6, R6;SUB	$1, R5, R5;MOVD	R7, 384(RSP);MOVW	(R4)(R6), R4;MOVW	R4, 184(RSP);MOVD	R5, 256(R0);MOVD	328(RSP), R1;MOVD	$2601, R2;MOVD	$24, R3;MOVD	$136, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;MOVW	212(RSP), R7;CMPW	$0, R7;CBZW	R0, ao;MOVW	184(RSP), R0;MOVD	384(RSP), R1;JMP	av;ao:;MOVD	24(R4), R8;MOVD	768(RSP), R9;MOVD	(R5)(R9), R2;MOVD	328(RSP), R10;CMP	R8, R10;BHS	T;ADD	$4, R10, R8;MOVBU	(R5)(R8), R8;TBNZ	$0, R8, ap;MOVD	R5, 840(RSP);MOVD	R6, 592(RSP);MOVD	R4, R0;MOVD	R2, R1;MOVD	352(RSP), R2;MOVD	$24, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVW	212(RSP), R4;CMPW	$0, R4
+MOVD	m+0(FP), R4
+MOVW	212(RSP), R7;MOVD	592(RSP), R6;MOVD	840(RSP), R5;JMP	aq;ap:;SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	352(RSP), R1;MOVD	$24, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;MOVW	212(RSP), R7;CMPW	$0, R7;CBNZW	R0, aq;aq:;MOVW	184(RSP), R0;MOVD	384(RSP), R1;JMP	av;ar:;MOVD	656(RSP), R1;MOVD	ZR, R2;MOVD	$344, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	320(RSP), R4;ADD	$1000, R4, R4;MOVD	792(RSP), R5;MOVD	(R5)(R4), R1;MOVD	368(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	656(RSP), R2;MOVD	$344, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	360(RSP), R6;SUB	$968, R6, R7;MOVD	(R4)(R7), R7;MOVD	352(RSP), R8;MOVD	R7, (R4)(R8);SUB	$944, R6, R7;MOVD	(R4)(R7), R7;SUB	$1128, R6, R8;MOVD	R7, (R4)(R8);SUB	$960, R6, R7;MOVD	(R4)(R7), R7;SUB	$1144, R6, R8;MOVD	R7, (R4)(R8);SUB	$952, R6, R7;MOVD	(R4)(R7), R7;SUB	$1136, R6, R8;MOVD	R7, (R4)(R8);SUB	$1024, R6, R7;SUB	$1032, R6, R6;SUB	$1, R5, R5;MOVD	(R4)(R7), R7;MOVD	R7, 392(RSP);MOVW	(R4)(R6), R4;MOVW	R4, 188(RSP);MOVD	R5, 256(R0);MOVD	328(RSP), R1;MOVD	$2602, R2;MOVD	$32, R3;MOVD	$128, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;MOVW	212(RSP), R7;CMPW	$0, R7;CBZW	R0, as;MOVW	188(RSP), R0;MOVD	392(RSP), R1;JMP	av;as:;MOVD	24(R4), R8;MOVD	768(RSP), R9;MOVD	(R5)(R9), R2;MOVD	328(RSP), R10;CMP	R8, R10;BHS	T;ADD	$4, R10, R8;MOVBU	(R5)(R8), R8;TBNZ	$0, R8, at;MOVD	R5, 840(RSP);MOVD	R6, 592(RSP);MOVD	R4, R0;MOVD	R2, R1;MOVD	352(RSP), R2;MOVD	$32, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVW	212(RSP), R4;CMPW	$0, R4
+MOVD	m+0(FP), R4
+MOVW	212(RSP), R7;MOVD	592(RSP), R6;MOVD	840(RSP), R5;JMP	au;at:;SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	352(RSP), R1;MOVD	$32, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;MOVW	212(RSP), R7;CMPW	$0, R7;CBNZW	R0, au;au:;MOVW	188(RSP), R0;MOVD	392(RSP), R1;av:;CBNZ	R1, ax;MOVD	320(RSP), R0;CBZ	R0, aw;MOVD	·_consts+744(SB), R2;MOVD	(R5)(R2), R2;CMP	R2, R0;BEQ	aw;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1838(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R4;aw:;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 164(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1447(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	164(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1000032, R1;MOVD	432(RSP), R2;MOVD	$20480, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1737648, R1;MOVD	328(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R7;MOVD	R2, R0;MOVD	360(RSP), R5;MOVD	$10, R1;JMP	e1;ax:;CBZW	R0, b1;MOVD	R1, 424(RSP);MOVD	$24, R7;MOVD	$20, R8;CSEL	NE, R7, R8, R7;MOVD	$49, R8;MOVD	$48, R9;CSEL	NE, R8, R9, R8;MULW	R0, R7, R3;MOVW	R3, 180(RSP);SUB	$1, R6, R6;MOVD	R6, 256(R4);MOVD	ZR, R6;SUB	R3, R6, R7;AND	$15, R7, R7;ORR	$32, R7, R2;MOVWU	R8, R7;MOVWU	R0, R8;ORR	R7<<32, R8, R7;MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	R7, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, ay;MOVD	R6, R4;MOVD	R8, R6;MOVD	R7, R5;MOVW	212(RSP), R7;JMP	b1;ay:;MOVD	768(RSP), R4;MOVD	(R7)(R4), R2;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVW	180(RSP), R4;MOVWU	R4, R3;MOVD	R6, R0;MOVD	424(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBZW	R0, b0;MOVD	320(RSP), R0;CBZ	R0, az;MOVD	·_consts+744(SB), R2;MOVD	(R5)(R2), R2;CMP	R2, R0;BEQ	az;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1838(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R4;az:;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 160(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1447(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	160(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1000032, R1;MOVD	432(RSP), R2;MOVD	$20480, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1737648, R1;MOVD	328(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R7;MOVD	R2, R0;MOVD	360(RSP), R5;MOVD	$10, R1;JMP	e1;b0:;MOVW	212(RSP), R7;b1:;MOVD	320(RSP), R0;CBZ	R0, b2;MOVD	·_consts+744(SB), R2;MOVD	(R5)(R2), R2;CMP	R2, R0;BEQ	b2;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1838(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R4;b2:;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 156(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1447(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	156(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	328(RSP), R1;MOVD	$2594, R2;MOVD	$288, R3;MOVD	$128, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBZW	R0, b3;MOVD	R2, R6;MOVD	R3, R7;MOVW	216(RSP), R4;JMP	b6;b3:;MOVD	32(R2), R6;MOVD	768(RSP), R7;MOVD	(R6)(R7), R8;MOVD	24(R2), R9;CMP	R9, R8;BHS	T;MOVD	$300647710721, R7;MOVD	R7, (R6)(R8);SUB	$1, R3, R6;MOVD	R6, 256(R2);ADD	$8, R8, R3;ADD	$4, R8, R4;MOVD	R2, R0;MOVD	304(RSP), R1;MOVD	$1, R2;MOVD	R2, R5;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVW R5, 48(RSP);CALL Fn2238(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, b4;MOVW	216(RSP), R4;JMP	b6;b4:;MOVW	R0, 176(RSP);MOVD	R7, 584(RSP);MOVD	32(R6), R4;MOVD	R4, 792(RSP);MOVD	768(RSP), R5;MOVD	(R4)(R5), R1;MOVD	R6, R0;MOVD	ZR, R2;MOVD	$288, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVW	176(RSP), R4;CMPW	$37, R4;BEQ	b5
+MOVD	m+0(FP), R6
+MOVD	584(RSP), R7;MOVW	216(RSP), R4;JMP	b6;b5:;MOVW	216(RSP), R6;ORR	$4, R6, R4;MOVD	784(RSP), R6;MOVD	792(RSP), R7;MOVW	R4, (R7)(R6)
+MOVD	m+0(FP), R6
+MOVD	584(RSP), R7;b6:;MOVW	R4, 220(RSP);SUB	$1, R7, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	328(RSP), R1;MOVD	$2595, R2;MOVD	$20, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, b7;MOVW	220(RSP), R4;JMP	ba;b7:;MOVD	32(R6), R8;MOVD	768(RSP), R9;MOVD	(R8)(R9), R10;MOVD	24(R6), R11;CMP	R11, R10;BHS	T;MOVD	$12884901891, R9;MOVD	R9, (R8)(R10);SUB	$1, R7, R7;MOVD	R7, 256(R6);ADD	$8, R10, R3;ADD	$4, R10, R4;MOVD	R6, R0;MOVD	304(RSP), R1;MOVD	$3, R2;MOVD	$1, R5;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVW R5, 48(RSP);CALL Fn2238(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, b8;MOVW	220(RSP), R4;JMP	ba;b8:;MOVD	32(R6), R8;MOVD	768(RSP), R9;MOVD	(R8)(R9), R10;MOVD	24(R6), R11;CMP	R11, R10;BHS	T;ADD	$8, R10, R11;MOVD	ZR, (R8)(R11);ADD	$16, R10, R11;MOVW	ZR, (R8)(R11);MOVD	ZR, (R8)(R10);CMPW	$37, R0;BEQ	b9;MOVW	220(RSP), R4;JMP	ba;b9:;MOVW	220(RSP), R10;ORR	$4, R10, R4;MOVD	784(RSP), R10;MOVW	R4, (R8)(R10);ba:;MOVW	R4, 208(RSP);SUB	$1, R7, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	328(RSP), R1;MOVD	$2561, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, bb;MOVD	R6, R4;MOVD	R7, R5;JMP	bf;bb:;MOVD	32(R6), R4;MOVD	·_consts+760(SB), R5;MOVD	(R4)(R5), R5;MOVD	312(RSP), R8;CMP	R5, R8;BEQ	bc;MOVD	24(R6), R5;CMP	R5, R8;BHS	T;ADD	$96, R8, R5;MOVW	(R4)(R5), R5;JMP	bd;bc:;MOVD	ZR, R5;bd:;MOVD	648(RSP), R9;MOVW	R5, (R4)(R9);MOVD	24(R6), R5;MOVD	768(RSP), R10;MOVD	(R4)(R10), R2;MOVD	328(RSP), R11;CMP	R5, R11;BHS	T;ADD	$4, R11, R5;MOVBU	(R4)(R5), R4;TBNZ	$0, R4, be;MOVD	R7, 576(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	656(RSP), R2;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	576(RSP), R5;JMP	bf;be:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	656(RSP), R1;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, bf;bf:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2562, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, bg;MOVD	R6, R4;MOVD	R7, R5;JMP	bi;bg:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$32, R5, R1;TBNZ	$0, R4, bh;MOVD	R7, 568(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	568(RSP), R5;JMP	bi;bh:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, bi;bi:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2563, R2;MOVD	$17, R3;MOVD	$143, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, bj;MOVD	R6, R4;MOVD	R7, R5;JMP	bl;bj:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$1404, R5, R1;TBNZ	$0, R4, bk;MOVD	R7, 560(RSP);MOVD	R6, R0;MOVD	$17, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	560(RSP), R5;JMP	bl;bk:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$17, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, bl;bl:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$32, R2;MOVD	$16, R3;MOVD	$11046655885314, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, bm;MOVD	R6, R4;MOVD	R7, R5;JMP	bu;bm:;MOVD	32(R6), R4;MOVD	360(RSP), R5;SUB	$1112, R5, R8;MOVD	ZR, (R4)(R8);MOVD	648(RSP), R9;MOVD	ZR, (R4)(R9);MOVD	·_consts+2728(SB), R10;MOVD	24(R6), R11;MOVD	(R4)(R10), R10;MOVD	312(RSP), R12;CMP	R11, R12;BHS	T;ADD	$1128, R12, R13;MOVBU	(R4)(R13), R13;TBZ	$1, R13, bn;ADD	R10, R12, R10;JMP	bo;bn:;MOVD	ZR, R10;bo:;CMP	R11, R10;BHS	T;ADD	$1448, R10, R13;MOVD	(R4)(R13), R13;CBNZ	R13, bp;MOVD	ZR, R11;JMP	bq;bp:;CMP	R11, R13;BHS	T;MOVD	(R4)(R13), R11;bq:;MOVD	656(RSP), R1;MOVD	R11, (R4)(R1);ADD	$1456, R10, R10;MOVD	(R4)(R10), R10;CBNZ	R10, br;MOVD	ZR, R10;JMP	bs;br:;MOVD	24(R6), R11;CMP	R11, R10;BHS	T;MOVD	(R4)(R10), R10;bs:;MOVD	R10, (R4)(R8);MOVD	24(R6), R8;MOVD	768(RSP), R10;MOVD	(R4)(R10), R2;MOVD	328(RSP), R11;CMP	R8, R11;BHS	T;ADD	$4, R11, R8;MOVBU	(R4)(R8), R4;TBNZ	$0, R4, bt;MOVD	R7, 552(RSP);MOVD	R6, R0;MOVD	$16, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	552(RSP), R5;JMP	bu;bt:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$16, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, bu;bu:;SUB	$1, R5, R1;MOVD	R1, 256(R4);MOVD	R4, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R4;MOVD	(R3)(R4), R4;CBNZ	R4, bv;MOVD	·_consts+760(SB), R5;MOVD	(R3)(R5), R4;bv:;MOVD	R4, 288(RSP);MOVD	256(R1), R4;MOVD	R4, 368(RSP);MOVD	360(RSP), R4;SUB	$624, R4, R4;MOVD	R4, 280(RSP);MOVD	R1, R0;MOVD	R4, R1;MOVD	ZR, R2;MOVD	$464, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	368(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	288(RSP), R1;MOVD	280(RSP), R2;MOVD	$16, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn11329(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	288(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11346(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;SUB	$1, R5, R5;MOVD	R5, 256(R4);MOVD	R0, R1;MOVD	280(RSP), R2;MOVD	R4, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p74·Fn2770(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	288(RSP), R6;CMP	R4, R6;BHS	T;ADD	$392, R6, R6;MOVD	(R5)(R6), R6;CMP	R4, R6;BHS	T;MOVD	360(RSP), R7;SUB	$536, R7, R8;SUB	$552, R7, R9;MOVD	256(R0), R10;SUB	$1, R10, R10;ADD	$328, R6, R6;MOVD	(R5)(R6), R6;SUB	$544, R7, R7;MOVD	R6, (R5)(R7);MOVD	ZR, (R5)(R8);MOVD	ZR, (R5)(R9);MOVD	R10, 256(R0);MOVD	328(RSP), R1;MOVD	$2571, R2;MOVD	$96, R3;MOVD	$128, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, bw;MOVD	R6, R4;MOVD	R7, R5;JMP	by;bw:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;TBNZ	$0, R4, bx;MOVD	R7, 544(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	280(RSP), R2;MOVD	$96, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	544(RSP), R5;JMP	by;bx:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	280(RSP), R1;MOVD	$96, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, by;by:;SUB	$1, R5, R1;MOVD	R1, 256(R4);MOVD	R4, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R6;MOVD	(R3)(R6), R6;CBNZ	R6, bz;MOVD	·_consts+760(SB), R7;MOVD	(R3)(R7), R6;bz:;MOVD	256(R1), R7;CBNZ	R6, c0;MOVD	$-1, R6;JMP	c2;c0:;CMP	R2, R6;BHS	T;MOVD	R6, 248(RSP);ADD	$24, R6, R4;MOVD	(R3)(R4), R3;MOVD	R3, 256(RSP);SUB	$1, R7, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	$5, R1;MOVD	$96, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2629(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	256(RSP), R2;CMP	R4, R2;BHS	T;MOVD	(R5)(R2), R6;MOVD	256(R0), R7;MOVD	248(RSP), R1;CMP	R6, R1;BEQ	c1;SUB	$1, R7, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11270(SB);CALL Hp2(SB);JMP	e2;c1:;ADD	$56, R2, R6;MOVW	(R5)(R6), R6;MOVD	R0, R1;MOVD	R5, R3;c2:;MOVD	664(RSP), R8;MOVW	R6, (R3)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	328(RSP), R1;MOVD	$2600, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, c3;MOVD	R6, R4;MOVD	R7, R5;JMP	c5;c3:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	360(RSP), R5;SUB	$772, R5, R1;TBNZ	$0, R4, c4;MOVD	R7, 536(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	536(RSP), R5;JMP	c5;c4:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, c5;c5:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2564, R2;MOVD	$1024, R3;MOVD	$128, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, ck;MOVD	32(R6), R5;MOVD	64(R6), R8;MOVD	R8, 336(RSP);SUB	$16, R8, R1;MOVD	R1, 240(RSP);MOVD	R1, 64(R6);LDP	·_consts+2736(SB), (R8, R9);MOVD	(R5)(R8), R2;MOVD	(R5)(R9), R3;SUB	$1, R7, R5;MOVD	R5, 256(R6);MOVD	R6, R0;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);MOVD	256(R0), R7;MOVD	240(RSP), R8;CMP	R8, R5;BLS	T;MOVD	336(RSP), R4;SUB	$64, R4, R5;MOVD	(R6)(R8), R1;MOVD	R5, 64(R0);MOVD	24(R0), R9;CMP	R5, R9;BLS	T;SUB	$4, R4, R9;MOVD	$1024, R10;MOVW	R10, (R6)(R9);MOVD	24(R0), R9;MOVD	312(RSP), R10;CMP	R9, R10;BHS	T;MOVD	R1, 224(RSP);ADD	$1368, R10, R9;MOVD	(R6)(R9), R9;CBZ	R9, cg;MOVD	R5, 296(RSP);MOVD	R9, 264(RSP);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	R9, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn5830(SB);MOVW 24(RSP), R0;MOVW	R0, 172(RSP)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	264(RSP), R1;MOVD	R0, R3;MOVD	R2, R0;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5378(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBZW	R0, c6;MOVD	32(R2), R6;MOVD	R2, R0;MOVD	224(RSP), R1;MOVD	336(RSP), R4;MOVD	312(RSP), R10;MOVD	R3, R7;JMP	cg;c6:;SUB	$1, R3, R4;MOVD	R4, 256(R2);MOVD	336(RSP), R4;SUB	$4, R4, R3;MOVD	R2, R0;MOVD	264(RSP), R1;MOVD	224(RSP), R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn5388(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, c7;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	224(RSP), R1;MOVD	336(RSP), R4;MOVD	312(RSP), R10;JMP	cg;c7:;SUB	$1, R5, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	264(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn5350(SB);MOVW 32(RSP), R0;MOVW	R0, 144(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVW	144(RSP), R1;CBZW	R1, c8;MOVD	224(RSP), R1;MOVD	312(RSP), R10;MOVD	R4, R6;MOVD	R5, R7;MOVD	336(RSP), R4;JMP	cg;c8:;MOVD	336(RSP), R1;SUB	$16, R1, R1;MOVD	R1, 760(RSP);MOVD	ZR, (R4)(R1);SUB	$1, R5, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5788(SB);MOVD 16(RSP), R0;MOVD	R0, 416(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	ZR, R2;MOVD	240(RSP), R3;MOVD	R0, R4;MOVD	R1, R0;MOVD	224(RSP), R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn5359(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;CBZW	R0, ce;MOVW	R0, 168(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn5843(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, cf;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	264(RSP), R1;MOVW	172(RSP), R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5378(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, c9;MOVD	R3, R2;MOVD	R4, R3;JMP	cf;c9:;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn5831(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn5801(SB);MOVW 24(RSP), R0;MOVW	R0, 140(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	264(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	140(RSP), R1;CBZW	R1, ca;MOVD	R2, R3;MOVD	R0, R2;JMP	cf;ca:;MOVW	168(RSP), R4;CMPW	$13, R4;BEQ	cb;MOVD	R2, R3;MOVD	R0, R2;JMP	cf;cb:;MOVD	24(R0), R3;MOVD	416(RSP), R4;CMP	R3, R4;BHS	T;MOVD	32(R0), R3;ADD	$8, R4, R4;MOVD	(R3)(R4), R1;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn10755(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	336(RSP), R5;SUB	$24, R5, R6;MOVW	R0, (R3)(R6);SUB	$32, R5, R6;MOVD	$173386, R7;MOVD	R7, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$32, R5, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	ZR, R3;MOVD	$2033712, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVD	ZR, (R2)(R4);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn5825(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	224(RSP), R1;MOVD	240(RSP), R3;MOVD	R0, R4;MOVD	R2, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn5359(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBZW	R0, cd;CMPW	$13, R0;BNE	cc;MOVD	336(RSP), R6;SUB	$48, R6, R7;MOVD	$173386, R8;MOVD	R8, (R3)(R7);SUB	$1, R4, R7;MOVD	R7, 256(R2);SUB	$48, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	ZR, R3;MOVD	$2033776, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	R0, R2;JMP	cf;cc:;MOVD	336(RSP), R6;SUB	$56, R6, R6;MOVW	R0, (R3)(R6);MOVD	296(RSP), R5;MOVD	$173386, R6;MOVD	R6, (R3)(R5);SUB	$1, R4, R6;MOVD	R6, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	ZR, R3;MOVD	$2033824, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	R0, R2;JMP	cf;cd:;MOVD	760(RSP), R5;MOVD	(R3)(R5), R1;SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVD	ZR, (R2)(R4);MOVD	R0, R2;JMP	cf;ce:;MOVD	32(R1), R3;MOVD	760(RSP), R4;MOVD	(R3)(R4), R3;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVD	ZR, (R2)(R4);MOVD	R0, R2;cf:;SUB	$1, R3, R4;MOVD	R4, 256(R2);MOVD	R2, R0;MOVD	264(RSP), R1;MOVD	$32768, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn5371(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	224(RSP), R1;MOVD	336(RSP), R4;MOVD	312(RSP), R10;cg:;MOVD	R4, 64(R0);MOVD	24(R0), R4;MOVD	768(RSP), R5;MOVD	(R6)(R5), R2;MOVD	328(RSP), R8;CMP	R4, R8;BHS	T;ADD	$4, R8, R4;MOVBU	(R6)(R4), R4;TBNZ	$0, R4, ch;MOVD	R6, 792(RSP);MOVD	R7, 368(RSP);MOVD	$1024, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	368(RSP), R6;MOVD	792(RSP), R5;JMP	ci;ch:;SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	$1024, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, ci;ci:;LDP	·_consts+2736(SB), (R7, R8);MOVD	(R5)(R7), R1;MOVD	24(R4), R7;MOVD	(R5)(R8), R2;CMP	R7, R1;BHS	T;ADD	$52, R1, R7;MOVHU	(R5)(R7), R3;CBZ	R3, cj;MOVD	R2, 344(RSP);MOVD	R1, 408(RSP);MOVD	R3, 376(RSP);MOVD	R6, 368(RSP);MOVD	R4, R0;MOVD	224(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	408(RSP), R1;MOVD	344(RSP), R2;MOVD	376(RSP), R3
+MOVD	m+0(FP), R4
+MOVD	368(RSP), R6;cj:;SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	R3, R4;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn2591(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R7;MOVD	R0, R6;ck:;SUB	$1, R7, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	328(RSP), R1;MOVD	$2565, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, cl;MOVD	R6, R4;MOVD	R7, R5;JMP	cn;cl:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$40, R5, R1;TBNZ	$0, R4, cm;MOVD	R7, 528(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	528(RSP), R5;JMP	cn;cm:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cn;cn:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2566, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, co;MOVD	R6, R4;MOVD	R7, R5;JMP	cq;co:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$44, R5, R1;TBNZ	$0, R4, cp;MOVD	R7, 520(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	520(RSP), R5;JMP	cq;cp:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cq;cq:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2567, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, cr;MOVD	R6, R4;MOVD	R7, R5;JMP	ct;cr:;MOVD	24(R6), R4;MOVD	312(RSP), R5;CMP	R4, R5;BHS	T;MOVD	32(R6), R4;ADD	$1124, R5, R8;MOVW	(R4)(R8), R8;MOVD	$131332, R9;AND	R9, R8, R8;MOVD	648(RSP), R9;MOVW	R8, (R4)(R9);MOVD	24(R6), R8;MOVD	768(RSP), R10;MOVD	(R4)(R10), R2;MOVD	328(RSP), R11;CMP	R8, R11;BHS	T;ADD	$4, R11, R8;MOVBU	(R4)(R8), R4;TBNZ	$0, R4, cs;MOVD	R7, 512(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	656(RSP), R2;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	512(RSP), R5;JMP	ct;cs:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	656(RSP), R1;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, ct;ct:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2568, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, cu;MOVD	R6, R4;MOVD	R7, R5;JMP	cw;cu:;MOVD	32(R6), R4;MOVW	152(RSP), R5;AND	$2, R5, R5;UBFX	$1, R5, $31, R5;CMPW	$0, R5;MOVD	$33554432, R5;CSEL	NE, R5, ZR, R5;MOVW	212(RSP), R8;CMPW	$0, R8;MOVD	$16777216, R8;CSEL	NE, R8, R5, R5;ORR	$12, R5, R5;MOVD	648(RSP), R8;MOVW	R5, (R4)(R8);MOVD	24(R6), R5;MOVD	768(RSP), R9;MOVD	(R4)(R9), R2;MOVD	328(RSP), R10;CMP	R5, R10;BHS	T;ADD	$4, R10, R5;MOVBU	(R4)(R5), R4;TBNZ	$0, R4, cv;MOVD	R7, 504(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	656(RSP), R2;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	504(RSP), R5;JMP	cw;cv:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	656(RSP), R1;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cw;cw:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2570, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, cx;MOVD	R6, R4;MOVD	R7, R5;JMP	cz;cx:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	360(RSP), R5;SUB	$4, R5, R1;TBNZ	$0, R4, cy;MOVD	R7, 496(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	496(RSP), R5;JMP	cz;cy:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cz;cz:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2573, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, d0;MOVD	R6, R4;MOVD	R7, R5;JMP	d2;d0:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$1848, R5, R1;TBNZ	$0, R4, d1;MOVD	R7, 488(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	488(RSP), R5;JMP	d2;d1:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, d2;d2:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2574, R2;MOVD	$4, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, d3;MOVD	R6, R4;MOVD	R7, R5;JMP	d5;d3:;MOVD	32(R6), R4;MOVD	24(R6), R5;MOVD	768(RSP), R8;MOVD	(R4)(R8), R2;MOVD	328(RSP), R9;CMP	R5, R9;BHS	T;ADD	$4, R9, R5;MOVBU	(R4)(R5), R4;MOVD	312(RSP), R5;ADD	$1852, R5, R1;TBNZ	$0, R4, d4;MOVD	R7, 480(RSP);MOVD	R6, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	480(RSP), R5;JMP	d5;d4:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, d5;d5:
+MOVW	l3+32(FP), R6
+LSL	$3, R6, R3;SUB	$1, R5, R7;MOVD	R7, 256(R4);MOVD	ZR, R7;SUB	R6<<3, R7, R6;AND	$15, R6, R6;ORR	$128, R6, R6;MOVWU	R6, R6;MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2569, R2;MOVD	R6, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, d6;MOVD	328(RSP), R1;MOVD	768(RSP), R10;JMP	d9;d6:;MOVD	24(R6), R9;MOVD	768(RSP), R10;MOVD	(R7)(R10), R2;MOVD	328(RSP), R1;CMP	R9, R1;BHS	T;ADD	$4, R1, R9;MOVBU	(R7)(R9), R9
+MOVW	l3+32(FP), R11
+UBFIZ	$3, R11, $29, R3;TBNZ	$0, R9, d7;CBZ	R3, d9;MOVD	R7, 832(RSP);MOVD	R8, 472(RSP);MOVD	R6, R0;MOVD	R2, R1
+MOVD	l2+24(FP), R2
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVD	328(RSP), R1
+MOVD	m+0(FP), R6
+MOVD	768(RSP), R10;MOVD	472(RSP), R8;MOVD	832(RSP), R7;JMP	d9;d7:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0
+MOVD	l2+24(FP), R1
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, d8;MOVD	328(RSP), R1;MOVD	768(RSP), R10;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;JMP	d9;d8:;MOVD	328(RSP), R1;MOVD	768(RSP), R10;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;d9:
+MOVD	l4+40(FP), R0
+CBZ	R0, di;SUB	$1, R8, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	$4097, R2;MOVD	$20, R3;MOVD	$140, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, da;MOVD	R6, R4;MOVD	R7, R5;MOVD	R8, R6;JMP	dc;da:;MOVD	24(R6), R4
+MOVD	l4+40(FP), R5
+CMP	R4, R5;BHS	T;ADD	$20, R5, R4;MOVW	(R7)(R4), R4;MOVD	648(RSP), R9;MOVW	R4, (R7)(R9);ADD	$24, R5, R4;MOVD	(R7)(R4), R4;MOVD	360(RSP), R9;SUB	$1116, R9, R10;MOVD	R4, (R7)(R10);ADD	$32, R5, R4;MOVD	(R7)(R4), R4;SUB	$1108, R9, R10;MOVD	R4, (R7)(R10);MOVD	24(R6), R4;MOVD	768(RSP), R10;MOVD	(R7)(R10), R2;MOVD	328(RSP), R11;CMP	R4, R11;BHS	T;ADD	$4, R11, R4;MOVBU	(R7)(R4), R4;TBNZ	$0, R4, db;MOVD	R7, 824(RSP);MOVD	R8, 464(RSP);MOVD	R6, R0;MOVD	R2, R1;MOVD	656(RSP), R2;MOVD	$20, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	464(RSP), R6;MOVD	824(RSP), R5;JMP	dc;db:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	656(RSP), R1;MOVD	$20, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, dc;dc:;MOVD	24(R4), R7
+MOVD	l4+40(FP), R8
+CMP	R7, R8;BHS	T;ADD	$272, R8, R7;MOVD	(R5)(R7), R9;CBNZ	R9, dd;MOVD	328(RSP), R1;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;JMP	di;dd:;MOVD	R7, 760(RSP);ADD	$64, R8, R7;MOVD	(R5)(R7), R7;ADD	$56, R8, R8;MOVD	(R5)(R8), R8;SUB	R8, R7, R7;ADD	$16, R7, R3;MOVD	R3, 232(RSP);SUB	$1, R6, R6;MOVD	R6, 256(R4);MOVD	ZR, R6;SUB	R3, R6, R7;AND	$15, R7, R7;ORR	$128, R7, R7;MOVWU	R7, R7;MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$56, R2;MOVD	R7, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, de;MOVD	328(RSP), R1;JMP	di;de:;MOVD	24(R6), R9;MOVD	768(RSP), R10;MOVD	(R7)(R10), R2;MOVD	760(RSP), R11;MOVD	(R7)(R11), R1;MOVD	328(RSP), R11;CMP	R9, R11;BHS	T;ADD	$4, R11, R9;MOVBU	(R7)(R9), R9;MOVD	232(RSP), R12;MOVWU	R12, R3;TBNZ	$0, R9, df;CBZ	R3, dg;MOVD	R7, 816(RSP);MOVD	R8, 456(RSP);MOVD	R6, R0;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R6
+MOVD	768(RSP), R10;MOVD	328(RSP), R11;MOVD	456(RSP), R8;MOVD	816(RSP), R7;JMP	dg;df:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, dh;MOVD	768(RSP), R10;MOVD	328(RSP), R11;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;dg:;MOVD	R11, R1;JMP	di;dh:;MOVD	328(RSP), R1;MOVD	R6, R8;MOVD	R5, R7;MOVD	R4, R6;di:;MOVD	728(RSP), R9;MOVB	ZR, (R7)(R9);SUB	$1, R8, R7;MOVD	R7, 256(R6);MOVD	R6, R0;MOVD	$2593, R2;MOVD	$64, R3;MOVD	$128, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, dj;MOVD	R6, R4;MOVD	R8, R6;MOVD	R7, R5;JMP	dn;dj:;MOVD	304(RSP), R4;ADD	$2072, R4, R5;MOVD	24(R6), R9;CMP	R5, R9;BLS	T;ADD	$2560, R4, R5;MOVD	360(RSP), R10;SUB	$128, R10, R1;MOVD	(R7)(R5), R5;CBNZ	R5, dk;MOVB	ZR, (R7)(R1);JMP	dl;dk:;CMP	R9, R5;BHS	T;MOVD	(R7)(R5), R9;ADD	$8, R5, R11;MOVD	(R7)(R11), R11;ADD	$16, R5, R12;MOVD	(R7)(R12), R12;ADD	$24, R5, R13;MOVD	(R7)(R13), R13;ADD	$32, R5, R14;MOVD	(R7)(R14), R14;ADD	$40, R5, R15;MOVD	(R7)(R15), R15;ADD	$48, R5, R16;MOVD	(R7)(R16), R16;ADD	$56, R5, R5;MOVD	(R7)(R5), R5;MOVD	672(RSP), R17;MOVD	R5, (R7)(R17);MOVD	680(RSP), R5;MOVD	R16, (R7)(R5);MOVD	688(RSP), R5;MOVD	R15, (R7)(R5);MOVD	696(RSP), R5;MOVD	R14, (R7)(R5);MOVD	704(RSP), R5;MOVD	R13, (R7)(R5);MOVD	712(RSP), R5;MOVD	R12, (R7)(R5);MOVD	720(RSP), R5;MOVD	R11, (R7)(R5);MOVD	R9, (R7)(R1);dl:;MOVD	24(R6), R5;MOVD	768(RSP), R9;MOVD	(R7)(R9), R2;MOVD	328(RSP), R11;CMP	R5, R11;BHS	T;ADD	$4, R11, R5;MOVBU	(R7)(R5), R5;TBNZ	$0, R5, dm;MOVD	R7, 808(RSP);MOVD	R8, 448(RSP);MOVD	R6, R0;MOVD	$64, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	448(RSP), R6;MOVD	808(RSP), R5;JMP	dn;dm:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$64, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, dn;dn:;MOVD	304(RSP), R0;CBNZ	R0, do;MOVD	$4, R0;JMP	dq;do:;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R0, R1;MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	304(RSP), R1;CMP	R2, R1;BHS	T;ADD	$1763, R1, R5;MOVBU	(R3)(R5), R5;MOVD	256(R0), R6;MOVD	$17, R7;TSTW	R7, R5;BNE	dp;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	R0, R4;MOVD	$37, R0;JMP	dq;dp:;SUB	$1, R6, R5;MOVD	R5, 256(R0);MOVD	360(RSP), R5;SUB	$56, R5, R3;SUB	$28, R5, R4;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p51·Fn2153(SB);MOVW 48(RSP), R0;MOVW	R0, 136(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R5;SUB	$1, R5, R5;MOVD	R5, 256(R0);MOVD	304(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	R0, R4;MOVW	136(RSP), R0;dq:;MOVW	R0, 196(RSP);CMPW	$37, R0;BEQ	dr;MOVW	208(RSP), R7;JMP	ds;dr:;MOVW	208(RSP), R7;ORR	$4, R7, R7;MOVD	784(RSP), R8;MOVW	R7, (R5)(R8);ds:;MOVW	R7, 192(RSP);SUB	$1, R6, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	328(RSP), R1;MOVD	$2592, R2;MOVD	$8, R3;MOVD	$136, R4;MOVD	624(RSP), R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STP (R4, R5), 32(RSP);CALL Fn3003(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, dt;MOVW	192(RSP), R4;ORR	$8, R4, R4;MOVD	784(RSP), R5;MOVW	R4, (R7)(R5);dt:;MOVW	196(RSP), R4;ORR	R0, R4, R4;CBZW	R4, du;MOVD	R6, R4;MOVD	R7, R5;MOVD	R8, R6;JMP	dw;du:;MOVD	24(R6), R4;MOVD	768(RSP), R5;MOVD	(R7)(R5), R2;MOVD	328(RSP), R5;CMP	R4, R5;BHS	T;ADD	$4, R5, R4;MOVBU	(R7)(R4), R4;MOVD	360(RSP), R9;SUB	$56, R9, R1;TBNZ	$0, R4, dv;MOVD	R7, 800(RSP);MOVD	R8, 440(RSP);MOVD	R6, R0;MOVD	$8, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	440(RSP), R6;MOVD	800(RSP), R5;JMP	dw;dv:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$8, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, dw;dw:;MOVD	24(R4), R7;MOVD	776(RSP), R8;MOVD	(R5)(R8), R2;MOVD	328(RSP), R8;CMP	R7, R8;BHS	T;ADD	$4, R8, R7;MOVBU	(R5)(R7), R7;MOVD	360(RSP), R9;SUB	$8, R9, R1;TBNZ	$0, R7, dx;MOVD	R5, 792(RSP);MOVD	R6, 368(RSP);MOVD	R4, R0;MOVD	$4, R3;MOVD	R1, R4;MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R4
+MOVD	368(RSP), R6;MOVD	792(RSP), R5;JMP	dy;dx:;SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, dy;dy:;MOVD	24(R4), R2
+MOVD	l0+8(FP), R3
+CMP	R2, R3;BHS	T;MOVD	328(RSP), R1;MOVD	R1, (R5)(R3);MOVD	R4, R0;MOVD	360(RSP), R5;MOVD	ZR, R1;MOVD	R6, R7;JMP	e1;dz:;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R6, R0;MOVD	$1000032, R1;MOVD	432(RSP), R2;MOVD	$20480, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	$800, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1737648, R1;MOVD	328(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R7;MOVD	R4, R0;MOVD	360(RSP), R5;MOVD	$6, R1;JMP	e1;e0:;SUB	$1, R9, R4;MOVD	R4, 256(R5);MOVD	R5, R0;MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	$800, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R7;MOVD	R4, R0;MOVD	360(RSP), R5;MOVD	$5, R1;e1:;MOVD	R5, 64(R0);MOVD	R7, 256(R0);MOVD	R1, R0
+MOVW R0, r0+48(FP)
+RET	(R30)
+e2:;HINT	$0;JMP	e2;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn11237(SB), $1024-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R5;SUB	$576, R5, R6;MOVD	32(R0), R7;MOVD	R6, 64(R0);MOVD	24(R0), R8;CMP	R6, R8;BLS	T;SUB	$16, R5, R8;MOVD	ZR, (R7)(R8);MOVD	24(R0), R9;CMP	R9, R2;BHS	T;MOVD	R5, 616(RSP);MOVD	R6, 624(RSP);MOVD	R8, 1000(RSP);ADD	$32, R2, R1;MOVD	R1, 992(RSP);SUB	$1, R4, R2;MOVW	(R7)(R1), R1;MOVW	R1, 296(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$1736, R0, R10
+MOVD	l1+16(FP), R11
+ADD	$24, R11, R12;MOVW	(R3)(R12), R12;MOVD	(R3)(R10), R10;CBNZ	R10, a1;MOVD	$12, R13;JMP	a2;a1:;CMP	R2, R10;BHS	T;ADD	$68, R10, R13;MOVHU	(R3)(R13), R13;a2:;MOVD	R10, 320(RSP);MOVW	R12, 224(RSP);MOVW	R13, R13;AND	$31, R13, R13;MOVD	·_consts+2760(SB), R14;MOVD	256(R1), R15;MOVD	$-1, R16;LSL	R13, R16, R13;MOVW	R13, 300(RSP);MOVW	(R3)(R14), R14;CBZW	R14, a8;SUB	$1, R15, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2711(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$296, R0, R10;MOVD	256(R1), R11;MOVD	(R3)(R10), R12;CBNZ	R12, a3;MOVW	224(RSP), R12;MOVD	R11, R15
+MOVD	l1+16(FP), R11
+JMP	a8;a3:;MOVD	R10, 984(RSP);MOVD	R12, 816(RSP);SUB	$1, R11, R2
+MOVD	l1+16(FP), R4
+MOVD	(R3)(R4), R3;MOVD	R3, 608(RSP);MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn14511(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVD	816(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R1), R2;ADD	$368, R4, R4;MOVD	608(RSP), R5;MOVD	R5, (R3)(R4);SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn11353(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	816(RSP), R4;ADD	$48, R4, R4;MOVD	(R3)(R4), R5;MOVD	256(R2), R6;CMPW	$0, R0;MOVD	$9007199254740992, R7;MOVD	$32768, R8;CSEL	NE, R7, R8, R7;ORR	R5, R7, R5;MOVD	R5, (R3)(R4);MOVD	·_consts+2760(SB), R4;MOVW	(R3)(R4), R4;CBNZW	R4, a4;MOVD	R2, R1
+MOVD	l1+16(FP), R11
+MOVW	224(RSP), R12;MOVD	R6, R15;JMP	a8;a4:;MOVD	984(RSP), R10;MOVD	(R3)(R10), R11;CBNZ	R11, a5;MOVD	R2, R1
+MOVD	l1+16(FP), R11
+MOVW	224(RSP), R12;MOVD	R6, R15;JMP	a8;a5:
+MOVD	l1+16(FP), R12
+ADD	$8, R12, R13;MOVD	24(R2), R14;MOVD	(R3)(R13), R13;CMP	R14, R11;BHS	T;ADD	$376, R11, R14;MOVD	R13, (R3)(R14);ADD	$48, R11, R11;MOVD	(R3)(R11), R13;ORR	$65536, R13, R13;MOVD	R13, (R3)(R11);MOVD	·_consts+2760(SB), R11;MOVW	(R3)(R11), R11;CBNZW	R11, a6;MOVD	R2, R1;MOVD	R12, R11;MOVW	224(RSP), R12;MOVD	R6, R15;JMP	a8;a6:;MOVD	(R3)(R10), R10;CBZ	R10, a7;MOVD	24(R2), R11;MOVD	992(RSP), R13;MOVW	(R3)(R13), R13;CMP	R11, R10;BHS	T;ADD	$340, R10, R11;MOVW	R13, (R3)(R11);ADD	$48, R10, R10;MOVD	(R3)(R10), R11;ORR	$1024, R11, R11;MOVD	R11, (R3)(R10);a7:;MOVD	R2, R1;MOVD	R12, R11;MOVW	224(RSP), R12;MOVD	R6, R15;a8:;MOVD	616(RSP), R10;SUB	$20, R10, R13;MOVD	R13, 992(RSP);MOVW	ZR, (R3)(R13);SUB	$8, R10, R13;MOVD	R13, 984(RSP);MOVD	ZR, (R3)(R13);SUB	$32, R10, R13;MOVD	R13, 976(RSP);MOVD	ZR, (R3)(R13);SUB	$40, R10, R13;MOVD	ZR, (R3)(R13);SUB	$48, R10, R13;MOVD	R13, 968(RSP);MOVD	ZR, (R3)(R13);SUB	$56, R10, R13;MOVD	R13, 960(RSP);MOVD	ZR, (R3)(R13);SUB	$64, R10, R13;MOVD	ZR, (R3)(R13);SUB	$72, R10, R13;MOVD	ZR, (R3)(R13);ADD	$40, R11, R13;MOVD	(R3)(R13), R13;MOVD	R13, 768(RSP);ADD	$8, R11, R14;MOVD	(R3)(R14), R2;MOVD	R2, 728(RSP);ADD	$16, R11, R14;MOVD	·_consts+2768(SB), R16;MOVD	(R3)(R16), R16;MOVD	R16, 648(RSP);AND	$262144, R12, R12;SUB	$1, R15, R15;SUB	$56, R10, R7;SUB	$64, R10, R8;SUB	$72, R10, R9;MOVD	(R3)(R11), R10;MOVD	R10, 776(RSP);MOVW	(R3)(R14), R10;MOVW	R10, 232(RSP);MOVD	R15, 256(R1);CMPW	$0, R12;MOVD	$20, R10;MOVD	$24, R11;CSEL	NE, R10, R11, R6;MOVD	R1, R0;MOVD	R13, R1;MOVD	R16, R3;MOVD	$4095, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVW R6, 56(RSP);STP (R7, R8), 64(RSP);MOVD R9, 80(RSP);CALL Fn4217(SB);MOVW 88(RSP), R0
+MOVD	m+0(FP), R10
+MOVD	256(R10), R11;CBNZW	R0, e4;MOVW	300(RSP), R12;MVN	R12, R12;MOVWU	R12, R4;MOVW	224(RSP), R0;TBNZ	$18, R0, a9;MOVD	960(RSP), R13;JMP	aa;a9:;MOVD	32(R10), R12;MOVD	960(RSP), R13;MOVD	(R12)(R13), R12;TST	R4, R12;BNE	e3;aa:;MOVD	R4, 856(RSP);TBNZ	$4, R0, ah;SUB	$1, R11, R2;MOVD	R2, 256(R10);MOVD	R10, R0;MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn3540(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	776(RSP), R3;MOVD	856(RSP), R4;ADD	R4, R3, R1;MOVD	R0, R3;MOVD	R2, R0;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn3656(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	976(RSP), R5;MOVD	R0, (R3)(R5);MOVD	616(RSP), R3;SUB	$48, R3, R3;MOVD	R3, 712(RSP);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	320(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn3540(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	712(RSP), R5;MOVD	728(RSP), R6;MOVD	R6, (R3)(R5);CBZ	R6, ae;MOVD	768(RSP), R7;ADD	R7, R6, R1;CMP	R1, R6;BLS	ab;MOVD	ZR, (R3)(R5);MOVD	$4, R0;JMP	af;ab:;MOVD	R0, 640(RSP);MOVD	R1, 760(RSP);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$4095, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn3657(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBNZ	R0, ac;MOVD	32(R3), R5;MOVD	712(RSP), R6;MOVD	ZR, (R5)(R6);MOVD	R3, R2;MOVD	$4, R0;MOVD	R5, R3;JMP	af;ac:;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	768(RSP), R4;MOVD	640(RSP), R2;BIC	R2, R4, R4;MOVD	760(RSP), R5;SUB	R4, R5, R1;MOVD	R3, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn3657(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, ad;MOVD	712(RSP), R6;MOVD	ZR, (R4)(R6);MOVD	R3, R2;MOVD	$4, R0;MOVD	R4, R3;MOVD	R5, R4;JMP	af;ad:;MOVD	712(RSP), R6;MOVD	R0, (R4)(R6);MOVD	R3, R2;MOVD	ZR, R0;MOVD	R4, R3;MOVD	R5, R4;JMP	af;ae:;MOVD	ZR, R0;af:;CBNZW	R0, ag;MOVD	960(RSP), R5;MOVD	976(RSP), R7;MOVD	856(RSP), R9;MOVD	R2, R10;MOVD	R4, R11;MOVD	R3, R4;JMP	ai;ag:;MOVD	R4, R5;MOVD	$22, R1;MOVD	R2, R4;JMP	e5;ah:;SUB	$1, R11, R11;MOVD	R11, 256(R10);MOVD	616(RSP), R11;SUB	$32, R11, R7;SUB	$40, R11, R8;SUB	$48, R11, R9;MOVD	R10, R0;MOVD	776(RSP), R1;MOVD	728(RSP), R2;MOVD	648(RSP), R3;MOVD	320(RSP), R5;MOVD	$8, R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVW R6, 56(RSP);STP (R7, R8), 64(RSP);MOVD R9, 80(RSP);CALL Fn4217(SB);MOVW 88(RSP), R0
+MOVD	m+0(FP), R10
+MOVD	256(R10), R11;CBNZW	R0, e2;MOVD	32(R10), R4;MOVD	960(RSP), R5;MOVD	(R4)(R5), R6;MOVD	976(RSP), R7;MOVD	(R4)(R7), R8;MOVD	856(RSP), R9;AND	R9, R6, R6;ADD	R6, R8, R6;MOVD	776(RSP), R8;CMP	R6, R8;BNE	e1;ai:;MOVD	$-983028, R6;MOVW	224(RSP), R8;TSTW	R8, R6;BEQ	az;SUB	$1, R11, R1;MOVD	R1, 256(R10);MOVD	R10, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R4;MOVD	(R3)(R4), R4;CBNZ	R4, aj;MOVD	·_consts+760(SB), R5;MOVD	(R3)(R5), R4;aj:;MOVD	256(R1), R5;CBNZ	R4, ak;MOVD	$-1, R0;JMP	am;ak:;CMP	R2, R4;BHS	T;MOVD	R4, 848(RSP);ADD	$24, R4, R4;MOVD	(R3)(R4), R3;MOVD	R3, 872(RSP);SUB	$1, R5, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	$5, R1;MOVD	$96, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2629(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	872(RSP), R2;CMP	R4, R2;BHS	T;MOVD	(R5)(R2), R3;MOVD	256(R0), R4;MOVD	848(RSP), R1;CMP	R3, R1;BEQ	al;SUB	$1, R4, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11270(SB);CALL Hp2(SB);JMP	g3;al:;ADD	$64, R2, R1;MOVW	(R5)(R1), R1;MOVD	R4, R5;MOVD	R1, R0
+MOVD	m+0(FP), R1
+am:;MOVW	R0, 276(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R4;MOVD	(R3)(R4), R4;CBNZ	R4, an;MOVD	·_consts+760(SB), R5;MOVD	(R3)(R5), R4;an:;MOVD	256(R1), R5;CBNZ	R4, ao;MOVD	$-1, R4;JMP	ap;ao:;CMP	R2, R4;BHS	T;MOVD	R4, 840(RSP);ADD	$24, R4, R4;MOVD	(R3)(R4), R3;MOVD	R3, 864(RSP);SUB	$1, R5, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	$5, R1;MOVD	$96, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2629(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	864(RSP), R2;CMP	R4, R2;BHS	T;MOVD	(R5)(R2), R4;MOVD	256(R0), R6;MOVD	840(RSP), R1;CMP	R4, R1;BNE	e0;ADD	$56, R2, R4;MOVW	(R5)(R4), R4;MOVD	R0, R1;MOVD	R5, R3;MOVD	R6, R5;ap:;SUB	$1, R4, R4;MOVW	R4, R4;CMP	$8, R4;BHI	dz;MOVD $·Fn11237_jt1952(SB), R0;MOVWU R4, R27;MOVD (R0)(R27<<3), R27;JMP (R27);WORD $0xD29760FB;WORD $0xF2B52F1B;WORD $0xF2D883DB;JMP aq;WORD $0xD282D9DB;WORD $0xF2A4DE1B;WORD $0xF2C022DB;JMP au;WORD $0xD28D519B;WORD $0xF2A4679B;WORD $0xF2D942DB;JMP aw;WORD $0xD29C023B;WORD $0xF2A3BD9B;WORD $0xF2C662DB;JMP ay;WORD $0xD29ECD1B;WORD $0xF2A4E19B;WORD $0xF2DFA2DB;JMP as;aq:;MOVW	276(RSP), R4;MOVD	$659455, R6;CMPW	R6, R4;BHI	ar;MOVD	976(RSP), R7;MOVW	224(RSP), R8;MOVD	856(RSP), R9;MOVD	R1, R10;MOVD	R5, R11;MOVD	R3, R4;MOVD	960(RSP), R5;JMP	az;ar:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;as:;MOVW	276(RSP), R4;MOVD	$327679, R6;CMPW	R6, R4;BHI	at;MOVD	976(RSP), R7;MOVW	224(RSP), R8;MOVD	856(RSP), R9;MOVD	R1, R10;MOVD	R5, R11;MOVD	R3, R4;MOVD	960(RSP), R5;JMP	az;at:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;au:;MOVW	276(RSP), R4;MOVD	$917503, R6;CMPW	R6, R4;BHI	av;MOVD	976(RSP), R7;MOVW	224(RSP), R8;MOVD	856(RSP), R9;MOVD	R1, R10;MOVD	R5, R11;MOVD	R3, R4;MOVD	960(RSP), R5;JMP	az;av:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;aw:;MOVW	276(RSP), R4;MOVD	$917503, R6;CMPW	R6, R4;BHI	ax;MOVD	976(RSP), R7;MOVW	224(RSP), R8;MOVD	856(RSP), R9;MOVD	R1, R10;MOVD	R5, R11;MOVD	R3, R4;MOVD	960(RSP), R5;JMP	az;ax:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;ay:;MOVW	276(RSP), R4;MOVD	$458751, R6;CMPW	R6, R4;BHI	dy;MOVD	976(RSP), R7;MOVW	224(RSP), R8;MOVD	856(RSP), R9;MOVD	R1, R10;MOVD	R5, R11;MOVD	R3, R4;MOVD	960(RSP), R5;az:;MOVD	$262147, R6;AND	R8, R6, R6;CMPW	$262144, R6;BEQ	dx;TBZ	$11, R8, b0;MOVD	$552977, R6;AND	R8, R6, R6;CMPW	$4096, R6;BEQ	b0;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;b0:;TSTW	$24576, R8;BNE	b1;MOVW	232(RSP), R12;JMP	b3;b1:;MOVD	$530432, R6;TSTW	R8, R6;BNE	dw;TBNZ	$13, R8, b2;MOVW	232(RSP), R12;JMP	b3;b2:;AND	$2, R8, R6;EOR	$6, R6, R6;MOVW	232(RSP), R12;AND	R12, R6, R6;MOVD	$167, R13;TSTW	R6, R13;BEQ	b3;MOVD	R10, R4;MOVD	R11, R5;MOVD	$1, R1;JMP	e5;b3:;AND	$1, R8, R6;AND	$-16385, R8, R13;CMPW	$0, R6;CSEL	NE, R13, R8, R6;MOVD	$4097, R8;AND	R6, R8, R8;TBZ	$14, R6, b4;CBNZW	R8, dv;b4:;AND	$6, R12, R13;TBZ	$19, R6, b5;CMPW	$2, R13;BEQ	b5;MOVD	R10, R4;MOVD	R11, R5;MOVD	$1, R1;JMP	e5;b5:;MOVW	R8, 264(RSP);MOVW	R6, 228(RSP);AND	$7, R12, R14;CMPW	$0, R13;CSET	NE, R13;ORR	R14, R13, R13;MOVW	R13, 272(RSP);TBNZ	$12, R6, d4;MOVD	R11, 704(RSP);MOVD	616(RSP), R4;SUB	$528, R4, R1;MOVD	R1, 952(RSP);MOVD	R10, R0;MOVD	ZR, R2;MOVD	$456, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	704(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;MOVW	228(RSP), R1;TBZ	$11, R1, b6;MOVD	$22, R1;JMP	e5;b6:;MOVD	R0, 888(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R4)
+MOVD	l0+8(FP), R2
+ADD	$224, R2, R1;MOVD	R1, 944(RSP);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	296(RSP), R1;TBZ	$31, R1, b7
+MOVD	l0+8(FP), R5
+JMP	b8;b7:;MOVD	24(R0), R4
+MOVD	l0+8(FP), R5
+CMP	R4, R5;BHS	T;MOVD	32(R0), R6;ADD	$244, R5, R7;MOVW	(R6)(R7), R7;CMPW	R1, R7;BLE	b8;ADD	$264, R5, R7;MOVD	(R6)(R7), R7;MOVWU	R1, R8;ADD	R8<<3, R7, R7;CMP	R7, R4;BLS	T;MOVD	(R6)(R7), R3;CBZ	R3, b8;ADD	$272, R5, R7;MOVD	(R6)(R7), R7;ADD	R8, R7, R7;CMP	R7, R4;BLS	T;MOVBU	(R6)(R7), R4;TBZ	$2, R4, b9;b8:;MOVD	$9, R3;JMP	bb;b9:;MOVD	R3, 800(RSP);SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$30, R1;MOVD	$32, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	800(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	616(RSP), R5;CMP	$8, R5;BEQ	ba;SUB	$8, R5, R2;MOVD	32(R0), R3;MOVD	800(RSP), R6;MOVD	R6, (R3)(R2);ba:;MOVD	R4, R2;MOVD	ZR, R3;bb:;MOVW	R3, 288(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	944(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	288(RSP), R1;CBZW	R1, bc;MOVD	R0, R4;MOVD	R2, R5;JMP	e5;bc:;MOVD	32(R0), R10;MOVD	984(RSP), R11;MOVD	(R10)(R11), R6;MOVD	24(R0), R12;CMP	R12, R6;BHS	T;ADD	$16, R6, R13;MOVD	(R10)(R13), R13;CMP	R12, R13;BHS	T;ADD	$40, R13, R14;MOVD	(R10)(R14), R14;CMP	R12, R14;BHS	T;MOVW	(R10)(R14), R12;CMPW	$1, R12;BEQ	be;CMPW	$3, R12;BEQ	bd;MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	$22, R0;JMP	eh;bd:
+MOVD	l1+16(FP), R11
+MOVD	(R10)(R11), R11;MOVD	968(RSP), R12;MOVD	(R10)(R12), R3;MOVD	960(RSP), R12;MOVD	(R10)(R12), R10;SUB	$1, R2, R12;MOVD	R12, 256(R0);MOVD	856(RSP), R12;MVN	R12, R13;AND	R12, R10, R8;MOVW	R13, R12;AND	R12, R10, R7
+MOVD	l0+8(FP), R1
+MOVD	R11, R2;MOVW	272(RSP), R4;MOVW	228(RSP), R5
+MOVD	l2+24(FP), R9
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);STP (R6, R7), 48(RSP);STP (R8, R9), 64(RSP);CALL github·com∕goccy∕xnuwasm2go∕p54·Fn12898(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R10
+MOVD	32(R10), R11;MOVD	256(R10), R2;MOVD	R10, R14;MOVD	R2, R16;MOVD	R11, R15;JMP	eh;be:;ADD	$56, R13, R3;MOVD	(R10)(R3), R1;MOVD	R1, 600(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	600(RSP), R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p72·Fn5323(SB);MOVW 32(RSP), R0;MOVW	R0, 260(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	260(RSP), R1;CBZW	R1, bf;MOVD	R0, R14;MOVD	R3, R16;MOVD	R2, R15;MOVD	R1, R0;JMP	eh;bf:;MOVD	24(R0), R7;MOVD	600(RSP), R1;CMP	R7, R1;BHS	T;ADD	$113, R1, R7;MOVD	R7, 936(RSP);MOVBU	(R2)(R7), R8;CMPW	$1, R8;BEQ	bg;CMPW	$4, R8;BNE	d2;bg:;MOVD	·_consts+2760(SB), R8;MOVW	(R2)(R8), R8;CBZW	R8, bq;SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2711(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$296, R0, R7;MOVD	256(R1), R8;MOVD	(R3)(R7), R7;CBNZ	R7, bh;MOVD	R1, R0;MOVD	600(RSP), R1;MOVD	936(RSP), R7;MOVD	R3, R2;MOVD	R8, R3;JMP	bq;bh:;MOVD	R7, 312(RSP);MOVD	64(R1), R2;MOVD	R2, 496(RSP);SUB	$480, R2, R2;MOVD	R2, 416(RSP);MOVD	R2, 64(R1);SUB	$1, R8, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn14511(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R1, R2);MOVD	312(RSP), R3;CMP	R1, R3;BHS	T;ADD	$48, R3, R7;MOVD	(R2)(R7), R8;MOVD	$-276824065, R9;AND	R8, R9, R8;ADD	$984, R3, R9;MOVD	256(R0), R10;MOVD	R8, (R2)(R7);MOVD	(R2)(R9), R8;CBZ	R8, bi;MOVD	R0, R1;MOVD	600(RSP), R9;MOVD	496(RSP), R11;MOVD	R10, R3;JMP	bp;bi:;MOVD	R2, 1008(RSP);MOVD	R10, 928(RSP);MOVD	R7, 920(RSP);MOVD	R9, 808(RSP);MOVD	496(RSP), R4;SUB	$456, R4, R1;MOVD	R1, 944(RSP);MOVD	ZR, R2;MOVD	$456, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	24(R0), R4;MOVD	416(RSP), R5;CMP	R5, R4;BLS	T;MOVD	496(RSP), R2;SUB	$472, R2, R2;MOVD	R2, 912(RSP);MOVD	1008(RSP), R3;MOVD	ZR, (R3)(R2);MOVD	ZR, (R3)(R5);MOVD	928(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1126672, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn2623(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	808(RSP), R5;MOVD	R0, (R3)(R5);MOVD	496(RSP), R5;SUB	$460, R5, R6;MOVD	$1024, R7;MOVW	R7, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$460, R5, R3;MOVD	600(RSP), R1;MOVD	R0, R4;MOVD	R2, R0;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn5387(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBNZW	R0, bj;MOVD	920(RSP), R1;MOVD	(R3)(R1), R5;ORR	$8388608, R5, R5;MOVD	R5, (R3)(R1);JMP	bk;bj:;MOVD	808(RSP), R5;MOVD	(R3)(R5), R6;MOVD	ZR, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$1126672, R1;MOVD	R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn2601(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	808(RSP), R5;MOVD	ZR, (R3)(R5);MOVD	R0, R2;bk:;MOVD	496(RSP), R1;SUB	$440, R1, R5;MOVW	ZR, (R3)(R5);SUB	$456, R1, R5;MOVD	ZR, (R3)(R5);SUB	$448, R1, R1;MOVD	$5374849, R5;MOVD	R5, (R3)(R1);SUB	$1, R4, R1;MOVD	R1, 256(R2);MOVD	R2, R0;MOVD R0, 8(RSP);CALL Fn5788(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	944(RSP), R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p37·Fn5873(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;CBZW	R0, bl;MOVD	600(RSP), R9;MOVD	496(RSP), R11;JMP	bp;bl:;MOVD	312(RSP), R7;ADD	$1000, R7, R8;MOVD	(R2)(R8), R9;CBZ	R9, bm;MOVD	600(RSP), R9;JMP	bo;bm:;MOVD	600(RSP), R9;ADD	$89, R9, R10;MOVBU	(R2)(R10), R10;TBZ	$2, R10, bo;MOVD	R8, 792(RSP);MOVD	·_consts+2784(SB), R4;MOVD	(R2)(R4), R4;SUB	$1, R3, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	R4, R1;MOVD	$32768, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn2625(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVD	792(RSP), R6;MOVD	R0, (R4)(R6);MOVD	912(RSP), R6;MOVD	R0, (R4)(R6);MOVD	416(RSP), R2;MOVD	$1024, R6;MOVD	R6, (R4)(R2);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn18842(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZW	R0, bn;MOVD	R3, R1;MOVD	600(RSP), R9;MOVD	496(RSP), R11;MOVD	R5, R3;MOVD	R4, R2;JMP	bp;bn:;MOVD	R3, R1;MOVD	312(RSP), R7;MOVD	600(RSP), R9;MOVD	R4, R2;MOVD	R5, R3;bo:;ADD	$1072, R7, R8;MOVD	496(RSP), R11;SUB	$380, R11, R12;MOVHU	(R2)(R12), R12;MOVH	R12, (R2)(R8);SUB	$388, R11, R8;MOVD	(R2)(R8), R8;ADD	$1076, R7, R12;MOVD	R8, (R2)(R12);SUB	$436, R11, R8;MOVW	(R2)(R8), R8;ADD	$1084, R7, R12;MOVW	R8, (R2)(R12);SUB	$256, R11, R8;MOVWU	(R2)(R8), R8;ADD	$1088, R7, R12;MOVD	R8, (R2)(R12);SUB	$280, R11, R8;MOVWU	(R2)(R8), R8;ADD	$1096, R7, R12;MOVD	R8, (R2)(R12);SUB	$240, R11, R8;MOVWU	(R2)(R8), R8;ADD	$1104, R7, R7;MOVD	R8, (R2)(R7);MOVD	920(RSP), R7;MOVD	(R2)(R7), R8;ORR	$268435456, R8, R8;MOVD	R8, (R2)(R7);bp:;MOVD	R11, 64(R1);MOVD	R1, R0;MOVD	R9, R1;MOVD	936(RSP), R7;bq:;ADD	$216, R1, R8;MOVD	(R2)(R8), R9;MOVD	24(R0), R10;CMP	R10, R9;BHS	T;ADD	$112, R9, R9;MOVW	(R2)(R9), R9;TBZ	$28, R9, br;MOVD	616(RSP), R5;MOVD	R7, R13;MOVD	888(RSP), R14;MOVD	R3, R7;MOVD	R2, R3;JMP	cc;br:;MOVD	616(RSP), R4;SUB	$512, R4, R5;MOVW	ZR, (R2)(R5);SUB	$528, R4, R5;MOVD	ZR, (R2)(R5);SUB	$520, R4, R5;MOVD	ZR, (R2)(R5);MOVD	64(R0), R6;SUB	$16, R6, R9;MOVD	R9, 64(R0);MOVD	24(R0), R10;CMP	R9, R10;BLS	T;MOVD	R8, 920(RSP);MOVD	R5, 912(RSP);MOVD	R6, 584(RSP);SUB	$416, R4, R4;MOVD	R4, 632(RSP);SUB	$8, R6, R4;MOVD	R4, 904(RSP);MOVD	ZR, (R2)(R4);SUB	$12, R6, R4;MOVD	R4, 896(RSP);MOVW	ZR, (R2)(R4);SUB	$1, R3, R3;MOVD	R3, 256(R0);SUB	$8, R6, R1;SUB	$12, R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p96·Fn612(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	904(RSP), R4;MOVD	(R3)(R4), R4;MOVD	616(RSP), R5;SUB	$408, R5, R6;MOVD	256(R0), R7;MOVD	632(RSP), R8;MOVD	R4, (R3)(R8);MOVD	896(RSP), R4;MOVWU	(R3)(R4), R4;MOVD	R4, (R3)(R6);MOVD	584(RSP), R4;MOVD	R4, 64(R0);MOVD	912(RSP), R4;MOVD	(R3)(R4), R6;ORR	$8192, R6, R6;MOVD	R6, (R3)(R4);MOVD	64(R0), R6;SUB	$32, R6, R8;MOVD	R8, 64(R0);MOVD	(R3)(R4), R9;MOVD	$562949953421311, R10;CMP	R10, R9;BHI	ca;MOVD	920(RSP), R10;MOVD	(R3)(R10), R11;MOVD	24(R0), R12;CMP	R12, R11;BHS	T;ADD	$112, R11, R12;MOVW	(R3)(R12), R12;TBZ	$0, R12, bs;MOVD	600(RSP), R1;MOVD	936(RSP), R13;MOVD	888(RSP), R14;JMP	cb;bs:;MOVD	600(RSP), R1;ADD	$84, R1, R13;MOVW	(R3)(R13), R13;MOVD	888(RSP), R14;MOVD	$2812248, R15;CMP	R15, R14;BEQ	bt;TBZ	$16, R13, bt;MOVD	936(RSP), R13;JMP	cb;bt:;TBNZ	$22, R13, bu;TBNZ	$4, R9, bv;MOVD	936(RSP), R13;JMP	bw;bu:;CMP	$16, R9;BNE	c9;bv:;MOVD	936(RSP), R13;MOVBU	(R3)(R13), R15;CMPW	$1, R15;BEQ	bw;CMPW	$2, R15;BEQ	cb;MOVD	$562949953421295, R11;AND	R9, R11, R9;MOVD	R9, (R3)(R4);CBZ	R9, cb;MOVD	(R3)(R10), R11;MOVD	24(R0), R12;CMP	R12, R11;BHS	T;ADD	$112, R11, R15;MOVW	(R3)(R15), R12;bw:;TBZ	$21, R12, bx;MOVD	$562949953420927, R12;AND	R9, R12, R9;MOVD	R9, (R3)(R4);MOVD	(R3)(R10), R11;bx:;MOVD	24(R0), R10;CMP	R10, R11;BHS	T;ADD	$116, R11, R10;MOVW	(R3)(R10), R10;TBNZ	$31, R10, by;MOVD	$201328640, R10;TST	R9, R10;BNE	cb;by:;MOVD	R6, 576(RSP);MOVD	R8, 304(RSP);MOVD	R9, 720(RSP);TBZ	$10, R9, bz;SUB	$448, R5, R10;MOVW	(R3)(R10), R11;MOVD	$10485759, R12;AND	R11, R12, R11;MOVW	R11, (R3)(R10);bz:;SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	952(RSP), R2;MOVD	R14, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p70·Fn5878(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBZW	R0, c0;MOVD	R4, R0;MOVD	600(RSP), R1;MOVD	936(RSP), R13;MOVD	888(RSP), R14;MOVD	R6, R7;MOVD	R5, R3;MOVD	616(RSP), R5;MOVD	576(RSP), R6;JMP	cb;c0:;MOVD	952(RSP), R2;MOVD	(R5)(R2), R7;MOVD	912(RSP), R8;MOVD	(R5)(R8), R8;AND	R8, R7, R9;CMP	R9, R8;BNE	c1;MOVD	720(RSP), R8;AND	R7, R8, R9;MOVD	$-562933838851056, R10;AND	R10, R9, R9;JMP	c3;c1:;SUB	$1, R6, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	600(RSP), R1;MOVD	888(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p58·Fn5879(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBZW	R0, c2;MOVD	R4, R0;MOVD	600(RSP), R1;MOVD	936(RSP), R13;MOVD	888(RSP), R14;MOVD	R6, R7;MOVD	R5, R3;MOVD	616(RSP), R5;MOVD	576(RSP), R6;JMP	cb;c2:;MOVD	952(RSP), R8;MOVD	(R5)(R8), R7;MOVD	720(RSP), R8;AND	R7, R8, R10;MOVD	$-562933838851056, R11;AND	R11, R10, R9;c3:;AND	R7, R8, R7;MOVD	$201329536, R8;TST	R7, R8;BNE	c6;CBNZ	R9, c4;MOVD	R4, R0;MOVD	600(RSP), R1;MOVD	936(RSP), R13;MOVD	888(RSP), R14;MOVD	R6, R7;MOVD	R5, R3;MOVD	616(RSP), R5;MOVD	576(RSP), R6;JMP	cb;c4:;SUB	$1, R6, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	$2, R1;MOVD	600(RSP), R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn5947(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, c5;MOVD	R3, R0;MOVD	600(RSP), R1;MOVD	576(RSP), R6;MOVD	936(RSP), R13;MOVD	888(RSP), R14;MOVD	R5, R7;MOVD	R4, R3;MOVD	616(RSP), R5;JMP	cb;c5:;MOVD	$2, R0;JMP	c7;c6:;SUB	$1, R6, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	$8, R1;MOVD	600(RSP), R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn5947(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZW	R0, c8;MOVD	$8, R0;c7:;MOVD	576(RSP), R6;SUB	$16, R6, R7;MOVD	24(R3), R8;CMP	R7, R8;BLS	T;MOVD	$45887, R8;MOVW	R8, (R4)(R7);MOVD	24(R3), R7;MOVD	304(RSP), R8;CMP	R8, R7;BLS	T;SUB	$24, R6, R6;MOVD	600(RSP), R7;MOVD	R7, (R4)(R6);MOVD	$1, R6;MOVW	R6, (R4)(R8);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R0, R1;MOVD	888(RSP), R2;MOVD	R3, R0;MOVD	R8, R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p8·Fn5948(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7;MOVD	600(RSP), R1;MOVD	616(RSP), R5;MOVD	576(RSP), R6;MOVD	936(RSP), R13;MOVD	888(RSP), R14;JMP	cb;c8:;MOVD	R3, R0;MOVD	600(RSP), R1;MOVD	576(RSP), R6;MOVD	936(RSP), R13;MOVD	888(RSP), R14;MOVD	R5, R7;MOVD	R4, R3;MOVD	616(RSP), R5;JMP	cb;c9:;MOVD	936(RSP), R13;JMP	cb;ca:;MOVD	600(RSP), R1;MOVD	936(RSP), R13;MOVD	888(RSP), R14;cb:;MOVD	R6, 64(R0);cc:;MOVBU	(R3)(R13), R8;CMPW	$4, R8;BEQ	cd;CMPW	$9, R8;BNE	cf;cd:;MOVD	64(R0), R2;MOVD	R2, 568(RSP);SUB	$48, R2, R2;MOVD	R2, 400(RSP);MOVD	R2, 64(R0);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	ce;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	568(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	400(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	g2;ce:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	568(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	$19, R0;JMP	eh;cf:;MOVD	992(RSP), R8;MOVD	$4, R9;MOVW	R9, (R3)(R8);MOVD	984(RSP), R9;MOVD	(R3)(R9), R10;MOVD	24(R0), R11;CMP	R11, R10;BHS	T;ADD	$16, R10, R10;MOVD	(R3)(R10), R10;CMP	R11, R10;BHS	T;ADD	$16, R10, R10;MOVW	(R3)(R10), R10;TBNZ	$0, R10, ci;MOVW	272(RSP), R2;TBNZ	$0, R2, cg;MOVD	$6, R4;JMP	cj;cg:;MOVD	64(R0), R2;MOVD	R2, 560(RSP);SUB	$48, R2, R2;MOVD	R2, 392(RSP);MOVD	R2, 64(R0);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	ch;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	560(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	392(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	g1;ch:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	560(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	$13, R0;JMP	eh;ci:;MOVD	$5, R11;MOVW	R11, (R3)(R8);MOVW	272(RSP), R2;MOVD	$7, R4;cj:;MOVW	228(RSP), R6;TBNZ	$0, R6, ck;MOVW	232(RSP), R12;JMP	cs;ck:;TBZ	$1, R10, cl;ADD	$86, R1, R10;MOVHU	(R3)(R10), R10;TBZ	$0, R10, cn;cl:;MOVW	232(RSP), R4;TBZ	$1, R4, ct;MOVD	64(R0), R2;MOVD	R2, 536(RSP);SUB	$48, R2, R2;MOVD	R2, 376(RSP);MOVD	R2, 64(R0);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	cm;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	536(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	376(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	g0;cm:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	536(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	$13, R0;JMP	eh;cn:;MOVD	64(R0), R10;MOVD	R10, 552(RSP);SUB	$16, R10, R11;MOVD	R11, 832(RSP);MOVD	R11, 64(R0);MOVBU	(R3)(R13), R12;CMPW	$8, R12;BNE	co;MOVD	ZR, R4;JMP	cp;co:;MOVD	24(R0), R4;CMP	R11, R4;BLS	T;SUB	$4, R10, R2;MOVD	R2, 920(RSP);MOVW	ZR, (R3)(R2);MOVD	·_consts+2792(SB), R2;MOVD	(R3)(R2), R2;MOVD	R2, 544(RSP);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	R14, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn5827(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	552(RSP), R3;SUB	$4, R3, R7;MOVD	544(RSP), R1;MOVD	$67108864, R3;MOVD	888(RSP), R4;MOVD	600(RSP), R5;MOVD	ZR, R6;MOVD	R0, R8;MOVD	R2, R0;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL github·com∕goccy∕xnuwasm2go∕p88·Fn10725(SB);MOVW 72(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	920(RSP), R4;MOVW	(R3)(R4), R4;MOVD	256(R2), R7;CMPW	$1, R0;MOVD	$13, R5;CSEL	EQ, R5, R0, R5;CMPW	$0, R4;CSEL	NE, R4, R5, R4;CMPW	$0, R5;CSEL	NE, R4, R5, R4;MOVD	R2, R0;MOVD	600(RSP), R1;MOVW	272(RSP), R2;MOVD	616(RSP), R5;MOVW	228(RSP), R6;MOVD	992(RSP), R8;MOVD	984(RSP), R9;MOVD	552(RSP), R10;MOVD	832(RSP), R11;MOVD	936(RSP), R13;MOVD	888(RSP), R14;cp:;MOVD	R10, 64(R0);MOVW	232(RSP), R12;TBZ	$1, R12, cq;CBNZW	R4, d0;cq:;CBZW	R4, cr;MOVD	R12, R4;JMP	ct;cr:;MOVW	(R3)(R8), R10;ORR	$2, R10, R4;cs:;MOVW	R4, (R3)(R8);MOVD	R12, R4;ct:;MOVD	24(R0), R10;CMP	R10, R14;BHS	T;ADD	$8, R14, R11;MOVD	(R3)(R9), R12;MOVD	(R3)(R11), R11;CMP	R10, R12;BHS	T;ADD	$16, R12, R8;MOVD	(R3)(R8), R8;MOVD	960(RSP), R9;MOVD	(R3)(R9), R9;SUB	$1, R7, R7;MOVD	R7, 256(R0);SUB	$20, R5, R7;MOVD	R11, R1;MOVD	R2, R3;MOVD	R6, R4;MOVD	R9, R5;MOVD	R7, R6;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);STP (R5, R6), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn19049(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R7
+MOVD	256(R7), R8;CBNZW	R0, cy;MOVW	228(RSP), R4;AND	$2, R4, R4;SUB	$1, R8, R5;MOVD	R5, 256(R7);MOVD	$5, R5;MOVW	272(RSP), R6;AND	R6, R5, R5;CMPW	$0, R4;CSEL	NE, R5, R6, R2;MOVD	R7, R0;MOVD	600(RSP), R1;MOVD	888(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p95·Fn5900(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cw;MOVD	32(R4), R14;MOVD	1000(RSP), R15;MOVD	(R14)(R15), R16;ORR	$140737488355328, R16, R16;MOVD	R16, (R14)(R15);MOVD	968(RSP), R16;MOVD	(R14)(R16), R17;CBZ	R17, cu;MOVD	R4, R8;MOVW	296(RSP), R15;MOVD	616(RSP), R16;MOVW	228(RSP), R19;MOVD	968(RSP), R20;MOVD	600(RSP), R0;MOVD	R5, R9;MOVD	R17, R21;MOVD	960(RSP), R17;JMP	da;cu:;MOVD	64(R4), R2;MOVD	R2, 512(RSP);SUB	$48, R2, R2;MOVD	R2, 352(RSP);MOVD	R2, 64(R4);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	cv;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	512(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	352(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fz;cv:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	512(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	ZR, R0;JMP	eh;cw:;MOVW	R0, 236(RSP);MOVD	64(R4), R2;MOVD	R2, 520(RSP);SUB	$48, R2, R2;MOVD	R2, 360(RSP);MOVD	R2, 64(R4);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	cx;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	520(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	360(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fy;cx:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	520(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVW	236(RSP), R0;JMP	eh;cy:;MOVW	R0, 240(RSP);MOVD	64(R7), R2;MOVD	R2, 528(RSP);SUB	$48, R2, R2;MOVD	R2, 368(RSP);MOVD	R2, 64(R7);SUB	$1, R8, R2;MOVD	R2, 256(R7);MOVD	R7, R0;MOVD	600(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	cz;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	528(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	368(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fx;cz:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	528(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVW	240(RSP), R0;JMP	eh;d0:;MOVW	R4, 284(RSP);SUB	$48, R10, R2;MOVD	R2, 384(RSP);MOVD	R2, 64(R0);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	d1;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	552(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);MOVD	24(R0), R7;MOVD	832(RSP), R8;CMP	R8, R7;BLS	T;MOVD	$327835, R7;MOVD	R7, (R2)(R8);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	384(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fw;d1:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	552(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVW	284(RSP), R0;JMP	eh;d2:;MOVD	64(R0), R2;MOVD	R2, 504(RSP);SUB	$48, R2, R2;MOVD	R2, 408(RSP);MOVD	R2, 64(R0);SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	600(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	d3;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	504(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	408(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fv;d3:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	600(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R10;MOVD	256(R0), R2;MOVD	504(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R14;MOVD	R2, R16;MOVD	R10, R15;MOVD	$22, R0;JMP	eh;d4:;MOVD	992(RSP), R1;MOVD	$7, R2;MOVW	R2, (R4)(R1);SUB	$1, R11, R1;MOVD	R1, 256(R10);MOVD	R10, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3
+MOVD	l0+8(FP), R4
+CBZ	R4, d5;MOVD	24(R1), R8;CMP	R8, R0;BHS	T;ADD	$24, R0, R8;MOVD	(R2)(R8), R8;CMP	R8, R4;BEQ	d5;SUB	$1, R3, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn10794(SB);CALL Hp2(SB);JMP	fu;d5:;MOVD	24(R1), R8;CMP	R8, R0;BHS	T;MOVD	976(RSP), R8;MOVD	(R2)(R8), R8;MOVD	968(RSP), R9;MOVD	(R2)(R9), R9;SUB	$1, R3, R10;MOVD	616(RSP), R11;SUB	$20, R11, R7;ADD	$16, R0, R11;MOVD	(R2)(R11), R2;MOVD	R10, 256(R1);MOVD	R1, R0;MOVD	R4, R1;MOVD	R8, R3;MOVD	R9, R4;MOVW	272(RSP), R5;MOVW	228(RSP), R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);STPW (R5, R6), 48(RSP);MOVD R7, 56(RSP);CALL github·com∕goccy∕xnuwasm2go∕p78·Fn18800(SB);MOVW 64(RSP), R0
+MOVD	m+0(FP), R8
+MOVD	256(R8), R9;CBNZW	R0, du;MOVD	32(R8), R14;MOVW	296(RSP), R15;CMNW	$1, R15;BNE	d6;MOVD	616(RSP), R16;MOVW	228(RSP), R19;JMP	d8;d6:;MOVD	$16318457, R16;TSTW	R15, R16;BEQ	d7;MOVD	R8, R4;MOVD	R9, R5;MOVD	$22, R1;JMP	e5;d7:;MOVD	616(RSP), R16;SUB	$16, R16, R17;MOVW	228(RSP), R19;AND	$16, R19, R20;MOVW	(R14)(R17), R21;MOVD	$-14119168, R22;AND	R21, R22, R21;CMPW	$0, R20;MOVD	$16384, R20;MOVD	$1, R22;CSEL	NE, R20, R22, R20;ORR	R20, R15, R20;MOVD	$14119167, R22;AND	R20, R22, R22;ORR	R21, R22, R21;EOR	$1, R21, R21;MOVW	R21, (R14)(R17);MOVD	(R14)(R17), R21;AND	$-68702699521, R21, R21;AND	$4278190080, R20, R20;ORR	R20, R21, R20;MOVD	R20, (R14)(R17);d8:;MOVD	960(RSP), R17;MOVD	ZR, (R14)(R17);MOVD	968(RSP), R20;MOVD	(R14)(R20), R21;CBNZ	R21, d9;MOVD	ZR, R0;JMP	er;d9:;MOVD	ZR, R0;da:;TBNZ	$4, R19, db;MOVD	1000(RSP), R22;JMP	dc;db:;MOVD	1000(RSP), R22;MOVD	(R14)(R22), R23;MOVD	$16385, R24;ORR	R23, R24, R23;MOVD	R23, (R14)(R22);dc:;TBZ	$10, R19, dd;MOVD	(R14)(R22), R23;ORR	$16, R23, R23;MOVD	R23, (R14)(R22);dd:;TBZ	$11, R19, de;MOVD	(R14)(R22), R23;ORR	$137438953472, R23, R23;MOVD	R23, (R14)(R22);de:;TBZ	$19, R19, df;MOVD	(R14)(R22), R23;ORR	$4096, R23, R23;MOVD	R23, (R14)(R22);df:;TBZ	$13, R19, dg;MOVD	(R14)(R22), R23;ORR	$32, R23, R23;MOVD	R23, (R14)(R22);dg:;TBZ	$14, R19, dh;MOVD	(R14)(R22), R23;ORR	$64, R23, R23;MOVD	R23, (R14)(R22);dh:;TBZ	$15, R19, di;MOVD	(R14)(R22), R23;ORR	$288230376151711744, R23, R23;MOVD	R23, (R14)(R22);di:;MOVD	R0, 488(RSP);CBZ	R0, dn;MOVD	24(R8), R2;CMP	R2, R0;BHS	T;ADD	$86, R0, R3;MOVHU	(R14)(R3), R3;TBNZ	$0, R3, dm;ADD	$113, R0, R3;MOVBU	(R14)(R3), R3;CMPW	$1, R3;BEQ	dj;MOVD	ZR, R2;JMP	dl;dj:;ADD	$120, R0, R3;MOVD	(R14)(R3), R3;CBNZ	R3, dk;MOVD	ZR, R2;JMP	dl;dk:;CMP	R2, R3;BHS	T;ADD	$8, R3, R2;MOVD	(R14)(R2), R2;dl:;MOVD	ZR, R1;JMP	f2;dm:;SUB	$1, R9, R2;MOVD	R2, 256(R8);MOVD	R8, R0;MOVD	$2569152, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2800(SB), R3;MOVD	(R2)(R3), R3;MOVD	256(R0), R4;MOVD	$1025304, R5;CMP	R5, R3;BEQ	ev;MOVD	R2, 1008(RSP);MOVD	488(RSP), R6;JMP	fr;dn:;MOVD	992(RSP), R23;MOVW	(R14)(R23), R24;TSTW	$6, R24;BEQ	do;ORR	$1, R24, R24;MOVW	R24, (R14)(R23);do:;MOVD	(R14)(R22), R25;SUB	$568, R16, R26;MOVD	R25, (R14)(R26);MOVD	64(R8), R25;SUB	$16, R25, R26;MOVD	R26, 64(R8);SUB	$568, R16, R30;MOVD	24(R8), R1;MOVD	(R14)(R30), R30;CMP	R26, R1;BLS	T;MOVD	R25, 592(RSP);MVN	R19, R15;AND	$1, R15, R11;MOVW	R11, 252(RSP);SUB	$8, R25, R15;MOVD	R30, (R14)(R15);SUB	$1, R9, R14;MOVD	R14, 256(R8);SUB	$32, R16, R2;MOVD	R2, 952(RSP);SUB	$8, R25, R5;MOVD	R8, R0;MOVD	320(RSP), R1;MOVD	R21, R3;MOVD	ZR, R4;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVW	272(RSP), R9;MOVD	R24, R10;MOVD	ZR, R12;MOVD	ZR, R13;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);STPW (R8, R9), 72(RSP);STPW (R10, R11), 80(RSP);MOVD R12, 88(RSP);MOVW R13, 96(RSP);CALL Fn3535(SB);MOVW 104(RSP), R0
+MOVD	m+0(FP), R14
+MOVD	32(R14), R15;MOVD	256(R14), R16;MOVD	592(RSP), R17;MOVD	R17, 64(R14);CMPW	$3, R0;BEQ	dp;MOVW	228(RSP), R1;MOVD	976(RSP), R17;MOVD	ZR, R2;JMP	e7;dp:;MOVW	228(RSP), R1;TBZ	$4, R1, dq;MOVD	976(RSP), R17;MOVD	ZR, R2;JMP	e7;dq:;MOVD	976(RSP), R17;MOVD	(R15)(R17), R19;CBNZ	R19, dr;MOVD	$3, R0;MOVD	ZR, R2;JMP	e7;dr:;MOVD	320(RSP), R0;CBNZ	R0, ds;MOVD	$12, R19;JMP	dt;ds:;MOVD	24(R14), R19;CMP	R19, R0;BHS	T;ADD	$68, R0, R19;MOVHU	(R15)(R19), R19;dt:;MOVW	R19, R19;AND	$31, R19, R19;MOVD	$1, R20;LSL	R19, R20, R19;MOVW	R19, R19;MOVD	R19, (R15)(R17);MOVD	1000(RSP), R19;MOVD	(R15)(R19), R19;MOVD	624(RSP), R20;MOVD	R19, (R15)(R20);MOVD	64(R14), R20;SUB	$16, R20, R21;MOVD	968(RSP), R22;MOVD	(R15)(R22), R3;MOVD	992(RSP), R23;MOVW	(R15)(R23), R10;MOVD	R21, 64(R14);MOVD	24(R14), R23;CMP	R21, R23;BLS	T;MOVD	R20, 448(RSP);SUB	$8, R20, R17;MOVD	R19, (R15)(R17);SUB	$1, R16, R15;MOVD	R15, 256(R14);SUB	$8, R20, R5;MOVD	R0, R1;MOVD	952(RSP), R2;MOVD	ZR, R4;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVW	272(RSP), R9;MOVW	252(RSP), R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	R14, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);STPW (R8, R9), 72(RSP);STPW (R10, R11), 80(RSP);MOVD R12, 88(RSP);MOVW R13, 96(RSP);CALL Fn3535(SB);MOVW 104(RSP), R0
+MOVD	m+0(FP), R14
+MOVD	32(R14), R15;MOVD	256(R14), R16;MOVD	448(RSP), R17;MOVD	R17, 64(R14);MOVW	228(RSP), R1;MOVD	976(RSP), R17;MOVD	ZR, R2;JMP	e7;du:;MOVD	R8, R4;MOVD	R9, R5;MOVD	$22, R1;JMP	e5;dv:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;dw:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;dx:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;dy:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;dz:;MOVD	R1, R4;MOVD	$22, R1;JMP	e5;e0:;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11270(SB);CALL Hp2(SB);JMP	e6;e1:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;e2:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;e3:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;JMP	e5;e4:;MOVD	R10, R4;MOVD	R11, R5;MOVD	$22, R1;e5:;MOVD	616(RSP), R2;MOVD	R2, 64(R4);MOVD	R5, 256(R4);MOVD	R1, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+e6:;JMP	e6;e7:;TBNZ	$12, R1, e9;MOVW	R0, 292(RSP);MOVD	R2, 880(RSP);MOVD	64(R14), R2;MOVD	R2, 432(RSP);SUB	$48, R2, R2;MOVD	R2, 336(RSP);MOVD	R2, 64(R14);SUB	$1, R16, R2;MOVD	R2, 256(R14);MOVD	R14, R0;MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	488(RSP), R1;CMP	R2, R1;BHS	T;ADD	$180, R1, R4;MOVW	(R3)(R4), R5;ADD	$1, R5, R6;MOVD	256(R0), R7;MOVW	R6, (R3)(R4);MOVD	$2147483647, R4;CMPW	R4, R5;BNE	e8;ADD	$114, R1, R4;ADD	$113, R1, R5;ADD	$84, R1, R6;MOVD	432(RSP), R8;SUB	$8, R8, R9;MOVD	24(R0), R10;MOVHU	(R3)(R4), R4;MOVBU	(R3)(R5), R5;MOVW	(R3)(R6), R6;CMP	R9, R10;BLS	T;MOVD	$6132, R10;MOVW	R10, (R3)(R9);SUB	$16, R8, R9;MOVD	24(R0), R10;CMP	R9, R10;BLS	T;MOVD	$327835, R10;MOVD	R10, (R3)(R9);SUB	$20, R8, R9;MOVD	24(R0), R10;CMP	R9, R10;BLS	T;MOVW	R6, (R3)(R9);SUB	$24, R8, R6;MOVD	24(R0), R9;CMP	R6, R9;BLS	T;MOVW	R5, (R3)(R6);SUB	$28, R8, R5;MOVD	24(R0), R6;CMP	R5, R6;BLS	T;MOVW	R4, (R3)(R5);SUB	$32, R8, R4;MOVD	24(R0), R5;CMP	R4, R5;BLS	T;MOVD	$2147483647, R5;MOVW	R5, (R3)(R4);MOVD	24(R0), R4;MOVD	336(RSP), R2;CMP	R2, R4;BLS	T;SUB	$40, R8, R4;MOVD	R1, (R3)(R4);MOVD	$219382, R4;MOVD	R4, (R3)(R2);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	eu;e8:;SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	488(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R15;MOVD	256(R0), R16;MOVD	432(RSP), R3;MOVD	R3, 64(R0);MOVW	292(RSP), R0;MOVW	228(RSP), R1;MOVD	880(RSP), R2
+MOVD	m+0(FP), R14
+MOVD	976(RSP), R17;e9:;CMPW	$1, R0;BGT	eb;CBNZW	R0, ea;MOVD	24(R14), R3;MOVD	960(RSP), R4;MOVD	(R15)(R4), R5;MOVD	(R15)(R17), R6
+MOVD	l2+24(FP), R7
+CMP	R3, R7;BHS	T;MOVD	856(RSP), R3;AND	R3, R5, R3;ADD	R3, R6, R3;MOVD	R3, (R15)(R7);MOVD	ZR, R0;JMP	ef;ea:;BEQ	ed;JMP	ee;eb:;CMPW	$2, R0;BNE	ec;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	$13, R0;JMP	ef;ec:;CMPW	$3, R0;BNE	ee;ed:;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	$12, R0;JMP	ef;ee:;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	$22, R0;ef:;CBZ	R2, eg;MOVW	R0, 280(RSP);SUB	$1, R16, R3;MOVD	R3, 256(R14);MOVD	R14, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn3363(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R15;MOVD	256(R0), R16;MOVW	280(RSP), R0;MOVW	228(RSP), R1;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	m+0(FP), R14
+eg:;TBZ	$12, R1, eh;MOVD	R14, R8;MOVD	R4, R17;MOVD	968(RSP), R20;MOVD	R15, R14;MOVD	R16, R9;MOVW	296(RSP), R15;MOVD	616(RSP), R16;JMP	er;eh:;MOVW	R0, 220(RSP);SUB	$1, R16, R2
+MOVD	l0+8(FP), R3
+ADD	$224, R3, R1;MOVD	R1, 952(RSP);MOVD	984(RSP), R3;MOVD	(R15)(R3), R3;MOVD	R3, 664(RSP);MOVD	R2, 256(R14);MOVD	R14, R0;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	664(RSP), R1;CBZ	R1, ei;MOVD	R1, R6;JMP	ej;ei:;MOVW	296(RSP), R1;TBNZ	$31, R1, ep;MOVD	24(R0), R3
+MOVD	l0+8(FP), R4
+CMP	R3, R4;BHS	T;MOVD	32(R0), R5;ADD	$244, R4, R6;MOVW	(R5)(R6), R6;CMPW	R1, R6;BLE	ep;ADD	$264, R4, R6;MOVD	(R5)(R6), R6;MOVWU	R1, R7;ADD	R7<<3, R6, R6;CMP	R6, R3;BLS	T;MOVD	(R5)(R6), R6;CBZ	R6, ep;ADD	$272, R4, R8;MOVD	(R5)(R8), R8;ADD	R7, R8, R7;CMP	R7, R3;BLS	T;MOVBU	(R5)(R7), R3;AND	$12, R3, R3;CMPW	$4, R3;BEQ	ep;ej:;MOVD	R6, 736(RSP);SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	R6, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15625(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CMPW	$1, R0;BEQ	ek;MOVD	$1, R0;JMP	en;ek:;MOVD	24(R3), R2;MOVD	736(RSP), R5;CMP	R2, R5;BHS	T;MOVD	32(R3), R2;ADD	$8, R5, R5;MOVHU	(R2)(R5), R6;MOVD	R6, R7;TBZ	$4, R7, el;MOVD	$65519, R7;AND	R6, R7, R6;MOVH	R6, (R2)(R5);el:;MOVD	24(R3), R5
+MOVD	l0+8(FP), R6
+CMP	R5, R6;BHS	T;ADD	$240, R6, R5;MOVBU	(R2)(R5), R7;CBNZW	R7, em;MOVD	$1, R0;JMP	en;em:;MOVB	ZR, (R2)(R5);MOVD	ZR, R0;en:;MOVW	R0, 256(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	952(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	256(RSP), R1;CBZW	R1, eo;MOVD	32(R0), R3;JMP	eq;eo:;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R2
+ADD	$240, R2, R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R2;JMP	eq;ep:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	952(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R2;eq:;MOVD	R0, R8;MOVW	296(RSP), R15;MOVD	616(RSP), R16;MOVD	960(RSP), R17;MOVD	968(RSP), R20;MOVD	R3, R14;MOVW	220(RSP), R0;MOVD	R2, R9;er:;MOVD	·_consts+184(SB), R2;MOVW	(R14)(R2), R2;TSTW	$-9, R2;BNE	es;MOVD	R8, R4;MOVD	R9, R5;MOVD	R0, R1;JMP	e5;es:;MOVD	24(R8), R2
+MOVD	l2+24(FP), R3
+CMP	R2, R3;BHS	T;MOVW	R0, 268(RSP);MOVWU	(R14)(R3), R1;MOVD	R1, 480(RSP);MOVWU	(R14)(R20), R1;MOVD	R1, 472(RSP);SUB	$1, R9, R1;MOVD	R1, 256(R8);MOVD	R8, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVW	296(RSP), R2;MOVW	268(RSP), R3;MOVD	R3, R5;MOVD	480(RSP), R3;MOVD	472(RSP), R4;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$68027156, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+184(SB), R2;MOVW	(R1)(R2), R2;MOVD	256(R0), R3;TSTW	$-9, R2;BNE	et;MOVD	R0, R4;MOVD	R3, R5;MOVW	268(RSP), R1;JMP	e5;et:
+MOVD	l2+24(FP), R2
+ADD	$4, R2, R2;MOVWU	(R1)(R2), R2;MOVD	R2, 464(RSP);MOVD	616(RSP), R2;SUB	$44, R2, R2;MOVWU	(R1)(R2), R2;MOVD	R2, 456(RSP);MOVD	960(RSP), R2;MOVD	(R1)(R2), R1;MOVD	R1, 656(RSP);SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	656(RSP), R2;LSR	$32, R2, R4;AND	$4294967295, R2, R5;MOVD	464(RSP), R2;MOVD	456(RSP), R3;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$68092692, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;MOVW	268(RSP), R1;JMP	e5;eu:;HINT	$0;JMP	eu;ev:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2569152, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p75·Fn4127(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, ew;MOVD	32(R2), R4;MOVD	ZR, R0;JMP	ey;ew:;MOVD	R0, 752(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$2569152, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	752(RSP), R4;CMP	R2, R4;BHS	T;ADD	$48, R4, R5;MOVBU	(R3)(R5), R5;MOVD	256(R0), R6;CBNZW	R5, ex;ADD	$48, R4, R3;MOVD	R3, 696(RSP);JMP	fo;ex:;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	$2569152, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R3;MOVD	R0, R2;MOVD	752(RSP), R0;ey:;CBNZ	R0, ez;MOVD	488(RSP), R0;MOVD	R2, R8;MOVD	R3, R9;MOVD	ZR, R1;JMP	f3;ez:;MOVD	24(R2), R5;CMP	R5, R0;BHS	T;ADD	$8, R0, R5;MOVD	(R4)(R5), R5;MOVD	$546520, R6;CMP	R6, R5;BEQ	f0;MOVD	ZR, R4;JMP	f1;f0:;ADD	$16, R0, R5;MOVD	(R4)(R5), R4;f1:;MOVD	R2, R8;MOVW	296(RSP), R15;MOVD	616(RSP), R16;MOVD	960(RSP), R17;MOVW	228(RSP), R19;MOVD	968(RSP), R20;MOVD	1000(RSP), R22;MOVD	R0, R1;MOVD	R4, R2;MOVD	R3, R9;MOVD	488(RSP), R0;f2:;CBNZ	R2, f5;f3:;MOVD	R1, 688(RSP);MOVD	64(R8), R2;MOVD	R2, 440(RSP);SUB	$48, R2, R2;MOVD	R2, 344(RSP);MOVD	R2, 64(R8);SUB	$1, R9, R2;MOVD	R2, 256(R8);MOVD	R0, R1;MOVD	R8, R0;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	488(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	f4;ADD	$114, R1, R3;ADD	$113, R1, R4;ADD	$84, R1, R5;MOVD	440(RSP), R7;SUB	$8, R7, R8;MOVD	24(R0), R9;MOVHU	(R2)(R3), R3;MOVBU	(R2)(R4), R4;MOVW	(R2)(R5), R5;CMP	R8, R9;BLS	T;MOVD	$6132, R9;MOVW	R9, (R2)(R8);SUB	$16, R7, R8;MOVD	24(R0), R9;CMP	R8, R9;BLS	T;MOVD	$327835, R9;MOVD	R9, (R2)(R8);SUB	$20, R7, R8;MOVD	24(R0), R9;CMP	R8, R9;BLS	T;MOVW	R5, (R2)(R8);SUB	$24, R7, R5;MOVD	24(R0), R8;CMP	R5, R8;BLS	T;MOVW	R4, (R2)(R5);SUB	$28, R7, R4;MOVD	24(R0), R5;CMP	R4, R5;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R7, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	344(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R7, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fm;f4:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	488(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R14
+MOVD	32(R14), R15;MOVD	256(R14), R16;MOVD	440(RSP), R3;MOVD	R3, 64(R14);MOVW	228(RSP), R1;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	$12, R0;MOVD	688(RSP), R2;JMP	ef;f5:;MOVD	R2, 784(RSP);MOVD	R1, 744(RSP);SUB	$1, R9, R1;MOVD	R1, 256(R8);MOVD	R8, R0;MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn10754(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	488(RSP), R3;ADD	$113, R3, R4;MOVD	R4, 936(RSP);MOVBU	(R2)(R4), R5;MOVD	256(R1), R6;CMPW	$1, R5;BNE	f7;ADD	$120, R3, R12;MOVD	(R2)(R12), R13;CBZ	R13, f7;MOVD	R0, 680(RSP);MOVD	R12, 920(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn5379(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	920(RSP), R4;MOVD	(R3)(R4), R4;CMP	R2, R4;BHS	T;ADD	$24, R4, R2;MOVD	(R3)(R2), R3;SUB	$1, R3, R3;MOVD	256(R0), R4;CMN	$2, R3;BLO	f6;MOVD	R2, 920(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	680(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn10796(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;MOVD	920(RSP), R3;MOVD	680(RSP), R5;MOVD	R5, (R2)(R3);f6:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn5317(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	R0, R1;MOVD	488(RSP), R3;MOVD	936(RSP), R4;f7:;MOVD	992(RSP), R12;MOVW	(R2)(R12), R13;TSTW	$6, R13;BEQ	f8;ORR	$1, R13, R13;MOVW	R13, (R2)(R12);f8:;MOVW	228(RSP), R14;AND	$2, R14, R15;EOR	$6, R15, R15;MOVW	232(RSP), R16;AND	R16, R15, R15;MOVD	$167, R16;AND	R16, R15, R15;MOVW	R15, 248(RSP);TBNZ	$13, R14, f9;MOVW	272(RSP), R9;JMP	fa;f9:;CBNZW	R15, ff;MOVW	272(RSP), R9;AND	R9, R13, R13;MOVW	R13, (R2)(R12);fa:;MOVD	1000(RSP), R12;MOVD	(R2)(R12), R12;MOVD	616(RSP), R15;SUB	$552, R15, R16;MOVD	R12, (R2)(R16);MOVD	968(RSP), R12;MOVD	(R2)(R12), R3;MOVD	960(RSP), R12;MOVD	(R2)(R12), R12;MOVD	856(RSP), R16;MVN	R16, R16;MVN	R14, R14;AND	$1, R14, R11;MOVW	R11, 244(RSP);SUB	$1, R6, R14;SUB	$32, R15, R2;MOVD	R2, 952(RSP);SUB	$552, R15, R5;MOVW	R16, R15;MOVD	R15, 672(RSP);AND	R15, R12, R7;MOVD	R14, 256(R1);MOVW	264(RSP), R12;CMPW	$0, R12;CSET	EQ, R8;MOVB	R8, 219(RSP);MOVD	R1, R0;MOVD	320(RSP), R1;MOVD	ZR, R4;MOVD	784(RSP), R6;MOVD	R13, R10;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);STPW (R8, R9), 72(RSP);STPW (R10, R11), 80(RSP);CALL Fn3546(SB);MOVW 88(RSP), R0
+MOVD	m+0(FP), R12
+MOVD	32(R12), R13;MOVD	256(R12), R14;CMPW	$3, R0;BEQ	fb;MOVW	228(RSP), R1;MOVD	976(RSP), R17;MOVD	744(RSP), R2;MOVD	R14, R16;MOVD	R13, R15;MOVD	R12, R14;JMP	e7;fb:;MOVW	228(RSP), R0;TBNZ	$4, R0, fk;MOVD	976(RSP), R15;MOVD	(R13)(R15), R16;CBNZ	R16, fc;MOVD	R0, R1;MOVD	R15, R17;MOVD	$3, R0;MOVD	744(RSP), R2;MOVD	R14, R16;MOVD	R13, R15;MOVD	R12, R14;JMP	e7;fc:;MOVD	320(RSP), R1;CBNZ	R1, fd;MOVD	$12, R16;JMP	fe;fd:;MOVD	24(R12), R16;CMP	R16, R1;BHS	T;ADD	$68, R1, R16;MOVHU	(R13)(R16), R16;fe:;MOVW	R16, R16;AND	$31, R16, R16;MOVD	$1, R17;LSL	R16, R17, R16;MOVW	R16, R16;MOVD	R16, (R13)(R15);TBZ	$13, R0, fi;MOVW	248(RSP), R2;CBZW	R2, fh;MOVD	R12, R1;MOVD	488(RSP), R3;MOVD	R14, R6;ff:;MOVD	64(R1), R2;MOVD	R2, 424(RSP);SUB	$48, R2, R2;MOVD	R2, 328(RSP);MOVD	R2, 64(R1);SUB	$1, R6, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	488(RSP), R1;ADD	$180, R1, R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);MOVD	$2147483647, R3;CMPW	R3, R4;BNE	fg;ADD	$114, R1, R3;ADD	$84, R1, R4;MOVD	424(RSP), R5;SUB	$8, R5, R7;MOVD	24(R0), R8;MOVHU	(R2)(R3), R3;MOVD	936(RSP), R9;MOVBU	(R2)(R9), R9;MOVW	(R2)(R4), R4;CMP	R7, R8;BLS	T;MOVD	$6132, R8;MOVW	R8, (R2)(R7);SUB	$16, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$327835, R8;MOVD	R8, (R2)(R7);SUB	$20, R5, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVW	R4, (R2)(R7);SUB	$24, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R9, (R2)(R4);SUB	$28, R5, R4;MOVD	24(R0), R7;CMP	R4, R7;BLS	T;MOVW	R3, (R2)(R4);SUB	$32, R5, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$2147483647, R4;MOVW	R4, (R2)(R3);MOVD	24(R0), R3;MOVD	328(RSP), R4;CMP	R4, R3;BLS	T;SUB	$40, R5, R3;MOVD	R1, (R2)(R3);MOVD	$219382, R3;MOVD	R3, (R2)(R4);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$297577, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	fl;fg:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5324(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	488(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn5314(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R14
+MOVD	32(R14), R15;MOVD	256(R14), R16;MOVD	424(RSP), R3;MOVD	R3, 64(R14);MOVW	228(RSP), R1;MOVD	960(RSP), R4
+MOVD	l2+24(FP), R7
+MOVD	$1, R0;MOVD	744(RSP), R2;JMP	ef;fh:;MOVD	992(RSP), R16;MOVW	(R13)(R16), R17;MOVW	272(RSP), R9;AND	R17, R9, R17;MOVW	R17, (R13)(R16);JMP	fj;fi:;MOVD	992(RSP), R16;MOVW	(R13)(R16), R17;MOVW	272(RSP), R9;fj:;MOVD	1000(RSP), R15;MOVD	(R13)(R15), R15;MOVD	616(RSP), R16;SUB	$560, R16, R19;MOVD	R15, (R13)(R19);MOVD	968(RSP), R15;MOVD	(R13)(R15), R3;MOVD	960(RSP), R15;MOVD	(R13)(R15), R13;SUB	$1, R14, R14;MOVD	R14, 256(R12);SUB	$560, R16, R5;MOVD	672(RSP), R14;AND	R14, R13, R7;MOVD	R12, R0;MOVD	952(RSP), R2;MOVD	ZR, R4;MOVD	784(RSP), R6;MOVBU	219(RSP), R8;MOVD	R17, R10;MOVW	244(RSP), R11;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);STPW (R8, R9), 72(RSP);STPW (R10, R11), 80(RSP);CALL Fn3546(SB);MOVW 88(RSP), R0
+MOVD	m+0(FP), R14
+MOVD	32(R14), R15;MOVD	256(R14), R16;MOVW	228(RSP), R1;MOVD	976(RSP), R17;MOVD	744(RSP), R2;JMP	e7;fk:;MOVD	R0, R1;MOVD	976(RSP), R17;MOVD	$3, R0;MOVD	744(RSP), R2;MOVD	R14, R16;MOVD	R13, R15;MOVD	R12, R14;JMP	e7;fl:;JMP	fl;fm:;HINT	$0;JMP	fm;fn:;MOVD	752(RSP), R4;fo:;SUB	$1, R6, R1;TBZ	$63, R1, fp;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	696(RSP), R3;MOVD	R0, R1
+MOVD	m+0(FP), R0
+fp:;SUB	$1, R1, R5;MOVD	R5, 256(R0);MOVD	$2569152, R1;MOVD	ZR, R2;MOVD	ZR, R4;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);MOVW R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p90·Fn1299(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	696(RSP), R3;MOVBU	(R5)(R3), R5;MOVD	256(R0), R6;CMPW	$1, R5;BNE	fn;JMP	ex;fq:;MOVD	R1, R4;fr:;MOVD	R3, 824(RSP);SUB	$1, R4, R1;TBZ	$63, R1, fs;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	1008(RSP), R2;MOVD	824(RSP), R3;MOVD	$1025304, R5;MOVD	488(RSP), R6;MOVD	R0, R1
+MOVD	m+0(FP), R0
+fs:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$56, R3, R4;MOVD	(R2)(R4), R4;CMP	R4, R6;BEQ	ft;ADD	$32, R3, R3;MOVD	(R2)(R3), R3;CMP	R5, R3;BNE	fq;MOVD	R1, R4;JMP	ev;ft:;SUB	$1, R1, R4;MOVD	R4, 256(R0);ADD	$4, R3, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2569152, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	824(RSP), R0;JMP	ew;fu:;HINT	$0;JMP	fu;fv:;HINT	$0;JMP	fv;fw:;HINT	$0;JMP	fw;fx:;HINT	$0;JMP	fx;fy:;HINT	$0;JMP	fy;fz:;HINT	$0;JMP	fz;g0:;HINT	$0;JMP	g0;g1:;HINT	$0;JMP	g1;g2:;HINT	$0;JMP	g2;g3:;HINT	$0;JMP	g3;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn11858(SB), $656-60
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVW l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVW l3+28(FP), R4
+MOVD l4+32(FP), R5
+MOVD l5+40(FP), R6
+MOVD l6+48(FP), R7
+MOVD	256(R0), R8;TBZ	$63, R8, a0;MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVW	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVW	l3+28(FP), R4
+MOVD	l4+32(FP), R5
+MOVD	l5+40(FP), R6
+MOVD	l6+48(FP), R7
+MOVD	R0, R8
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R9;SUB	$128, R9, R10;MOVD	32(R0), R11;MOVD	R10, 64(R0);MOVD	24(R0), R12;CMP	R10, R12;BLS	T;MOVD	R9, 384(RSP);MOVD	R10, 376(RSP);SUB	$17, R9, R12;MOVD	R12, 600(RSP);MOVB	ZR, (R11)(R12);SUB	$32, R9, R13;MOVD	R13, 592(RSP);MOVD	ZR, (R11)(R13);MOVD	·_consts+184(SB), R14;MOVW	(R11)(R14), R14;TSTW	$-9, R14;BEQ	a1;LDP	·_consts+528(SB), (R1, R2);MOVW	(R11)(R1), R1;MOVW	R1, 180(RSP);MOVW	(R11)(R2), R1;MOVW	R1, 176(RSP);LDP	·_consts+544(SB), (R1, R2);MOVW	(R11)(R1), R1;MOVW	R1, 172(RSP);MOVW	(R11)(R2), R1;MOVW	R1, 168(RSP);SUB	$1, R8, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVW	176(RSP), R2;MOVW	180(RSP), R3;ADD	R3, R2, R2;MOVW	172(RSP), R3;ADD	R3, R2, R2;MOVW	168(RSP), R3;ADD	R3, R2, R2;MOVWU	R2, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$67239945, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R11;MOVD	256(R0), R8
+MOVW	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVW	l3+28(FP), R4
+MOVD	l4+32(FP), R5
+MOVD	l5+40(FP), R6
+MOVD	l6+48(FP), R7
+MOVD	384(RSP), R9;MOVD	376(RSP), R10;MOVD	600(RSP), R12;MOVD	592(RSP), R13;a1:;CMPW	$4, R4;BLO	am;SUB	$1, R8, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2816(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBZW	R3, al;MOVD	24(R0), R3;CBZ	R3, T;MOVD	·_consts+2832(SB), R3;MOVD	(R2)(R3), R2;CBZ	R2, al;MOVD	ZR, R1;JMP	a3;a2:;MOVD	R2, R0;MOVD	R6, R4;MOVD	R3, R2;MOVD	R5, R1;a3:;MOVD	R2, 296(RSP);MOVD	R1, 288(RSP);SUB	$1, R4, R3;TBZ	$63, R3, a4;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	296(RSP), R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+a4:;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn11346(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Fn2729(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	296(RSP), R5;CMP	R3, R5;BHS	T;ADD	$1768, R5, R3;MOVD	256(R2), R6;MOVD	(R4)(R3), R3;CBNZ	R3, a5;MOVD	R5, R0;JMP	ab;a5:;LSR	$12, R0, R4;MOVD	R5, R0;JMP	a7;a6:;MOVD	R5, R3;MOVD	R2, R4;MOVD	R0, R5;MOVD	296(RSP), R0
+MOVD	m+0(FP), R2
+a7:;MOVD	R3, 280(RSP);MOVW	R4, 192(RSP);MOVD	R5, 528(RSP);SUB	$1, R6, R1;TBZ	$63, R1, a8;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	280(RSP), R3;MOVD	R0, R1;a8:;SUB	$1, R1, R4;MOVD	R4, 256(R2);MOVD	R2, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn11346(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Fn2729(SB);MOVD 24(RSP), R0;LSR	$12, R0, R2;MOVW	192(RSP), R3;CMPW	R2, R3;BHS	a9;MOVD	280(RSP), R0;JMP	aa;a9:;MOVD	528(RSP), R0;aa:;CSEL	HI, R3, R2, R2
+MOVD	m+0(FP), R3
+MOVD	24(R3), R4;MOVD	280(RSP), R5;CMP	R4, R5;BHS	T;MOVD	32(R3), R4;ADD	$1768, R5, R5;MOVD	256(R3), R6;MOVD	(R4)(R5), R5;CBNZ	R5, a6;MOVD	R3, R2;MOVD	R0, R5;MOVD	296(RSP), R0;ab:;CMP	R5, R0;BEQ	ak;MOVD	24(R2), R3;CMP	R3, R5;BHS	T;ADD	$1768, R5, R7;ADD	$1768, R5, R8;MOVD	(R4)(R7), R7;CBNZ	R7, ac;ADD	$1776, R5, R7;MOVD	(R4)(R7), R7;CMP	R3, R7;BHS	T;MOVD	(R4)(R7), R3;CMP	R3, R5;BNE	an;MOVD	R7, 2816808(R4);ADD	$1776, R5, R3;JMP	ad;ac:;CMP	R3, R7;BHS	T;ADD	$1776, R7, R7;MOVD	(R4)(R7), R9;CMP	R8, R9;BNE	an;ADD	$1776, R5, R9;MOVD	(R4)(R9), R9;CMP	R3, R9;BHS	T;MOVD	(R4)(R9), R3;CMP	R3, R5;BNE	an;MOVD	R9, (R4)(R7);ADD	$1776, R5, R3;ad:;MOVD	24(R2), R7;CMP	R7, R3;BHS	T;MOVD	(R4)(R3), R9;MOVD	(R4)(R8), R10;CMP	R7, R9;BHS	T;MOVD	R10, (R4)(R9);MOVD	288(RSP), R0;CBZ	R0, ag;MOVD	24(R2), R7;CMP	R7, R0;BHS	T;ADD	$1768, R0, R9;ADD	$1768, R0, R10;MOVD	(R4)(R9), R9;CBNZ	R9, ae;MOVD	ZR, (R4)(R8);MOVD	R8, 2816808(R4);JMP	af;ae:;CMP	R7, R9;BHS	T;ADD	$1776, R9, R7;MOVD	(R4)(R7), R11;CMP	R10, R11;BNE	an;MOVD	R9, (R4)(R8);MOVD	R8, (R4)(R7);af:;MOVD	R5, (R4)(R10);JMP	aj;ag:;MOVD	2816800(R4), R7;CBNZ	R7, ah;MOVD	ZR, (R4)(R8);MOVD	R8, 2816808(R4);JMP	ai;ah:;MOVD	24(R2), R9;CMP	R7, R9;BLS	T;ADD	$1776, R7, R9;MOVD	(R4)(R9), R9;MOVD	$2816800, R10;CMP	R10, R9;BNE	an;MOVD	R7, (R4)(R8);MOVD	2816800(R4), R7;MOVD	24(R2), R9;CMP	R7, R9;BLS	T;ADD	$1776, R7, R7;MOVD	R8, (R4)(R7);ai:;MOVD	R5, 2816800(R4);MOVD	$2816800, R10;aj:;MOVD	R10, (R4)(R3);ak:;MOVD	24(R2), R3;CMP	R3, R5;BHS	T;ADD	$1768, R5, R3;MOVD	(R4)(R3), R3;CBNZ	R3, a2;MOVD	R2, R0;MOVD	R6, R4;al:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R11;MOVD	256(R0), R8
+MOVW	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVW	l3+28(FP), R4
+MOVD	l4+32(FP), R5
+MOVD	l5+40(FP), R6
+MOVD	l6+48(FP), R7
+MOVD	384(RSP), R9;MOVD	376(RSP), R10;MOVD	600(RSP), R12;MOVD	592(RSP), R13;am:;CMPW	$10, R1;BEQ	ap;MOVD	·_consts+2840(SB), R14;MOVW	(R11)(R14), R14;CBZW	R14, ap;MOVD	·_consts+2856(SB), R15;MOVD	(R11)(R15), R15;MOVD	·_consts+112(SB), R16;ADD	$8, R15, R17;MOVD	24(R0), R19;MOVD	(R11)(R16), R16;CMP	R17, R19;BLS	T;MOVW	R14, 188(RSP);MOVD	R15, 304(RSP);MOVD	R16, 512(RSP);MOVD	R17, 584(RSP);MOVD	R11, 608(RSP);MOVD	ZR, R19;JMP	e6;an:;CALL Hp2(SB);ao:;HINT	$0;JMP	ao;ap:;MOVW	R3, 256(RSP);SUB	$1, R8, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4584(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	·_consts+2864(SB), R3;MOVD	(R2)(R3), R3;SUB	R3, R0, R3;MOVD	·_consts+2880(SB), R4;MOVD	·_consts+2896(SB), R5;MOVD	(R2)(R5), R5;MOVD	256(R1), R6;MOVW	(R2)(R4), R4;CMP	R3, R5;BHI	at;MOVD	R3, 520(RSP);CMPW	$2, R4;BLO	ar;MOVD	·_consts+2904(SB), R7;MOVBU	(R2)(R7), R7;CMPW	$1, R7;BNE	aq;MOVD	64(R1), R4;SUB	$16, R4, R5;MOVD	R5, 64(R1);MOVD	24(R1), R7;CMP	R5, R7;BLS	T;MOVD	R4, 392(RSP);SUB	$8, R4, R3;MOVD	ZR, (R2)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	$440827, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	392(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R1;JMP	ar;aq:;MOVD	·_consts+2952(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R6, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	$65536, R1;MOVD	$2, R3;MOVD	$2027680, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	R0, R1;ar:;MOVD	384(RSP), R3;SUB	$8, R3, R3;MOVD	R3, 584(RSP);MOVD	ZR, (R2)(R3);SUB	$1, R6, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2832(SB), R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, as;MOVD	R3, R5;MOVD	ZR, R3;JMP	ds;as:;MOVD	·_consts+2912(SB), R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVD	R2, 640(RSP);MOVD	$2816920, R1;MOVD	$5, R3;JMP	dl;at:;CMPW	$2, R4;BHS	au;MOVD	R1, R0;JMP	aw;au:;MOVD	·_consts+2904(SB), R7;MOVBU	(R2)(R7), R7;CMPW	$1, R7;BNE	av;MOVD	64(R1), R3;SUB	$16, R3, R4;MOVD	R4, 64(R1);MOVD	24(R1), R5;CMP	R4, R5;BLS	T;MOVD	R3, 400(RSP);SUB	$8, R3, R3;MOVD	ZR, (R2)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	$490968, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	400(RSP), R3;MOVD	R3, 64(R0);JMP	aw;av:;MOVD	·_consts+2952(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R6, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	$65536, R1;MOVD	$2, R3;MOVD	$2027584, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;aw:;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2832(SB), R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, ax;MOVD	R3, R7;MOVD	R4, R6;MOVD	ZR, R3;JMP	b5;ax:;MOVD	·_consts+2912(SB), R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	R2, 632(RSP);MOVD	$2816920, R1;MOVD	$5, R3;JMP	az;ay:;ADD	$5, R3, R3;ADD	$120, R1, R1;MOVD	R6, R4;az:;SUB	$1, R4, R6;TBZ	$63, R6, b0;MOVD	R1, 344(RSP);MOVD	R3, 264(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	344(RSP), R1;MOVD	632(RSP), R2;MOVD	264(RSP), R3;MOVD	R0, R6
+MOVD	m+0(FP), R0
+b0:;SUB	$96, R1, R7;MOVD	(R2)(R7), R7;CBNZ	R7, b4;SUB	$72, R1, R7;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	(R2)(R7), R7;CBNZ	R7, b3;SUB	$48, R1, R7;CMP	R7, R8;BLS	T;MOVD	(R2)(R7), R7;CBNZ	R7, b2;SUB	$24, R1, R7;CMP	R7, R8;BLS	T;MOVD	(R2)(R7), R7;CBNZ	R7, b1;CMP	R8, R1;BHS	T;MOVD	(R2)(R1), R7;CBNZ	R7, b5;CMP	$210, R3;BNE	ay;MOVD	ZR, R1;MOVD	ZR, R2;JMP	b7;b1:;SUB	$1, R3, R3;JMP	b5;b2:;SUB	$2, R3, R3;JMP	b5;b3:;SUB	$3, R3, R3;JMP	b5;b4:;SUB	$4, R3, R3;b5:;MOVD	24(R0), R8;CMP	R8, R7;BHS	T;ADD	$1752, R7, R8;MOVW	(R2)(R8), R8;MOVW	256(RSP), R9;CMPW	R8, R9;BLT	b6;ADD	$1752, R7, R8;MOVD	ZR, R1;JMP	bh;b6:;MOVD	ZR, R1;MOVD	ZR, R2;b7:;MOVW	R1, 248(RSP);MOVW	R2, 244(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	244(RSP), R1;MOVW	248(RSP), R4;b8:;MOVW	R4, 216(RSP)
+MOVD	l1+16(FP), R5
+CBZ	R5, bb;MOVW	R1, 212(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l1+16(FP), R2
+ADD	$16, R2, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15625(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, ba;MOVD	24(R2), R4
+MOVD	l1+16(FP), R5
+CMP	R4, R5;BHS	T;MOVD	32(R2), R4;ADD	$272, R5, R6;MOVD	(R4)(R6), R7;CBZ	R7, b9;ADD	$40, R5, R8;MOVW	(R4)(R8), R8;CBZW	R8, b9;MOVD	R6, 584(RSP);MOVD	ZR, (R4)(R6);SUB	$1, R3, R4;MOVD	R4, 256(R2);MOVWU	R8, R3;MOVD	R2, R0;MOVD	$1000032, R1;MOVD	R7, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R3;MOVD	R0, R2
+MOVD	l1+16(FP), R5
+MOVD	584(RSP), R6;b9:;MOVD	R3, 464(RSP);MOVD	ZR, (R4)(R6);ADD	$40, R5, R6;MOVW	ZR, (R4)(R6);ADD	$48, R5, R1;MOVD	R2, R0;MOVD	ZR, R2;MOVD	$224, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	464(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0)
+MOVD	l1+16(FP), R1
+MOVD	$1729584, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p85·Fn1136(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1794288, R1
+MOVD	l1+16(FP), R2
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	212(RSP), R1;MOVW	216(RSP), R4;JMP	bb;ba:;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	212(RSP), R1;MOVW	216(RSP), R4;bb:;MOVD	600(RSP), R5;MOVBU	(R2)(R5), R5;MOVW	R5, 240(RSP);CBNZW	R5, bc;TBZ	$0, R1, bc;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2920(SB), R3;MOVD	256(R0), R4;MOVW	ZR, (R2)(R3);MOVD	·_consts+2936(SB), R3;MOVD	(R2)(R3), R3;MOVD	24(R0), R5;CMP	R5, R3;BHS	T;ADD	$192, R3, R3;MOVD	ZR, (R2)(R3);SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	216(RSP), R4;MOVW	240(RSP), R5;bc:;MOVD	·_consts+184(SB), R1;MOVW	(R2)(R1), R1;TSTW	$-9, R1;BEQ	bf;LDP	·_consts+528(SB), (R1, R6);LDP	·_consts+544(SB), (R7, R8);MOVW	(R2)(R1), R1;MOVW	R1, 164(RSP);MOVW	(R2)(R6), R6;MOVW	R6, 160(RSP);MOVW	(R2)(R7), R7;MOVW	R7, 156(RSP);MOVW	(R2)(R8), R8;MOVW	R8, 152(RSP);CBZW	R5, bd;MOVW	R4, R4;JMP	be;bd:;MOVD	ZR, R4;be:;MOVD	R4, 456(RSP);MOVD	592(RSP), R1;MOVD	(R2)(R1), R1;MOVD	R1, 360(RSP);SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVW	160(RSP), R2;MOVW	164(RSP), R3;ADD	R3, R2, R2;MOVW	156(RSP), R3;ADD	R3, R2, R2;MOVW	152(RSP), R3;ADD	R3, R2, R2;MOVWU	R2, R2;MOVW	240(RSP), R3;MOVWU	R3, R4;MOVD	456(RSP), R3;MOVD	360(RSP), R5;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$67239946, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R3;MOVD	R1, R0;MOVW	240(RSP), R5;bf:;MOVD	384(RSP), R1;MOVD	R1, 64(R0);MOVD	R3, 256(R0);MOVD	R5, R0
+MOVW R0, r0+56(FP)
+RET	(R30)
+bg:;ADD	$1752, R7, R8;MOVD	R1, R0;MOVW	208(RSP), R1;MOVD	R3, R2;MOVD	R4, R3;bh:;MOVD	R2, 608(RSP);MOVD	R7, 424(RSP);MOVD	R8, 552(RSP);MOVW	R1, 208(RSP);SUB	$1, R6, R6;TBZ	$63, R6, bi;MOVW	R3, 144(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	208(RSP), R1;MOVD	608(RSP), R2;MOVW	144(RSP), R3;MOVD	424(RSP), R7;MOVD	552(RSP), R8;MOVW	256(RSP), R9;MOVD	R0, R6
+MOVD	m+0(FP), R0
+bi:;CMPW	$210, R3;BLS	bj;MOVD	ZR, R11;JMP	bl;bj:;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$1768, R7, R11;MOVD	(R2)(R11), R11;CMPW	$210, R3;CBNZ	R11, bl;BNE	bk;MOVD	$211, R3;MOVD	ZR, R11;JMP	bl;bk:;UBFIZ	$3, R3, $32, R11;ADD	R11<<1, R11, R11;MOVD	$2816824, R12;ADD	R12, R11, R11;CMP	R11, R10;BLS	T;MOVWU	R3, R10;SUB	$210, R10, R10;ADD	$1, R3, R12;JMP	dh;bl:;MOVD	·_consts+760(SB), R10;MOVD	(R2)(R10), R10;CMP	R10, R7;BEQ	bm;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$96, R7, R10;MOVW	(R2)(R10), R10;JMP	bn;bm:;MOVD	ZR, R10;bn:;MOVD	24(R0), R12;CMP	R12, R7;BHS	T;ADD	$1748, R7, R13;MOVW	(R2)(R13), R14;MOVD	$524328, R15;TSTW	R15, R14;BNE	cb;CMP	R12, R8;BHS	T;MOVD	R13, 584(RSP);MOVD	R11, 312(RSP);MOVW	R3, 148(RSP);MOVW	R10, 140(RSP);MOVW	(R2)(R8), R8;MOVW	R8, 184(RSP)
+MOVW	l0+8(FP), R12
+CMPW	$3, R12;BNE	bq;SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R6;MOVD	(R3)(R6), R6;CBNZ	R6, bo;MOVD	·_consts+760(SB), R7;MOVD	(R3)(R7), R6;bo:;MOVD	256(R1), R7;MOVD	424(RSP), R8;CMP	R6, R8;BNE	bp;MOVD	R1, R0;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	R3, R2;MOVD	312(RSP), R11;MOVD	R7, R6;MOVW	148(RSP), R3;JMP	cc;bp:;MOVD	R1, R0;MOVW	208(RSP), R1;MOVW	184(RSP), R8;MOVW	256(RSP), R9;MOVW	140(RSP), R10;MOVD	312(RSP), R11
+MOVW	l0+8(FP), R12
+MOVD	584(RSP), R13;MOVD	R3, R2;MOVD	R7, R6;MOVW	148(RSP), R3;MOVD	424(RSP), R7;bq:
+MOVW	l3+28(FP), R4
+TBZ	$0, R4, bt;MOVD	·_consts+2728(SB), R14;ADD	$1128, R7, R15;MOVBU	(R2)(R15), R15;MOVD	(R2)(R14), R14;TBZ	$1, R15, br;ADD	R7, R14, R14;JMP	bs;br:;MOVD	ZR, R14;bs:;MOVD	24(R0), R15;CMP	R15, R14;BHS	T;ADD	$1536, R14, R14;MOVW	(R2)(R14), R14;CBZW	R14, cc;bt:;TBZ	$1, R4, bz;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL Fn11890(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	·_consts+2880(SB), R4;MOVD	256(R2), R5;MOVW	(R3)(R4), R4;CBNZW	R0, bw;CMPW	$2, R4;BHS	bu;MOVD	R2, R0;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	R3, R2;MOVD	312(RSP), R11;MOVD	R5, R6;MOVW	148(RSP), R3;JMP	cc;bu:;MOVD	·_consts+2904(SB), R6;MOVBU	(R3)(R6), R6;CMPW	$1, R6;BNE	bv;MOVD	424(RSP), R4;ADD	$1421, R4, R6;MOVBU	(R3)(R6), R6;ADD	$1404, R4, R7;ADD	$96, R4, R8;MOVW	(R3)(R8), R8;MOVD	384(RSP), R9;SUB	$56, R9, R10;MOVW	R8, (R3)(R10);SUB	$64, R9, R8;ADD	$1421, R4, R4;CMPW	$0, R6;CSEL	NE, R4, R7, R4;MOVD	R4, (R3)(R8);MOVD	64(R2), R4;SUB	$16, R4, R6;MOVD	R6, 64(R2);MOVD	24(R2), R7;CMP	R6, R7;BLS	T;MOVD	R4, 416(RSP);SUB	$64, R9, R6;SUB	$8, R4, R4;MOVD	R6, (R3)(R4);SUB	$1, R5, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$493095, R1;MOVD	R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	416(RSP), R3;MOVD	R3, 64(R0);MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	312(RSP), R11;MOVW	148(RSP), R3;JMP	cc;bv:;MOVD	·_consts+2952(SB), R6;MOVD	(R3)(R6), R6;MOVD	424(RSP), R7;ADD	$1421, R7, R8;MOVBU	(R3)(R8), R8;ADD	$1404, R7, R9;ADD	$96, R7, R10;MOVW	(R3)(R10), R10;MOVD	384(RSP), R11;SUB	$40, R11, R12;MOVW	R10, (R3)(R12);SUB	$48, R11, R10;SUB	$1, R5, R12;SUB	$48, R11, R5;ADD	$1421, R7, R7;CMPW	$0, R8;CSEL	NE, R7, R9, R7;MOVD	R7, (R3)(R10);MOVD	R12, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	R6, R2;MOVD	$2, R3;MOVD	$2027328, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	312(RSP), R11;MOVW	148(RSP), R3;JMP	cc;bw:;CMPW	$2, R4;BHS	bx;MOVD	R2, R0;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVD	424(RSP), R7;MOVW	184(RSP), R8;MOVW	256(RSP), R9;MOVW	140(RSP), R10;MOVD	312(RSP), R11
+MOVW	l0+8(FP), R12
+MOVD	584(RSP), R13;MOVD	R3, R2;MOVD	R5, R6;MOVW	148(RSP), R3;JMP	bz;bx:;MOVD	·_consts+2904(SB), R6;MOVBU	(R3)(R6), R6;CMPW	$1, R6;BNE	by;MOVD	424(RSP), R4;ADD	$1421, R4, R6;MOVBU	(R3)(R6), R6;ADD	$1404, R4, R7;ADD	$96, R4, R8;MOVW	(R3)(R8), R8;MOVD	384(RSP), R9;SUB	$88, R9, R10;MOVW	R8, (R3)(R10);SUB	$96, R9, R8;ADD	$1421, R4, R10;CMPW	$0, R6;CSEL	NE, R10, R7, R6;MOVD	R6, (R3)(R8);MOVD	64(R2), R6;SUB	$16, R6, R7;MOVD	R7, 64(R2);MOVD	24(R2), R8;CMP	R7, R8;BLS	T;MOVD	R6, 408(RSP);SUB	$96, R9, R4;SUB	$8, R6, R6;MOVD	R4, (R3)(R6);SUB	$1, R5, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$493013, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	408(RSP), R3;MOVD	R3, 64(R0);MOVW	208(RSP), R1;MOVW	148(RSP), R3
+MOVW	l3+28(FP), R4
+MOVD	424(RSP), R7;MOVW	184(RSP), R8;MOVW	256(RSP), R9;MOVW	140(RSP), R10;MOVD	312(RSP), R11
+MOVW	l0+8(FP), R12
+MOVD	584(RSP), R13;JMP	bz;by:;MOVD	·_consts+2952(SB), R6;MOVD	(R3)(R6), R6;MOVD	424(RSP), R7;ADD	$1421, R7, R8;MOVBU	(R3)(R8), R8;ADD	$1404, R7, R9;ADD	$96, R7, R10;MOVW	(R3)(R10), R10;MOVD	384(RSP), R11;SUB	$72, R11, R12;MOVW	R10, (R3)(R12);SUB	$80, R11, R10;SUB	$1, R5, R12;SUB	$80, R11, R5;ADD	$1421, R7, R7;CMPW	$0, R8;CSEL	NE, R7, R9, R7;MOVD	R7, (R3)(R10);MOVD	R12, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	R6, R2;MOVD	$2, R3;MOVD	$2027408, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVW	208(RSP), R1;MOVW	148(RSP), R3
+MOVW	l3+28(FP), R4
+MOVD	424(RSP), R7;MOVW	184(RSP), R8;MOVW	256(RSP), R9;MOVW	140(RSP), R10;MOVD	312(RSP), R11
+MOVW	l0+8(FP), R12
+MOVD	584(RSP), R13;bz:;CBNZW	R9, c0;ADD	$1764, R7, R14;MOVW	(R2)(R14), R14;MOVD	$58, R15;AND	R14, R15, R14;CMPW	$2, R14;BNE	c5;c0:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R7, R1;MOVD	$1, R2;MOVD	R2, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p96·Fn11281(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;MOVD	424(RSP), R7;CMP	R7, R0;BEQ	c2;MOVD	·_consts+2832(SB), R7;MOVD	(R5)(R7), R7;CBZ	R7, c1;MOVD	R4, R0;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	R5, R2;MOVD	R7, R11;MOVD	ZR, R3;JMP	cc;c1:;MOVD	·_consts+2912(SB), R7;MOVD	24(R4), R8;CMP	R7, R8;BLS	T;MOVD	R5, 624(RSP);MOVD	$5, R0;MOVD	$2816920, R1;JMP	d9;c2:;MOVD	584(RSP), R3;MOVW	(R5)(R3), R8;ORR	$32, R8, R8;MOVW	R8, (R5)(R3);MOVD	·_consts+2920(SB), R8;MOVW	(R5)(R8), R5;CBZW	R5, c3;MOVW	208(RSP), R0;JMP	c4;c3:;SUB	$1, R6, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	ZR, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p66·Fn11820(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R4;MOVD	$1, R0;c4:;MOVW	R0, 208(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	384(RSP), R2;SUB	$17, R2, R4;SUB	$32, R2, R5;MOVD	424(RSP), R1
+MOVW	l0+8(FP), R2
+MOVD	l1+16(FP), R3
+STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVD R5, 48(RSP);CALL github·com∕goccy∕xnuwasm2go∕p39·Fn11821(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, cr;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	·_consts+1592(SB), R4;MOVD	(R2)(R4), R2;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$25, R1;MOVD	424(RSP), R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	R2, 608(RSP);MOVD	424(RSP), R3;ADD	$1140, R3, R4;MOVD	256(R0), R5;ADD	$1140, R3, R3;MOVD	R3, 488(RSP);MOVW	(R2)(R4), R4;JMP	ce;c5:;MOVD	·_consts+2904(SB), R8;MOVBU	(R2)(R8), R8;CMPW	$1, R8;BEQ	c8;MOVD	·_consts+2952(SB), R8;ADD	$1421, R7, R14;MOVBU	(R2)(R14), R14;ADD	$1404, R7, R15;MOVD	·_consts+760(SB), R16;MOVD	(R2)(R16), R16;ADD	$1421, R7, R17;MOVD	(R2)(R8), R8;CMPW	$0, R14;CSEL	NE, R17, R15, R14;CMP	R16, R7;BEQ	c6;ADD	$96, R7, R7;MOVW	(R2)(R7), R7;JMP	c7;c6:;MOVD	ZR, R7;c7:;MOVW	(R2)(R13), R9;MOVD	384(RSP), R10;SUB	$100, R10, R11;MOVW	R9, (R2)(R11);SUB	$104, R10, R9;MOVW	R7, (R2)(R9);SUB	$112, R10, R7;MOVD	R14, (R2)(R7);SUB	$1, R6, R6;MOVD	R6, 256(R0);SUB	$112, R10, R5;MOVD	$65536, R1;MOVD	R8, R2;MOVD	$16, R3;MOVD	$2027504, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	312(RSP), R11;MOVW	148(RSP), R3;JMP	cc;c8:;ADD	$1421, R7, R5;MOVBU	(R2)(R5), R5;ADD	$1404, R7, R8;MOVD	·_consts+760(SB), R14;MOVD	(R2)(R14), R14;ADD	$1421, R7, R15;CMPW	$0, R5;CSEL	NE, R15, R8, R5;CMP	R14, R7;BEQ	c9;ADD	$96, R7, R7;MOVW	(R2)(R7), R7;JMP	ca;c9:;MOVD	ZR, R7;ca:;MOVW	(R2)(R13), R8;MOVD	384(RSP), R13;SUB	$116, R13, R14;MOVW	R8, (R2)(R14);SUB	$120, R13, R8;MOVW	R7, (R2)(R8);MOVD	376(RSP), R7;MOVD	R5, (R2)(R7);MOVD	64(R0), R5;SUB	$16, R5, R8;MOVD	R8, 64(R0);MOVD	24(R0), R14;CMP	R8, R14;BLS	T;MOVD	R5, 368(RSP);SUB	$8, R5, R3;MOVD	R7, (R2)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$508052, R1;MOVD	R7, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	368(RSP), R3;MOVD	R3, 64(R0);MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	312(RSP), R11;MOVW	148(RSP), R3;JMP	cc;cb:
+MOVW	l3+28(FP), R4
+MOVW	l0+8(FP), R12
+cc:;CBZ	R11, cx;MOVD	24(R0), R7;CMP	R7, R11;BHS	T;ADD	$1752, R11, R7;MOVW	(R2)(R7), R7;CMPW	R7, R9;BLT	cw;ADD	$1752, R11, R8;MOVD	R11, R7;JMP	bh;cd:;MOVD	R1, R5;MOVD	R7, R4;ce:;MOVW	R4, 196(RSP);SUB	$1, R5, R1;TBZ	$63, R1, cf;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R2;MOVD	488(RSP), R3;MOVW	196(RSP), R4;MOVD	R0, R1
+MOVD	m+0(FP), R0
+cf:;SUB	$256, R4, R5;AND	$-256, R5, R6;MOVW	(R2)(R3), R7;MOVD	$495, R8;AND	R8, R5, R8;CMPW	$256, R6;CSEL	EQ, R8, R5, R5;CMPW	R7, R4;CSEL	EQ, R5, R7, R6;MOVW	R6, (R2)(R3);BNE	cd;MOVW	R5, 220(RSP);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2711(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$484, R0, R6;MOVW	(R3)(R6), R7;SUB	$1, R7, R7;MOVD	256(R1), R8;MOVW	R7, (R3)(R6);MOVW	196(RSP), R0;TBZ	$4, R0, cg;MOVW	220(RSP), R0;TBNZ	$4, R0, cg;SUB	$1, R8, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R8;MOVD	R0, R1;cg:;MOVD	584(RSP), R6;MOVW	(R3)(R6), R7;MOVD	$-41, R9;AND	R7, R9, R7;ORR	$8, R7, R7;MOVW	R7, (R3)(R6)
+MOVD	l5+40(FP), R0
+CBZ	R0, ch;MOVD	24(R1), R6;CMP	R6, R0;BHS	T;MOVW	(R3)(R0), R6;ADD	$1, R6, R6;MOVW	R6, (R3)(R0);ch:;MOVD	·_consts+2832(SB), R6;MOVD	(R3)(R6), R6;CBZ	R6, ci;MOVD	R6, R7;MOVD	R8, R6;MOVD	ZR, R4;JMP	cq;ci:;MOVD	·_consts+2912(SB), R6;MOVD	24(R1), R7;CMP	R6, R7;BLS	T;MOVD	R3, 616(RSP);MOVD	$2816920, R2;MOVD	$5, R4;JMP	ck;cj:;ADD	$5, R4, R4;ADD	$120, R2, R2;MOVD	R6, R8;ck:;SUB	$1, R8, R6;TBZ	$63, R6, cl;MOVD	R2, 328(RSP);MOVD	R4, 560(RSP);MOVD	R1, R0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	328(RSP), R2;MOVD	616(RSP), R3;MOVD	560(RSP), R4;MOVD	R0, R6
+MOVD	l5+40(FP), R0
+cl:;SUB	$96, R2, R7;MOVD	(R3)(R7), R7;CBNZ	R7, cp;SUB	$72, R2, R7;MOVD	24(R1), R8;CMP	R7, R8;BLS	T;MOVD	(R3)(R7), R7;CBNZ	R7, co;SUB	$48, R2, R7;CMP	R7, R8;BLS	T;MOVD	(R3)(R7), R7;CBNZ	R7, cn;SUB	$24, R2, R7;CMP	R7, R8;BLS	T;MOVD	(R3)(R7), R7;CBNZ	R7, cm;CMP	R8, R2;BHS	T;MOVD	(R3)(R2), R7;CBNZ	R7, cq;CMP	$210, R4;BNE	cj;JMP	d6;cm:;SUB	$1, R4, R4;JMP	cq;cn:;SUB	$2, R4, R4;JMP	cq;co:;SUB	$3, R4, R4;JMP	cq;cp:;SUB	$4, R4, R4;cq:;MOVD	24(R1), R8;CMP	R8, R7;BHS	T;ADD	$1752, R7, R8;MOVW	(R3)(R8), R8;MOVW	256(RSP), R9;CMPW	R8, R9;BGE	bg;JMP	d7;cr:;MOVD	32(R2), R4
+MOVD	l6+48(FP), R0
+CBNZ	R0, cs;MOVD	592(RSP), R6;JMP	ct;cs:;MOVD	24(R2), R5;MOVD	592(RSP), R6;MOVD	(R4)(R6), R7;CMP	R5, R0;BHS	T;MOVD	R7, (R4)(R0);ct:;MOVD	600(RSP), R5;MOVBU	(R4)(R5), R7;CMPW	$1, R7;BNE	cu
+MOVD	l4+32(FP), R0
+CBZ	R0, cv;MOVD	24(R2), R7;CMP	R7, R0;BHS	T;MOVW	184(RSP), R5;MOVW	R5, (R4)(R0);MOVD	·_consts+1592(SB), R5;MOVD	(R4)(R5), R4;SUB	$1, R3, R5;MOVD	R5, 256(R2);MOVD	R2, R0;MOVD	$25, R1;MOVD	R4, R2;MOVD	424(RSP), R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	R4, 608(RSP);MOVD	424(RSP), R5;ADD	$1140, R5, R6;MOVD	256(R0), R7;ADD	$1140, R5, R5;MOVD	R5, 504(RSP);MOVW	(R4)(R6), R6;JMP	d3;cu:;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	584(RSP), R4;MOVW	(R2)(R4), R5;AND	$-33, R5, R5;MOVW	R5, (R2)(R4);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R3;MOVD	R0, R2;cv:;MOVD	·_consts+1592(SB), R5;MOVD	(R4)(R5), R4;SUB	$1, R3, R5;MOVD	R5, 256(R2);MOVD	R2, R0;MOVD	$25, R1;MOVD	R4, R2;MOVD	424(RSP), R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	R4, 608(RSP);MOVD	424(RSP), R5;ADD	$1140, R5, R6;MOVD	256(R0), R7;ADD	$1140, R5, R5;MOVD	R5, 496(RSP);MOVW	(R4)(R6), R6;JMP	cz;cw:;MOVD	R10, R1;MOVW	208(RSP), R2;JMP	b7;cx:;MOVD	R10, R1;MOVW	208(RSP), R2;JMP	b7;cy:;MOVD	R7, R6;MOVD	R1, R7;cz:;MOVW	R6, 200(RSP);SUB	$1, R7, R1;TBZ	$63, R1, d0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R4;MOVD	496(RSP), R5;MOVW	200(RSP), R6;MOVD	R0, R1
+MOVD	m+0(FP), R0
+d0:;SUB	$256, R6, R2;AND	$-256, R2, R3;MOVW	(R4)(R5), R7;MOVD	$495, R8;AND	R8, R2, R8;CMPW	$256, R3;CSEL	EQ, R8, R2, R2;CMPW	R7, R6;CSEL	EQ, R2, R7, R3;MOVW	R3, (R4)(R5);BNE	cy;MOVW	R2, 224(RSP);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2711(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$484, R0, R2;MOVW	(R3)(R2), R4;SUB	$1, R4, R4;MOVD	256(R1), R5;MOVW	R4, (R3)(R2);MOVW	200(RSP), R0;TBZ	$4, R0, d1;MOVW	224(RSP), R0;TBNZ	$4, R0, d1;SUB	$1, R5, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	496(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	R0, R1;d1:;MOVD	R1, R0;MOVW	208(RSP), R1;MOVW	140(RSP), R4;MOVD	R3, R2;MOVD	R5, R3;JMP	b8;d2:;MOVD	R7, R6;MOVD	R1, R7;d3:;MOVW	R6, 204(RSP);SUB	$1, R7, R1;TBZ	$63, R1, d4;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R4;MOVD	504(RSP), R5;MOVW	204(RSP), R6;MOVD	R0, R1
+MOVD	m+0(FP), R0
+d4:;SUB	$256, R6, R2;AND	$-256, R2, R3;MOVW	(R4)(R5), R7;MOVD	$495, R8;AND	R8, R2, R8;CMPW	$256, R3;CSEL	EQ, R8, R2, R2;CMPW	R7, R6;CSEL	EQ, R2, R7, R3;MOVW	R3, (R4)(R5);BNE	d2;MOVW	R2, 228(RSP);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2711(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$484, R0, R2;MOVW	(R3)(R2), R4;SUB	$1, R4, R4;MOVD	256(R1), R5;MOVW	R4, (R3)(R2);MOVW	204(RSP), R0;TBZ	$4, R0, d5;MOVW	228(RSP), R0;TBNZ	$4, R0, d5;SUB	$1, R5, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	504(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	R0, R1;d5:;MOVD	R1, R0;MOVW	208(RSP), R1;MOVW	140(RSP), R4;MOVD	R3, R2;MOVD	R5, R3;JMP	b8;d6:;MOVD	R1, R0;MOVW	140(RSP), R1;MOVW	208(RSP), R2;JMP	b7;d7:;MOVD	R1, R0;MOVW	140(RSP), R1;MOVW	208(RSP), R2;JMP	b7;d8:;ADD	$5, R0, R0;ADD	$120, R1, R1;d9:;SUB	$1, R6, R6;TBZ	$63, R6, da;MOVD	R0, 568(RSP);MOVD	R1, 336(RSP);MOVD	R4, R0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	336(RSP), R1
+MOVD	m+0(FP), R4
+MOVD	624(RSP), R5;MOVD	R0, R6;MOVD	568(RSP), R0;da:;SUB	$96, R1, R7;MOVD	(R5)(R7), R7;CBNZ	R7, de;SUB	$72, R1, R7;MOVD	24(R4), R8;CMP	R7, R8;BLS	T;MOVD	(R5)(R7), R7;CBNZ	R7, dd;SUB	$48, R1, R7;CMP	R7, R8;BLS	T;MOVD	(R5)(R7), R7;CBNZ	R7, dc;SUB	$24, R1, R7;CMP	R7, R8;BLS	T;MOVD	(R5)(R7), R7;CBNZ	R7, db;CMP	R8, R1;BHS	T;MOVD	(R5)(R1), R7;CBNZ	R7, df;CMP	$210, R0;BNE	d8;MOVD	R4, R0;MOVW	140(RSP), R1;MOVW	208(RSP), R2;JMP	b7;db:;SUB	$1, R0, R0;JMP	df;dc:;SUB	$2, R0, R0;JMP	df;dd:;SUB	$3, R0, R0;JMP	df;de:;SUB	$4, R0, R0;df:;MOVW	208(RSP), R1
+MOVW	l3+28(FP), R4
+MOVW	256(RSP), R9;MOVW	140(RSP), R10
+MOVW	l0+8(FP), R12
+MOVD	R5, R2;MOVD	R7, R11;MOVD	R0, R3
+MOVD	m+0(FP), R0
+JMP	cc;dg:;ADD	$1, R10, R10;ADD	$24, R11, R11;ADD	$1, R12, R12;dh:;SUB	$1, R6, R6;TBZ	$63, R6, di;MOVD	R11, 472(RSP);MOVD	R10, 432(RSP);MOVW	R12, 232(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	208(RSP), R1;MOVD	608(RSP), R2;MOVD	424(RSP), R7;MOVD	552(RSP), R8;MOVW	256(RSP), R9;MOVD	432(RSP), R10;MOVD	472(RSP), R11;MOVW	232(RSP), R12;MOVD	R0, R6
+MOVD	m+0(FP), R0
+di:;MOVD	(R2)(R11), R13;CBNZ	R13, dj;CMN	$1, R10;BNE	dg;MOVD	$211, R3;MOVD	ZR, R11;JMP	bl;dj:;MOVD	R12, R3;MOVD	R13, R11;JMP	bl;dk:;ADD	$5, R3, R3;ADD	$120, R1, R1;dl:;SUB	$1, R4, R4;TBZ	$63, R4, dm;MOVD	R1, 352(RSP);MOVD	R3, 272(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	352(RSP), R1;MOVD	640(RSP), R2;MOVD	272(RSP), R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+dm:;SUB	$96, R1, R5;MOVD	(R2)(R5), R5;CBNZ	R5, dq;SUB	$72, R1, R5;MOVD	24(R0), R6;CMP	R5, R6;BLS	T;MOVD	(R2)(R5), R5;CBNZ	R5, dp;SUB	$48, R1, R5;CMP	R5, R6;BLS	T;MOVD	(R2)(R5), R5;CBNZ	R5, do;SUB	$24, R1, R5;CMP	R5, R6;BLS	T;MOVD	(R2)(R5), R5;CBNZ	R5, dn;CMP	R6, R1;BHS	T;MOVD	(R2)(R1), R5;CBNZ	R5, ds;CMP	$210, R3;BNE	dk;JMP	e0;dn:;SUB	$1, R3, R3;JMP	ds;do:;SUB	$2, R3, R3;JMP	ds;dp:;SUB	$3, R3, R3;JMP	ds;dq:;SUB	$4, R3, R3;JMP	ds;dr:;MOVD	R2, R0;MOVD	576(RSP), R5;MOVD	R3, R2;MOVW	260(RSP), R3;ds:;MOVD	R2, 608(RSP);MOVD	R5, 320(RSP);SUB	$1, R4, R1;TBZ	$63, R1, dt;MOVW	R3, 252(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R2;MOVW	252(RSP), R3;MOVD	320(RSP), R5;MOVD	R0, R1
+MOVD	m+0(FP), R0
+dt:;CMPW	$210, R3;BHI	dv;MOVD	24(R0), R4;CMP	R4, R5;BHS	T;ADD	$1768, R5, R6;MOVD	(R2)(R6), R6;CMPW	$210, R3;CBNZ	R6, dw;BEQ	du;UBFIZ	$3, R3, $32, R6;ADD	R6<<1, R6, R6;MOVD	$2816824, R7;ADD	R7, R6, R6;CMP	R6, R4;BLS	T;MOVWU	R3, R4;SUB	$210, R4, R4;ADD	$1, R3, R3;JMP	e3;du:;MOVD	ZR, R6;MOVD	$211, R3;JMP	dw;dv:;MOVD	ZR, R6;dw:;MOVD	24(R0), R4;CMP	R4, R5;BHS	T;ADD	$1752, R5, R4;MOVW	(R2)(R4), R4;MOVD	·_consts+2984(SB), R7;MOVW	(R2)(R7), R2;CMPW	R4, R2;BLO	dz;MOVD	R6, 576(RSP);MOVW	R3, 260(RSP);SUB	$1, R1, R2;MOVD	R2, 256(R0);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Fn11890(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBZW	R0, dx;MOVD	320(RSP), R5;ADD	$1800, R5, R5;MOVD	(R3)(R5), R5;CMN	$2, R5;BLO	dy;dx:;MOVD	576(RSP), R0;CBNZ	R0, dr;MOVD	R2, R0;JMP	e0;dy:;MOVD	R5, 440(RSP);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2968(SB), R3;MOVD	384(RSP), R4;SUB	$16, R4, R5;SUB	$16, R4, R6;MOVD	256(R0), R7;MOVD	440(RSP), R8;MOVD	R8, (R2)(R3);MOVD	ZR, (R2)(R5);MOVD	·_consts+2976(SB), R3;MOVW	(R2)(R3), R3;MOVD	$1000000000, R8;MUL	R8, R3, R3;MOVD	R3, (R2)(R6);MOVD	(R2)(R5), R3;MOVD	·_consts+2968(SB), R5;MOVD	(R2)(R5), R5;MOVD	·_consts+2888(SB), R6;ADD	R5, R3, R3;MOVD	R3, (R2)(R6);JMP	e1;dz:;MOVD	R1, R4;e0:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2812184, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2968(SB), R3;MOVD	256(R0), R7;MOVD	$-2, R4;MOVD	R4, (R2)(R3);MOVD	384(RSP), R4;MOVD	$1000000000, R8;e1:;MOVD	·_consts+2960(SB), R3;MOVW	(R2)(R3), R3;SUB	$8, R4, R5;MUL	R3, R8, R3;MOVD	R3, (R2)(R5);MOVD	584(RSP), R3;MOVD	(R2)(R3), R3;MOVD	·_consts+2896(SB), R5;MOVD	520(RSP), R8;ADD	R3, R8, R3;MOVD	R3, (R2)(R5);MOVD	R7, R6;JMP	aw;e2:;ADD	$1, R4, R4;ADD	$24, R6, R6;ADD	$1, R3, R3;e3:;SUB	$1, R1, R1;TBZ	$63, R1, e4;MOVD	R6, 480(RSP);MOVD	R4, 448(RSP);MOVW	R3, 236(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R2;MOVW	236(RSP), R3;MOVD	448(RSP), R4;MOVD	320(RSP), R5;MOVD	480(RSP), R6;MOVD	R0, R1
+MOVD	m+0(FP), R0
+e4:;MOVD	(R2)(R6), R7;CBNZ	R7, e5;CMN	$1, R4;BNE	e2;MOVD	ZR, R6;MOVD	$211, R3;JMP	dw;e5:;MOVD	R7, R6;JMP	dw;e6:;SUB	$1, R8, R8;TBZ	$63, R8, e7;MOVD	R19, 544(RSP);MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVW	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVW	l3+28(FP), R4
+MOVD	l4+32(FP), R5
+MOVD	l5+40(FP), R6
+MOVD	l6+48(FP), R7
+MOVD	384(RSP), R9;MOVD	376(RSP), R10;MOVD	608(RSP), R11;MOVD	600(RSP), R12;MOVD	592(RSP), R13;MOVW	188(RSP), R14;MOVD	304(RSP), R15;MOVD	512(RSP), R16;MOVD	584(RSP), R17;MOVD	544(RSP), R19;MOVD	R0, R8
+MOVD	m+0(FP), R0
+e7:;ADD	R19, R15, R20;ADD	$8, R20, R20;MOVD	(R11)(R20), R20;CMP	R16, R20;BEQ	e8;ADD	$48, R19, R19;UBFIZ	$4, R14, $32, R20;ADD	R20<<1, R20, R20;CMP	R19, R20;BNE	e6;JMP	ap;e8:;MOVD	24(R0), R14;CMP	R14, R15;BHS	T;MOVD	(R11)(R17), R17;CMP	R16, R17;BEQ	e9;ADD	$56, R15, R17;CMP	R17, R14;BHI	ea;JMP	T;e9:;MOVD	24(R0), R14;CMPW	$40, R3;MOVD	$40, R16;CSEL	LT, R3, R16, R16;CMP	R14, R15;BHS	T;ADD	$1, R15, R14;MOVBU	(R11)(R14), R11;CMPW	$0, R11;CSEL	NE, R16, R3, R3;JMP	ap;ea:;SUB	$1, R8, R8;TBZ	$63, R8, eb;MOVD	R15, 536(RSP);MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVW	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVW	l3+28(FP), R4
+MOVD	l4+32(FP), R5
+MOVD	l5+40(FP), R6
+MOVD	l6+48(FP), R7
+MOVD	384(RSP), R9;MOVD	376(RSP), R10;MOVD	608(RSP), R11;MOVD	600(RSP), R12;MOVD	592(RSP), R13;MOVD	536(RSP), R15;MOVD	512(RSP), R16;MOVD	R0, R8
+MOVD	m+0(FP), R0
+eb:;ADD	$56, R15, R14;MOVD	(R11)(R14), R14;ADD	$48, R15, R15;CMP	R16, R14;BNE	ea;JMP	e9;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn13490(SB), $416-64
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD l3+32(FP), R4
+MOVW l4+40(FP), R5
+MOVW l5+44(FP), R6
+MOVD l6+48(FP), R7
+MOVD	256(R0), R6;TBZ	$63, R6, a0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVW	l4+40(FP), R5
+MOVD	l6+48(FP), R7
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R8;SUB	$320, R8, R9;MOVD	32(R0), R10;MOVD	R9, 64(R0);MOVD	24(R0), R11;CMP	R11, R1;BHS	T;ADD	$233, R1, R12;MOVBU	(R10)(R12), R12;TBNZ	$4, R12, a4;CBZ	R3, a1;CMP	R11, R3;BHS	T;MOVD	ZR, (R10)(R3);a1:;CBZ	R4, a2;MOVD	24(R0), R11;CMP	R11, R4;BHS	T;MOVD	ZR, (R10)(R4);a2:;MOVD	$5, R10;AND	R10, R5, R10;CMPW	$5, R10;BNE	a3;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$415273, R1;MOVD	$329413, R2;MOVD	$1149, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	cz;a3:;MOVD	R8, 320(RSP);MOVD	R9, 264(RSP);MOVW	R10, 184(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l0+8(FP), R1
+ADD	$408, R1, R3;MOVD	256(R0), R4;ADD	$152, R1, R5;MOVD	R5, 344(RSP);MOVD	(R2)(R3), R6;CBNZ	R6, a6;MOVD	R3, 392(RSP);ADD	$408, R1, R9;MOVD	R9, 312(RSP);JMP	c9;a4:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$416140, R1;MOVD	$329413, R2;MOVD	$1138, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);a5:;HINT	$0;JMP	a5;a6:;MOVD	R6, 256(RSP);SUB	$1, R4, R5;MOVD	R5, 256(R0);MOVD	R6, R2
+MOVW	l4+40(FP), R3
+MOVD	ZR, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn13492(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	32(R5), R6;MOVD	256(R5), R7;CBNZ	R0, af
+MOVW	l4+40(FP), R0
+TBZ	$0, R0, a7;MOVD	·_consts+3008(SB), R8;MOVD	320(RSP), R9;SUB	$16, R9, R10;MOVD	24(R5), R11;MOVD	(R6)(R8), R2;CMP	R10, R11;BLS	T;MOVD	344(RSP), R8;MOVD	R8, (R6)(R10);MOVD	24(R5), R10;MOVD	264(RSP), R11;CMP	R11, R10;BLS	T;SUB	$24, R9, R8;MOVD	$322399, R10;MOVD	R10, (R6)(R8);SUB	$32, R9, R8;MOVW	ZR, (R6)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$32, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$2056464, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	c2;a7:;MOVD	·_consts+2992(SB), R8;MOVD	320(RSP), R9;ADD	R8, R9, R8;MOVD	24(R5), R10;CMP	R8, R10;BLS	T;MOVD	$1, R1;JMP	a9;a8:;ADD	$1, R6, R1
+MOVW	l4+40(FP), R0
+MOVD	320(RSP), R9;MOVD	R5, R7;MOVD	R4, R6;MOVD	R3, R5;a9:;MOVW	R1, 176(RSP);SUB	$1, R7, R7;TBZ	$63, R7, aa;MOVD	R6, 400(RSP);MOVD	R5, R0;MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	176(RSP), R1
+MOVD	m+0(FP), R5
+MOVD	400(RSP), R6;MOVD	320(RSP), R9;MOVD	R0, R7
+MOVW	l4+40(FP), R0
+aa:;MOVD	·_consts+3008(SB), R8;SUB	$56, R9, R10;SUB	$64, R9, R11;MOVD	(R6)(R8), R2;MOVW	R1, (R6)(R10);MOVD	24(R5), R8;CMP	R11, R8;BLS	T;MOVD	344(RSP), R8;MOVD	R8, (R6)(R11);MOVD	24(R5), R10;MOVD	264(RSP), R11;CMP	R11, R10;BLS	T;SUB	$72, R9, R8;MOVD	$322399, R10;MOVD	R10, (R6)(R8);SUB	$80, R9, R8;MOVW	ZR, (R6)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$80, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$2056544, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6
+MOVD	l0+8(FP), R7
+ADD	$235, R7, R8;MOVBU	(R6)(R8), R8;MOVD	256(R0), R9;TBZ	$6, R8, ad;MOVD	·_consts+3024(SB), R1;MOVD	(R6)(R1), R1;MOVD	R1, 272(RSP);SUB	$1, R9, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;MOVD	272(RSP), R3;CMP	R3, R0;BNE	ab;MOVD	R1, R0;MOVD	R2, R9;JMP	ad;ab:;MOVD	32(R1), R4;MOVD	·_consts+3016(SB), R5;MOVW	(R4)(R5), R6;CMPW	$0, R6;MOVD	$1, R7;CSEL	NE, R6, R7, R7;MOVW	R7, (R4)(R5);CBZW	R6, ac;MOVD	R1, R0;MOVD	R2, R9;JMP	ad;ac:;MOVD	·_consts+3040(SB), R5;MOVD	(R4)(R5), R4;SUB	$1, R2, R5;MOVD	R5, 256(R1);MOVD	R1, R0;MOVD	R4, R1;MOVD	$3642, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p99·Fn13413(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R9;ad:;SUB	$1, R9, R3;MOVD	R3, 256(R0);MOVD	$1000000, R1;MOVD	$1000, R2;MOVD R0, 8(RSP);STPW (R1, R2), 16(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn625(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	256(RSP), R2
+MOVW	l4+40(FP), R3
+MOVD	ZR, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn13492(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, ae;MOVW	176(RSP), R6;CMPW	$30, R6;BNE	a8;SUB	$1, R5, R2;MOVD	R2, 256(R3);MOVD	R3, R0
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p61·Fn13416(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	320(RSP), R4;SUB	$304, R4, R5;SUB	$312, R4, R4;MOVD	256(R2), R6;MOVD	R0, (R3)(R5);MOVD	$30, R5;MOVW	R5, (R3)(R4);MOVD	264(RSP), R4;MOVD	344(RSP), R5;MOVD	R5, (R3)(R4);MOVD	64(R2), R5;SUB	$16, R5, R7;MOVD	R7, 64(R2);MOVD	24(R2), R8;CMP	R7, R8;BLS	T;SUB	$8, R5, R9;MOVD	R4, (R3)(R9);SUB	$1, R6, R9;MOVD	R9, 256(R2);SUB	$8, R5, R9;MOVD	R2, R0;MOVD	$135752, R1;MOVD	R9, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	c1;ae:;MOVD	R4, R6;MOVD	R5, R7;MOVD	R3, R5;af:
+MOVD	l0+8(FP), R1
+ADD	$400, R1, R8;MOVD	24(R5), R9;MOVD	(R6)(R8), R8;MOVD	256(RSP), R10;CMP	R9, R10;BHS	T;ADD	$56, R10, R11;MOVD	(R6)(R11), R12;ADD	$380, R1, R13;MOVW	(R6)(R13), R13;ADD	$384, R1, R14;MOVWU	(R6)(R14), R14;MOVWU	R13, R15;LSR	R15, R12, R15;ADD	R15, R12, R15;UBFIZ	$1, R13, $31, R13;LSR	R13, R12, R13;ADD	R15, R13, R13;AND	R14, R13, R13;ADD	R13<<4, R8, R8;CMP	R8, R9;BLS	T;MOVD	(R6)(R8), R13;CBZ	R13, ag;CMP	R9, R13;BHS	T;ADD	$8, R13, R9;MOVD	(R6)(R9), R9;CMP	R8, R9;BNE	b5;MOVD	R13, (R6)(R10);MOVD	(R6)(R8), R9;JMP	ah;ag:;MOVD	ZR, (R6)(R10);MOVD	R8, R9;ah:;MOVD	24(R5), R13;CMP	R13, R9;BHS	T;ADD	$8, R9, R9;MOVD	R10, (R6)(R9);MOVD	R10, (R6)(R8);ADD	$8, R10, R9;MOVD	R8, (R6)(R9);ADD	$56, R1, R8;MOVW	(R6)(R8), R9;ADD	$1, R9, R9;MOVW	R9, (R6)(R8);ADD	$84, R1, R8;MOVWU	(R6)(R8), R8;ADD	$16, R1, R9;MOVD	(R6)(R9), R13;ADD	R8, R13, R13;MOVD	R13, (R6)(R9);ADD	$80, R10, R9;MOVW	(R6)(R9), R9;CMPW	$3, R9;BNE	ai;ADD	$24, R1, R9;MOVD	(R6)(R9), R13;ADD	R8, R13, R8;MOVD	R8, (R6)(R9);ai:;MOVD	R12, 208(RSP);ADD	$40, R1, R8;MOVD	(R6)(R8), R9;ADD	$1, R9, R9;MOVD	R9, (R6)(R8);MOVD	·_consts+3056(SB), R8;MOVBU	(R6)(R8), R8;TBZ	$7, R8, ap;MOVD	·_consts+3008(SB), R8;LDP	·_consts+192(SB), (R9, R13);MOVD	(R6)(R9), R9;MOVD	(R6)(R8), R2;MOVD	(R6)(R13), R8;CMP	R9, R1;BHS	aj;MOVD	ZR, R0;JMP	al;aj:;CMP	R8, R1;BLO	ak;MOVD	ZR, R0;JMP	al;ak:;MOVD	R1, R0;al:;CMP	R9, R10;BHS	am;MOVD	ZR, R3;JMP	ao;am:;CMP	R8, R10;BLO	an;MOVD	ZR, R3;JMP	ao;an:;MOVD	R10, R3;ao:;MOVD	320(RSP), R8;SUB	$88, R8, R9;MOVD	24(R5), R13;CMP	R9, R13;BLS	T;MOVD	R3, (R6)(R9);SUB	$96, R8, R9;MOVD	24(R5), R13;CMP	R9, R13;BLS	T;MOVD	R0, (R6)(R9);MOVD	24(R5), R9;MOVD	264(RSP), R13;CMP	R13, R9;BLS	T;MOVD	R11, 392(RSP);SUB	$104, R8, R9;MOVD	$322399, R10;MOVD	R10, (R6)(R9);SUB	$112, R8, R9;MOVW	ZR, (R6)(R9);SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$112, R8, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$2056624, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+MOVD	R0, R5;MOVD	256(RSP), R10;MOVD	392(RSP), R11;MOVD	208(RSP), R12;ap:;ADD	$440, R1, R8;MOVD	R8, 392(RSP);MOVD	(R6)(R8), R9;CBZ	R9, au;MOVD	·_consts+3056(SB), R13;MOVD	24(R5), R14;MOVD	(R6)(R13), R13;CMP	R14, R9;BHS	T;ADD	$232, R9, R9;MOVW	(R6)(R9), R9;TBZ	$31, R9, av;TBZ	$7, R13, b0;MOVD	·_consts+3008(SB), R9;ADD	$72, R10, R13;MOVD	(R6)(R11), R11;LDP	·_consts+192(SB), (R15, R16);MOVD	(R6)(R15), R15;MOVD	(R6)(R9), R2;MOVD	(R6)(R16), R9;MOVW	(R6)(R13), R13;CMP	R11, R15;BHI	aq;CMP	R9, R11;BLO	ar;MOVD	ZR, R11;JMP	ar;aq:;MOVD	ZR, R11;ar:;ADD	$64, R10, R16;MOVD	(R6)(R16), R16;CMP	R15, R16;BHS	as;MOVD	ZR, R16;JMP	at;as:;CMP	R9, R16;BLO	at;MOVD	ZR, R16;at:;MOVD	320(RSP), R9;SUB	$128, R9, R15;CMP	R15, R14;BLS	T;MOVD	R16, (R6)(R15);SUB	$136, R9, R14;MOVD	24(R5), R15;CMP	R14, R15;BLS	T;MOVD	R11, (R6)(R14);SUB	$144, R9, R11;MOVD	24(R5), R14;CMP	R11, R14;BLS	T;MOVW	R13, (R6)(R11);MOVD	24(R5), R11;MOVD	264(RSP), R13;CMP	R13, R11;BLS	T;SUB	$152, R9, R8;MOVD	$322399, R10;MOVD	R10, (R6)(R8);SUB	$160, R9, R8;MOVW	ZR, (R6)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$160, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$2056688, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+MOVD	R0, R5;MOVD	392(RSP), R8;MOVD	256(RSP), R10;MOVD	208(RSP), R12;JMP	b0;au:;MOVD	·_consts+3056(SB), R9;MOVD	(R6)(R9), R13;av:;TBZ	$7, R13, b0;MOVD	·_consts+3008(SB), R9;ADD	$72, R10, R13;MOVD	(R6)(R11), R11;LDP	·_consts+192(SB), (R14, R15);MOVD	(R6)(R14), R14;MOVD	(R6)(R9), R2;MOVD	(R6)(R15), R9;MOVW	(R6)(R13), R13;CMP	R11, R14;BHI	aw;CMP	R9, R11;BLO	ax;MOVD	ZR, R11;JMP	ax;aw:;MOVD	ZR, R11;ax:;ADD	$64, R10, R15;MOVD	(R6)(R15), R15;CMP	R14, R15;BHS	ay;MOVD	ZR, R15;JMP	az;ay:;CMP	R9, R15;BLO	az;MOVD	ZR, R15;az:;MOVD	320(RSP), R9;SUB	$176, R9, R14;MOVD	24(R5), R16;CMP	R14, R16;BLS	T;MOVD	R15, (R6)(R14);SUB	$184, R9, R14;MOVD	24(R5), R15;CMP	R14, R15;BLS	T;MOVD	R11, (R6)(R14);SUB	$192, R9, R11;MOVD	24(R5), R14;CMP	R11, R14;BLS	T;MOVW	R13, (R6)(R11);MOVD	24(R5), R11;MOVD	264(RSP), R13;CMP	R13, R11;BLS	T;SUB	$200, R9, R8;MOVD	$322399, R10;MOVD	R10, (R6)(R8);SUB	$208, R9, R8;MOVW	ZR, (R6)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$208, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$2056656, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+MOVD	R0, R5;MOVD	392(RSP), R8;MOVD	256(RSP), R10;MOVD	208(RSP), R12;b0:;MOVD	(R6)(R8), R2;CBNZ	R2, b1;MOVD	ZR, R0;MOVD	ZR, R2;JMP	bm;b1:;MOVD	R2, 248(RSP);ADD	$72, R10, R3;MOVD	R3, 384(RSP);SUB	$1, R7, R4;MOVW	(R6)(R3), R3;MOVW	R3, 188(RSP);MOVD	R4, 256(R5);MOVD	R5, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	248(RSP), R1;CMP	R2, R1;BHS	T;ADD	$424, R1, R5;MOVD	256(R0), R6;MOVD	(R3)(R5), R5;CBZ	R5, b2;MOVD	R3, 400(RSP);MOVW	188(RSP), R7;JMP	bw;b2:;MOVD	384(RSP), R4;MOVW	(R3)(R4), R2;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn13491(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);CMP	R4, R0;BHS	T;ADD	$72, R0, R6;MOVD	256(R3), R7;MOVW	(R5)(R6), R6;b3:;MOVD	384(RSP), R8;MOVW	(R5)(R8), R5;CMPW	R5, R6;BEQ	b4;SUB	$1, R7, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$75049, R1;MOVD	$329413, R2;MOVD	$1388, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	bv;b4:;SUB	$1, R7, R5;MOVD	R5, 256(R3);MOVD	248(RSP), R1;MOVD	R0, R2;MOVD	ZR, R4;MOVD	R3, R0;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn13492(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	256(R5), R6;CBZ	R0, bp;MOVD	32(R5), R7;MOVD	248(RSP), R1;ADD	$400, R1, R8;MOVD	24(R5), R9;MOVD	(R7)(R8), R8;CMP	R9, R0;BHS	T;ADD	$56, R0, R10;MOVD	(R7)(R10), R11;ADD	$380, R1, R12;MOVW	(R7)(R12), R12;ADD	$384, R1, R13;MOVWU	(R7)(R13), R13;MOVWU	R12, R14;LSR	R14, R11, R14;ADD	R14, R11, R14;UBFIZ	$1, R12, $31, R12;LSR	R12, R11, R12;ADD	R14, R12, R12;AND	R13, R12, R12;ADD	R12<<4, R8, R8;CMP	R8, R9;BLS	T;MOVD	(R7)(R8), R12;CBZ	R12, b7;CMP	R9, R12;BHS	T;ADD	$8, R12, R9;MOVD	(R7)(R9), R9;CMP	R8, R9;BEQ	b6;b5:;CALL Hp2(SB);JMP	bu;b6:;MOVD	R12, (R7)(R0);MOVD	(R7)(R8), R9;JMP	b8;b7:;MOVD	ZR, (R7)(R0);MOVD	R8, R9;b8:;MOVD	24(R5), R12;CMP	R12, R9;BHS	T;ADD	$8, R9, R9;MOVD	R0, (R7)(R9);MOVD	R0, (R7)(R8);ADD	$8, R0, R9;MOVD	R8, (R7)(R9);ADD	$56, R1, R8;MOVW	(R7)(R8), R9;ADD	$1, R9, R9;MOVW	R9, (R7)(R8);ADD	$16, R1, R8;MOVD	(R7)(R8), R9;ADD	$84, R1, R12;MOVWU	(R7)(R12), R12;ADD	R12, R9, R9;MOVD	R9, (R7)(R8);ADD	$80, R0, R8;MOVW	(R7)(R8), R8;CMPW	$3, R8;BNE	b9;ADD	$24, R1, R8;MOVD	(R7)(R8), R9;ADD	R12, R9, R9;MOVD	R9, (R7)(R8);b9:;MOVD	R0, 224(RSP);MOVD	R11, 352(RSP);ADD	$40, R1, R8;MOVD	(R7)(R8), R9;ADD	$1, R9, R9;MOVD	R9, (R7)(R8);MOVD	·_consts+3056(SB), R8;MOVBU	(R7)(R8), R8;TBZ	$7, R8, bl;MOVD	·_consts+3008(SB), R8;LDP	·_consts+192(SB), (R9, R12);MOVD	(R7)(R9), R9;MOVD	(R7)(R8), R2;MOVD	(R7)(R12), R8;CMP	R1, R9;BLS	ba;MOVD	ZR, R3;JMP	bc;ba:;CMP	R1, R8;BHI	bb;MOVD	ZR, R3;JMP	bc;bb:;MOVD	R1, R3;bc:;CMP	R9, R0;BHS	bd;MOVD	ZR, R4;JMP	bf;bd:;CMP	R8, R0;BLO	be;MOVD	ZR, R4;JMP	bf;be:;MOVD	R0, R4;bf:;MOVD	320(RSP), R8;SUB	$216, R8, R9;MOVD	24(R5), R12;CMP	R9, R12;BLS	T;MOVD	R4, (R7)(R9);SUB	$224, R8, R9;MOVD	24(R5), R12;CMP	R9, R12;BLS	T;MOVD	R3, (R7)(R9);MOVD	24(R5), R9;MOVD	264(RSP), R12;CMP	R12, R9;BLS	T;MOVD	R10, 384(RSP);SUB	$232, R8, R9;MOVD	$322331, R10;MOVD	R10, (R7)(R9);SUB	$240, R8, R9;MOVW	ZR, (R7)(R9);SUB	$1, R6, R6;MOVD	R6, 256(R5);SUB	$240, R8, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$2057008, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	·_consts+3056(SB), R7;MOVBU	(R6)(R7), R7;MOVD	256(R0), R8;TBNZ	$7, R7, bg;MOVD	248(RSP), R1;MOVD	R0, R5;MOVD	R8, R6;JMP	bl;bg:;MOVD	·_consts+3008(SB), R7;MOVD	224(RSP), R9;ADD	$72, R9, R10;MOVD	384(RSP), R11;MOVD	(R6)(R11), R11;LDP	·_consts+192(SB), (R12, R13);MOVD	(R6)(R12), R12;MOVD	(R6)(R7), R2;MOVD	(R6)(R13), R7;MOVW	(R6)(R10), R10;CMP	R11, R12;BHI	bh;CMP	R7, R11;BLO	bi;MOVD	ZR, R11;JMP	bi;bh:;MOVD	ZR, R11;bi:;ADD	$64, R9, R13;MOVD	(R6)(R13), R13;CMP	R12, R13;BHS	bj;MOVD	ZR, R13;JMP	bk;bj:;CMP	R7, R13;BLO	bk;MOVD	ZR, R13;bk:;MOVD	320(RSP), R7;SUB	$256, R7, R9;MOVD	R13, (R6)(R9);SUB	$264, R7, R9;MOVD	R11, (R6)(R9);SUB	$272, R7, R9;MOVW	R10, (R6)(R9);SUB	$280, R7, R9;MOVD	$322331, R10;MOVD	R10, (R6)(R9);SUB	$288, R7, R9;MOVW	ZR, (R6)(R9);SUB	$1, R8, R6;MOVD	R6, 256(R0);SUB	$288, R7, R5;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$2057040, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	248(RSP), R1;MOVD	R0, R5;bl:;SUB	$1, R6, R2;MOVD	R2, 256(R5);MOVD	R5, R0;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+MOVD	R0, R5;MOVD	224(RSP), R0;MOVD	352(RSP), R2;bm:;MOVD	R2, 304(RSP);MOVD	R0, 328(RSP);SUB	$1, R7, R2;MOVD	R2, 256(R5);MOVD	R5, R0;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	208(RSP), R0;CBZ	R0, bo
+MOVD	l2+24(FP), R1
+CBZ	R1, bn;MOVD	24(R2), R5;CMP	R5, R1;BHS	T;MOVD	256(RSP), R5;MOVD	R5, (R3)(R1);bn:
+MOVD	l3+32(FP), R1
+CBZ	R1, bo;MOVD	24(R2), R5;CMP	R5, R1;BHS	T;MOVD	328(RSP), R5;MOVD	R5, (R3)(R1);bo:
+MOVD	l1+16(FP), R1
+CBZ	R1, bs;MOVD	304(RSP), R5;CBZ	R5, bt;MOVD	24(R2), R6;CMP	R6, R1;BHS	T;MOVD	R5, (R3)(R1);MOVD	392(RSP), R5;MOVD	(R3)(R5), R5;MOVD	24(R2), R6;CMP	R6, R5;BHS	T;ADD	$84, R5, R5;MOVW	(R3)(R5), R5;JMP	br;bp:;SUB	$1, R6, R4;MOVD	R4, 256(R5);MOVD	R5, R0;MOVD	$353768, R1;MOVD	$329413, R2;MOVD	$1399, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);bq:;HINT	$0;JMP	bq;br:;MOVD	24(R2), R6
+MOVD	l6+48(FP), R7
+CMP	R6, R7;BHS	T;MOVW	R5, (R3)(R7);bs:;MOVD	320(RSP), R1;MOVD	R1, 64(R2);MOVD	R4, 256(R2)
+MOVD R0, r0+56(FP)
+RET	(R30)
+bt:;MOVD	24(R2), R5;CMP	R5, R1;BHS	T;MOVD	ZR, (R3)(R1);MOVD	ZR, R5;JMP	br;bu:;HINT	$0;JMP	bu;bv:;HINT	$0;JMP	bv;bw:;SUB	$1, R6, R6;TBZ	$63, R6, bx;MOVD	R5, 216(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	248(RSP), R1;MOVD	400(RSP), R3;MOVD	216(RSP), R5;MOVW	188(RSP), R7;MOVD	R0, R6
+MOVD	m+0(FP), R0
+bx:;MOVD	24(R0), R8;CMP	R8, R5;BHS	T;ADD	$72, R5, R9;MOVW	(R3)(R9), R9;SUB	R9, R7, R10;TBNZ	$31, R10, by;CMPW	R7, R9;BEQ	c0;MOVD	$24, R2;JMP	bz;by:;MOVD	$16, R2;bz:;ADD	R5, R2, R5;CMP	R5, R8;BLS	T;MOVD	(R3)(R5), R5;CBNZ	R5, bw;JMP	b2;c0:;MOVD	R0, R3;MOVD	R6, R7;MOVD	R5, R0;MOVW	188(RSP), R6;MOVD	400(RSP), R5;JMP	b3;c1:;HINT	$0;JMP	c1;c2:
+MOVW	l4+40(FP), R1
+TBZ	$1, R1, c4;MOVW	184(RSP), R9;CMPW	$1, R9;BNE	c3;MOVD	24(R0), R9;MOVD	264(RSP), R10;CMP	R10, R9;BLS	T;MOVD	320(RSP), R9;SUB	$40, R9, R10
+MOVD	l0+8(FP), R11
+MOVD	R11, (R6)(R10);SUB	$48, R9, R10;MOVD	344(RSP), R11;MOVD	R11, (R6)(R10);MOVD	64(R0), R10;SUB	$16, R10, R11;MOVD	R11, 64(R0);MOVD	24(R0), R12;CMP	R11, R12;BLS	T;SUB	$8, R10, R11;SUB	$48, R9, R9;MOVD	R9, (R6)(R11);SUB	$1, R7, R9;MOVD	R9, 256(R0);SUB	$8, R10, R2;MOVD	$459404, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	c7;c3:;SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	$345266, R1;MOVD	$329413, R2;MOVD	$1278, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	c6;c4:;SUB	$1, R7, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3
+MOVD	l1+16(FP), R0
+CBNZ	R0, c5;MOVD	R3, R4;MOVD	ZR, R0;JMP	bs;c5:;MOVD	32(R2), R5;MOVD	R0, R1;MOVD	ZR, R0;MOVD	R3, R4;MOVD	R5, R3;JMP	bt;c6:;JMP	c6;c7:;JMP	c7;c8:
+MOVD	l0+8(FP), R1
+MOVD	344(RSP), R5;MOVD	312(RSP), R9;MOVD	R3, R4;MOVD	392(RSP), R3;c9:;MOVD	R2, 400(RSP);SUB	$1, R4, R10;TBZ	$63, R10, ca;MOVD	R10, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	400(RSP), R2;MOVD	392(RSP), R3;MOVD	344(RSP), R5;MOVD	312(RSP), R9;MOVD	R0, R10
+MOVD	m+0(FP), R0
+ca:;ADD	$348, R1, R11;MOVW	(R2)(R11), R12;CBZW	R12, cb;MOVD	R11, 384(RSP);MOVD	$1, R4;MOVD	ZR, R6;MOVD	ZR, R7;JMP	cs;cb:;ADD	$235, R1, R11;MOVBU	(R2)(R11), R11;TBZ	$6, R11, co;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l0+8(FP), R1
+ADD	$312, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, ch;MOVD	R3, 240(RSP);ADD	$488, R3, R1;MOVD	R1, 368(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	240(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R1;ADD	$512, R4, R2;MOVD	R2, 384(RSP);ADD	$504, R4, R4;MOVD	R4, 376(RSP);MOVD	(R3)(R4), R4;MOVD	R4, 296(RSP);SUB	$1, R1, R1;MOVW	(R3)(R2), R2;MOVW	R2, 192(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;MOVD	296(RSP), R4;CMP	R4, R0;BEQ	cc;MOVW	192(RSP), R4;CBNZW	R4, cg;MOVD	376(RSP), R4;MOVD	R0, (R2)(R4);MOVD	384(RSP), R5;MOVD	$1, R6;MOVW	R6, (R2)(R5);JMP	cd;cc:;MOVW	192(RSP), R4;ADD	$1, R4, R4;MOVD	384(RSP), R5;MOVW	R4, (R2)(R5);cd:;SUB	$1, R3, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	368(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	240(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn13454(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	240(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn13452(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	368(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	384(RSP), R3;MOVW	(R2)(R3), R4;SUB	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);CMPW	$1, R4;BEQ	ce;MOVD	R0, R1;MOVD	R6, R3;JMP	cg;ce:;MOVD	376(RSP), R3;MOVD	ZR, (R2)(R3);MOVD	240(RSP), R3;ADD	$516, R3, R4;MOVW	(R2)(R4), R5;CBNZW	R5, cf;MOVD	R0, R1;MOVD	R6, R3;JMP	cg;cf:;MOVW	ZR, (R2)(R4);SUB	$1, R6, R2;MOVD	R2, 256(R0);ADD	$512, R3, R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R1;MOVD	R6, R3;cg:;SUB	$1, R3, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	368(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+ch:;ADD	$320, R1, R3;MOVD	(R2)(R3), R2;CBZ	R2, cn;MOVD	R2, 232(RSP);ADD	$488, R2, R1;MOVD	R1, 360(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	232(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R1;ADD	$512, R4, R2;MOVD	R2, 384(RSP);ADD	$504, R4, R4;MOVD	R4, 376(RSP);MOVD	(R3)(R4), R4;MOVD	R4, 288(RSP);SUB	$1, R1, R1;MOVW	(R3)(R2), R2;MOVW	R2, 172(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;MOVD	288(RSP), R4;CMP	R4, R0;BEQ	ci;MOVW	172(RSP), R4;CBNZW	R4, cm;MOVD	376(RSP), R4;MOVD	R0, (R2)(R4);MOVD	384(RSP), R5;MOVD	$1, R6;MOVW	R6, (R2)(R5);JMP	cj;ci:;MOVW	172(RSP), R4;ADD	$1, R4, R4;MOVD	384(RSP), R5;MOVW	R4, (R2)(R5);cj:;SUB	$1, R3, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	360(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	232(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn13454(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	232(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn13452(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	360(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	384(RSP), R3;MOVW	(R2)(R3), R4;SUB	$1, R4, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);CMPW	$1, R4;BEQ	ck;MOVD	R0, R1;MOVD	R6, R3;JMP	cm;ck:;MOVD	376(RSP), R3;MOVD	ZR, (R2)(R3);MOVD	232(RSP), R3;ADD	$516, R3, R4;MOVW	(R2)(R4), R5;CBNZW	R5, cl;MOVD	R0, R1;MOVD	R6, R3;JMP	cm;cl:;MOVW	ZR, (R2)(R4);SUB	$1, R6, R2;MOVD	R2, 256(R0);ADD	$512, R3, R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	R0, R1;MOVD	R6, R3;cm:;SUB	$1, R3, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	360(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+cn:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	392(RSP), R4;MOVD	(R2)(R4), R5;CBNZ	R5, cp
+MOVD	l0+8(FP), R1
+MOVD	344(RSP), R5;MOVD	312(RSP), R9;MOVD	R3, R10;MOVD	R4, R3;co:;MOVW	184(RSP), R4;CBNZW	R4, cq;ADD	$432, R1, R7;MOVW	(R2)(R7), R8;ADD	$1, R8, R8;MOVW	R8, (R2)(R7);MOVD	64(R0), R7;SUB	$16, R7, R8;MOVD	R8, 64(R0);MOVD	24(R0), R11;CMP	R8, R11;BLS	T;MOVD	R7, 280(RSP);SUB	$8, R7, R7;MOVD	ZR, (R2)(R7);SUB	$1, R10, R7;MOVD	R7, 256(R0);MOVD	$21, R2;MOVD	R5, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	R1, R6;MOVD	R9, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);STP (R5, R6), 48(RSP);CALL github·com∕goccy∕xnuwasm2go∕p59·Fn11680(SB);MOVW 64(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	280(RSP), R7;MOVD	R7, 64(R0);MOVD	392(RSP), R4;cp:;MOVD	312(RSP), R1;MOVD	(R2)(R1), R9;CBZ	R9, c8
+MOVD	l0+8(FP), R1
+MOVD	R9, R6;MOVD	R3, R4;JMP	a6;cq:;MOVD	R10, R7;MOVD	R2, R6;JMP	c2;cr:;ADD	$8, R6, R6;SUB	$64, R4, R4;MOVD	R12, R7;MOVD	R13, R12;cs:;SUB	$1, R10, R10;TBZ	$63, R10, ct;MOVW	R4, 180(RSP);MOVD	R6, 200(RSP);MOVD	R7, 336(RSP);MOVW	R12, 196(RSP);MOVD	R10, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	400(RSP), R2;MOVD	392(RSP), R3;MOVW	180(RSP), R4;MOVD	344(RSP), R5;MOVD	200(RSP), R6;MOVD	336(RSP), R7;MOVD	312(RSP), R9;MOVD	384(RSP), R11;MOVW	196(RSP), R12;MOVD	R0, R10
+MOVD	m+0(FP), R0
+ct:;SUB	$1, R12, R12;MOVWU	R12, R12;CMP	R12, R7;BEQ	cu;MOVD	ZR, R12;JMP	cv;cu:;ADD	$88, R1, R12;MOVW	(R2)(R12), R12;MOVD	ZR, R13;SUB	R12, R13, R12;AND	$63, R12, R12;cv:;ADD	$360, R1, R13;MOVD	(R2)(R13), R13;ADD	R6, R13, R13;MOVD	24(R0), R14;CMP	R13, R14;BLS	T;MOVD	(R2)(R13), R13;MOVD	$-1, R14;LSR	R12, R14, R12;AND	R13, R12, R12;CBNZ	R12, cw;MOVD	ZR, R12;JMP	cx;cw:;RBIT	R12, R12;CLZ	R12, R12;ADD	$1, R12, R12;cx:;CBNZW	R12, cy;ADD	$1, R7, R12;MOVW	(R2)(R11), R13;MOVWU	R13, R15;CMP	R12, R15;BHI	cr;JMP	cb;cy:;SUB	$1, R10, R3;MOVD	R3, 256(R0);SUB	R4, R12, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn13491(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4
+MOVD	l0+8(FP), R1
+MOVD	R0, R6;MOVD	R3, R0;JMP	a6;cz:;HINT	$0;JMP	cz;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn14038(SB), $416-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0
+MOVD	R2, l1+16(FP)
+MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R5;SUB	$16, R5, R6;MOVD	32(R0), R7;MOVD	R6, 64(R0);MOVD	24(R0), R8;CMP	R8, R2;BHS	T;ADD	$184, R2, R9;MOVD	(R7)(R9), R10;CMP	R8, R10;BHS	T;ADD	$56, R10, R10;ADD	$123, R2, R11;ADD	$16, R2, R2;MOVW	(R7)(R10), R10;MOVBU	(R7)(R11), R11;MOVW	(R7)(R2), R2;CMP	R8, R1;BHS	T;ADD	$448, R1, R12;MOVD	(R7)(R12), R13;CBZW	R3, a1;MOVD	$232, R14;JMP	a2;a1:;MOVD	$192, R14;a2:;ADD	R13, R14, R13;CMP	R13, R8;BLS	T;MOVD	(R7)(R13), R8;SUB	R11, R2, R2;ADD	$8, R13, R11;MOVWU	R2, R2;ADD	R2, R8, R2;MOVD	R2, (R7)(R13);MOVD	(R7)(R11), R2;ADD	$1, R2, R2;MOVD	R2, (R7)(R11);CBZW	R10, aa;MOVD	(R7)(R12), R2;ADD	$272, R2, R8;MOVD	·_consts+2240(SB), R10;MOVD	24(R0), R11;MOVD	(R7)(R10), R10;CMP	R8, R11;BLS	T;MOVD	(R7)(R8), R11;CBNZ	R11, a3;AND	$-8, R10, R11;MOVD	R11, (R7)(R8);a3:;SUB	R11, R10, R13;LSR	$3, R13, R14;CMP	$1023, R13;BLS	a7;CMP	$2048, R13;BHS	a6;SUB	$127, R14, R10;ADD	R10<<3, R11, R11;MOVD	R11, (R7)(R8);CMP	$65, R10;BHS	a4;SUB	$128, R14, R8;MOVD	$1, R11;LSL	R8, R11, R8;ADD	$280, R2, R11;MOVD	(R7)(R11), R14;SUB	$1, R8, R15;EOR	R8, R15, R8;MOVD	$191, R15;SUB	R13>>3, R15, R13;LSR	R10, R14, R14;ADD	$288, R2, R2;MOVD	(R7)(R2), R15;AND	R15, R8, R8;LSL	R13, R8, R8;ORR	R14, R8, R8;MOVD	R8, (R7)(R11);LSR	R10, R15, R8;ORR	$-9223372036854775808, R8, R8;MOVD	R8, (R7)(R2);JMP	aa;a4:;CMP	$255, R14;BEQ	a5;SUB	$191, R14, R8;ADD	$280, R2, R10;ADD	$288, R2, R2;MOVD	(R7)(R2), R11;LSR	R8, R11, R8;MOVD	R8, (R7)(R10);MOVD	$-9223372036854775808, R8;MOVD	R8, (R7)(R2);JMP	aa;a5:;ADD	$280, R2, R8;MOVD	ZR, (R7)(R8);ADD	$288, R2, R2;MOVD	$-9223372036854775808, R8;MOVD	R8, (R7)(R2);JMP	aa;a6:;ADD	$280, R2, R11;MOVD	ZR, (R7)(R11);SUB	$1024, R10, R10;MOVD	R10, (R7)(R8);ADD	$288, R2, R2;MOVD	$-9223372036854775808, R8;MOVD	R8, (R7)(R2);JMP	aa;a7:;CMP	$512, R13;BHS	a8;MOVD	$8, R8;JMP	a9;a8:;MOVD	$16, R8;a9:;ADD	R2, R8, R2;ADD	$272, R2, R2;MOVD	24(R0), R8;CMP	R2, R8;BLS	T;MOVD	(R7)(R2), R8;SUB	$64, R14, R10;CMP	$512, R13;CSEL	LO, R14, R10, R10;MOVD	$1, R11;LSL	R10, R11, R10;ORR	R8, R10, R8;MOVD	R8, (R7)(R2);aa:;MOVD	(R7)(R9), R2;MOVD	24(R0), R8;CMP	R8, R2;BHS	T;ADD	$35, R2, R10;MOVBU	(R7)(R10), R10;AND	$3, R10, R10;CMPW	$1, R10;BEQ	am;ADD	$320, R1, R10;ADD	$384, R1, R11;CBZW	R3, ab;MOVD	R10, R13;JMP	ac;ab:;MOVD	R10, R13;MOVD	R11, R10;ac:;CBNZW	R3, ad;MOVD	R13, R11;ad:;ADD	$33, R2, R13;MOVBU	(R7)(R13), R13;CMPW	$6, R13;BNE	ag;ADD	$64, R1, R13;MOVW	(R7)(R13), R14;TBZ	$4, R14, af;MOVD	R5, 272(RSP);MOVD	R9, 392(RSP);MOVD	R12, 384(RSP);MOVD	R13, 376(RSP);MOVD	R11, 296(RSP);MOVD	R10, 280(RSP);ADD	$142, R2, R15;ADD	$141, R2, R16;MOVHU	(R7)(R15), R15;MOVH	R15, 150(RSP);MOVBU	(R7)(R16), R16;MOVB	R16, 149(RSP);TBNZ	$0, R14, au;CMP	R8, R11;BHS	T;ADD	$16, R11, R2;MOVD	$2, R8;MOVB	R8, (R7)(R2);MOVD	(R7)(R9), R2;MOVD	24(R0), R8;CMP	R8, R2;BHS	T;ADD	$132, R2, R2;MOVW	(R7)(R2), R2;RORW	$16, R2, R8;EOR	R8, R2, R8;MOVD	$4278255360, R14;AND	R14, R8, R8;RORW	$8, R2, R2;EOR	R8>>8, R2, R2;MOVW	R2, (R7)(R11);MOVD	(R7)(R9), R8;MOVD	24(R0), R14;CMP	R14, R8;BHS	T;MOVD	R7, 400(RSP);MOVD	R6, 224(RSP);ADD	$56, R8, R8;MOVW	(R7)(R8), R8;ADD	R2, R8, R2;ADD	$1, R2, R8;ADD	$4, R11, R14;MOVW	R8, (R7)(R14);TBZ	$1, R16, ao;ADD	$2, R2, R2;MOVW	R2, (R7)(R14);MOVD	(R7)(R9), R8;MOVD	24(R0), R17;CMP	R17, R8;BHS	T;ADD	$144, R8, R17;MOVBU	(R7)(R17), R17;CMPW	$23, R17;BLO	ae;MOVD	R14, 368(RSP);MOVW	R2, 172(RSP);ADD	$152, R8, R8;MOVD	(R7)(R8), R8;SUB	$20, R17, R17;ADD	$20, R8, R8;MOVD	ZR, R19;JMP	d6;ae:;MOVD	ZR, R8;JMP	d5;af:;MOVD	ZR, R1;JMP	an;ag:;CMPW	$17, R13;BNE	al;ADD	$64, R1, R2;MOVW	(R7)(R2), R3;TBNZ	$4, R3, ah;MOVD	ZR, R1;JMP	an;ah:;TBNZ	$0, R3, ai;CMP	R8, R10;BHS	T;ADD	$16, R10, R3;MOVD	$20, R6;MOVB	R6, (R7)(R3);MOVD	24(R0), R3;CMP	R3, R11;BHS	T;ADD	$16, R11, R3;MOVB	R6, (R7)(R3);MOVW	(R7)(R2), R3;ORR	$1, R3, R3;MOVW	R3, (R7)(R2);ai:;MOVD	24(R0), R2;CMP	R2, R11;BHS	T;ADD	$16, R11, R2;MOVBU	(R7)(R2), R3;CMPW	$20, R3;BNE	aj;MOVD	$21, R3;MOVB	R3, (R7)(R2);aj:;MOVD	24(R0), R2;CMP	R2, R10;BHS	T;ADD	$16, R10, R1;MOVBU	(R7)(R1), R2;CMPW	$21, R2;BEQ	ak;MOVD	ZR, R1;JMP	an;ak:;MOVD	$22, R2;MOVB	R2, (R7)(R1);MOVD	ZR, R1;JMP	an;al:;MOVD	ZR, R1;JMP	an;am:;MOVD	ZR, R1;an:;MOVD	R5, 64(R0);MOVD	R4, 256(R0);MOVD	R1, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+ao:;TBZ	$0, R16, ap;ADD	$1, R8, R2;MOVW	R2, (R7)(R14);ap:;MOVD	(R7)(R9), R2;MOVD	24(R0), R8;CMP	R8, R2;BHS	T;ADD	$142, R2, R2;MOVHU	(R7)(R2), R2;UBFX	$8, R2, $24, R8;ORR	R2<<8, R8, R2;AND	$65535, R2, R2;ADD	$12, R11, R8;ADD	$18, R11, R14;CMPW	$1, R2;MOVD	$1, R17;CSEL	HI, R2, R17, R2;MOVH	R2, (R7)(R8);MOVBU	(R7)(R14), R14;TBZ	$0, R14, aq;ADD	$17, R11, R14;MOVBU	(R7)(R14), R14;MOVW	R2, R2;MOVW	R14, R14;AND	$31, R14, R14;LSL	R14, R17, R19;MOVW	R19, R19;ADD	R2, R19, R2;SUB	$1, R2, R2;MOVW	R2, R2;ASR	R14, R2, R2;MOVH	R2, (R7)(R8);aq:;MOVD	24(R0), R2;CMP	R2, R10;BHS	T;MOVD	R4, 248(RSP);ADD	$12, R10, R2;MOVD	$1, R3;MOVH	R3, (R7)(R2);ADD	$4, R10, R2;MOVW	R17, (R7)(R2);ADD	$16, R10, R2;MOVB	ZR, (R7)(R2);MOVD	·_consts+3088(SB), R2;MOVW	(R7)(R2), R0;MOVW	R0, 184(RSP);MOVD	$500, R1;CBZW R1, gcasmdivs1428;CMNW $1, R1;BEQ gcasmdivs1428;SDIVW R1, R0, R0;B gcasmdivd1428;gcasmdivs1428:;STPW (R0, R1), 8(RSP);CALL Hp5(SB);MOVW 16(RSP), R0;gcasmdivd1428:
+MOVD	l0+8(FP), R2
+ADD	$512, R2, R3;MOVD	400(RSP), R4;MOVW	R0, (R4)(R3);MOVW	184(RSP), R5;ADD	$499, R5, R5;CMPW	$999, R5;BHS	ar;MOVD	$1, R0;JMP	as;ar:;CMPW	$121, R0;BLO	at;MOVD	$120, R0;as:;MOVW	R0, (R4)(R3);at:;MOVD	376(RSP), R3;MOVW	(R4)(R3), R5;ORR	$1, R5, R5;MOVW	R5, (R4)(R3);MOVD	392(RSP), R5;MOVD	(R4)(R5), R6
+MOVD	m+0(FP), R0
+MOVD	R2, R1
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVD	R4, R7;MOVD	392(RSP), R9;MOVD	280(RSP), R10;MOVD	296(RSP), R11;MOVD	384(RSP), R12;MOVD	376(RSP), R13;MOVHU	150(RSP), R15;MOVBU	149(RSP), R16;MOVD	R6, R2;MOVD	248(RSP), R4;MOVD	224(RSP), R6;au:;MOVD	24(R0), R8;CMP	R8, R2;BHS	T;ADD	$56, R2, R14;ADD	$132, R2, R17;ADD	$136, R2, R2;MOVW	(R7)(R14), R14;MOVW	(R7)(R17), R17;MOVW	(R7)(R2), R2;CMP	R6, R8;BLS	T;SUB	$8, R5, R6;MOVD	ZR, (R7)(R6);SUB	$12, R5, R8;MOVW	ZR, (R7)(R8);MOVD	24(R0), R19;CMP	R19, R10;BHS	T;MOVD	R6, 368(RSP);MOVD	R8, 360(RSP);ADD	$40, R10, R19;MOVD	(R7)(R19), R20;CBNZ	R20, av;CBZW	R14, b1;JMP	aw;av:;CBZW	R14, b1;MOVD	·_consts+2240(SB), R21;MOVD	(R7)(R21), R21;SUB	R20, R21, R20;CMP	$2, R20;BLS	b1;aw:;ADD	$32, R10, R20;MOVD	(R7)(R20), R21;CBNZ	R21, b1;MOVW	R14, 216(RSP);MOVW	R17, 212(RSP);MOVW	R2, 208(RSP);MOVD	R19, 352(RSP);MOVD	R20, 344(RSP);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4584(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	·_consts+2864(SB), R3;MOVD	(R2)(R3), R3;SUB	R3, R0, R3;MOVD	280(RSP), R4;ADD	$48, R4, R5;ADD	$52, R4, R6;MOVW	212(RSP), R7;RORW	$16, R7, R8;EOR	R8, R7, R8;MOVD	$4278255360, R9;AND	R9, R8, R8;RORW	$8, R7, R7;EOR	R8>>8, R7, R7;MOVW	216(RSP), R8;ADD	R7, R8, R8;MOVD	256(R1), R9;MOVD	344(RSP), R10;MOVD	R3, (R2)(R10);MOVW	R7, (R2)(R5);MOVW	R8, (R2)(R6);MOVD	·_consts+2240(SB), R3;MOVD	(R2)(R3), R3;MOVD	352(RSP), R5;MOVD	R3, (R2)(R5);MOVD	·_consts+184(SB), R3;MOVW	(R2)(R3), R3;TSTW	$-9, R3;BNE	ax;MOVD	R1, R0
+MOVD	l0+8(FP), R1
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVD	368(RSP), R6;MOVD	360(RSP), R8;MOVD	R4, R10;MOVD	296(RSP), R11;MOVD	384(RSP), R12;MOVD	376(RSP), R13;MOVHU	150(RSP), R15;MOVBU	149(RSP), R16;MOVD	R2, R7;MOVD	R9, R4;MOVW	208(RSP), R2;MOVD	392(RSP), R9;JMP	b1;ax:;MOVD	·_consts+192(SB), R3;MOVD	(R2)(R3), R3
+MOVD	l0+8(FP), R5
+CMP	R3, R5;BHS	ay;MOVD	ZR, R0;JMP	b0;ay:;MOVD	·_consts+200(SB), R3;MOVD	(R2)(R3), R3;CMP	R3, R5;BLO	az;MOVD	ZR, R0;JMP	b0;az:;MOVD	R5, R0;b0:;MOVD	R0, 312(RSP);ADD	$516, R5, R3;MOVW	(R2)(R3), R3;MOVD	R3, 264(RSP);ADD	$20, R5, R3;MOVHU	(R2)(R3), R2;MOVW	R2, 180(RSP);SUB	$1, R9, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVW	180(RSP), R2;UBFX	$8, R2, $24, R3;ORR	R2<<8, R3, R2;AND	$65535, R2, R4
+MOVW	l2+24(FP), R2
+MOVWU	R2, R5;MOVD	312(RSP), R2;MOVD	264(RSP), R3;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$135331857, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+MOVW	208(RSP), R2
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVD	368(RSP), R6;MOVD	360(RSP), R8;MOVD	392(RSP), R9;MOVD	280(RSP), R10;MOVD	296(RSP), R11;MOVD	384(RSP), R12;MOVD	376(RSP), R13;MOVHU	150(RSP), R15;MOVBU	149(RSP), R16;b1:;TBZ	$4, R16, b8;MOVD	24(R0), R14;CMP	R14, R11;BHS	T;ADD	$32, R11, R14;MOVD	(R7)(R14), R17;CBZ	R17, b8;ADD	$48, R11, R17;MOVW	(R7)(R17), R17;RORW	$16, R2, R19;EOR	R19, R2, R19;MOVD	$4278255360, R20;AND	R20, R19, R19;RORW	$8, R2, R2;EOR	R19>>8, R2, R2;CMPW	R2, R17;BHI	b8;MOVD	R14, 352(RSP);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4584(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	R2, 400(RSP);MOVD	·_consts+2864(SB), R3;MOVD	(R2)(R3), R3;MOVD	352(RSP), R4;MOVD	(R2)(R4), R2;ADD	R2, R3, R2;SUB	R2, R0, R0;MOVD	R0, 288(RSP);MOVD	272(RSP), R2;SUB	$8, R2, R3;MOVD	R3, 336(RSP);SUB	$12, R2, R2;MOVD	R2, 328(RSP);MOVD	296(RSP), R2;ADD	$40, R2, R3;MOVD	R3, 344(RSP);ADD	$56, R2, R2;MOVD	R2, 320(RSP);MOVD	256(R1), R1;MOVD	R1, 248(RSP);MOVD	$1000000000, R1;STP (R0, R1), 8(RSP);CALL Hp6(SB);MOVD 24(RSP), R0;MOVD	336(RSP), R1;MOVD	400(RSP), R2;MOVD	R0, (R2)(R1);MOVD	288(RSP), R1;MOVD	$1000000000, R2;MSUB	R0, R1, R2, R0;MOVD	$1000, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVD	328(RSP), R1;MOVD	400(RSP), R2;MOVW	R0, (R2)(R1);MOVD	344(RSP), R1;MOVD	ZR, (R2)(R1);MOVD	352(RSP), R1;MOVD	ZR, (R2)(R1);MOVD	368(RSP), R1;MOVW	(R2)(R1), R1;MOVD	360(RSP), R3;MOVW	(R2)(R3), R3;MOVD	$1000000, R4;MADDW	R4, R3, R1, R1;MOVD	320(RSP), R3;MOVW	(R2)(R3), R4;CBZW	R4, b2;LSL	$4, R4, R5;SUB	R4, R5, R4;ADD	R4, R1, R4;UBFX	$4, R4, $28, R1;b2:;MOVW	R1, (R2)(R3);MOVD	·_consts+184(SB), R3;MOVW	(R2)(R3), R3;TSTW	$-9, R3;BNE	b3
+MOVD	m+0(FP), R0
+MOVD	248(RSP), R1;JMP	b7;b3:;MOVD	·_consts+192(SB), R1;MOVD	(R2)(R1), R1
+MOVD	l0+8(FP), R3
+CMP	R1, R3;BHS	b4;MOVD	ZR, R0;JMP	b6;b4:;MOVD	·_consts+200(SB), R1;MOVD	(R2)(R1), R1;CMP	R1, R3;BLO	b5;MOVD	ZR, R0;JMP	b6;b5:;MOVD	R3, R0;b6:;MOVD	R0, 304(RSP);ADD	$516, R3, R1;MOVW	(R2)(R1), R1;MOVD	R1, 256(RSP);ADD	$20, R3, R1;MOVHU	(R2)(R1), R1;MOVW	R1, 176(RSP);MOVD	248(RSP), R1;SUB	$1, R1, R1
+MOVD	m+0(FP), R0
+MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVW	176(RSP), R2;UBFX	$8, R2, $24, R3;ORR	R2<<8, R3, R2;AND	$65535, R2, R4
+MOVW	l2+24(FP), R2
+EOR	$1, R2, R2;MOVWU	R2, R5;MOVD	304(RSP), R2;MOVD	256(RSP), R3;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$135331858, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R1;b7:;MOVD	384(RSP), R3;MOVD	(R2)(R3), R4
+MOVD	l0+8(FP), R5
+ADD	$376, R5, R6;MOVD	24(R0), R7;MOVW	(R2)(R6), R6;CMP	R7, R4;BHS	T;ADD	$220, R4, R4;MOVW	R6, (R2)(R4);MOVD	(R2)(R3), R3;ADD	$440, R5, R4;MOVD	24(R0), R6;MOVW	(R2)(R4), R4;CMP	R6, R3;BHS	T;ADD	$260, R3, R3;MOVW	R4, (R2)(R3)
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVD	392(RSP), R9;MOVD	280(RSP), R10;MOVD	296(RSP), R11;MOVD	376(RSP), R13;MOVHU	150(RSP), R15;MOVBU	149(RSP), R16;MOVD	R2, R7;MOVD	R1, R4
+MOVD	l0+8(FP), R1
+b8:;ADD	$16, R10, R2;MOVBU	(R7)(R2), R6;CMPW	$9, R6;BLO	b9;MOVD	24(R0), R8;CMP	R8, R11;BHS	T;ADD	$16, R11, R8;MOVBU	(R7)(R8), R12;CMPW	$9, R12;BHS	bj;b9:;TBNZ	$1, R16, bb;MOVD	24(R0), R8;CMP	R8, R11;BHS	T;ADD	$17, R11, R8;MOVBU	(R7)(R8), R8;CBNZW	R8, ba;MOVD	ZR, R12;MOVD	ZR, R8;JMP	bc;ba:;ADD	$17, R10, R12;MOVBU	(R7)(R12), R12;CMPW	$0, R12;CSEL	NE, R8, ZR, R8;JMP	bc;bb:;MOVD	ZR, R12;MOVD	ZR, R8;bc:;UBFX	$8, R15, $24, R14;MOVD	(R7)(R9), R17;MOVD	24(R0), R19;ORR	R15<<8, R14, R14;CMP	R19, R17;BHS	T;ADD	$136, R17, R15;MOVW	(R7)(R15), R15;ADD	$132, R17, R20;MOVW	(R7)(R20), R20;RORW	$16, R15, R21;EOR	R21, R15, R21;MOVD	$4278255360, R22;AND	R22, R21, R21;RORW	$8, R15, R15;RORW	$16, R20, R23;EOR	R23, R20, R23;AND	R22, R23, R22;RORW	$8, R20, R20;EOR	R21>>8, R15, R15;EOR	R22>>8, R20, R20;CMP	R19, R11;BHS	T;MOVW	(R7)(R11), R19;CBNZW	R19, bi;TBNZ	$1, R16, bd;CMPW	$2, R6;BEQ	bh;bd:;ADD	$56, R17, R6;MOVW	(R7)(R6), R6;ADD	R6, R20, R6;TBZ	$1, R16, bf;ADD	$18, R10, R19;MOVBU	(R7)(R19), R19;MOVD	$18, R21;AND	R21, R16, R21;TBZ	$0, R19, cw;ADD	$144, R17, R19;MOVBU	(R7)(R19), R19;CMPW	$23, R19;BLO	be;MOVD	R2, 384(RSP);MOVW	R14, 152(RSP);MOVW	R15, 196(RSP);MOVW	R20, 164(RSP);MOVW	R6, 168(RSP);MOVW	R21, 220(RSP);MOVD	R7, 400(RSP);MOVW	R12, 160(RSP);MOVW	R8, 156(RSP);ADD	$152, R17, R17;MOVD	(R7)(R17), R17;ADD	$20, R17, R17;SUB	$20, R19, R19;MOVD	ZR, R22;JMP	cz;be:;MOVD	ZR, R17;JMP	cx;bf:;MOVW	R20, (R7)(R11);AND	$1, R16, R17;ADD	$16, R11, R19;MOVBU	(R7)(R19), R19;ADD	R17, R6, R6;CMPW	$2, R19;BHS	bg;ADD	$16, R11, R17;MOVD	R20, R19;MOVD	ZR, R21;JMP	cq;bg:;MOVD	R20, R17;MOVD	ZR, R19;JMP	cs;bh:;ADD	$56, R17, R6;MOVW	(R7)(R6), R6;MOVW	(R7)(R10), R15;MOVD	ZR, R17;MOVD	ZR, R19;JMP	co;bi:;ADD	$56, R17, R6;MOVW	(R7)(R6), R6;MOVD	$18, R17;AND	R17, R16, R17;AND	$2, R16, R21;AND	$1, R16, R22;ADD	R21>>1, R22, R21;ADD	R20, R21, R21;ADD	R6, R21, R6;CMPW	$2, R17;MOVD	$16, R17;CSEL	EQ, R17, ZR, R17;MOVD	R20, R21;JMP	bw;bj:;MOVD	$18, R6;AND	R6, R16, R6;CMPW	$2, R6;BEQ	bk;MOVD	ZR, R2;JMP	bl;bk:;MOVB	ZR, (R7)(R8);MOVB	ZR, (R7)(R2);MOVD	$16, R2;bl:;CMPW	$0, R3;MOVD	$52, R6;CSEL	NE, R6, ZR, R6;bm:;TBZ	$0, R2, bn;MOVW	(R7)(R13), R8;ORR	$268435456, R8, R8;MOVW	R8, (R7)(R13);bn:;TBZ	$1, R2, bo;ADD	$65, R1, R8;MOVBU	(R7)(R8), R8;TBNZ	$4, R8, bo;MOVW	(R7)(R13), R8;ORR	$4096, R8, R8;MOVW	R8, (R7)(R13);bo:;TBZ	$2, R2, bp;ADD	$65, R1, R8;MOVBU	(R7)(R8), R8;TBNZ	$5, R8, bp;MOVW	(R7)(R13), R8;ORR	$8192, R8, R8;MOVW	R8, (R7)(R13);bp:;TBNZ	$3, R2, bq;MOVD	$1, R9;JMP	bs;bq:;ADD	$67, R1, R8;MOVBU	(R7)(R8), R8;TBZ	$4, R8, br;MOVW	(R7)(R13), R8;AND	$-268435457, R8, R8;MOVW	R8, (R7)(R13);br:;ADD	$108, R1, R8;MOVD	$1, R9;MOVW	R9, (R7)(R8);bs:;CBZW	R3, bt;MOVD	R6, R1;JMP	an;bt:;TBNZ	$4, R2, bu;MOVD	R6, R1;JMP	an;bu:;MOVD	·_consts+2240(SB), R2;MOVD	24(R0), R3;MOVW	(R7)(R2), R2;CMP	R3, R11;BHS	T;ADD	$20, R11, R1;MOVW	(R7)(R1), R3;SUB	R3, R2, R3;CMPW	$2, R3;BHS	bv;ADD	$24, R11, R2;MOVW	(R7)(R2), R3;ADD	$1, R3, R3;MOVW	R3, (R7)(R2);CMPW	$20, R3;MOVD	$100, R2;CSEL	HI, R2, R6, R1;JMP	an;bv:;ADD	$24, R11, R3;MOVW	R9, (R7)(R3);MOVW	R2, (R7)(R1);MOVD	R6, R1;JMP	an;bw:;TBZ	$4, R16, by;MOVD	$20, R22;AND	R16, R22, R22;CMPW	$20, R22;BNE	bx;CBZW	R15, by;bx:;MOVBU	(R7)(R2), R22;CMPW	$1, R22;BHI	bz;by:;MOVW	(R7)(R10), R15;bz:;ADD	$4, R11, R22;MOVW	(R7)(R22), R22;CMPW	R20, R6;CSEL	EQ, R19, R6, R6;CSEL	EQ, R19, R20, R20;SUB	R6, R22, R22;TBNZ	$31, R22, c0;ADD	$12, R10, R23;MOVHU	(R7)(R23), R23;SUB	R19, R20, R24;MOVW	R24, R24;AND	$31, R12, R12;LSL	R12, R23, R12;MOVW	R12, R12;CMNW	R24, R12;BMI	c0;MOVW	(R7)(R10), R12;SUB	R15, R12, R12;MOVD	$67035, R23;CMNW	R23, R12;BLT	c0;MOVW	R8, R23;AND	$31, R23, R23;MOVD	$67035, R24;LSL	R23, R24, R24;CMPW	R12, R24;BLT	c0;TBZ	$2, R16, cc;ADD	$1, R21, R12;CMPW	R12, R19;BEQ	cc;CMPW	R21, R19;BEQ	cc;ADD	$1, R19, R12;CMPW	R12, R21;BEQ	cc;c0:;MOVBU	(R7)(R2), R12;MOVD	R12, R23;SUB	$9, R23, R23;AND	$255, R23, R23;CMPW	$249, R23;BHS	c1;MOVD	$67035, R23;CMNW	R23, R22;BMI	c9;JMP	c2;c1:;ADD	$16, R11, R23;MOVBU	(R7)(R23), R23;CMPW	$9, R23;BLO	c9;MOVD	$67035, R23;CMNW	R23, R22;BMI	c9;c2:;SUB	R19, R20, R20;MOVD	$67035, R22;CMNW	R20, R22;BMI	c9;ADD	$12, R11, R12;MOVHU	(R7)(R12), R20;AND	$65535, R14, R22;CMPW	R22, R20;BHS	c3;MOVH	R14, (R7)(R12);c3:;SUB	R19, R6, R12;CMPW	$0, R12;BLE	c4;MOVW	R6, (R7)(R11);c4:;MOVW	R8, R6;AND	$31, R6, R6;LSL	R6, R22, R6;ADD	$4, R10, R8;MOVW	(R7)(R8), R10;MOVW	R15, R12;MOVW	R6, R14;ADD	R14, R12, R12;SUB	R10, R12, R10;TBNZ	$31, R10, c5;CMPW	$1, R6;MOVD	$1, R10;CSEL	GT, R6, R10, R6;ADD	R6, R15, R6;MOVW	R6, (R7)(R8);c5:;TBZ	$0, R16, c6;ADD	$16, R11, R6;MOVBU	(R7)(R6), R8;CMPW	$6, R8;BHI	c6;MOVD	(R7)(R9), R8;MOVD	24(R0), R9;CMP	R9, R8;BHS	T;ADD	$56, R8, R8;MOVW	(R7)(R8), R8;MOVD	$7, R9;MOVB	R9, (R7)(R6);ADD	$8, R11, R6;ADD	R21, R8, R8;MOVW	R8, (R7)(R6);c6:;TBNZ	$2, R16, c7;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;c7:;MOVW	(R7)(R11), R6;SUB	R6, R21, R6;TBZ	$31, R6, c8;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;c8:;ADD	$16, R11, R8;MOVD	$10, R9;MOVB	R9, (R7)(R8);MOVB	R9, (R7)(R2);ORR	$2, R17, R2;MOVD	ZR, R6;JMP	bm;c9:;AND	$255, R12, R2;CMPW	$2, R2;BEQ	ca;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;ca:;ADD	$16, R11, R2;MOVBU	(R7)(R2), R2;CMPW	$2, R2;BEQ	cb;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;cb:;ADD	$12, R11, R8;MOVD	$1, R9;MOVH	R9, (R7)(R8);MOVD	$4294967296, R8;MOVD	R8, (R7)(R11);MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;cc:;ADD	$12, R11, R8;MOVHU	(R7)(R8), R12;AND	$65535, R14, R20;CMPW	R20, R12;BHS	cd;MOVH	R14, (R7)(R8);cd:;SUB	R19, R6, R8;CMPW	$0, R8;BLE	ce;MOVW	R6, (R7)(R11);ce:;LSL	R23, R20, R6;ADD	$4, R10, R8;MOVW	(R7)(R8), R12;MOVW	R15, R14;MOVW	R6, R19;ADD	R19, R14, R14;SUB	R12, R14, R12;TBNZ	$31, R12, cf;CMPW	$1, R6;MOVD	$1, R12;CSEL	GT, R6, R12, R6;ADD	R6, R15, R6;MOVW	R6, (R7)(R8);cf:;TBZ	$1, R16, cg;ADD	$16, R11, R6;MOVBU	(R7)(R6), R8;CMPW	$1, R8;BHI	cg;MOVD	$2, R8;MOVB	R8, (R7)(R6);cg:;TBZ	$0, R16, ch;ADD	$16, R11, R6;MOVBU	(R7)(R6), R8;CMPW	$6, R8;BHI	ch;MOVD	(R7)(R9), R8;MOVD	24(R0), R9;CMP	R9, R8;BHS	T;ADD	$56, R8, R8;MOVW	(R7)(R8), R8;MOVD	$7, R9;MOVB	R9, (R7)(R6);ADD	$8, R11, R6;ADD	R21, R8, R8;MOVW	R8, (R7)(R6);ch:;TBZ	$4, R16, ck;MOVBU	(R7)(R2), R6;TBNZ	$2, R16, ci;AND	$255, R6, R8;CMPW	$2, R8;BEQ	cn;ci:;AND	$255, R6, R6;CMPW	$7, R6;BNE	ck;ADD	$8, R10, R6;MOVW	(R7)(R6), R6;ADD	$1, R6, R6;CMPW	R6, R15;BNE	ck;MOVD	$9, R6;MOVB	R6, (R7)(R2);ADD	$16, R11, R6;MOVBU	(R7)(R6), R6;CMPW	$9, R6;BHS	cj;ORR	$3, R17, R17;JMP	ck;cj:;MOVD	$10, R6;ORR	R6, R17, R17;ck:;TBNZ	$2, R16, cl;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;cl:;ADD	$16, R11, R6;MOVBU	(R7)(R6), R8;CMPW	$4, R8;BEQ	cm;MOVBU	(R7)(R2), R8;CMPW	$4, R8;BEQ	cm;MOVD	R17, R2;MOVD	ZR, R6;JMP	bm;cm:;MOVD	$10, R8;MOVB	R8, (R7)(R6);MOVB	R8, (R7)(R2);MOVD	$10, R8;ORR	R8, R17, R2;MOVD	ZR, R6;JMP	bm;cn:;MOVD	$4, R8;MOVB	R8, (R7)(R2);ORR	$6, R17, R2;MOVD	ZR, R6;JMP	bm;co:;MOVW	R17, (R7)(R11);AND	$1, R16, R21;ADD	$16, R11, R22;MOVBU	(R7)(R22), R22;ADD	R6, R21, R6;CMPW	$2, R22;BLO	cp;MOVD	R17, R21;MOVD	R20, R17;MOVD	R21, R20;JMP	cs;cp:;ADD	$16, R11, R21;TBNZ	$1, R16, cr;MOVD	R19, R22;MOVD	R20, R19;MOVD	R17, R20;MOVD	R21, R17;MOVD	R22, R21;cq:;MOVD	24(R0), R22;CMP	R22, R17;BHS	T;MOVD	$4, R22;MOVB	R22, (R7)(R17);MOVD	R19, R17;MOVD	R21, R19;JMP	cs;cr:;MOVD	$2, R22;MOVB	R22, (R7)(R21);MOVD	R17, R21;MOVD	R20, R17;MOVD	R21, R20;cs:;ADD	$12, R10, R21;MOVHU	(R7)(R21), R21;AND	$31, R12, R22;LSL	R22, R21, R21;ADD	$4, R11, R22;MOVW	(R7)(R22), R23;CMPW	$1, R21;MOVD	$1, R24;CSEL	GT, R21, R24, R21;CMPW	$1, R23;BEQ	ct;SUB	R23, R6, R23;CMNW	R21, R23;BMI	cu;ct:;ADD	R6, R21, R21;MOVW	R21, (R7)(R22);cu:;ADD	$12, R11, R21;MOVHU	(R7)(R21), R22;AND	$65535, R14, R23;CMPW	R23, R22;BHS	cv;MOVH	R14, (R7)(R21);cv:;MOVD	R17, R21;MOVD	R19, R17;MOVD	R20, R19;JMP	bw;cw:;ADD	$1, R6, R6;CMPW	$2, R21;MOVD	$16, R21;CSEL	EQ, R21, ZR, R19;MOVD	R20, R17;JMP	co;cx:;ADD	$17, R11, R19;MOVB	R17, (R7)(R19);ADD	$18, R11, R19;MOVBU	(R7)(R19), R19;TBNZ	$0, R19, cy;ADD	$17, R10, R17;MOVBU	(R7)(R17), R19;MOVB	ZR, (R7)(R17);MOVW	R19, R17;AND	$31, R17, R17;ADD	$12, R10, R19;MOVHU	(R7)(R19), R22;LSL	R17, R22, R17;MOVH	R17, (R7)(R19);JMP	cw;cy:;MOVBU	R17, R8;ADD	$17, R10, R17;MOVBU	(R7)(R17), R12;AND	$65535, R14, R17;MOVD	R8, R19;AND	$31, R19, R19;MOVD	$1, R22;LSL	R19, R22, R23;MOVW	R23, R23;ADD	R23, R17, R17;SUB	$1, R17, R17;MOVWU	R17, R17;LSR	R19, R17, R14;JMP	cw;cz:;SUB	$1, R4, R4;TBZ	$63, R4, d0;MOVD	R17, 232(RSP);MOVW	R22, 192(RSP);MOVW	R19, 204(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	384(RSP), R2
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVW	168(RSP), R6;MOVD	400(RSP), R7;MOVW	156(RSP), R8;MOVD	392(RSP), R9;MOVD	280(RSP), R10;MOVD	296(RSP), R11;MOVW	160(RSP), R12;MOVD	376(RSP), R13;MOVW	152(RSP), R14;MOVW	196(RSP), R15;MOVBU	149(RSP), R16;MOVD	232(RSP), R17;MOVW	204(RSP), R19;MOVW	164(RSP), R20;MOVW	220(RSP), R21;MOVW	192(RSP), R22;MOVD	R0, R4
+MOVD	m+0(FP), R0
+d0:;MOVD	24(R0), R23;CMP	R23, R17;BHS	T;MOVBU	(R7)(R17), R23;MOVD	R23, R24;CMP	$3, R24;BHI	d1;CMPW	$2, R23;BEQ	d1;CMPW	$3, R23;BNE	d3;ADD	$2, R17, R23;MOVBU	(R7)(R23), R23;ADD	$18, R11, R24;MOVHU	(R7)(R24), R25;ORR	$1, R25, R25;MOVH	R25, (R7)(R24);CMPW	$14, R23;MOVD	$14, R24;CSEL	LO, R23, R24, R22;d1:;ADD	$1, R17, R23;MOVBU	(R7)(R23), R23;CMPW	$2, R23;BHI	d2;MOVD	$2, R23;d2:;MOVWU	R23, R24;ADD	R17, R24, R17;SUB	R23, R19, R19;JMP	d4;d3:;ADD	$1, R17, R17;SUB	$1, R19, R19;d4:;CMPW	$2, R19;BGT	cz;MOVD	R22, R17;JMP	cx;d5:;ADD	$17, R11, R17;MOVB	R8, (R7)(R17);MOVD	R2, R8;JMP	ao;d6:;SUB	$1, R4, R4;TBZ	$63, R4, d7;MOVD	R8, 240(RSP);MOVW	R19, 200(RSP);MOVW	R17, 188(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	172(RSP), R2
+MOVW	l2+24(FP), R3
+MOVD	272(RSP), R5;MOVD	224(RSP), R6;MOVD	400(RSP), R7;MOVD	240(RSP), R8;MOVD	392(RSP), R9;MOVD	280(RSP), R10;MOVD	296(RSP), R11;MOVD	384(RSP), R12;MOVD	376(RSP), R13;MOVD	368(RSP), R14;MOVHU	150(RSP), R15;MOVBU	149(RSP), R16;MOVW	188(RSP), R17;MOVW	200(RSP), R19;MOVD	R0, R4
+MOVD	m+0(FP), R0
+d7:;MOVD	24(R0), R20;CMP	R20, R8;BHS	T;MOVBU	(R7)(R8), R20;MOVD	R20, R21;CMP	$3, R21;BHI	d8;CMPW	$2, R20;BEQ	d8;CMPW	$3, R20;BNE	da;ADD	$2, R8, R20;MOVBU	(R7)(R20), R20;ADD	$18, R11, R21;MOVHU	(R7)(R21), R22;ORR	$1, R22, R22;MOVH	R22, (R7)(R21);CMPW	$14, R20;MOVD	$14, R21;CSEL	LO, R20, R21, R19;d8:;ADD	$1, R8, R20;MOVBU	(R7)(R20), R20;CMPW	$2, R20;BHI	d9;MOVD	$2, R20;d9:;MOVWU	R20, R21;SUB	R20, R17, R17;ADD	R8, R21, R8;JMP	db;da:;SUB	$1, R17, R17;ADD	$1, R8, R8;db:;CMPW	$2, R17;BGT	d6;MOVD	R19, R8;JMP	d5;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn14143(SB), $832-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R5;SUB	$256, R5, R6;MOVD	32(R0), R7;MOVD	R6, 64(R0);MOVD	24(R0), R8;CMP	R8, R1;BHS	T;ADD	$112, R1, R9;MOVD	(R7)(R9), R9;CMP	R8, R9;BHS	T;ADD	$1168, R9, R10;ADD	$112, R9, R11;MOVD	(R7)(R11), R11;MOVD	(R7)(R10), R10;CMP	R8, R11;BHS	T;MOVD	R7, 800(RSP);MOVD	R6, 488(RSP);MOVD	R9, 376(RSP);MOVD	R10, 656(RSP);MOVD	R4, 608(RSP);ADD	$160, R11, R8;ADD	$24, R1, R11;MOVD	R11, 792(RSP);ADD	$44, R1, R12;MOVD	(R7)(R8), R8;MOVD	R8, 408(RSP);MOVW	(R7)(R11), R13;MOVW	R13, 284(RSP);MOVW	(R7)(R12), R12;MOVW	R12, 312(RSP);TBZ	$1, R3, a1;MOVD	$1, R14;JMP	a2;a1:;ADD	$424, R1, R14;MOVW	(R7)(R14), R14;CMPW	$0, R14;CSET	NE, R14;a2:;MOVD	R5, 520(RSP);MOVW	R14, 308(RSP);SUB	$104, R5, R1;MOVD	R1, 784(RSP);MOVD	ZR, R2;MOVD	$88, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	l0+8(FP), R4
+ADD	$120, R4, R5
+MOVD	m+0(FP), R0
+MOVD	24(R0), R6;MOVD	800(RSP), R7;MOVD	(R7)(R5), R5;MOVD	488(RSP), R8;CMP	R8, R6;BLS	T;MOVD	520(RSP), R6;SUB	$108, R6, R9;MOVW	ZR, (R7)(R9);ADD	$32, R4, R10;MOVW	(R7)(R10), R11;MOVW	312(RSP), R12;CMPW	R12, R11;BEQ	a3;MOVW	R12, (R7)(R10);a3:;MOVD	24(R0), R11;MOVD	408(RSP), R12;CMP	R11, R12;BHS	T;ADD	$144, R12, R11;MOVD	(R7)(R11), R13;ADD	$1, R13, R13;MOVD	R13, (R7)(R11);MOVW	308(RSP), R1;CBNZW	R1, a4;MOVD	R6, R3;MOVD	608(RSP), R5;JMP	aq;a4:;MOVD	·_consts+2240(SB), R11;MOVD	(R7)(R11), R11;MOVD	376(RSP), R13;ADD	$80, R13, R14;MOVD	R11, (R7)(R14);ADD	$36, R4, R11;MOVW	(R7)(R11), R14;MOVW	(R7)(R10), R10;SUB	R10, R14, R10;TBZ	$31, R10, a5;ADD	$12, R4, R15;MOVW	(R7)(R15), R15;ADD	R15, R10, R10;a5:;MOVD	792(RSP), R15;MOVW	(R7)(R15), R15;CMPW	R15, R10;BNE	a6;MOVD	R6, R3;MOVD	608(RSP), R5;JMP	aq;a6:;MOVD	R5, 392(RSP);MOVD	R9, 792(RSP);MOVD	R11, 776(RSP);MOVW	R14, 348(RSP);MOVW	R15, 304(RSP);MOVW	R10, 344(RSP);MOVD	608(RSP), R4;SUB	$1, R4, R4;MOVD	R4, 768(RSP);SUB	$88, R6, R4;MOVD	R4, 760(RSP);SUB	$32, R6, R4;MOVD	R4, 752(RSP);MOVW	(R7)(R13), R4;MOVW	R4, 280(RSP);MOVD	784(RSP), R1;MOVD	ZR, R2;MOVD	$88, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	768(RSP), R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	760(RSP), R1;MOVD	$1, R2;MOVD	$-1, R3;MOVD	R2, R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn8293(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	752(RSP), R6;MOVD	ZR, (R4)(R6);MOVD	·_consts+112(SB), R6;MOVD	(R4)(R6), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;MOVD	R6, 672(RSP);ADD	$1928, R6, R1;SUB	$1, R5, R2
+MOVD	l0+8(FP), R3
+ADD	$456, R3, R5;MOVD	R5, 752(RSP);ADD	$448, R3, R3;MOVD	R3, 400(RSP);MOVW	(R4)(R1), R1;MOVW	R1, 276(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	752(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, a7;MOVW	276(RSP), R6;ORR	$805306368, R6, R6;MOVWU	R6, R6;MOVD	R6, (R1)(R3);JMP	a8;a7:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	400(RSP), R1;MOVD	672(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	752(RSP), R3;a8:;MOVD	64(R0), R6;SUB	$48, R6, R7;MOVD	R7, 64(R0);MOVD	24(R0), R8;CMP	R7, R8;BLS	T;SUB	$24, R6, R8;MOVD	ZR, (R1)(R8);SUB	$32, R6, R8;MOVD	ZR, (R1)(R8);SUB	$40, R6, R8;MOVD	ZR, (R1)(R8);MOVD	ZR, (R1)(R7)
+MOVD	l0+8(FP), R8
+ADD	$488, R8, R9;MOVD	R9, 744(RSP);MOVW	(R1)(R9), R10;CBNZW	R10, a9;ADD	$464, R8, R10;MOVD	(R1)(R10), R10;CBZ	R10, aa;a9:;MOVD	R6, 512(RSP);MOVD	R7, 424(RSP);SUB	$4, R6, R9;MOVD	R9, 736(RSP);SUB	$32, R6, R10;MOVD	R10, 648(RSP);SUB	$1, R2, R11;ADD	$464, R8, R8;SUB	$4, R6, R4;SUB	$16, R6, R5;SUB	$16, R6, R6;MOVD	R6, 728(RSP);MOVD	ZR, (R1)(R6);MOVW	ZR, (R1)(R9);MOVD	R11, 256(R0);MOVD	R8, R1;MOVD	R10, R2;MOVD	R7, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL Fn8299(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	736(RSP), R8;MOVW	(R6)(R8), R4;MOVD	728(RSP), R8;MOVD	(R6)(R8), R5;SUB	$1, R7, R6;MOVD	R6, 256(R0);MOVD	760(RSP), R1;MOVD	648(RSP), R2;MOVD	424(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn8295(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	512(RSP), R6;aa:;MOVD	R6, 64(R0);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	520(RSP), R3;SUB	$64, R3, R4;MOVD	256(R0), R5;MOVW	(R2)(R4), R6;CBZW	R6, aq;MOVD	R4, 736(RSP);MOVW	304(RSP), R16;MOVW	344(RSP), R17;SUB	R17, R16, R16
+MOVD	l0+8(FP), R17
+ADD	$184, R17, R19;MOVD	R19, 728(RSP);CMPW	R16, R6;CSEL	HI, R16, R6, R16;MOVD	792(RSP), R20;MOVW	R16, (R2)(R20);MOVD	(R2)(R19), R16;CBNZ	R16, ab;MOVD	392(RSP), R1;MOVD	$22, R6;JMP	ag;ab:;CMP	$108, R3;BNE	ac;MOVD	392(RSP), R1;MOVD	$22, R6;JMP	ag;ac:;SUB	$108, R3, R21;MOVW	(R2)(R21), R22;CBNZW	R22, ad;MOVD	392(RSP), R1;MOVD	$22, R6;JMP	ag;ad:;MOVD	24(R0), R22;MOVD	392(RSP), R1;CMP	R22, R1;BHS	T;ADD	$40, R1, R22;MOVHU	(R2)(R22), R22;CBNZW	R22, ae;MOVD	$22, R6;JMP	ag;ae:;CMPW	$1, R22;BEQ	af;ADD	$20, R1, R22;MOVBU	(R2)(R22), R22;TBNZ	$5, R22, af;MOVD	$22, R6;JMP	ag;af:;SUB	$1, R5, R9;MOVD	R9, 256(R0);MOVD	$1, R2;MOVD	R16, R3;MOVD	R21, R4;MOVD	R2, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	R2, R8;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVW R5, 48(RSP);STP (R6, R7), 56(RSP);MOVW R8, 72(RSP);CALL github·com∕goccy∕xnuwasm2go∕p54·Fn14487(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R9
+MOVD	32(R9), R2;MOVD	256(R9), R5;MOVD	392(RSP), R1;MOVD	520(RSP), R3;MOVD	736(RSP), R4
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	R0, R6;MOVD	R9, R0;ag:;CMPW	$12, R6;BEQ	ai;MOVW	(R2)(R20), R16;CBZW	R16, ah;ADD	$936, R17, R16;MOVD	R16, 632(RSP);MOVD	760(RSP), R21;MOVW	348(RSP), R14;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;JMP	b7;ah:;MOVW	348(RSP), R1;JMP	b1;ai:;MOVD	·_consts+3056(SB), R6;MOVBU	(R2)(R6), R6;TBZ	$4, R6, ar;MOVD	·_consts+3008(SB), R6;MOVD	(R2)(R6), R6;MOVD	R6, 504(RSP)
+MOVD	l1+16(FP), R1
+CBNZ	R1, aj;MOVD	$169151, R7;JMP	ak;aj:;SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn11334(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R5
+MOVD	l1+16(FP), R1
+MOVD	736(RSP), R4;MOVD	504(RSP), R6
+MOVD	l0+8(FP), R17
+MOVD	792(RSP), R20;MOVD	R0, R7;MOVD	R3, R2
+MOVD	m+0(FP), R0
+MOVD	520(RSP), R3;ak:;CBNZ	R1, al;MOVD	$-1, R1;JMP	am;al:;MOVD	R7, 640(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn11283(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R5;MOVD	736(RSP), R4;MOVD	504(RSP), R6;MOVD	640(RSP), R7
+MOVD	l0+8(FP), R17
+MOVD	792(RSP), R20;MOVD	R3, R2;MOVD	R0, R1
+MOVD	m+0(FP), R0
+MOVD	520(RSP), R3;am:;MOVD	·_consts+192(SB), R8;MOVD	(R2)(R8), R8;MOVW	(R2)(R20), R9;CMP	R8, R17;BHS	an;MOVD	ZR, R8;JMP	ap;an:;MOVD	·_consts+200(SB), R8;MOVD	(R2)(R8), R8;CMP	R8, R17;BLO	ao;MOVD	ZR, R8;JMP	ap;ao:;MOVD	R17, R8;ap:;SUB	$224, R3, R10;MOVD	R8, (R2)(R10);SUB	$228, R3, R8;MOVW	R9, (R2)(R8);SUB	$232, R3, R8;MOVW	R1, (R2)(R8);SUB	$240, R3, R8;MOVD	R7, (R2)(R8);SUB	$248, R3, R7;MOVD	$322730, R8;MOVD	R8, (R2)(R7);MOVD	488(RSP), R7;MOVW	ZR, (R2)(R7);SUB	$1, R5, R8;MOVD	R8, 256(R0);MOVD	$65536, R1;MOVD	R6, R2;MOVD	ZR, R3;MOVD	$2101520, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	520(RSP), R3;MOVD	736(RSP), R4
+MOVD	l0+8(FP), R17
+JMP	ar;aq:;MOVD	R3, 64(R0);MOVD	R5, 256(R0);MOVD	ZR, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+ar:;MOVW	(R2)(R4), R6;CBZW	R6, as;MOVD	ZR, R6;JMP	at;as:;SUB	$88, R3, R6;MOVD	(R2)(R6), R6;CMP	$0, R6;CSET	EQ, R6;at:;CBNZW	R6, aq;MOVD	·_consts+112(SB), R6;MOVD	(R2)(R6), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;MOVD	R6, 664(RSP);ADD	$1928, R6, R1;SUB	$1, R5, R3;MOVW	(R2)(R1), R1;MOVW	R1, 264(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	752(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, au;MOVW	264(RSP), R6;ORR	$805306368, R6, R6;MOVWU	R6, R6;MOVD	R6, (R1)(R3);JMP	av;au:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	400(RSP), R1;MOVD	664(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;av:;MOVD	64(R0), R6;SUB	$48, R6, R3;MOVD	R3, 64(R0);MOVD	24(R0), R7;CMP	R3, R7;BLS	T;MOVD	R6, 448(RSP);MOVD	R3, 416(RSP);SUB	$24, R6, R7;MOVD	R7, 792(RSP);MOVD	ZR, (R1)(R7);SUB	$32, R6, R8;MOVD	R8, 776(RSP);MOVD	ZR, (R1)(R8);SUB	$40, R6, R9;MOVD	R9, 752(RSP);MOVD	ZR, (R1)(R9);MOVD	ZR, (R1)(R3);MOVD	744(RSP), R10;MOVW	(R1)(R10), R10;CBZW	R10, aw
+MOVD	l0+8(FP), R10
+JMP	ax;aw:
+MOVD	l0+8(FP), R10
+ADD	$464, R10, R11;MOVD	(R1)(R11), R11;CBZ	R11, ay;ax:;SUB	$16, R6, R7;MOVD	R7, 744(RSP);MOVD	ZR, (R1)(R7);SUB	$32, R6, R7;MOVD	R7, 600(RSP);SUB	$1, R2, R8;ADD	$464, R10, R9;SUB	$4, R6, R4;SUB	$16, R6, R5;SUB	$4, R6, R6;MOVD	R6, 728(RSP);MOVW	ZR, (R1)(R6);MOVD	R8, 256(R0);MOVD	R9, R1;MOVD	R7, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL Fn8299(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	728(RSP), R8;MOVW	(R6)(R8), R4;MOVD	744(RSP), R8;MOVD	(R6)(R8), R5;SUB	$1, R7, R6;MOVD	R6, 256(R0);MOVD	760(RSP), R1;MOVD	600(RSP), R2;MOVD	416(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn8295(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	416(RSP), R3;MOVD	448(RSP), R6;MOVD	792(RSP), R7;MOVD	776(RSP), R8;MOVD	752(RSP), R9
+MOVD	l0+8(FP), R10
+ay:;MOVD	R3, 64(R0);MOVD	24(R0), R11;CMP	R3, R11;BLS	T;MOVD	ZR, (R1)(R7);MOVD	ZR, (R1)(R8);MOVD	ZR, (R1)(R9);MOVD	ZR, (R1)(R3);MOVD	736(RSP), R7;MOVW	(R1)(R7), R7;CBNZW	R7, az;MOVD	520(RSP), R7;SUB	$88, R7, R8;MOVD	(R1)(R8), R8;CBZ	R8, b0;az:;SUB	$16, R6, R7;MOVD	R7, 792(RSP);MOVD	ZR, (R1)(R7);SUB	$4, R6, R7;MOVD	R7, 776(RSP);MOVW	ZR, (R1)(R7);SUB	$32, R6, R7;MOVD	R7, 592(RSP);SUB	$1, R2, R8;MOVD	R8, 256(R0);SUB	$4, R6, R4;SUB	$16, R6, R5;MOVD	760(RSP), R1;MOVD	R7, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL Fn8299(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	776(RSP), R8;MOVW	(R6)(R8), R4;MOVD	792(RSP), R8;MOVD	(R6)(R8), R5;SUB	$1, R7, R6;MOVD	R6, 256(R0)
+MOVD	l0+8(FP), R6
+ADD	$464, R6, R1;MOVD	592(RSP), R2;MOVD	416(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn8295(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	448(RSP), R6;b0:;MOVD	R6, 64(R0);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	400(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R5;MOVD	520(RSP), R3;JMP	aq;b1:;ADD	$424, R17, R6;MOVW	ZR, (R2)(R6);MOVD	·_consts+3112(SB), R6;MOVBU	(R2)(R6), R6;TBZ	$4, R6, ar;MOVD	64(R0), R6;SUB	$80, R6, R7;MOVD	R7, 64(R0);MOVD	·_consts+3056(SB), R8;MOVD	(R2)(R8), R8;MOVD	$1114624, R9;AND	R9, R8, R8;CMP	R9, R8;BNE	b5;MOVD	R6, 472(RSP);MOVD	R7, 432(RSP);MOVW	R1, 340(RSP);MOVD	·_consts+3008(SB), R1;SUB	$1, R5, R3;MOVD	(R2)(R1), R1;MOVD	R1, 464(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4652(SB);MOVW 16(RSP), R0;MOVW	R0, 272(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn13253(SB);MOVD 24(RSP), R0;MOVD	R0, 456(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn13254(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	·_consts+192(SB), R3;MOVD	(R2)(R3), R3;MOVD	256(R1), R4
+MOVD	l0+8(FP), R5
+CMP	R3, R5;BHS	b2;MOVD	ZR, R3;JMP	b4;b2:;MOVD	·_consts+200(SB), R6;MOVD	(R2)(R6), R6;CMP	R6, R5;BLO	b3;MOVD	ZR, R3;JMP	b4;b3:;MOVW	R0, 268(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Fn4873(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	R2, R1
+MOVD	l0+8(FP), R5
+MOVD	R3, R2;MOVD	R0, R3;MOVW	268(RSP), R0;b4:;ADD	$176, R5, R6;ADD	$8, R5, R7;MOVD	472(RSP), R8;SUB	$64, R8, R9;MOVD	24(R1), R10;MOVD	776(RSP), R11;MOVW	(R2)(R11), R11;MOVW	(R2)(R6), R6;MOVW	(R2)(R7), R7;CMP	R9, R10;BLS	T;MOVD	456(RSP), R10;MOVD	R10, (R2)(R9);SUB	$56, R8, R9;MOVW	R0, (R2)(R9);SUB	$48, R8, R9;ADD	$936, R5, R10;MOVD	R10, (R2)(R9);SUB	$40, R8, R9;MOVD	R3, (R2)(R9);SUB	$32, R8, R9;MOVW	R7, (R2)(R9);SUB	$28, R8, R7;MOVW	R6, (R2)(R7);SUB	$24, R8, R6
+MOVW	l2+24(FP), R7
+MOVW	R7, (R2)(R6);SUB	$20, R8, R6;MOVW	340(RSP), R7;MOVW	R7, (R2)(R6);SUB	$16, R8, R6;MOVW	R11, (R2)(R6);MOVD	24(R1), R6;MOVD	432(RSP), R7;CMP	R7, R6;BLS	T;MOVW	272(RSP), R6;MOVW	R6, (R2)(R7);SUB	$72, R8, R6;MOVD	$183441, R8;MOVD	R8, (R2)(R6);SUB	$1, R4, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	$65536, R1;MOVD	464(RSP), R2;MOVD	ZR, R3;MOVD	$2101712, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	472(RSP), R6
+MOVD	l0+8(FP), R17
+b5:;MOVD	R6, 64(R0);JMP	ar;b6:;MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	760(RSP), R21;MOVD	R16, R2;MOVD	R0, R14;MOVD	R1, R6;MOVD	R4, R7;MOVD	R5, R8;MOVD	R17, R9
+MOVD	m+0(FP), R0
+MOVD	392(RSP), R1;MOVD	736(RSP), R4;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	R3, R5;MOVD	520(RSP), R3;b7:;MOVW	R14, 256(RSP);MOVW	R6, 360(RSP);MOVW	R7, 356(RSP);MOVW	R8, 352(RSP);MOVW	R9, 300(RSP);SUB	$1, R5, R22;TBZ	$63, R22, b8;MOVD	R2, 816(RSP);MOVD	R22, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	392(RSP), R1;MOVD	816(RSP), R2;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	760(RSP), R21;MOVD	R0, R22
+MOVD	m+0(FP), R0
+b8:;SUB	$8, R3, R23;MOVD	ZR, (R2)(R23);SUB	$16, R3, R24;MOVD	ZR, (R2)(R24);SUB	$40, R3, R25;MOVW	(R2)(R25), R25;SUB	$16, R3, R30;CMPW	$1, R25;BNE	bd;MOVD	(R2)(R21), R25;MOVD	R25, (R2)(R30);CBNZ	R25, b9;MOVD	R21, R5;JMP	bh;b9:;MOVD	24(R0), R5;CMP	R5, R25;BHS	T;ADD	$8, R25, R25;MOVD	(R2)(R25), R25;MOVD	R25, (R2)(R21);CBNZ	R25, ba;MOVD	R21, R5;MOVD	R5, R10;JMP	bb;ba:;MOVD	(R2)(R30), R25;MOVD	R21, R5;MOVD	R25, R21;MOVD	ZR, R10;bb:;MOVD	24(R0), R25;CMP	R25, R21;BHS	T;ADD	$8, R21, R21;MOVD	R10, (R2)(R21);MOVD	(R2)(R30), R21;CBZ	R21, bh;MOVD	R24, 720(RSP);MOVD	R30, 384(RSP);MOVD	$1, R3;MOVW	R3, (R2)(R23);SUB	$1, R22, R2;MOVD	R2, 256(R0);MOVD	R21, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn12459(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	384(RSP), R5;MOVD	(R3)(R5), R6;CBZ	R6, bc;MOVD	392(RSP), R1;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	$2, R21;MOVD	720(RSP), R24;MOVD	R5, R30;MOVD	R3, R2;MOVD	R0, R23;MOVD	R4, R22
+MOVD	m+0(FP), R0
+MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;JMP	bj;bc:;MOVD	R2, R0;MOVD	392(RSP), R1;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	720(RSP), R24;MOVD	R5, R30;MOVD	R3, R2;MOVD	R4, R22;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;JMP	bh;bd:;CMPW	$2, R25;BNE	cq;MOVD	(R2)(R21), R25;MOVD	R25, (R2)(R30);CBNZ	R25, be;MOVD	R21, R5;JMP	bh;be:;SUB	$72, R3, R25;MOVW	(R2)(R25), R5;SUB	$1, R5, R5;MOVW	R5, (R2)(R25);MOVD	(R2)(R30), R25;MOVD	24(R0), R5;CMP	R5, R25;BHS	T;ADD	$168, R25, R25;MOVD	(R2)(R25), R25;MOVD	R25, (R2)(R21);CBZ	R25, bf;MOVD	(R2)(R30), R25;MOVD	24(R0), R5;CMP	R5, R25;BHS	T;ADD	$168, R25, R25;MOVD	ZR, (R2)(R25);JMP	bg;bf:;SUB	$80, R3, R25;MOVD	R21, (R2)(R25);bg:;MOVD	(R2)(R30), R25;CBNZ	R25, bi;MOVD	R21, R5;bh:;MOVW	(R2)(R4), R21;CBNZW	R21, cd;SUB	$56, R3, R21;MOVD	(R2)(R21), R23;CBZ	R23, bl;MOVD	ZR, (R2)(R21);JMP	bl;bi:;MOVD	R21, R5;MOVD	$2, R21;MOVW	R21, (R2)(R23);MOVD	24(R0), R23;CMP	R23, R25;BHS	T;ADD	$16, R25, R23;MOVW	(R2)(R23), R23;bj:;MOVW	(R2)(R4), R25;CBZW	R25, cp;SUB	$1, R25, R25;MOVW	R25, (R2)(R4);SUB	$56, R3, R25;MOVD	(R2)(R25), R10;CMPW	R10, R23;BNE	bk;CBZ	R10, bl;MOVD	ZR, (R2)(R25);JMP	bl;bk:;MOVWU	R23, R23;SUB	R23, R10, R23;MOVD	R23, (R2)(R25);bl:;MOVD	(R2)(R24), R21;CBZ	R21, co;ADD	$144, R17, R23;MOVD	(R2)(R23), R25;MOVH	ZR, (R2)(R24);MOVD	24(R0), R10;CMP	R10, R21;BHS	T;MOVD	R21, 440(RSP);ADD	$96, R21, R11;MOVW	(R2)(R11), R12;CBZW	R12, c0;ADD	$88, R21, R13;MOVD	(R2)(R13), R13;CBZ	R13, c0;ADD	$30, R21, R15;MOVBU	(R2)(R15), R26;TBNZ	$0, R26, bm;ADD	$224, R21, R26;JMP	bn;bm:;ADD	$32, R21, R26;MOVD	(R2)(R26), R26;bn:;CMP	R13, R26;BHI	c0;ADD	$16, R21, R26;MOVD	(R2)(R26), R4;CMP	R13, R4;BLO	bz;MOVD	(R2)(R19), R19;MOVWU	R6, R5;ADD	R5<<3, R19, R19;CMP	R19, R10;BLS	T;MOVD	(R2)(R19), R5;MOVD	ZR, (R2)(R19);MOVD	(R2)(R26), R19;SUB	R13, R4, R4;AND	$255, R4, R10;SUB	R10, R19, R19;MOVD	R19, (R2)(R26);AND	$255, R4, R19;ADD	$24, R21, R10;MOVW	(R2)(R10), R13;ADD	R13, R19, R13;MOVW	R13, (R2)(R10);MOVW	(R2)(R11), R10;ADD	R19, R10, R10;MOVW	R10, (R2)(R11);MOVD	24(R0), R10;CMP	R10, R5;BHS	T;ADD	$120, R5, R10;MOVH	ZR, (R2)(R10);MOVHU	(R2)(R15), R13;UBFX	$12, R13, $4, R13;AND	$4, R13, R13;MOVH	R13, (R2)(R10);ADD	$102, R21, R10;MOVBU	(R2)(R10), R10;TBZ	$0, R10, bo;ADD	$108, R21, R13;MOVHU	(R2)(R13), R13;MOVH	R13, (R2)(R30);bo:;TBZ	$0, R10, bp;ADD	$144, R5, R30;MOVD	(R2)(R30), R10;ORR	$4398046511104, R10, R10;ADD	$152, R5, R13;MOVHU	(R2)(R24), R24;MOVD	R10, (R2)(R30);MOVD	(R2)(R13), R30;MOVD	24(R0), R10;CMP	R10, R30;BHS	T;ADD	$32, R30, R30;MOVH	R24, (R2)(R30);bp:;MOVD	R23, 720(RSP);MOVD	R25, 496(RSP);MOVD	R5, 528(RSP);MOVD	·_consts+3056(SB), R24;MOVD	(R2)(R24), R24;MOVD	$1114624, R30;AND	R30, R24, R24;ADD	R12, R19, R10;MOVW	R10, 332(RSP);CMP	R30, R24;BNE	bw;MOVD	·_consts+3008(SB), R12;LDP	·_consts+192(SB), (R13, R15);MOVD	(R2)(R13), R13;MOVD	(R2)(R12), R12;MOVD	(R2)(R15), R15;CMP	R13, R17;BLO	br;CMP	R15, R17;BLO	bq;MOVD	ZR, R24;JMP	bs;bq:;MOVD	R17, R24;JMP	bs;br:;MOVD	ZR, R24;bs:;MOVD	R11, 712(RSP);MOVD	R4, 576(RSP);MOVW	R19, 336(RSP);CMP	R21, R13;BLS	bt;MOVD	ZR, R13;JMP	bv;bt:;CMP	R21, R15;BHI	bu;MOVD	ZR, R13;JMP	bv;bu:;MOVD	R21, R13;bv:;SUB	$116, R3, R6;MOVW	R10, (R2)(R6);SUB	$120, R3, R6;MOVW	R14, (R2)(R6);SUB	$128, R3, R6;MOVD	R13, (R2)(R6);SUB	$136, R3, R6;MOVD	R24, (R2)(R6);SUB	$144, R3, R6;MOVD	R16, (R2)(R6);SUB	$152, R3, R6;MOVD	$322730, R7;MOVD	R7, (R2)(R6);SUB	$160, R3, R6;MOVW	ZR, (R2)(R6);SUB	$1, R22, R6;MOVD	R6, 256(R0);SUB	$160, R3, R5;MOVD	$65536, R1;MOVD	R12, R2;MOVD	ZR, R3;MOVD	$2101648, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R22;MOVD	392(RSP), R1;MOVD	520(RSP), R3;MOVD	576(RSP), R4;MOVD	528(RSP), R5;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	332(RSP), R10;MOVD	712(RSP), R11;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVW	336(RSP), R19;MOVD	792(RSP), R20;MOVD	440(RSP), R21;MOVD	720(RSP), R23;MOVD	496(RSP), R25;bw:;ADD	$1, R6, R24;MOVW	280(RSP), R6;TBZ	$31, R6, bx;MOVD	408(RSP), R19;ADD	$136, R19, R30;MOVD	(R2)(R30), R12;ADD	$1, R12, R12;MOVD	R12, (R2)(R30);SUB	$4, R5, R30;MOVD	24(R0), R12;CMP	R30, R12;BLS	T;MOVHU	(R2)(R30), R30;CMPW	$2, R30;BNE	cj;ADD	$24, R5, R30;MOVHU	(R2)(R30), R12;MOVD	R12, R13;TBZ	$12, R13, ci;ADD	$144, R5, R13;MOVD	(R2)(R13), R15;TST	$824633720832, R15;BNE	ch;TBNZ	$40, R15, cg;ADD	$176, R5, R15;MOVD	(R2)(R15), R26;CBNZ	R26, cf;AND	$65532, R12, R12;MOVH	R12, (R2)(R30);MOVD	R21, (R2)(R15);ADD	$123, R5, R12;MOVB	R4, (R2)(R12);ADD	$122, R5, R4;MOVB	ZR, (R2)(R4);MOVD	(R2)(R13), R4;ORR	$824633720832, R4, R4;MOVD	R4, (R2)(R13);MOVW	(R2)(R11), R4;ADD	$16, R5, R11;MOVW	R4, (R2)(R11);ADD	$96, R5, R4;MOVD	ZR, (R2)(R4);MOVHU	(R2)(R30), R4;ORR	$1, R4, R4;MOVH	R4, (R2)(R30);ADD	$8, R21, R21;MOVD	(R2)(R21), R21;CBZ	R21, dt;JMP	ce;bx:;MOVD	24(R0), R30;CMP	R30, R1;BHS	T;MOVW	R24, 296(RSP);ADD	$32, R1, R30;MOVW	(R2)(R30), R30;CMPW	R10, R30;BGE	by;MOVD	408(RSP), R4;ADD	$328, R4, R10;MOVD	(R2)(R10), R11;ADD	$1, R11, R11;MOVD	R11, (R2)(R10);ADD	$296, R4, R10;MOVD	(R2)(R10), R11;ADD	$1, R11, R11;MOVD	R11, (R2)(R10);JMP	e0;by:;MOVD	408(RSP), R30;ADD	$120, R30, R11;MOVD	(R2)(R11), R12;ADD	$1, R12, R12;MOVD	R12, (R2)(R11);ADD	$92, R5, R11;MOVW	(R2)(R11), R11;CBZW	R11, cn;ADD	$122, R5, R12;MOVB	ZR, (R2)(R12);CMPW	R19, R11;BLO	cm;ADD	$123, R5, R19;MOVB	R4, (R2)(R19);MOVD	24(R0), R4;MOVD	656(RSP), R16;CMP	R4, R16;BHS	T;ADD	$1272, R16, R4;MOVD	(R2)(R4), R2;SUB	$1, R22, R22;MOVD	R22, 256(R0);LDP	40(R0), (R22, R4);CMP	R4, R2;BHS	dy;ADD	R2<<4, R22, R22;LDP	(R22), (R22, R26);MOVD	Ty0(SB), R16;CMP	R16, R22;BNE	dx;MOVD	R12, 712(RSP);MOVD	R19, 704(RSP);MOVD	(R26), R16;MOVD	ZR, 88(RSP);STP	(ZR, ZR), 96(RSP);STP	(ZR, ZR), 112(RSP);ADD	$24, R5, R17;MOVD	R17, 696(RSP);ADD	$210, R5, R17;MOVD	R17, 688(RSP);MOVWU	R10, R6;MOVD	ZR, R1;MOVD	R5, R2;MOVD	ZR, R3;MOVD	R21, R4;MOVD	ZR, R5;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	696(RSP), R17;MOVHU	(R16)(R17), R19;AND	$65532, R19, R19;MOVD	256(R0), R20;MOVH	R19, (R16)(R17);MOVD	688(RSP), R19;MOVHU	(R16)(R19), R19;CBZW	R19, ck;MOVD	R16, 800(RSP);MOVD	528(RSP), R4;ADD	$16, R4, R5;MOVD	R5, 688(RSP);MOVW	ZR, (R16)(R5);ADD	$64, R4, R6;MOVD	R6, 568(RSP);MOVD	ZR, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R7;JMP	db;bz:;MOVD	736(RSP), R4;c0:;MOVD	408(RSP), R10;ADD	$328, R10, R11;MOVD	(R2)(R11), R13;ADD	$1, R13, R13;MOVD	R13, (R2)(R11);MOVD	·_consts+3144(SB), R11;MOVW	(R2)(R11), R11;MOVD	·_consts+2240(SB), R13;MOVW	(R2)(R13), R13;CMPW	R11, R13;BNE	c1;MOVD	·_consts+3136(SB), R11;MOVW	(R2)(R11), R13;ADD	$1, R13, R15;MOVW	R15, (R2)(R11);CMPW	$4, R13;BGT	ca;JMP	c2;c1:;MOVD	·_consts+3136(SB), R11;MOVD	$1, R15;MOVW	R15, (R2)(R11);MOVD	·_consts+3144(SB), R11;MOVW	R13, (R2)(R11);c2:;MOVD	·_consts+3008(SB), R11;LDP	·_consts+192(SB), (R13, R15);MOVD	(R2)(R13), R13;MOVD	(R2)(R11), R11;MOVD	(R2)(R15), R15;CMP	R13, R17;BLO	c4;CMP	R15, R17;BLO	c3;MOVD	ZR, R23;JMP	c5;c3:;MOVD	R17, R23;JMP	c5;c4:;MOVD	ZR, R23;c5:;CMP	R21, R13;BLS	c6;MOVD	ZR, R13;JMP	c8;c6:;CMP	R21, R15;BHI	c7;MOVD	ZR, R13;JMP	c8;c7:;MOVD	R21, R13;c8:;SUB	$168, R3, R6;MOVW	R12, (R2)(R6);SUB	$176, R3, R6;MOVD	R13, (R2)(R6);SUB	$184, R3, R6;MOVD	R23, (R2)(R6);SUB	$192, R3, R6;MOVD	R16, (R2)(R6);SUB	$200, R3, R6;MOVD	$322730, R7;MOVD	R7, (R2)(R6);SUB	$208, R3, R6;MOVW	ZR, (R2)(R6);SUB	$1, R22, R6;MOVD	R6, 256(R0);SUB	$208, R3, R5;MOVD	$65536, R1;MOVD	R11, R2;MOVD	ZR, R3;MOVD	$2101584, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R22;MOVD	392(RSP), R1;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVD	408(RSP), R10;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	440(RSP), R21;JMP	ca;c9:;MOVD	392(RSP), R1;MOVD	736(RSP), R4;MOVD	760(RSP), R5;MOVW	360(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVD	408(RSP), R10;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	792(RSP), R20;MOVD	R3, R22;MOVD	R0, R21;MOVD	R2, R0;MOVD	520(RSP), R3;ca:;SUB	$1, R22, R2;TBZ	$63, R2, cb;MOVD	R21, 584(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	584(RSP), R21;MOVD	R0, R2
+MOVD	m+0(FP), R0
+cb:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R21, R1;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, c9;MOVD	32(R2), R16;MOVW	256(RSP), R0;MOVW	360(RSP), R1;MOVW	356(RSP), R4;MOVW	352(RSP), R5;cc:;MOVW	300(RSP), R17;ADD	$1, R17, R17;MOVD	792(RSP), R19;MOVW	(R16)(R19), R20;CMPW	R17, R20;BHI	b6;JMP	d4;cd:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$381166, R1;MOVD	$328166, R2;MOVD	$218, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e8;ce:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$348959, R1;MOVD	$182229, R2;MOVD	$1462, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e7;cf:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$350018, R1;MOVD	$182229, R2;MOVD	$1442, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e6;cg:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$382167, R1;MOVD	$182229, R2;MOVD	$1441, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e5;ch:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$381806, R1;MOVD	$182229, R2;MOVD	$1440, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e4;ci:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$362599, R1;MOVD	$182229, R2;MOVD	$1439, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e3;cj:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$342117, R1;MOVD	$182229, R2;MOVD	$1438, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e2;ck:;MOVD	528(RSP), R4;ADD	$40, R4, R5;MOVD	(R16)(R5), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$20, R5, R5;MOVBU	(R16)(R5), R5;TBZ	$5, R5, cl;MOVD	712(RSP), R5;MOVB	ZR, (R16)(R5);ADD	$16, R4, R5;MOVW	ZR, (R16)(R5);JMP	d8;cl:;SUB	$1, R20, R4;MOVD	R4, 256(R0);MOVD	$406220, R1;MOVD	$182229, R2;MOVD	$1074, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	d7;cm:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$379789, R1;MOVD	$326282, R2;MOVD	$1456, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	d6;cn:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$379789, R1;MOVD	$326282, R2;MOVD	$1454, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	d5;co:;MOVW	(R2)(R20), R9;JMP	ct;cp:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$378544, R1;MOVD	$328166, R2;MOVD	$224, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	cs;cq:;SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	$385449, R1;MOVD	$328166, R2;MOVD	$212, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);cr:;HINT	$0;JMP	cr;cs:;JMP	cs;ct:;MOVW	R7, 260(RSP);MOVW	R14, 328(RSP);CMPW	R9, R6;BHS	cu;MOVD	(R2)(R19), R10;MOVWU	R6, R11;SUB	R6, R9, R6;ADD	R11<<3, R10, R9;CBZ	R9, cu;CBZW	R6, cu;MOVW	R8, 288(RSP);SUB	$1, R22, R4;MOVD	R4, 256(R0);MOVD	R9, R2;MOVD	R6, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p35·Fn14493(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R22;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;MOVW	260(RSP), R7;MOVW	288(RSP), R8;MOVW	328(RSP), R14
+MOVD	l0+8(FP), R17
+cu:;CBZW	R7, d2;MOVD	·_consts+3128(SB), R6;MOVW	(R2)(R6), R6;CBZW	R6, d2;ADD	$52, R17, R6;ADD	$720, R17, R9;MOVD	(R2)(R9), R10;ADD	$1, R10, R10;ADD	$712, R17, R11;ADD	$704, R17, R12;ADD	$772, R17, R13;MOVWU	R8, R8;MOVWU	R7, R15;MOVWU	(R2)(R6), R6;MOVD	R10, (R2)(R9);MOVD	(R2)(R11), R9;ADD	R9, R8, R9;MOVD	R9, (R2)(R11);MOVD	(R2)(R12), R9;ADD	R15, R9, R9;MOVD	R9, (R2)(R12);MOVW	(R2)(R13), R9;CMPW	R9, R7;BLS	cv;MOVW	R7, (R2)(R13);cv:;ADD	$768, R17, R9;MOVW	(R2)(R9), R10;SUB	$1, R10, R10;CMPW	R10, R7;BHI	cw;MOVW	R7, (R2)(R9);cw:;MOVD	·_consts+2240(SB), R10;MOVD	(R2)(R10), R10;ADD	$728, R17, R11;MOVD	R10, (R2)(R11);ADD	$792, R17, R11;MOVD	(R2)(R11), R12;CBNZ	R12, cx;MOVD	R10, (R2)(R11);JMP	d1;cx:;SUB	R12, R10, R1;CMP	$2, R1;BLO	d1;MOVW	R6, 364(RSP);MOVD	R8, 544(RSP);MOVD	R15, 536(RSP);MOVD	R1, 624(RSP);MOVD	R2, 808(RSP);MOVD	R22, 680(RSP);MOVD	R10, (R2)(R11);MOVD	ZR, (R2)(R9);ADD	$784, R17, R3;MOVD	(R2)(R3), R4;MOVD	R4, 480(RSP);MOVD	ZR, (R2)(R3);ADD	$776, R17, R3;MOVD	(R2)(R3), R0;MOVD	ZR, (R2)(R3);STP (R0, R1), 8(RSP);CALL Hp6(SB);MOVD 24(RSP), R0;MOVD	R0, 616(RSP)
+MOVD	l0+8(FP), R2
+ADD	$752, R2, R2;MOVD	808(RSP), R3;MOVD	R0, (R3)(R2);MOVD	480(RSP), R0;MOVD	624(RSP), R1;STP (R0, R1), 8(RSP);CALL Hp6(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R2
+ADD	$736, R2, R3;AND	$4294967295, R0, R4;MOVD	808(RSP), R5;MOVD	R4, (R5)(R3);ADD	$760, R2, R3;MOVWU	364(RSP), R4;MOVD	(R5)(R3), R6;CBNZ	R6, cy;MOVD	616(RSP), R6;JMP	cz;cy:;MOVD	616(RSP), R7;SUB	R6, R7, R7;LSL	R4, R6, R6;ADD	R6, R7, R6;LSR	R4, R6, R6;cz:;MOVD	R6, (R5)(R3);ADD	$744, R2, R3;MOVD	(R5)(R3), R6;CBZ	R6, d0;SUB	R6, R0, R7;LSL	R4, R6, R6;ADD	R6, R7, R6;LSR	R4, R6, R0;d0:;AND	$4294967295, R0, R4;MOVD	R4, (R5)(R3)
+MOVD	m+0(FP), R0
+MOVD	R5, R2;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;MOVW	260(RSP), R7;MOVD	544(RSP), R8;MOVW	328(RSP), R14;MOVD	536(RSP), R15
+MOVD	l0+8(FP), R17
+MOVD	680(RSP), R22;d1:;ADD	$776, R17, R6;MOVD	(R2)(R6), R9;ADD	R8, R9, R8;MOVD	R8, (R2)(R6);ADD	$784, R17, R6;MOVD	(R2)(R6), R8;ADD	R15, R8, R8;MOVD	R8, (R2)(R6);d2:;CBNZW	R7, d3;MOVD	R22, R5;MOVD	R14, R1;JMP	b1;d3:;MOVD	776(RSP), R6;MOVW	R14, (R2)(R6);MOVD	408(RSP), R8;ADD	$64, R8, R8;MOVD	(R2)(R8), R9;MOVWU	R7, R7;ADD	R7, R9, R7;MOVD	R7, (R2)(R8);MOVD	R22, R5;MOVD	R14, R1;JMP	b1;d4:
+MOVD	l0+8(FP), R17
+MOVD	728(RSP), R19;MOVD	R1, R6;MOVD	R20, R9;MOVD	R4, R7;MOVD	R3, R22;MOVD	R16, R2;MOVD	R0, R14;MOVD	R5, R8
+MOVD	m+0(FP), R0
+MOVD	392(RSP), R1;MOVD	520(RSP), R3;MOVD	736(RSP), R4;MOVD	760(RSP), R5;JMP	ct;d5:;JMP	d5;d6:;JMP	d6;d7:;JMP	d7;d8:;ADD	$16, R4, R4;MOVW	ZR, (R16)(R4);MOVHU	(R16)(R17), R4;ORR	$2, R4, R4;MOVH	R4, (R16)(R17);SUB	$1, R20, R4;MOVD	R4, 256(R0);MOVD	$379789, R1;MOVD	$326282, R2;MOVD	$1461, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);d9:;HINT	$0;JMP	d9;da:;SUB	$1, R19, R19;MOVD	R8, R20;MOVD	R9, R1;MOVD	R10, R2;db:;SUB	$1, R20, R8;TBZ	$63, R8, dc;MOVD	R1, 368(RSP);MOVW	R2, 292(RSP);MOVW	R19, 324(RSP);MOVW	R3, 320(RSP);MOVW	R7, 316(RSP);MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	368(RSP), R1;MOVW	292(RSP), R2;MOVW	320(RSP), R3;MOVD	528(RSP), R4;MOVD	688(RSP), R5;MOVD	568(RSP), R6;MOVW	316(RSP), R7;MOVD	800(RSP), R16;MOVD	696(RSP), R17;MOVW	324(RSP), R19;MOVD	R0, R8
+MOVD	m+0(FP), R0
+dc:;CBZ	R1, dd;MOVD	24(R0), R9;CMP	R9, R1;BHS	T;MOVD	(R16)(R1), R9;JMP	dg;dd:;ADD	$72, R4, R7;MOVD	(R16)(R7), R7;CBZ	R7, de;MOVD	R6, R1;JMP	df;de:;MOVD	(R16)(R6), R7;MOVD	R6, R1;MOVD	R7, R6;df:;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$28, R6, R9;ADD	$32, R6, R10;MOVW	(R16)(R9), R3;MOVW	(R16)(R10), R7;MOVD	R6, R9;MOVD	R1, R6;dg:;MOVD	24(R0), R10;CMP	R10, R9;BHS	T;ADD	$8, R9, R11;ADD	$42, R9, R12;MOVD	(R16)(R12), R12;MOVD	(R16)(R11), R11;CMP	R10, R12;BHS	T;ADD	$8, R12, R10;MOVD	(R16)(R10), R10;CMP	R11, R10;BHI	dh;ADD	$28, R9, R13;MOVW	(R16)(R13), R13;ADD	$32, R12, R12;MOVWU	(R16)(R12), R12;ADD	R12, R10, R10;MOVWU	R13, R12;ADD	R11, R12, R11;CMP	R10, R11;BHI	dh;ADD	$32, R9, R10;MOVW	(R16)(R10), R10;ADD	$36, R9, R11;MOVW	(R16)(R11), R11;ADD	R11, R10, R12;CMPW	R12, R10;BHI	dh;CMPW	R12, R13;BHS	di;dh:;ADD	$144, R4, R10;MOVD	(R16)(R10), R10;TBZ	$38, R10, dp;ADD	$36, R9, R10;MOVW	(R16)(R10), R11;di:;ADD	R2, R11, R10;CMPW	$1, R19;BNE	da;CMPW	$255, R7;BHI	do;MOVD	712(RSP), R6;MOVB	R7, (R16)(R6);MOVD	704(RSP), R6;MOVBU	(R16)(R6), R6;ADD	R7, R6, R6;CMPW	R6, R3;BLS	dn;ADD	$144, R4, R6;MOVD	(R16)(R6), R6;MOVD	$391490563997696, R7;TST	R7, R6;BEQ	dk;ADD	$152, R4, R7;MOVD	(R16)(R7), R7;TBZ	$34, R6, dj;MOVD	24(R0), R9;CMP	R9, R7;BHS	T;ADD	$16, R7, R9;MOVD	(R16)(R9), R9;CBZ	R9, dm;dj:;TBZ	$35, R6, dk;MOVD	24(R0), R6;CMP	R6, R7;BHS	T;ADD	$34, R7, R6;MOVHU	(R16)(R6), R6;CBZW	R6, dl;dk:;MOVW	R10, (R16)(R5);MOVHU	(R16)(R17), R2;ORR	$1, R2, R2;MOVH	R2, (R16)(R17);MOVD	440(RSP), R1;JMP	dr;dl:;MOVD	R8, R20;JMP	d8;dm:;MOVD	R8, R20;JMP	d8;dn:;MOVD	R8, R20;JMP	d8;do:;MOVD	R8, R20;JMP	d8;dp:;MOVD	R8, R20;JMP	d8;dq:;MOVD	528(RSP), R4;MOVD	R3, R8;MOVD	R0, R1;MOVD	R2, R0;dr:;SUB	$1, R8, R2;TBZ	$63, R2, ds;MOVD	R1, 560(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	560(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+ds:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, dq;MOVD	32(R2), R16;MOVD	R2, R0;MOVD	392(RSP), R1;MOVD	528(RSP), R5;MOVW	280(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	332(RSP), R10;MOVW	256(RSP), R14
+MOVD	l0+8(FP), R17
+MOVD	408(RSP), R19;MOVD	792(RSP), R20;MOVD	720(RSP), R23;MOVW	296(RSP), R24;MOVD	496(RSP), R25;MOVD	R16, R2;MOVD	R3, R22;MOVD	520(RSP), R3;MOVD	632(RSP), R16;dt:;ADD	$56, R5, R21;MOVWU	R14, R30;ADD	R30<<3, R25, R25;MOVD	(R2)(R23), R23;MOVD	R25, (R2)(R21);MOVD	24(R0), R21;CMP	R25, R21;BLS	T;MOVD	R5, (R2)(R25);ADD	$8, R17, R21;MOVW	(R2)(R21), R21;TBNZ	$31, R21, du;ADD	$128, R17, R21;SUB	$8, R5, R30;MOVD	24(R0), R4;MOVD	(R2)(R21), R5;SUB	R23, R25, R23;CMP	R30, R4;BLS	T;AND	$34359738360, R23, R23;ADD	R5, R23, R25;MOVW	(R2)(R30), R30;CMP	R25, R4;BLS	T;MOVW	R30, (R2)(R25);MOVD	(R2)(R21), R25;ADD	R23, R25, R25;MOVD	24(R0), R30;CMP	R25, R30;BLS	T;ADD	$4, R25, R25;MOVHU	(R2)(R25), R30;ORR	$1, R30, R30;MOVH	R30, (R2)(R25);MOVD	(R2)(R21), R21;ADD	R23, R21, R21;MOVD	24(R0), R23;CMP	R21, R23;BLS	T;ADD	$4, R21, R21;MOVHU	(R2)(R21), R23;AND	$1, R23, R23;MOVH	R23, (R2)(R21);du:;MOVW	284(RSP), R21;CMPW	R21, R14;BNE	dv;MOVD	ZR, R23;JMP	dw;dv:;ADD	$1, R14, R23;dw:;ADD	$1, R7, R4;ADD	R8, R10, R5;MOVD	R2, R16;MOVD	R23, R0;MOVD	R24, R1;MOVD	R22, R3
+MOVD	m+0(FP), R2
+JMP	cc;dx:;MOVD	R22, R0;MOVD	R16, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dy:;CALL	Tbnd(SB);JMP T;dz:;MOVD	392(RSP), R1;MOVD	408(RSP), R4;MOVD	528(RSP), R5;MOVW	280(RSP), R6;MOVW	356(RSP), R7;MOVW	352(RSP), R8;MOVW	300(RSP), R9;MOVW	256(RSP), R14;MOVD	632(RSP), R16
+MOVD	l0+8(FP), R17
+MOVD	792(RSP), R20;MOVW	296(RSP), R24;MOVD	R3, R22;MOVD	R0, R21;MOVD	R2, R0;MOVD	520(RSP), R3;e0:;SUB	$1, R22, R2;TBZ	$63, R2, e1;MOVD	R21, 552(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	552(RSP), R21;MOVD	R0, R2
+MOVD	m+0(FP), R0
+e1:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R21, R1;STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, dz;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	528(RSP), R3;AND	$-16, R3, R3;MOVD	R2, R0;MOVD	392(RSP), R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p39·Fn14474(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R16;MOVD	256(R2), R3;MOVW	256(RSP), R0;MOVW	296(RSP), R1;MOVW	356(RSP), R4;MOVW	352(RSP), R5;JMP	cc;e2:;HINT	$0;JMP	e2;e3:;JMP	e3;e4:;JMP	e4;e5:;JMP	e5;e6:;JMP	e6;e7:;JMP	e7;e8:;HINT	$0;JMP	e8;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn15127(SB), $592-20
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD	256(R0), R16;TBZ	$63, R16, a0;MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	R0, R16
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R17;SUB	$224, R17, R19;MOVD	32(R0), R20;MOVD	R19, 64(R0);MOVD	24(R0), R21;CMP	R21, R1;BHS	T;MOVD	(R20)(R1), R22;CMP	R21, R22;BHS	T;ADD	$648, R22, R21;MOVD	(R20)(R21), R20;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R21);CMP	R21, R20;BHS	ds;ADD	R20<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R20;CMP	R20, R16;BNE	dr;MOVD	R17, 376(RSP);MOVD	R19, 336(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	$160991, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	·_consts+3168(SB), R20;MOVD	(R17)(R20), R2;SUB	$1, R19, R17;MOVD	R17, 256(R16);MOVD	R0, R1;MOVD	R16, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZ	R0, a1;MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	R17, R5;MOVD	$-603979775, R2;MOVD	ZR, R3;MOVD	R19, R6;JMP	ag;a1:;MOVD	24(R16), R20;CMP	R20, R0;BHS	T;MOVD	(R17)(R0), R21;CMP	R20, R21;BHS	T;ADD	$328, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	dq;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R1;CMP	R1, R17;BNE	dp;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R16, R0;CALL	(R17)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19)
+MOVD	l0+8(FP), R1
+MOVD	(R19)(R1), R20;CMP	R17, R20;BHS	T;MOVD	256(R16), R17;ADD	$736, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	do;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	dn;MOVD	R0, 560(RSP);MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZW	R0, a2;MOVD	·_consts+3176(SB), R20;MOVD	24(R16), R21;CMP	R20, R21;BLS	T;MOVD	R17, 576(RSP);MOVD	ZR, R0;JMP	cr;a2:
+MOVD	l0+8(FP), R1
+MOVD	(R17)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$768, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	cp;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	co;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBZW	R0, a3;MOVD	32(R16), R19;JMP	a7;a3:;SUB	$1, R17, R2;MOVD	R2, 256(R16);MOVD	R16, R0;MOVD	$96849, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn18261(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4
+MOVD	l0+8(FP), R1
+MOVD	(R3)(R1), R5;CBZW	R0, af;MOVD	24(R2), R16;CMP	R16, R5;BHS	T;ADD	$432, R5, R16;MOVD	(R3)(R16), R16;SUB	$1, R4, R17;MOVD	R17, 256(R2);LDP	40(R2), (R17, R19);CMP	R19, R16;BHS	cn;ADD	R16<<4, R17, R16;LDP	(R16), (R0, R26);MOVD	Ty0(SB), R16;CMP	R16, R0;BNE	cm;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R2, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19
+MOVD	l0+8(FP), R1
+MOVD	(R17)(R1), R20;CBZ	R0, a6;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$720, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	cl;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	ck;MOVD	R0, 360(RSP);MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, a4;MOVD	24(R16), R19;MOVD	32(R16), R20
+MOVD	l0+8(FP), R1
+MOVD	(R20)(R1), R21;CMP	R19, R21;BHS	T;ADD	$608, R21, R19;MOVD	(R20)(R19), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	cj;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ci;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;MOVD	336(RSP), R21;CMP	R21, R17;BLS	T;MOVD	376(RSP), R5;SUB	$96, R5, R6;MOVD	R0, (R19)(R6);MOVD	64(R16), R6;SUB	$16, R6, R7;MOVD	R7, 64(R16);MOVD	24(R16), R8;CMP	R7, R8;BLS	T;MOVD	R6, 320(RSP);SUB	$96, R5, R4;SUB	$8, R6, R5;MOVD	R4, (R19)(R5);SUB	$1, R20, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$400558, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	320(RSP), R5;MOVD	R5, 64(R0)
+MOVD	l0+8(FP), R1
+MOVD	R17, R5;MOVD	$-603946986, R2;MOVD	ZR, R3;MOVD	R19, R6;JMP	ag;a4:;SUB	$1, R17, R2;MOVD	R2, 256(R16);MOVD	R16, R0;MOVD	360(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p92·Fn14923(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBNZ	R0, a5;MOVD	R2, R16;MOVD	R3, R19;MOVD	R4, R17;JMP	a7;a5:
+MOVD	l0+8(FP), R1
+MOVD	(R3)(R1), R16;MOVD	24(R2), R17;CMP	R17, R16;BHS	T;ADD	$440, R16, R16;MOVD	(R3)(R16), R16;SUB	$1, R4, R17;MOVD	R17, 256(R2);LDP	40(R2), (R17, R19);CMP	R19, R16;BHS	ch;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	cg;MOVD	R0, 520(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R0, R17;MOVD	R2, R0;MOVD	R17, R2;CALL	(R16)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	520(RSP), R1;CMP	R16, R1;BHS	T;MOVD	(R17)(R1), R19;CMP	R16, R19;BHS	T;MOVD	256(R0), R16;ADD	$40, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R19);CMP	R19, R17;BHS	cf;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	ce;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R19;MOVD	256(R0), R17;MOVD	R0, R16;JMP	a7;a6:;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$712, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	cd;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cc;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, ae;MOVD	R19, R0;MOVD	R17, R19;MOVD	R0, R17;a7:
+MOVD	l0+8(FP), R1
+MOVD	(R19)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$720, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	cb;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ca;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, a8
+MOVD	l0+8(FP), R1
+MOVD	R19, R20;JMP	ad;a8:;MOVD	64(R16), R1;MOVD	R1, 256(RSP);SUB	$16, R1, R1;MOVD	R1, 552(RSP);MOVD	R1, 64(R16);LDP	·_consts+3200(SB), (R1, R2);MOVD	(R17)(R1), R1;MOVD	R1, 512(RSP);SUB	$1, R19, R1;MOVD	(R17)(R2), R2;MOVD	R2, 248(RSP);MOVD	R1, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn4652(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVWU	R0, R4;MOVD	512(RSP), R5;ADD	R4<<12, R5, R4;CMP	R4, R2;BLS	T;ADD	$28, R4, R6;MOVD	256(R1), R7;MOVW	(R3)(R6), R6;CBNZW	R6, a9;MOVD	·_consts+3248(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	552(RSP), R1;MOVD	R5, R3;MOVD	$68, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;JMP	aa;a9:;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	552(RSP), R1;MOVD	248(RSP), R2;MOVD	R5, R3;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;aa:;MOVD	24(R0), R16;MOVD	552(RSP), R17;CMP	R17, R16;BLS	T
+MOVD	l0+8(FP), R1
+ADD	$80, R1, R16;MOVD	(R5)(R17), R17;MOVD	256(RSP), R19;MOVD	R19, 64(R0);MOVD	R17, (R5)(R16);CBNZ	R17, ab;MOVD	$10, R2;MOVD	ZR, R3;JMP	ag;ab:;MOVD	24(R0), R16;CMP	R16, R17;BHS	T;ADD	$8, R17, R16;MOVD	$1, R17;MOVW	R17, (R5)(R16);MOVD	(R5)(R1), R16;MOVD	24(R0), R17;CMP	R17, R16;BHS	T;ADD	$672, R16, R16;MOVD	(R5)(R16), R16;SUB	$1, R6, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	c9;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	c8;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17
+MOVD	l0+8(FP), R1
+ADD	$112, R1, R19;MOVD	256(R16), R20;MOVD	(R17)(R19), R21;CBZ	R21, ac;MOVD	24(R16), R22;CMP	R22, R21;BHS	T;MOVD	(R17)(R21), R23;CMP	R22, R23;BHS	T;ADD	$40, R23, R22;MOVD	(R17)(R22), R17;SUB	$1, R20, R20;MOVD	R20, 256(R16);LDP	40(R16), (R20, R22);CMP	R22, R17;BHS	c7;ADD	R17<<4, R20, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R20;CMP	R20, R17;BNE	c6;MOVD	R0, 240(RSP);MOVD	R19, 568(RSP);MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	R21, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R20;MOVD	240(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	m+0(FP), R16
+MOVD	568(RSP), R19;ac:;MOVD	R0, (R17)(R19);ad:;MOVD	·_consts+3232(SB), R19;MOVW	(R17)(R19), R19;ADD	$72, R1, R21;MOVW	R19, (R17)(R21);ADD	$80, R1, R21;MOVD	(R17)(R21), R22;MOVD	24(R16), R23;CMP	R23, R22;BHS	T;ADD	$12, R22, R22;MOVW	R19, (R17)(R22);MOVD	(R17)(R21), R22;MOVD	24(R16), R23;CMP	R23, R22;BHS	T;ADD	$144, R22, R22;MOVW	ZR, (R17)(R22);MOVD	·_consts+3232(SB), R22;ADD	$1, R19, R19;MOVW	R19, (R17)(R22);MOVD	(R17)(R1), R19;MOVD	24(R16), R22;CMP	R22, R19;BHS	T;ADD	$608, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R20, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	c5;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	c4;MOVD	R21, 568(RSP);MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	568(RSP), R20;MOVD	(R19)(R20), R21;CMP	R17, R0;BHS	T;MOVD	R0, 504(RSP);MOVD	R19, 576(RSP);MOVD	R21, 424(RSP);MOVD	256(R16), R4;MOVD	ZR, R1;JMP	b0;ae:
+MOVD	l0+8(FP), R1
+MOVD	(R17)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$608, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	ay;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ax;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;MOVD	336(RSP), R21;CMP	R21, R17;BLS	T;MOVD	376(RSP), R5;SUB	$112, R5, R6;MOVD	R0, (R19)(R6);MOVD	64(R16), R6;SUB	$16, R6, R7;MOVD	R7, 64(R16);MOVD	24(R16), R8;CMP	R7, R8;BLS	T;MOVD	R6, 264(RSP);SUB	$112, R5, R4;SUB	$8, R6, R5;MOVD	R4, (R19)(R5);SUB	$1, R20, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$393358, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	264(RSP), R5;MOVD	R5, 64(R0)
+MOVD	l0+8(FP), R1
+MOVD	R17, R5;MOVD	$-603946996, R2;MOVD	ZR, R3;MOVD	R19, R6;JMP	ag;af:;MOVD	24(R2), R16;CMP	R16, R5;BHS	T;ADD	$608, R5, R16;MOVD	(R3)(R16), R16;SUB	$1, R4, R17;MOVD	R17, 256(R2);LDP	40(R2), (R17, R19);CMP	R19, R16;BHS	aw;ADD	R16<<4, R17, R16;LDP	(R16), (R0, R26);MOVD	Ty0(SB), R16;CMP	R16, R0;BNE	av;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R2, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;MOVD	336(RSP), R21;CMP	R21, R17;BLS	T;MOVD	376(RSP), R5;SUB	$128, R5, R6;MOVD	R0, (R19)(R6);MOVD	64(R16), R6;SUB	$16, R6, R7;MOVD	R7, 64(R16);MOVD	24(R16), R8;CMP	R7, R8;BLS	T;MOVD	R6, 272(RSP);SUB	$128, R5, R4;SUB	$8, R6, R5;MOVD	R4, (R19)(R5);SUB	$1, R20, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$421104, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	272(RSP), R5;MOVD	R5, 64(R0)
+MOVD	l0+8(FP), R1
+MOVD	R17, R5;MOVD	$-603947004, R2;MOVD	ZR, R3;MOVD	R19, R6;ag:;MOVD	(R5)(R1), R16;MOVD	24(R0), R17;CMP	R17, R16;BHS	T;ADD	$312, R16, R16;MOVD	(R5)(R16), R16;SUB	$1, R6, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	au;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	at;MOVW	R2, 236(RSP);MOVW	R3, 232(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R16;MOVW	236(RSP), R1;CBZW	R1, am;MOVD	32(R0), R17
+MOVD	l0+8(FP), R19
+MOVD	(R17)(R19), R20;MOVD	24(R0), R21;CMP	R21, R20;BHS	T;ADD	$608, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R20);CMP	R20, R17;BHS	as;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	ar;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R19, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;MOVD	336(RSP), R4;CMP	R4, R17;BLS	T;MOVD	R0, (R19)(R4);MOVD	64(R16), R5;SUB	$16, R5, R6;MOVD	R6, 64(R16);MOVD	24(R16), R7;CMP	R6, R7;BLS	T;MOVD	R5, 312(RSP);SUB	$8, R5, R5;MOVD	R4, (R19)(R5);SUB	$1, R20, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$390721, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5
+MOVD	l0+8(FP), R1
+ADD	$80, R1, R6;MOVD	R6, 568(RSP);MOVD	256(R0), R7;MOVD	312(RSP), R8;MOVD	R8, 64(R0);MOVD	(R5)(R6), R8;CBZ	R8, ah;MOVD	24(R0), R16;CMP	R16, R8;BHS	T;ADD	$148, R8, R16;MOVD	(R5)(R16), R2;CBZ	R2, ah;MOVD	ZR, (R5)(R16);SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVW	232(RSP), R4;UBFIZ	$4, R4, $32, R3;MOVD	$2163745, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+MOVD	568(RSP), R6;ah:;MOVD	(R5)(R1), R16;MOVD	24(R0), R17;CMP	R17, R16;BHS	T;ADD	$720, R16, R16;MOVD	(R5)(R16), R16;SUB	$1, R7, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	aq;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	ap;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, ai;MOVD	R16, R0;MOVD	568(RSP), R3;JMP	aj;ai:;MOVD	568(RSP), R3;MOVD	(R17)(R3), R2;MOVD	ZR, (R17)(R3);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$1802672, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	568(RSP), R3;MOVD	ZR, (R17)(R3);aj:
+MOVD	l0+8(FP), R16
+ADD	$136, R16, R20;MOVW	(R17)(R20), R20;CBZW	R20, ak;MOVW	236(RSP), R1;MOVD	R19, R16;JMP	am;ak:;MOVD	ZR, (R17)(R3);ADD	$96, R16, R16;MOVD	(R17)(R16), R1;CBNZ	R1, al;MOVW	236(RSP), R1;MOVD	R19, R16;JMP	am;al:;MOVD	24(R0), R20;CMP	R20, R1;BHS	T;MOVD	(R17)(R1), R21;CMP	R20, R21;BHS	T;ADD	$40, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R0);LDP	40(R0), (R19, R20);CMP	R20, R17;BHS	ao;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	an;MOVD	R16, 568(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	568(RSP), R20;MOVD	ZR, (R17)(R20);MOVD	R16, R0;MOVW	236(RSP), R1;MOVD	R19, R16;am:;MOVD	376(RSP), R2;MOVD	R2, 64(R0);MOVD	R16, 256(R0);MOVD	R1, R0
+MOVW R0, r0+16(FP)
+RET	(R30)
+an:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ao:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ap:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);aq:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ar:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);as:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;at:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);au:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;av:;MOVD	R16, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);aw:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ax:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ay:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;az:;MOVD	R3, R1;b0:;SUB	$1, R4, R4;TBZ	$63, R4, b1;MOVD	R1, 416(RSP);MOVD	R16, R0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	416(RSP), R1
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R19;MOVD	568(RSP), R20;MOVD	424(RSP), R21;MOVD	R0, R4;MOVD	504(RSP), R0;b1:;ADD	R0, R1, R5;MOVBU	(R19)(R5), R5;ADD	$1, R1, R3;CBNZW	R5, az;ADD	$16, R21, R1;CMP	$64, R3;BHS	b2;SUB	$1, R4, R4;MOVD	R4, 256(R16);MOVD	R0, R2;MOVD	R16, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;JMP	b3;b2:;SUB	$1, R4, R4;MOVD	R4, 256(R16);MOVD	R0, R2;MOVD	$63, R3;MOVD	R16, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0;MOVD	424(RSP), R4;ADD	$79, R4, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);CMP	R4, R5;BLS	T;MOVD	256(R0), R5;MOVB	ZR, (R6)(R4);MOVD	R6, R4;b3:;MOVD	24(R0), R6;MOVD	568(RSP), R7;MOVD	(R4)(R7), R8;MOVD	560(RSP), R2;CMP	R6, R2;BHS	T;MOVD	R8, 408(RSP);MOVD	R4, 576(RSP);MOVD	ZR, R1;JMP	b5;b4:;MOVD	R3, R1;b5:;SUB	$1, R5, R5;TBZ	$63, R5, b6;MOVD	R1, 400(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	400(RSP), R1;MOVD	560(RSP), R2;MOVD	576(RSP), R4;MOVD	568(RSP), R7;MOVD	408(RSP), R8;MOVD	R0, R5
+MOVD	m+0(FP), R0
+b6:;ADD	R2, R1, R6;MOVBU	(R4)(R6), R6;ADD	$1, R1, R3;CBNZW	R6, b4;ADD	$80, R8, R1;CMP	$64, R3;BHS	b7;SUB	$1, R5, R4;MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;JMP	b8;b7:;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$63, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0;MOVD	408(RSP), R4;ADD	$143, R4, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);CMP	R4, R5;BLS	T;MOVD	256(R0), R5;MOVB	ZR, (R6)(R4);MOVD	R6, R4;b8:
+MOVD	l0+8(FP), R1
+MOVD	(R4)(R1), R16;MOVD	24(R0), R17;CMP	R17, R16;BHS	T;ADD	$368, R16, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	c3;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	c2;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	R0, 304(RSP)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, b9;MOVD	32(R16), R19;JMP	bg;b9:;UBFIZ	$4, R0, $32, R3;MOVD	R3, 344(RSP);SUB	$1, R17, R6;MOVD	376(RSP), R7;SUB	$16, R7, R1;MOVD	R6, 256(R16);MOVD	R16, R0;MOVD	$2163665, R2;MOVD	$327684, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	256(R0), R8;MOVD	568(RSP), R9;MOVD	(R7)(R9), R10;MOVD	336(RSP), R11;CMP	R11, R6;BLS	T;MOVD	376(RSP), R16;SUB	$16, R16, R17;MOVD	(R7)(R17), R17;CMP	R6, R10;BHS	T;ADD	$148, R10, R19;MOVD	R17, (R7)(R19);MOVD	(R7)(R9), R17;MOVD	24(R0), R19;CMP	R19, R17;BHS	T;ADD	$148, R17, R17;MOVD	(R7)(R17), R17;CBNZ	R17, ba
+MOVD	l0+8(FP), R1
+MOVD	R7, R5;MOVD	$10, R2;MOVD	304(RSP), R3;MOVD	R8, R6;JMP	ag;ba:;MOVD	304(RSP), R17;MOVWU	R17, R19;MOVD	R19, 352(RSP);MOVD	ZR, R1;MOVD	ZR, R2;MOVD	$1, R3;JMP	bc;bb:;ADD	$1, R17, R3;MOVW	228(RSP), R25;ADD	$1, R25, R2;MOVD	R16, R0;MOVD	R23, R9;MOVD	336(RSP), R11;MOVD	376(RSP), R16;MOVD	304(RSP), R17;MOVD	R20, R8;MOVD	R19, R7;MOVD	R22, R1;MOVD	R21, R19;bc:;MOVD	R1, 480(RSP);MOVW	R2, 228(RSP);MOVD	R3, 368(RSP);SUB	$1, R8, R20;TBZ	$63, R20, bd;MOVD	R7, 576(RSP);MOVD	R20, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	480(RSP), R1;MOVW	228(RSP), R2;MOVD	368(RSP), R3;MOVD	576(RSP), R7;MOVD	568(RSP), R9;MOVD	336(RSP), R11;MOVD	376(RSP), R16;MOVD	304(RSP), R17;MOVD	352(RSP), R19;MOVD	R0, R20
+MOVD	m+0(FP), R0
+bd:;MOVD	(R7)(R9), R21;MOVD	24(R0), R22;CMP	R22, R21;BHS	T;ADD	$148, R21, R21;MOVD	(R7)(R21), R21
+MOVD	l0+8(FP), R23
+ADD	$88, R23, R24;MOVD	(R7)(R24), R24;ADD	R21, R1, R21;CMP	R22, R24;BHS	T;MOVD	(R7)(R24), R25;CMP	R22, R25;BHS	T;ADD	$488, R25, R22;MOVD	(R7)(R22), R22;SUB	$1, R20, R20;MOVD	R20, 256(R0);LDP	40(R0), (R20, R25);CMP	R25, R22;BHS	c1;ADD	R22<<4, R20, R20;LDP	(R20), (R20, R26);MOVD	Ty0(SB), R22;CMP	R22, R20;BNE	c0;MOVD	R21, 544(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVWU	R2, R2;MOVD	R24, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;SUB	$1, R17, R17;MOVD	R17, 256(R16);MOVD	R0, R1;MOVD	$3130256, R2;MOVD	R16, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;CMP	R17, R0;BHS	T;ADD	$80, R0, R21;MOVD	544(RSP), R22;ADD	$8, R22, R23;MOVD	(R19)(R21), R21;CMP	R23, R17;BLS	T;MOVD	R21, (R19)(R23);MOVD	24(R16), R17;CMP	R17, R21;BHS	T;ADD	$144, R21, R17;MOVW	(R19)(R17), R21;ADD	$1, R21, R21;MOVW	R21, (R19)(R17);MOVD	368(RSP), R17;MOVD	352(RSP), R21;CMP	R21, R17;BLO	be;MOVD	568(RSP), R23;MOVD	480(RSP), R25;JMP	bf;be:;MOVD	568(RSP), R23;MOVD	(R19)(R23), R24;MOVD	24(R16), R25;CMP	R25, R24;BHS	T;ADD	$148, R24, R24;MOVD	(R19)(R24), R24;CMP	R22, R25;BLS	T;MOVD	480(RSP), R25;ADD	R24, R25, R24;ADD	$16, R24, R24;MOVD	R24, (R19)(R22);bf:;ADD	$16, R25, R22;MOVD	344(RSP), R24;CMP	R22, R24;BNE	bb;MOVD	304(RSP), R0;MOVD	R20, R17;bg:;MOVD	568(RSP), R20;MOVD	(R19)(R20), R21;MOVD	24(R16), R22;CMP	R22, R21;BHS	T;ADD	$172, R21, R23;MOVD	(R19)(R23), R23;MOVD	$4294967296, R24;CMP	R24, R23;BHS	bq;ADD	$164, R21, R23;MOVD	(R19)(R23), R23;CMP	R24, R23;BHS	bp
+MOVD	l0+8(FP), R1
+MOVD	(R19)(R1), R21;CMP	R22, R21;BHS	T;ADD	$720, R21, R21;MOVD	(R19)(R21), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R21);CMP	R21, R19;BHS	bz;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	by;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZW	R0, bh
+MOVD	l0+8(FP), R1
+JMP	bi;bh:
+MOVD	l0+8(FP), R1
+ADD	$96, R1, R20;MOVD	(R17)(R20), R20;CBZ	R20, bi;MOVD	568(RSP), R5;MOVD	(R17)(R5), R5;MOVD	24(R16), R6;CMP	R6, R5;BHS	T;ADD	$164, R5, R7;ADD	$156, R5, R8;ADD	$12, R5, R9;MOVD	376(RSP), R10;SUB	$136, R10, R11;MOVW	(R17)(R7), R7;MOVD	(R17)(R8), R8;MOVW	(R17)(R9), R9;CMP	R11, R6;BLS	T;MOVW	R9, (R17)(R11);SUB	$144, R10, R6;MOVD	24(R16), R9;CMP	R6, R9;BLS	T;MOVD	R8, (R17)(R6);MOVD	24(R16), R6;MOVD	336(RSP), R8;CMP	R8, R6;BLS	T;SUB	$152, R10, R6;UBFX	$12, R7, $20, R7;MOVW	R7, (R17)(R6);SUB	$160, R10, R6;ADD	$16, R5, R5;MOVD	R5, (R17)(R6);MOVD	64(R16), R5;SUB	$16, R5, R6;MOVD	R6, 64(R16);MOVD	24(R16), R7;CMP	R6, R7;BLS	T;MOVD	R5, 280(RSP);SUB	$160, R10, R4;SUB	$8, R5, R5;MOVD	R4, (R17)(R5);SUB	$1, R19, R5;MOVD	R5, 256(R16);MOVD	R16, R0;MOVD	$36, R2;MOVD	$396934, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	280(RSP), R5;MOVD	R5, 64(R0)
+MOVD	l0+8(FP), R1
+MOVD	R0, R16;bi:;ADD	$136, R1, R20;MOVW	(R17)(R20), R20;CMPW	$3, R20;BNE	bj;ADD	$129, R1, R20;MOVBU	(R17)(R20), R20;TBZ	$5, R20, bn;bj:;MOVD	(R17)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$768, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	bx;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bw;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;CBNZW	R0, bk
+MOVD	l0+8(FP), R1
+MOVD	$1, R19;JMP	bl;bk:
+MOVD	l0+8(FP), R1
+ADD	$129, R1, R19;MOVBU	(R17)(R19), R19;AND	$32, R19, R19;UBFX	$5, R19, $27, R19;bl:;MOVD	(R17)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;MOVD	256(R16), R21;ADD	$464, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R21, R20;MOVD	R20, 256(R16);LDP	40(R16), (R20, R21);CMP	R21, R17;BHS	bv;ADD	R17<<4, R20, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bu;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVWU	R19, R2;MOVD	R16, R0;MOVD	$1, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBZW	R0, bm;MOVD	32(R16), R5
+MOVD	l0+8(FP), R1
+MOVD	R0, R2;MOVD	304(RSP), R3;MOVD	R17, R6;MOVD	R16, R0;JMP	ag;bm:
+MOVD	l0+8(FP), R1
+MOVD	R17, R19;bn:;SUB	$1, R19, R4;MOVD	R4, 256(R16);MOVD	R16, R0;MOVD	$365755, R2;MOVD	$123990, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p94·Fn15125(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZ	R0, bo;MOVD	R4, R0
+MOVD	l0+8(FP), R1
+MOVD	ZR, R2;MOVD	304(RSP), R3;JMP	ag;bo:
+MOVD	l0+8(FP), R1
+MOVD	(R5)(R1), R16;MOVD	24(R4), R17;CMP	R17, R16;BHS	T;ADD	$608, R16, R16;MOVD	(R5)(R16), R16;SUB	$1, R6, R17;MOVD	R17, 256(R4);LDP	40(R4), (R17, R19);CMP	R19, R16;BHS	bt;ADD	R16<<4, R17, R16;LDP	(R16), (R0, R26);MOVD	Ty0(SB), R16;CMP	R16, R0;BNE	bs;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R4, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	256(R16), R20;MOVD	336(RSP), R21;CMP	R21, R17;BLS	T;MOVD	376(RSP), R5;SUB	$176, R5, R6;MOVD	R0, (R19)(R6);MOVD	64(R16), R6;SUB	$16, R6, R7;MOVD	R7, 64(R16);MOVD	24(R16), R8;CMP	R7, R8;BLS	T;MOVD	R6, 328(RSP);SUB	$176, R5, R4;SUB	$8, R6, R5;MOVD	R4, (R19)(R5);SUB	$1, R20, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$461287, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	328(RSP), R7;MOVD	R7, 64(R0);JMP	br;bp:;MOVD	336(RSP), R5;CMP	R5, R22;BLS	T;MOVD	376(RSP), R6;SUB	$184, R6, R7;MOVD	R23, (R19)(R7);SUB	$192, R6, R7;ADD	$16, R21, R8;MOVD	R8, (R19)(R7);MOVD	64(R16), R7;SUB	$16, R7, R8;MOVD	R8, 64(R16);MOVD	24(R16), R9;CMP	R8, R9;BLS	T;MOVD	R7, 288(RSP);SUB	$192, R6, R4;SUB	$8, R7, R5;MOVD	R4, (R19)(R5);SUB	$1, R17, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$398211, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	288(RSP), R7;MOVD	R7, 64(R0);JMP	br;bq:;MOVD	336(RSP), R5;CMP	R5, R22;BLS	T;MOVD	376(RSP), R6;SUB	$200, R6, R7;MOVD	R23, (R19)(R7);SUB	$208, R6, R7;ADD	$16, R21, R8;MOVD	R8, (R19)(R7);MOVD	64(R16), R7;SUB	$16, R7, R8;MOVD	R8, 64(R16);MOVD	24(R16), R9;CMP	R8, R9;BLS	T;MOVD	R7, 296(RSP);SUB	$208, R6, R4;SUB	$8, R7, R5;MOVD	R4, (R19)(R5);SUB	$1, R17, R5;MOVD	R5, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$398257, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	296(RSP), R7;MOVD	R7, 64(R0);br:
+MOVD	l0+8(FP), R1
+MOVD	$5, R2;MOVD	304(RSP), R3;JMP	ag;bs:;MOVD	R16, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bt:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;bu:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bv:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bw:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bx:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;by:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bz:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;c0:;MOVD	R20, R0;MOVD	R22, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c1:;MOVD	R22, R0;MOVD	R25, R1;CALL	Tbnd(SB);JMP T;c2:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c3:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;c4:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c5:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;c6:;MOVD	R17, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c7:;MOVD	R17, R0;MOVD	R22, R1;CALL	Tbnd(SB);JMP T;c8:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c9:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ca:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cb:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;cc:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cd:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ce:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cf:;MOVD	R17, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;cg:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ch:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ci:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cj:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ck:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cl:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;cm:;MOVD	R16, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cn:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;co:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cp:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;cq:;ADD	$1, R0, R0;MOVD	R1, R19;cr:;SUB	$1, R19, R1;TBZ	$63, R1, cs;MOVD	R0, 536(RSP);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R17;MOVD	R0, R1;MOVD	536(RSP), R0;cs:;MOVD	$392913, R19;ADD	R0, R19, R19;MOVBU	(R17)(R19), R19;CBNZW	R19, cq;CBNZ	R0, ct;MOVD	560(RSP), R0;JMP	cx;ct:;MOVD	24(R16), R19;MOVD	560(RSP), R20;CMP	R19, R20;BHS	T;MOVD	·_consts+3176(SB), R21;CMP	R19, R21;BHS	T;SUB	$1, R0, R19;MOVD	R20, R0;MOVD	$392913, R2;JMP	cv;cu:;ADD	$1, R20, R20;ADD	$1, R2, R2;SUB	$1, R19, R19;cv:;SUB	$1, R1, R1;TBZ	$63, R1, cw;MOVD	R20, 472(RSP);MOVD	R2, 464(RSP);MOVD	R19, 496(RSP);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	464(RSP), R2
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R17;MOVD	496(RSP), R19;MOVD	472(RSP), R20;MOVD	R0, R1;MOVD	560(RSP), R0;cw:;MOVBU	(R17)(R20), R21;MOVD	R21, R22;MOVBU	(R17)(R2), R23;MOVD	R23, R24;CMPW	R22, R24;BNE	cy;CBZW	R22, cx;CBNZ	R19, cu;cx:;MOVD	ZR, R19;JMP	cz;cy:;MOVB	R21, R19;MOVB	R23, R20;SUB	R20, R19, R19;cz:;CBNZW	R19, d0;MOVD	·_consts+3184(SB), R19;MOVD	24(R16), R20;CMP	R19, R20;BLS	T;MOVD	ZR, R2;JMP	d2;d0:;MOVD	R1, R19;JMP	a2;d1:;ADD	$1, R2, R2;d2:;SUB	$1, R1, R1;TBZ	$63, R1, d3;MOVD	R2, 528(RSP);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	528(RSP), R2
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R17;MOVD	R0, R1;MOVD	560(RSP), R0;d3:;MOVD	$367167, R19;ADD	R2, R19, R19;MOVBU	(R17)(R19), R19;CBNZW	R19, d1;CBZ	R2, d8;MOVD	24(R16), R19;CMP	R19, R0;BHS	T;MOVD	·_consts+3184(SB), R20;CMP	R19, R20;BHS	T;SUB	$1, R2, R19;MOVD	R0, R2;MOVD	$367167, R3;JMP	d5;d4:;ADD	$1, R0, R0;ADD	$1, R3, R3;SUB	$1, R19, R19;d5:;SUB	$1, R1, R1;TBZ	$63, R1, d6;MOVD	R0, 456(RSP);MOVD	R3, 448(RSP);MOVD	R19, 488(RSP);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	560(RSP), R2;MOVD	448(RSP), R3
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R17;MOVD	488(RSP), R19;MOVD	R0, R1;MOVD	456(RSP), R0;d6:;MOVBU	(R17)(R0), R20;MOVD	R20, R21;MOVBU	(R17)(R3), R22;MOVD	R22, R23;CMPW	R21, R23;BNE	d9;CBZW	R21, d7;CBNZ	R19, d4;MOVD	R2, R0;JMP	d8;d7:;MOVD	R2, R0;d8:;MOVD	ZR, R19;JMP	da;d9:;MOVB	R20, R19;MOVB	R22, R20;SUB	R20, R19, R19;MOVD	R2, R0;da:;CBNZW	R19, db;MOVD	24(R16), R19;CMP	R19, R0;BHS	T;MOVD	·_consts+3192(SB), R20;CMP	R19, R20;BHS	T;MOVD	R0, R2;MOVD	$681972, R3;JMP	dg;db:
+MOVD	l0+8(FP), R19
+MOVD	(R17)(R19), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$608, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R1, R20;MOVD	R20, 256(R16);LDP	40(R16), (R20, R21);CMP	R21, R17;BHS	de;ADD	R17<<4, R20, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R1;CMP	R1, R17;BNE	dd;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	R19, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17);MOVD	376(RSP), R16;SUB	$32, R16, R17
+MOVD	m+0(FP), R19
+LDP	24(R19), (R20, R21);MOVD	256(R19), R22;CMP	R17, R20;BLS	T;MOVD	$367167, R5;MOVD	R5, (R21)(R17);MOVD	24(R19), R5;MOVD	336(RSP), R6;CMP	R6, R5;BLS	T;SUB	$40, R16, R5;MOVD	560(RSP), R7;MOVD	R7, (R21)(R5);SUB	$48, R16, R5;MOVD	R0, (R21)(R5);MOVD	64(R19), R5;SUB	$16, R5, R7;MOVD	R7, 64(R19);MOVD	24(R19), R8;CMP	R7, R8;BLS	T;MOVD	R5, 392(RSP);SUB	$48, R16, R4;SUB	$8, R5, R5;MOVD	R4, (R21)(R5);SUB	$1, R22, R5;MOVD	R5, 256(R19);MOVD	R19, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$391730, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	392(RSP), R7;MOVD	R7, 64(R0);dc:
+MOVD	l0+8(FP), R1
+MOVD	$-603947007, R2;MOVD	ZR, R3;JMP	ag;dd:;MOVD	R17, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);de:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;df:;ADD	$1, R0, R0;ADD	$1, R3, R3;dg:;SUB	$1, R1, R1;TBZ	$63, R1, dh;MOVD	R0, 440(RSP);MOVD	R3, 432(RSP);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	560(RSP), R2;MOVD	432(RSP), R3
+MOVD	m+0(FP), R16
+MOVD	576(RSP), R17;MOVD	R0, R1;MOVD	440(RSP), R0;dh:;MOVBU	(R17)(R0), R19;MOVD	R19, R20;MOVBU	(R17)(R3), R21;MOVD	R21, R22;CMPW	R20, R22;BNE	di;CBNZW	R20, df;MOVD	ZR, R19;JMP	dj;di:;MOVB	R19, R19;MOVB	R21, R20;SUB	R20, R19, R19;dj:;CBNZW	R19, dk;MOVD	R1, R19;JMP	a2;dk:
+MOVD	l0+8(FP), R19
+MOVD	(R17)(R19), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$608, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R1, R20;MOVD	R20, 256(R16);LDP	40(R16), (R20, R21);CMP	R21, R17;BHS	dm;ADD	R17<<4, R20, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R1;CMP	R1, R0;BNE	dl;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	R19, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17);MOVD	376(RSP), R16;SUB	$64, R16, R17
+MOVD	m+0(FP), R19
+LDP	24(R19), (R20, R21);MOVD	256(R19), R22;CMP	R17, R20;BLS	T;MOVD	$681972, R5;MOVD	R5, (R21)(R17);MOVD	24(R19), R5;MOVD	336(RSP), R6;CMP	R6, R5;BLS	T;SUB	$72, R16, R5;MOVD	560(RSP), R7;MOVD	R7, (R21)(R5);SUB	$80, R16, R5;MOVD	R0, (R21)(R5);MOVD	64(R19), R5;SUB	$16, R5, R7;MOVD	R7, 64(R19);MOVD	24(R19), R8;CMP	R7, R8;BLS	T;MOVD	R5, 384(RSP);SUB	$80, R16, R4;SUB	$8, R5, R5;MOVD	R4, (R21)(R5);SUB	$1, R22, R5;MOVD	R5, 256(R19);MOVD	R19, R0
+MOVD	l0+8(FP), R1
+MOVD	$33, R2;MOVD	$391730, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);CALL Fn15028(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;MOVD	384(RSP), R7;MOVD	R7, 64(R0);JMP	dc;dl:;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dm:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;dn:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);do:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;dp:;MOVD	R17, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dq:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;dr:;MOVD	R16, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ds:;MOVD	R20, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn15668(SB), $352-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVW l3+32(FP), R4
+MOVD	256(R0), R5;TBZ	$63, R5, a0;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVW	l3+32(FP), R4
+MOVD	R0, R5
+MOVD	m+0(FP), R0
+a0:;LDP	24(R0), (R6, R7);CMP	R6, R1;BHS	T;ADD	$196, R1, R8;MOVW	(R7)(R8), R8;CMPW	$0, R8;BGT	a1;ADD	$5, R3, R6;MOVD	$1, R10;MOVD	$1, R8;JMP	bp;a1:;CBZ	R3, at;MOVD	(R7)(R1), R8;CMP	R6, R8;BHS	T;ADD	$88, R8, R6;MOVW	(R7)(R6), R8;CMPW	$2, R8;BNE	at;ADD	$212, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a2;MOVD	ZR, R8;JMP	as;a2:;ADD	$216, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a3;MOVD	ZR, R8;JMP	as;a3:;ADD	$220, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a4;MOVD	ZR, R8;JMP	as;a4:;ADD	$224, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a5;MOVD	ZR, R8;JMP	as;a5:;ADD	$228, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a6;MOVD	ZR, R8;JMP	as;a6:;ADD	$232, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a7;MOVD	ZR, R8;JMP	as;a7:;ADD	$236, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a8;MOVD	ZR, R8;JMP	as;a8:;ADD	$240, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, a9;MOVD	ZR, R8;JMP	as;a9:;ADD	$244, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, aa;MOVD	ZR, R8;JMP	as;aa:;ADD	$268, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ab;MOVD	ZR, R8;JMP	as;ab:;ADD	$272, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ac;MOVD	ZR, R8;JMP	as;ac:;ADD	$276, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ad;MOVD	ZR, R8;JMP	as;ad:;ADD	$280, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ae;MOVD	ZR, R8;JMP	as;ae:;ADD	$284, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, af;MOVD	ZR, R8;JMP	as;af:;ADD	$288, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ag;MOVD	ZR, R8;JMP	as;ag:;ADD	$292, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ah;MOVD	ZR, R8;JMP	as;ah:;ADD	$296, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ai;MOVD	ZR, R8;JMP	as;ai:;ADD	$300, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, aj;MOVD	ZR, R8;JMP	as;aj:;ADD	$304, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ak;MOVD	ZR, R8;JMP	as;ak:;ADD	$308, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, al;MOVD	ZR, R8;JMP	as;al:;ADD	$312, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, am;MOVD	ZR, R8;JMP	as;am:;ADD	$316, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, an;MOVD	ZR, R8;JMP	as;an:;ADD	$320, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ao;MOVD	ZR, R8;JMP	as;ao:;ADD	$324, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ap;MOVD	ZR, R8;JMP	as;ap:;ADD	$328, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, aq;MOVD	ZR, R8;JMP	as;aq:;ADD	$332, R1, R8;MOVHU	(R7)(R8), R8;CBZW	R8, ar;MOVD	ZR, R8;JMP	as;ar:;ADD	$336, R1, R8;MOVHU	(R7)(R8), R8;CMPW	$0, R8;CSET	EQ, R8;as:;MOVW	R8, (R7)(R6);at:;SUB	$1, R5, R3;MOVD	R3, 256(R0);ADD	$2904, R1, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15669(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l0+8(FP), R1
+ADD	$2928, R1, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15669(SB)
+MOVD	l0+8(FP), R1
+ADD	$214, R1, R3;ADD	$2912, R1, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);MOVW	(R6)(R4), R4;MOVD	R4, R7;ADD	R7<<2, R1, R7;ADD	$218, R7, R7;MOVHU	(R6)(R3), R3;CMP	R7, R5;BLS	T;MOVD	R6, 336(RSP);MOVD	256(R0), R5;MOVD	$-1, R8;MOVH	R8, (R6)(R7);TBNZ	$31, R4, b7;ADD	$218, R1, R7;MOVD	24(R0), R9;CMPW	$0, R3;MOVD	$7, R10;MOVD	$138, R11;CSEL	NE, R10, R11, R12;MOVD	$4, R13;MOVD	$3, R14;CSEL	NE, R13, R14, R15;CMP	R7, R9;BLS	T;ADD	$1, R4, R4;MOVWU	R4, R4;MOVD	ZR, R2;MOVD	$-1, R9;JMP	av;au:;SUB	$1, R4, R4;ADD	$4, R7, R7;MOVD	R17, R2;MOVD	R15, R12;MOVD	R9, R15;MOVD	R3, R9;MOVD	R16, R3;av:;SUB	$1, R5, R5;TBZ	$63, R5, aw;MOVD	R7, 288(RSP);MOVW	R2, 148(RSP);MOVW	R12, 144(RSP);MOVW	R3, 92(RSP);MOVW	R15, 140(RSP);MOVW	R9, 136(RSP);MOVD	R4, 256(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	148(RSP), R2;MOVW	92(RSP), R3;MOVD	256(RSP), R4;MOVD	336(RSP), R6;MOVD	288(RSP), R7;MOVD	$-1, R8;MOVW	136(RSP), R9;MOVD	$7, R10;MOVD	$138, R11;MOVW	144(RSP), R12;MOVD	$4, R13;MOVD	$3, R14;MOVW	140(RSP), R15;MOVD	R0, R5
+MOVD	m+0(FP), R0
+aw:;MOVHU	(R6)(R7), R16;ADD	$1, R2, R17;CMPW	R17, R12;BLE	ax;CMPW	R16, R3;BEQ	b5;ax:;CMPW	R17, R15;BGT	b1;CBNZW	R3, az;CMPW	$9, R2;BLE	ay;ADD	$2820, R1, R9;MOVHU	(R6)(R9), R12;ADD	$1, R12, R12;MOVH	R12, (R6)(R9);JMP	b2;ay:;ADD	$2816, R1, R9;MOVHU	(R6)(R9), R12;ADD	$1, R12, R12;MOVH	R12, (R6)(R9);JMP	b2;az:;CMPW	R3, R9;BEQ	b0;MOVD	24(R0), R9;MOVWU	R3, R12;ADD	R12<<2, R1, R12;ADD	$2748, R12, R12;CMP	R12, R9;BLS	T;MOVHU	(R6)(R12), R9;ADD	$1, R9, R9;MOVH	R9, (R6)(R12);b0:;ADD	$2812, R1, R9;MOVHU	(R6)(R9), R12;ADD	$1, R12, R12;MOVH	R12, (R6)(R9);JMP	b2;b1:;MOVD	24(R0), R9;MOVWU	R3, R12;ADD	R12<<2, R1, R12;ADD	$2748, R12, R12;CMP	R12, R9;BLS	T;MOVHU	(R6)(R12), R9;ADD	R2, R9, R9;ADD	$1, R9, R9;MOVH	R9, (R6)(R12);b2:;CBZW	R16, b3;CMPW	R16, R3;CSEL	EQ, R14, R13, R9;MOVD	$6, R12;CSEL	EQ, R12, R10, R15;JMP	b4;b3:;MOVD	$6, R12;MOVD	$138, R15;MOVD	$3, R9;b4:;MOVD	ZR, R17;JMP	b6;b5:;MOVD	R9, R3;MOVD	R15, R9;MOVD	R12, R15;MOVD	$6, R12;b6:;CMP	$1, R4;BNE	au;b7:;ADD	$2506, R1, R3;ADD	$2936, R1, R4;MOVW	(R6)(R4), R4;MOVD	24(R0), R7;MOVD	R4, R9;ADD	R9<<2, R1, R9;ADD	$2510, R9, R9;MOVHU	(R6)(R3), R3;CMP	R9, R7;BLS	T;MOVH	R8, (R6)(R9);TBNZ	$31, R4, b8;ADD	$2510, R1, R7;MOVD	24(R0), R8;CMPW	$0, R3;MOVD	$7, R9;MOVD	$138, R10;CSEL	NE, R9, R10, R10;MOVD	$4, R11;MOVD	$3, R12;CSEL	NE, R11, R12, R13;CMP	R7, R8;BLS	T;ADD	$1, R4, R4;MOVWU	R4, R4;MOVD	ZR, R2;MOVD	$-1, R8;JMP	eh;b8:;SUB	$1, R5, R3;MOVD	R3, 256(R0);ADD	$2952, R1, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15669(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3
+MOVD	l0+8(FP), R1
+ADD	$2810, R1, R4;MOVHU	(R3)(R4), R4;CBNZW	R4, bn;ADD	$2754, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, b9;MOVD	$17, R5;JMP	bo;b9:;ADD	$2806, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, ba;MOVD	$16, R5;JMP	bo;ba:;ADD	$2758, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bb;MOVD	$15, R5;JMP	bo;bb:;ADD	$2802, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bc;MOVD	$14, R5;JMP	bo;bc:;ADD	$2762, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bd;MOVD	$13, R5;JMP	bo;bd:;ADD	$2798, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, be;MOVD	$12, R5;JMP	bo;be:;ADD	$2766, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bf;MOVD	$11, R5;JMP	bo;bf:;ADD	$2794, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bg;MOVD	$10, R5;JMP	bo;bg:;ADD	$2770, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bh;MOVD	$9, R5;JMP	bo;bh:;ADD	$2790, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bi;MOVD	$8, R5;JMP	bo;bi:;ADD	$2774, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bj;MOVD	$7, R5;JMP	bo;bj:;ADD	$2786, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bk;MOVD	$6, R5;JMP	bo;bk:;ADD	$2778, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bl;MOVD	$5, R5;JMP	bo;bl:;ADD	$2782, R1, R4;MOVHU	(R3)(R4), R4;CBZW	R4, bm;MOVD	$4, R5;JMP	bo;bm:;ADD	$2750, R1, R4;MOVHU	(R3)(R4), R4;CMPW	$0, R4;MOVD	$3, R4;MOVD	$2, R5;CSEL	NE, R4, R5, R5;JMP	bo;bn:;MOVD	$18, R5;bo:;MOVD	·_consts+3264(SB), R4;ADD	R5<<1, R5, R7;ADD	$17, R7, R7;ADD	R1, R4, R4;MOVD	(R3)(R4), R8;MOVWU	R7, R7;ADD	R8, R7, R7;ADD	$10, R7, R8;LSR	$3, R8, R8;MOVD	256(R0), R9;MOVD	R7, (R3)(R4);MOVD	·_consts+3256(SB), R4;ADD	R1, R4, R4;MOVD	(R3)(R4), R4;ADD	$10, R4, R4;LSR	$3, R4, R7;ADD	$1, R5, R10;CMP	R4>>3, R8;CSET	HS, R4;CSEL	HI, R7, R8, R6
+MOVD	l1+16(FP), R2
+MOVD	R3, R7;MOVD	R9, R5;MOVD	R4, R8
+MOVD	l2+24(FP), R3
+MOVW	l3+32(FP), R4
+bp:;MOVD	R7, 336(RSP);CBZ	R2, bq;ADD	$4, R3, R9;CMP	R9, R6;BHS	c2;bq:;MOVD	·_consts+3288(SB), R6;ADD	R6, R1, R6;MOVHU	(R7)(R6), R9;MOVD	·_consts+3304(SB), R11;ADD	R11, R1, R11;ADD	$200, R1, R12;MOVW	(R7)(R12), R12;MOVW	(R7)(R11), R11;CMPW	$4, R12;CSET	NE, R12;BIC	R8, R12, R8;CBZW	R8, bz;ADD	$4, R4, R8;MOVW	R9, R9;MOVD	R11, R12;AND	$31, R12, R12;LSL	R12, R8, R12;MOVW	R12, R12;ORR	R9, R12, R9;CMPW	$14, R11;BGE	br;ADD	$3, R11, R6;JMP	bs;br:;MOVH	R9, (R7)(R6);ADD	$56, R1, R6;MOVW	(R7)(R6), R11;ADD	$1, R11, R12;MOVW	R12, (R7)(R6);ADD	$32, R1, R12;MOVD	(R7)(R12), R13;MOVD	24(R0), R14;MOVWU	R11, R11;ADD	R13, R11, R11;CMP	R11, R14;BLS	T;MOVB	R9, (R7)(R11);MOVW	(R7)(R6), R9;ADD	$1, R9, R11;MOVW	R11, (R7)(R6);MOVD	(R7)(R12), R6;MOVD	·_consts+3312(SB), R11;ADD	R1, R11, R11;MOVD	24(R0), R12;MOVWU	R9, R9;ADD	R6, R9, R6;MOVBU	(R7)(R11), R9;CMP	R6, R12;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R11;ADD	R1, R11, R11;MOVW	(R7)(R11), R11;AND	$65535, R8, R8;MOVD	$16, R12;SUB	R11, R12, R13;MOVW	R13, R13;AND	$31, R13, R13;SUB	$13, R11, R6;LSR	R13, R8, R9;bs:;MOVD	·_consts+3304(SB), R8;ADD	R1, R8, R8;MOVW	R6, (R7)(R8);ADD	$2936, R1, R8;ADD	$2912, R1, R11;MOVW	(R7)(R8), R8;MOVW	(R7)(R11), R11;CMPW	$12, R6;BGE	bt;MOVW	R9, R9;MOVD	$65280, R12;ADD	R11, R12, R12;MOVW	R6, R13;AND	$31, R13, R13;LSL	R13, R12, R12;MOVW	R12, R12;ORR	R9, R12, R9;ADD	$5, R6, R6;JMP	bu;bt:;ADD	$56, R1, R12;MOVW	(R7)(R12), R13;ADD	$1, R13, R14;MOVW	R14, (R7)(R12);SUB	$256, R11, R14;MOVW	R9, R9;MOVW	R6, R6;AND	$31, R6, R6;LSL	R6, R14, R6;MOVW	R6, R6;ORR	R9, R6, R6;MOVD	·_consts+3288(SB), R9;ADD	R1, R9, R9;MOVH	R6, (R7)(R9);ADD	$32, R1, R9;MOVD	(R7)(R9), R15;MOVD	24(R0), R16;MOVWU	R13, R13;ADD	R15, R13, R13;CMP	R13, R16;BLS	T;MOVB	R6, (R7)(R13);MOVW	(R7)(R12), R6;ADD	$1, R6, R13;MOVW	R13, (R7)(R12);MOVD	(R7)(R9), R9;MOVD	·_consts+3312(SB), R12;ADD	R1, R12, R12;MOVD	24(R0), R13;MOVWU	R6, R6;ADD	R9, R6, R6;MOVBU	(R7)(R12), R9;CMP	R6, R13;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	(R7)(R12), R12;AND	$65535, R14, R13;MOVD	$16, R14;SUB	R12, R14, R15;MOVW	R15, R15;AND	$31, R15, R15;LSR	R15, R13, R9;SUB	$11, R12, R6;bu:;MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	R6, (R7)(R12);MOVW	R9, R9;MOVW	R6, R12;AND	$31, R12, R12;LSL	R12, R8, R12;MOVW	R12, R12;ORR	R9, R12, R9;CMPW	$12, R6;BGE	bv;ADD	$5, R6, R6;JMP	bw;bv:;MOVD	·_consts+3288(SB), R6;ADD	R1, R6, R6;MOVH	R9, (R7)(R6);ADD	$56, R1, R6;MOVW	(R7)(R6), R12;ADD	$1, R12, R13;MOVW	R13, (R7)(R6);ADD	$32, R1, R13;MOVD	(R7)(R13), R14;MOVD	24(R0), R15;MOVWU	R12, R12;ADD	R14, R12, R12;CMP	R12, R15;BLS	T;MOVB	R9, (R7)(R12);MOVW	(R7)(R6), R9;ADD	$1, R9, R12;MOVW	R12, (R7)(R6);MOVD	(R7)(R13), R6;MOVD	·_consts+3312(SB), R12;ADD	R1, R12, R12;MOVD	24(R0), R13;MOVWU	R9, R9;ADD	R6, R9, R6;MOVBU	(R7)(R12), R9;CMP	R6, R13;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	(R7)(R12), R12;AND	$65535, R8, R13;MOVD	$16, R14;SUB	R12, R14, R15;MOVW	R15, R15;AND	$31, R15, R15;SUB	$11, R12, R6;LSR	R15, R13, R9;bw:;MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	R6, (R7)(R12);CMPW	$13, R6;BGE	bx;MOVW	R9, R9;MOVD	$65532, R12;ADD	R10, R12, R12;MOVW	R6, R13;AND	$31, R13, R13;LSL	R13, R12, R12;MOVW	R12, R12;ADD	$4, R6, R6;ORR	R9, R12, R9;JMP	by;bx:;ADD	$56, R1, R12;MOVW	(R7)(R12), R13;ADD	$1, R13, R14;MOVW	R14, (R7)(R12);SUB	$4, R10, R14;MOVW	R9, R9;MOVW	R6, R6;AND	$31, R6, R6;LSL	R6, R14, R6;MOVW	R6, R6;ORR	R9, R6, R6;MOVD	·_consts+3288(SB), R9;ADD	R1, R9, R9;MOVH	R6, (R7)(R9);ADD	$32, R1, R9;MOVD	(R7)(R9), R15;MOVD	24(R0), R16;MOVWU	R13, R13;ADD	R15, R13, R13;CMP	R13, R16;BLS	T;MOVB	R6, (R7)(R13);MOVW	(R7)(R12), R6;ADD	$1, R6, R13;MOVW	R13, (R7)(R12);MOVD	(R7)(R9), R9;MOVD	·_consts+3312(SB), R12;ADD	R1, R12, R12;MOVD	24(R0), R13;MOVWU	R6, R6;ADD	R9, R6, R6;MOVBU	(R7)(R12), R9;CMP	R6, R13;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	(R7)(R12), R12;AND	$65535, R14, R13;MOVD	$16, R14;SUB	R12, R14, R15;MOVW	R15, R15;AND	$31, R15, R15;SUB	$12, R12, R6;LSR	R15, R13, R9;by:;MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	R6, (R7)(R12);MOVD	·_consts+3336(SB), R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVW	R8, 192(RSP);MOVW	R11, 164(RSP);MOVW	R10, 196(RSP);MOVD	ZR, R2;JMP	cm;bz:;ADD	$2, R4, R8;MOVW	R9, R9;MOVD	R11, R10;AND	$31, R10, R10;LSL	R10, R8, R10;MOVW	R10, R10;ORR	R9, R10, R9;MOVH	R9, (R7)(R6);CMPW	$14, R11;BGE	c0;ADD	$3, R11, R6;JMP	c1;c0:;ADD	$56, R1, R6;MOVW	(R7)(R6), R10;ADD	$1, R10, R11;MOVW	R11, (R7)(R6);ADD	$32, R1, R11;MOVD	(R7)(R11), R12;MOVD	24(R0), R13;MOVWU	R10, R10;ADD	R12, R10, R10;CMP	R10, R13;BLS	T;MOVB	R9, (R7)(R10);MOVW	(R7)(R6), R9;ADD	$1, R9, R10;MOVW	R10, (R7)(R6);MOVD	(R7)(R11), R6;MOVD	·_consts+3312(SB), R10;ADD	R1, R10, R10;MOVD	24(R0), R11;MOVWU	R9, R9;ADD	R6, R9, R6;MOVBU	(R7)(R10), R9;CMP	R6, R11;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R9;ADD	R1, R9, R9;MOVW	(R7)(R9), R9;AND	$65535, R8, R8;MOVD	$16, R10;SUB	R9, R10, R10;MOVW	R10, R10;AND	$31, R10, R10;LSR	R10, R8, R8;MOVD	·_consts+3288(SB), R10;ADD	R1, R10, R10;MOVH	R8, (R7)(R10);SUB	$13, R9, R6;c1:;MOVD	·_consts+3304(SB), R4;ADD	R1, R4, R4;MOVW	R6, (R7)(R4);SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$679216, R2;MOVD	$680368, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn15670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R5
+MOVD	l0+8(FP), R1
+MOVW	l3+32(FP), R4
+JMP	cd;c2:;MOVD	·_consts+3288(SB), R6;ADD	R6, R1, R6;MOVHU	(R7)(R6), R8;MOVD	·_consts+3304(SB), R9;ADD	R9, R1, R9;MOVW	(R7)(R9), R9;MOVW	R8, R8;MOVD	R9, R10;AND	$31, R10, R10;LSL	R10, R4, R10;MOVW	R10, R10;ORR	R8, R10, R8;MOVH	R8, (R7)(R6);CMPW	$14, R9;BGE	c3;ADD	$3, R9, R6;JMP	c4;c3:;ADD	$56, R1, R6;MOVW	(R7)(R6), R9;ADD	$1, R9, R10;MOVW	R10, (R7)(R6);ADD	$32, R1, R10;MOVD	(R7)(R10), R11;MOVD	24(R0), R12;MOVWU	R9, R9;ADD	R11, R9, R9;CMP	R9, R12;BLS	T;MOVB	R8, (R7)(R9);MOVW	(R7)(R6), R8;ADD	$1, R8, R9;MOVW	R9, (R7)(R6);MOVD	(R7)(R10), R6;MOVD	·_consts+3312(SB), R9;ADD	R1, R9, R9;MOVD	24(R0), R10;MOVWU	R8, R8;ADD	R6, R8, R6;MOVBU	(R7)(R9), R8;CMP	R6, R10;BLS	T;MOVB	R8, (R7)(R6);MOVD	·_consts+3304(SB), R9;ADD	R1, R9, R9;MOVW	(R7)(R9), R9;AND	$65535, R4, R10;MOVD	$16, R11;SUB	R9, R11, R11;MOVW	R11, R11;AND	$31, R11, R11;LSR	R11, R10, R8;MOVD	·_consts+3288(SB), R10;ADD	R1, R10, R10;MOVH	R8, (R7)(R10);SUB	$13, R9, R6;c4:;CMPW	$9, R6;BGE	c5;CMPW	$0, R6;BLE	c7;ADD	$56, R1, R6;MOVW	(R7)(R6), R9;ADD	$1, R9, R10;MOVW	R10, (R7)(R6);ADD	$32, R1, R6;MOVD	(R7)(R6), R6;JMP	c6;c5:;ADD	$56, R1, R6;MOVW	(R7)(R6), R9;ADD	$1, R9, R10;MOVW	R10, (R7)(R6);ADD	$32, R1, R10;MOVD	(R7)(R10), R11;MOVD	24(R0), R12;MOVWU	R9, R9;ADD	R11, R9, R9;CMP	R9, R12;BLS	T;MOVB	R8, (R7)(R9);MOVW	(R7)(R6), R9;ADD	$1, R9, R11;MOVW	R11, (R7)(R6);MOVD	·_consts+3312(SB), R11;ADD	R1, R11, R11;MOVBU	(R7)(R11), R8;MOVD	(R7)(R10), R6;c6:;MOVD	24(R0), R10;MOVWU	R9, R9;ADD	R9, R6, R6;CMP	R6, R10;BLS	T;MOVB	R8, (R7)(R6);c7:;MOVD	·_consts+3304(SB), R6;ADD	R1, R6, R6;MOVW	ZR, (R7)(R6);MOVD	·_consts+3288(SB), R6;ADD	R1, R6, R6;MOVH	ZR, (R7)(R6);MOVD	·_consts+3320(SB), R6;ADD	R1, R6, R6;MOVD	$8, R8;MOVW	R8, (R7)(R6);ADD	$56, R1, R6;MOVW	(R7)(R6), R8;ADD	$1, R8, R9;MOVW	R9, (R7)(R6);ADD	$32, R1, R9;MOVD	(R7)(R9), R10;MOVD	24(R0), R11;MOVWU	R8, R8;ADD	R10, R8, R8;CMP	R8, R11;BLS	T;MOVB	R3, (R7)(R8);MOVW	(R7)(R6), R8;ADD	$1, R8, R10;MOVW	R10, (R7)(R6);MOVD	(R7)(R9), R10;MOVD	24(R0), R11;MOVWU	R8, R8;ADD	R10, R8, R8;CMP	R8, R11;BLS	T;LSR	$8, R3, R10;MOVB	R10, (R7)(R8);MOVW	(R7)(R6), R8;ADD	$1, R8, R10;MOVW	R10, (R7)(R6);MOVD	(R7)(R9), R10;MOVD	24(R0), R11;MOVWU	R8, R8;ADD	R10, R8, R8;CMP	R8, R11;BLS	T;EOR	$65535, R3, R10;MOVB	R10, (R7)(R8);MOVW	(R7)(R6), R8;ADD	$1, R8, R11;MOVW	R11, (R7)(R6);MOVD	(R7)(R9), R11;MOVD	24(R0), R12;MOVWU	R8, R8;ADD	R11, R8, R8;CMP	R8, R12;BLS	T;UBFX	$8, R10, $24, R10;MOVB	R10, (R7)(R8);CBZW	R3, cd;TBZ	$0, R3, c8;MOVD	24(R0), R8;CMP	R8, R2;BHS	T;MOVW	(R7)(R6), R8;ADD	$1, R8, R10;MOVWU	R8, R8;MOVBU	(R7)(R2), R11;MOVW	R10, (R7)(R6);MOVD	(R7)(R9), R10;ADD	R10, R8, R8;MOVD	24(R0), R10;CMP	R8, R10;BLS	T;MOVB	R11, (R7)(R8);ADD	$1, R2, R2;SUB	$1, R3, R8;JMP	c9;c8:;MOVD	R3, R8;c9:;CMPW	$1, R3;BEQ	cd;MOVD	24(R0), R3;CMP	R3, R2;BHS	T;MOVD	R6, 328(RSP);MOVD	R9, 320(RSP);JMP	cb;ca:;SUB	$2, R8, R8;ADD	$2, R2, R2;MOVD	R3, R5;cb:;SUB	$1, R5, R3;TBZ	$63, R3, cc;MOVD	R2, 224(RSP);MOVW	R8, 116(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	224(RSP), R2
+MOVW	l3+32(FP), R4
+MOVD	328(RSP), R6;MOVD	336(RSP), R7;MOVW	116(RSP), R8;MOVD	320(RSP), R9;MOVD	R0, R3
+MOVD	m+0(FP), R0
+cc:;MOVW	(R7)(R6), R5;ADD	$1, R5, R10;MOVWU	R5, R5;MOVBU	(R7)(R2), R11;MOVW	R10, (R7)(R6);MOVD	(R7)(R9), R10;ADD	R10, R5, R5;MOVD	24(R0), R10;CMP	R5, R10;BLS	T;MOVB	R11, (R7)(R5);ADD	$1, R2, R5;MOVW	(R7)(R6), R10;ADD	$1, R10, R11;MOVWU	R10, R10;MOVBU	(R7)(R5), R5;MOVW	R11, (R7)(R6);MOVD	(R7)(R9), R11;ADD	R11, R10, R10;MOVD	24(R0), R11;CMP	R10, R11;BLS	T;MOVB	R5, (R7)(R10);CMPW	$2, R8;BNE	ca;MOVD	R3, R5;cd:;ADD	$216, R1, R2;MOVD	24(R0), R3;CMP	R2, R3;BLS	T;MOVD	R7, 336(RSP);MOVD	ZR, R2;JMP	cf;ce:;ADD	$8, R2, R2;MOVD	R3, R5;cf:;SUB	$1, R5, R3;TBZ	$63, R3, cg;MOVD	R2, 264(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	264(RSP), R2
+MOVW	l3+32(FP), R4
+MOVD	336(RSP), R7;MOVD	R0, R3
+MOVD	m+0(FP), R0
+cg:;ADD	R2, R1, R5;ADD	$216, R5, R6;MOVH	ZR, (R7)(R6);ADD	$212, R5, R5;MOVD	24(R0), R6;CMP	R5, R6;BLS	T;MOVH	ZR, (R7)(R5);CMP	$1136, R2;BNE	ce;ADD	$2820, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2816, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2812, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2808, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2804, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2800, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2796, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2792, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2788, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2784, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2780, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2776, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2772, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2768, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2764, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2760, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2756, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2752, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2748, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2620, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2616, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2612, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2608, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2604, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2600, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2596, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2592, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2588, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2584, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2580, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2576, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2572, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2568, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2564, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2560, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2556, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2552, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2548, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2544, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2540, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2536, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2532, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2528, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2524, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2520, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2516, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2512, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2508, R1, R2;MOVH	ZR, (R7)(R2);ADD	$2504, R1, R2;MOVH	ZR, (R7)(R2);MOVD	·_consts+3256(SB), R2;ADD	R1, R2, R2;MOVD	ZR, (R7)(R2);ADD	$1236, R1, R2;MOVD	$1, R5;MOVH	R5, (R7)(R2);MOVD	·_consts+3264(SB), R2;ADD	R1, R2, R2;MOVD	ZR, (R7)(R2);MOVD	·_consts+3272(SB), R2;ADD	R1, R2, R2;MOVW	ZR, (R7)(R2);MOVD	·_consts+3328(SB), R2;ADD	R1, R2, R2;MOVW	ZR, (R7)(R2);CBZW	R4, ck;MOVD	·_consts+3304(SB), R2;ADD	R1, R2, R2;MOVW	(R7)(R2), R2;CMPW	$9, R2;BGE	ch;CMPW	$0, R2;BLE	cj;ADD	$56, R1, R2;MOVW	(R7)(R2), R4;ADD	$1, R4, R5;MOVW	R5, (R7)(R2);ADD	$32, R1, R2;MOVD	·_consts+3288(SB), R5;ADD	R1, R5, R5;MOVBU	(R7)(R5), R5;MOVD	(R7)(R2), R2;JMP	ci;ch:;ADD	$56, R1, R2;MOVW	(R7)(R2), R4;ADD	$1, R4, R5;MOVW	R5, (R7)(R2);ADD	$32, R1, R5;MOVD	(R7)(R5), R6;MOVD	·_consts+3288(SB), R8;ADD	R1, R8, R8;MOVD	24(R0), R9;MOVWU	R4, R4;ADD	R6, R4, R4;MOVBU	(R7)(R8), R6;CMP	R4, R9;BLS	T;MOVB	R6, (R7)(R4);MOVW	(R7)(R2), R4;ADD	$1, R4, R6;MOVW	R6, (R7)(R2);MOVD	·_consts+3312(SB), R6;ADD	R1, R6, R6;MOVBU	(R7)(R6), R6;MOVD	(R7)(R5), R2;MOVD	R6, R5;ci:;MOVD	24(R0), R6;MOVWU	R4, R4;ADD	R4, R2, R2;CMP	R2, R6;BLS	T;MOVB	R5, (R7)(R2);cj:;MOVD	·_consts+3304(SB), R2;ADD	R1, R2, R2;MOVW	ZR, (R7)(R2);MOVD	·_consts+3288(SB), R2;ADD	R1, R2, R1;MOVH	ZR, (R7)(R1);ck:;MOVD	R3, 256(R0)
+RET	(R30)
+cl:;MOVD	R12, R2;cm:;SUB	$1, R5, R5;TBZ	$63, R5, cn;MOVD	R2, 272(RSP);MOVW	R9, 108(RSP);MOVW	R6, 160(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	272(RSP), R2
+MOVW	l3+32(FP), R4
+MOVW	160(RSP), R6;MOVD	336(RSP), R7;MOVW	192(RSP), R8;MOVW	108(RSP), R9;MOVW	196(RSP), R10;MOVW	164(RSP), R11;MOVD	R0, R5
+MOVD	m+0(FP), R0
+cn:;MOVD	$680832, R12;ADD	R2, R12, R12;MOVBU	(R7)(R12), R12;ADD	R12<<2, R1, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;ADD	$2750, R12, R12;MOVHU	(R7)(R12), R12;MOVW	R9, R9;MOVW	R6, R13;AND	$31, R13, R13;LSL	R13, R12, R13;MOVW	R13, R13;ORR	R13, R9, R9;MOVD	·_consts+3288(SB), R13;ADD	R1, R13, R13;MOVH	R9, (R7)(R13);CMPW	$14, R6;BGE	co;ADD	$3, R6, R6;JMP	cp;co:;ADD	$56, R1, R6;MOVW	(R7)(R6), R13;ADD	$1, R13, R14;MOVW	R14, (R7)(R6);ADD	$32, R1, R14;MOVD	(R7)(R14), R15;MOVD	24(R0), R16;MOVWU	R13, R13;ADD	R15, R13, R13;CMP	R13, R16;BLS	T;MOVB	R9, (R7)(R13);MOVW	(R7)(R6), R9;ADD	$1, R9, R13;MOVW	R13, (R7)(R6);MOVD	(R7)(R14), R6;MOVD	·_consts+3312(SB), R13;ADD	R1, R13, R13;MOVD	24(R0), R14;MOVWU	R9, R9;ADD	R6, R9, R6;MOVBU	(R7)(R13), R9;CMP	R6, R14;BLS	T;MOVB	R9, (R7)(R6);MOVD	·_consts+3304(SB), R13;ADD	R1, R13, R13;MOVW	(R7)(R13), R13;MOVWU	R12, R12;MOVD	$16, R14;SUB	R13, R14, R15;MOVW	R15, R15;AND	$31, R15, R15;LSR	R15, R12, R9;MOVD	·_consts+3288(SB), R12;ADD	R1, R12, R12;MOVH	R9, (R7)(R12);SUB	$13, R13, R6;cp:;MOVD	·_consts+3304(SB), R12;ADD	R1, R12, R12;MOVW	R6, (R7)(R12);ADD	$1, R2, R12;MOVWU	R10, R13;CMP	R12, R13;BNE	cl;TBNZ	$31, R11, dc;ADD	$214, R1, R6;MOVHU	(R7)(R6), R6;ADD	$216, R1, R9;MOVD	24(R0), R10;CMPW	$0, R6;MOVD	$4, R12;MOVD	$3, R13;CSEL	NE, R12, R13, R14;MOVD	$7, R15;MOVD	$138, R16;CSEL	NE, R15, R16, R17;CMP	R9, R10;BLS	T;MOVD	ZR, R2;MOVD	$-1, R3;MOVD	ZR, R9;JMP	cr;cq:;MOVD	R19, R2;MOVD	R10, R6;cr:;MOVW	R6, 100(RSP);SUB	$1, R5, R5;TBZ	$63, R5, cs;MOVD	R9, 240(RSP);MOVW	R2, 84(RSP);MOVW	R17, 176(RSP);MOVW	R14, 180(RSP);MOVW	R3, 172(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	84(RSP), R2;MOVW	172(RSP), R3
+MOVW	l3+32(FP), R4
+MOVW	100(RSP), R6;MOVD	336(RSP), R7;MOVW	192(RSP), R8;MOVD	240(RSP), R9;MOVW	164(RSP), R11;MOVD	$4, R12;MOVD	$3, R13;MOVW	180(RSP), R14;MOVD	$7, R15;MOVD	$138, R16;MOVW	176(RSP), R17;MOVD	R0, R5
+MOVD	m+0(FP), R0
+cs:;ADD	$1, R9, R9;ADD	R9<<2, R1, R10;ADD	$214, R10, R10;MOVHU	(R7)(R10), R10;ADD	$1, R2, R19;CMPW	R19, R17;BLE	ct;CMPW	R10, R6;BEQ	db;ct:;CMPW	R19, R14;BGT	da;MOVD	·_consts+3304(SB), R14;ADD	R14, R1, R14;MOVW	(R7)(R14), R14;CBNZW	R6, d1;MOVD	·_consts+3288(SB), R17;ADD	R17, R1, R17;MOVHU	(R7)(R17), R19;CMPW	$9, R2;BLE	cx;ADD	$2820, R1, R20;MOVHU	(R7)(R20), R20;MOVW	R19, R19;MOVD	R14, R21;AND	$31, R21, R21;LSL	R21, R20, R21;MOVW	R21, R21;ADD	$2822, R1, R22;MOVHU	(R7)(R22), R22;MOVD	$16, R23;SUB	R22, R23, R24;ORR	R19, R21, R19;CMPW	R24, R14;BGT	cu;ADD	R14, R22, R14;JMP	cv;cu:;MOVH	R19, (R7)(R17);ADD	$56, R1, R14;MOVW	(R7)(R14), R17;ADD	$1, R17, R21;MOVW	R21, (R7)(R14);ADD	$32, R1, R21;MOVD	(R7)(R21), R24;MOVD	24(R0), R25;MOVWU	R17, R17;ADD	R24, R17, R17;CMP	R17, R25;BLS	T;MOVB	R19, (R7)(R17);MOVW	(R7)(R14), R17;ADD	$1, R17, R19;MOVW	R19, (R7)(R14);MOVD	(R7)(R21), R14;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R21;MOVWU	R17, R17;ADD	R14, R17, R14;MOVBU	(R7)(R19), R17;CMP	R14, R21;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;ADD	R22, R17, R21;MOVWU	R20, R20;SUB	R17, R23, R17;MOVW	R17, R17;AND	$31, R17, R17;SUB	$16, R21, R14;LSR	R17, R20, R19;cv:;MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	R14, (R7)(R17);CMPW	$10, R14;BGE	cw;MOVW	R19, R17;MOVD	$65526, R19;ADD	R2, R19, R19;MOVW	R14, R20;AND	$31, R20, R20;LSL	R20, R19, R19;MOVW	R19, R19;ORR	R17, R19, R17;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R17, (R7)(R19);ADD	$7, R14, R14;JMP	d9;cw:;ADD	$56, R1, R17;MOVW	(R7)(R17), R20;ADD	$1, R20, R21;MOVW	R21, (R7)(R17);SUB	$10, R2, R21;MOVW	R19, R19;MOVW	R14, R14;AND	$31, R14, R14;LSL	R14, R21, R14;MOVW	R14, R14;ORR	R19, R14, R14;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R14, (R7)(R19);ADD	$32, R1, R19;MOVD	(R7)(R19), R22;MOVD	24(R0), R24;MOVWU	R20, R20;ADD	R22, R20, R20;CMP	R20, R24;BLS	T;MOVB	R14, (R7)(R20);MOVW	(R7)(R17), R14;ADD	$1, R14, R20;MOVW	R20, (R7)(R17);MOVD	(R7)(R19), R17;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R20;MOVWU	R14, R14;ADD	R17, R14, R14;MOVBU	(R7)(R19), R17;CMP	R14, R20;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;AND	$65535, R21, R19;SUB	R17, R23, R20;MOVW	R20, R20;AND	$31, R20, R20;LSR	R20, R19, R19;MOVD	·_consts+3288(SB), R20;ADD	R1, R20, R20;MOVH	R19, (R7)(R20);SUB	$9, R17, R14;JMP	d9;cx:;ADD	$2816, R1, R20;MOVHU	(R7)(R20), R20;MOVW	R19, R19;MOVD	R14, R21;AND	$31, R21, R21;LSL	R21, R20, R21;MOVW	R21, R21;ADD	$2818, R1, R22;MOVHU	(R7)(R22), R22;MOVD	$16, R23;SUB	R22, R23, R24;ORR	R19, R21, R19;CMPW	R24, R14;BGT	cy;ADD	R14, R22, R14;JMP	cz;cy:;MOVH	R19, (R7)(R17);ADD	$56, R1, R14;MOVW	(R7)(R14), R17;ADD	$1, R17, R21;MOVW	R21, (R7)(R14);ADD	$32, R1, R21;MOVD	(R7)(R21), R24;MOVD	24(R0), R25;MOVWU	R17, R17;ADD	R24, R17, R17;CMP	R17, R25;BLS	T;MOVB	R19, (R7)(R17);MOVW	(R7)(R14), R17;ADD	$1, R17, R19;MOVW	R19, (R7)(R14);MOVD	(R7)(R21), R14;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R21;MOVWU	R17, R17;ADD	R14, R17, R14;MOVBU	(R7)(R19), R17;CMP	R14, R21;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;ADD	R22, R17, R21;MOVWU	R20, R20;SUB	R17, R23, R17;MOVW	R17, R17;AND	$31, R17, R17;SUB	$16, R21, R14;LSR	R17, R20, R19;cz:;MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	R14, (R7)(R17);CMPW	$14, R14;BGE	d0;MOVW	R19, R17;MOVD	$65534, R19;ADD	R2, R19, R19;MOVW	R14, R20;AND	$31, R20, R20;LSL	R20, R19, R19;MOVW	R19, R19;ORR	R17, R19, R17;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R17, (R7)(R19);ADD	$3, R14, R14;JMP	d9;d0:;ADD	$56, R1, R17;MOVW	(R7)(R17), R20;ADD	$1, R20, R21;MOVW	R21, (R7)(R17);SUB	$2, R2, R21;MOVW	R19, R19;MOVW	R14, R14;AND	$31, R14, R14;LSL	R14, R21, R14;MOVW	R14, R14;ORR	R19, R14, R14;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R14, (R7)(R19);ADD	$32, R1, R19;MOVD	(R7)(R19), R22;MOVD	24(R0), R24;MOVWU	R20, R20;ADD	R22, R20, R20;CMP	R20, R24;BLS	T;MOVB	R14, (R7)(R20);MOVW	(R7)(R17), R14;ADD	$1, R14, R20;MOVW	R20, (R7)(R17);MOVD	(R7)(R19), R17;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R20;MOVWU	R14, R14;ADD	R17, R14, R14;MOVBU	(R7)(R19), R17;CMP	R14, R20;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;MOVWU	R21, R19;SUB	R17, R23, R20;MOVW	R20, R20;AND	$31, R20, R20;LSR	R20, R19, R19;MOVD	·_consts+3288(SB), R20;ADD	R1, R20, R20;MOVH	R19, (R7)(R20);SUB	$13, R17, R14;JMP	d9;d1:;CMPW	R6, R3;BEQ	d4;MOVD	·_consts+3288(SB), R17;ADD	R17, R1, R17;MOVD	24(R0), R19;MOVWU	R6, R20;ADD	R20<<2, R1, R20;ADD	$2748, R20, R21;MOVHU	(R7)(R17), R22;CMP	R21, R19;BLS	T;MOVHU	(R7)(R21), R19;MOVW	R22, R21;MOVD	R14, R22;AND	$31, R22, R22;LSL	R22, R19, R22;MOVW	R22, R22;ORR	R21, R22, R21;MOVH	R21, (R7)(R17);ADD	$2750, R20, R17;MOVHU	(R7)(R17), R17;MOVD	$16, R20;SUB	R17, R20, R22;CMPW	R22, R14;BGT	d2;ADD	R14, R17, R14;JMP	d3;d2:;ADD	$56, R1, R14;MOVW	(R7)(R14), R22;ADD	$1, R22, R23;MOVW	R23, (R7)(R14);ADD	$32, R1, R23;MOVD	(R7)(R23), R24;MOVD	24(R0), R25;MOVWU	R22, R22;ADD	R24, R22, R22;CMP	R22, R25;BLS	T;MOVB	R21, (R7)(R22);MOVW	(R7)(R14), R21;ADD	$1, R21, R22;MOVW	R22, (R7)(R14);MOVD	(R7)(R23), R14;MOVD	·_consts+3312(SB), R22;ADD	R1, R22, R22;MOVD	24(R0), R23;MOVWU	R21, R21;ADD	R14, R21, R14;MOVBU	(R7)(R22), R21;CMP	R14, R23;BLS	T;MOVB	R21, (R7)(R14);MOVD	·_consts+3304(SB), R21;ADD	R1, R21, R21;MOVW	(R7)(R21), R21;MOVWU	R19, R19;SUB	R21, R20, R22;MOVW	R22, R22;AND	$31, R22, R22;LSR	R22, R19, R19;MOVD	·_consts+3288(SB), R22;ADD	R1, R22, R22;MOVH	R19, (R7)(R22);ADD	R17, R21, R17;SUB	$16, R17, R14;d3:;MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	R14, (R7)(R17);JMP	d5;d4:;MOVD	$16, R20;MOVD	R19, R2;d5:;MOVD	·_consts+3288(SB), R17;ADD	R1, R17, R17;MOVHU	(R7)(R17), R19;ADD	$2812, R1, R21;MOVHU	(R7)(R21), R21;MOVW	R19, R19;MOVW	R14, R22;AND	$31, R22, R22;LSL	R22, R21, R22;MOVW	R22, R22;ADD	$2814, R1, R23;MOVHU	(R7)(R23), R23;SUB	R23, R20, R24;ORR	R19, R22, R19;CMPW	R24, R14;BGT	d6;ADD	R14, R23, R14;JMP	d7;d6:;MOVH	R19, (R7)(R17);ADD	$56, R1, R14;MOVW	(R7)(R14), R17;ADD	$1, R17, R22;MOVW	R22, (R7)(R14);ADD	$32, R1, R22;MOVD	(R7)(R22), R24;MOVD	24(R0), R25;MOVWU	R17, R17;ADD	R24, R17, R17;CMP	R17, R25;BLS	T;MOVB	R19, (R7)(R17);MOVW	(R7)(R14), R17;ADD	$1, R17, R19;MOVW	R19, (R7)(R14);MOVD	(R7)(R22), R14;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R22;MOVWU	R17, R17;ADD	R14, R17, R14;MOVBU	(R7)(R19), R17;CMP	R14, R22;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;ADD	R23, R17, R22;MOVWU	R21, R21;SUB	R17, R20, R17;MOVW	R17, R17;AND	$31, R17, R17;SUB	$16, R22, R14;LSR	R17, R21, R19;d7:;MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	R14, (R7)(R17);CMPW	$15, R14;BGE	d8;MOVW	R19, R17;MOVD	$65533, R19;ADD	R2, R19, R19;MOVW	R14, R21;AND	$31, R21, R21;LSL	R21, R19, R19;MOVW	R19, R19;ORR	R17, R19, R17;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R17, (R7)(R19);ADD	$2, R14, R14;MOVD	$16, R23;JMP	d9;d8:;ADD	$56, R1, R17;MOVW	(R7)(R17), R21;ADD	$1, R21, R22;MOVW	R22, (R7)(R17);SUB	$3, R2, R22;MOVW	R19, R19;MOVW	R14, R14;AND	$31, R14, R14;LSL	R14, R22, R14;MOVW	R14, R14;ORR	R19, R14, R14;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R14, (R7)(R19);ADD	$32, R1, R19;MOVD	(R7)(R19), R23;MOVD	24(R0), R24;MOVWU	R21, R21;ADD	R23, R21, R21;CMP	R21, R24;BLS	T;MOVB	R14, (R7)(R21);MOVW	(R7)(R17), R14;ADD	$1, R14, R21;MOVW	R21, (R7)(R17);MOVD	(R7)(R19), R17;MOVD	·_consts+3312(SB), R19;ADD	R1, R19, R19;MOVD	24(R0), R21;MOVWU	R14, R14;ADD	R17, R14, R14;MOVBU	(R7)(R19), R17;CMP	R14, R21;BLS	T;MOVB	R17, (R7)(R14);MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	(R7)(R17), R17;AND	$65535, R22, R19;SUB	R17, R20, R21;MOVW	R21, R21;AND	$31, R21, R21;LSR	R21, R19, R19;MOVD	·_consts+3288(SB), R21;ADD	R1, R21, R21;MOVH	R19, (R7)(R21);SUB	$14, R17, R14;MOVD	$16, R23;d9:;MOVD	·_consts+3304(SB), R17;ADD	R1, R17, R17;MOVW	R14, (R7)(R17);JMP	ed;da:;MOVD	·_consts+3304(SB), R14;ADD	R14, R1, R14;MOVD	24(R0), R17;MOVWU	R6, R20;ADD	R20<<2, R1, R21;ADD	$2748, R21, R21;ADD	R20<<2, R1, R20;MOVW	(R7)(R14), R14;CMP	R21, R17;BLS	T;MOVD	R9, 312(RSP);MOVW	R10, 204(RSP);MOVD	R20, 304(RSP);ADD	$2748, R20, R17;MOVD	R17, 216(RSP);JMP	e9;db:;ADD	$1, R11, R6;MOVWU	R6, R6;CMP	R9, R6;BNE	cq;dc:;TBNZ	$31, R8, dd;ADD	$2506, R1, R6;MOVHU	(R7)(R6), R6;ADD	$2508, R1, R9;MOVD	24(R0), R10;CMPW	$0, R6;MOVD	$4, R11;MOVD	$3, R12;CSEL	NE, R11, R12, R13;MOVD	$7, R14;MOVD	$138, R15;CSEL	NE, R14, R15, R15;CMP	R9, R10;BLS	T;MOVD	ZR, R2;MOVD	$-1, R3;MOVD	ZR, R9;JMP	df;dd:;ADD	$212, R1, R2;ADD	$2504, R1, R3;SUB	$1, R5, R4;MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn15670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R5
+MOVD	l0+8(FP), R1
+MOVW	l3+32(FP), R4
+JMP	cd;de:;MOVD	R16, R2;MOVD	R10, R6;df:;MOVW	R6, 96(RSP);SUB	$1, R5, R5;TBZ	$63, R5, dg;MOVD	R9, 232(RSP);MOVW	R2, 80(RSP);MOVW	R15, 188(RSP);MOVW	R13, 168(RSP);MOVW	R3, 184(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	80(RSP), R2;MOVW	184(RSP), R3
+MOVW	l3+32(FP), R4
+MOVW	96(RSP), R6;MOVD	336(RSP), R7;MOVW	192(RSP), R8;MOVD	232(RSP), R9;MOVD	$4, R11;MOVD	$3, R12;MOVW	168(RSP), R13;MOVD	$7, R14;MOVW	188(RSP), R15;MOVD	R0, R5
+MOVD	m+0(FP), R0
+dg:;ADD	$1, R9, R9;ADD	R9<<2, R1, R10;ADD	$2506, R10, R10;MOVHU	(R7)(R10), R10;ADD	$1, R2, R16;CMPW	R16, R15;BLE	dh;CMPW	R10, R6;BEQ	dz;dh:;CMPW	R16, R13;BGT	dy;MOVD	·_consts+3304(SB), R13;ADD	R13, R1, R13;MOVW	(R7)(R13), R13;CBNZW	R6, dp;MOVD	·_consts+3288(SB), R15;ADD	R15, R1, R15;MOVHU	(R7)(R15), R16;CMPW	$9, R2;BLE	dl;ADD	$2820, R1, R17;MOVHU	(R7)(R17), R17;MOVW	R16, R16;MOVD	R13, R19;AND	$31, R19, R19;LSL	R19, R17, R19;MOVW	R19, R19;ADD	$2822, R1, R20;MOVHU	(R7)(R20), R20;MOVD	$16, R21;SUB	R20, R21, R22;ORR	R16, R19, R16;CMPW	R22, R13;BGT	di;ADD	R13, R20, R13;JMP	dj;di:;MOVH	R16, (R7)(R15);ADD	$56, R1, R13;MOVW	(R7)(R13), R15;ADD	$1, R15, R19;MOVW	R19, (R7)(R13);ADD	$32, R1, R19;MOVD	(R7)(R19), R22;MOVD	24(R0), R23;MOVWU	R15, R15;ADD	R22, R15, R15;CMP	R15, R23;BLS	T;MOVB	R16, (R7)(R15);MOVW	(R7)(R13), R15;ADD	$1, R15, R16;MOVW	R16, (R7)(R13);MOVD	(R7)(R19), R13;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R19;MOVWU	R15, R15;ADD	R13, R15, R13;MOVBU	(R7)(R16), R15;CMP	R13, R19;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;ADD	R20, R15, R19;MOVWU	R17, R17;SUB	R15, R21, R15;MOVW	R15, R15;AND	$31, R15, R15;SUB	$16, R19, R13;LSR	R15, R17, R16;dj:;MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	R13, (R7)(R15);CMPW	$10, R13;BGE	dk;MOVW	R16, R15;MOVD	$65526, R16;ADD	R2, R16, R16;MOVW	R13, R17;AND	$31, R17, R17;LSL	R17, R16, R16;MOVW	R16, R16;ORR	R15, R16, R15;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R15, (R7)(R16);ADD	$7, R13, R13;JMP	dx;dk:;ADD	$56, R1, R15;MOVW	(R7)(R15), R17;ADD	$1, R17, R19;MOVW	R19, (R7)(R15);SUB	$10, R2, R19;MOVW	R16, R16;MOVW	R13, R13;AND	$31, R13, R13;LSL	R13, R19, R13;MOVW	R13, R13;ORR	R16, R13, R13;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R13, (R7)(R16);ADD	$32, R1, R16;MOVD	(R7)(R16), R20;MOVD	24(R0), R22;MOVWU	R17, R17;ADD	R20, R17, R17;CMP	R17, R22;BLS	T;MOVB	R13, (R7)(R17);MOVW	(R7)(R15), R13;ADD	$1, R13, R17;MOVW	R17, (R7)(R15);MOVD	(R7)(R16), R15;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R17;MOVWU	R13, R13;ADD	R15, R13, R13;MOVBU	(R7)(R16), R15;CMP	R13, R17;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;AND	$65535, R19, R16;SUB	R15, R21, R17;MOVW	R17, R17;AND	$31, R17, R17;LSR	R17, R16, R16;MOVD	·_consts+3288(SB), R17;ADD	R1, R17, R17;MOVH	R16, (R7)(R17);SUB	$9, R15, R13;JMP	dx;dl:;ADD	$2816, R1, R17;MOVHU	(R7)(R17), R17;MOVW	R16, R16;MOVD	R13, R19;AND	$31, R19, R19;LSL	R19, R17, R19;MOVW	R19, R19;ADD	$2818, R1, R20;MOVHU	(R7)(R20), R20;MOVD	$16, R21;SUB	R20, R21, R22;ORR	R16, R19, R16;CMPW	R22, R13;BGT	dm;ADD	R13, R20, R13;JMP	dn;dm:;MOVH	R16, (R7)(R15);ADD	$56, R1, R13;MOVW	(R7)(R13), R15;ADD	$1, R15, R19;MOVW	R19, (R7)(R13);ADD	$32, R1, R19;MOVD	(R7)(R19), R22;MOVD	24(R0), R23;MOVWU	R15, R15;ADD	R22, R15, R15;CMP	R15, R23;BLS	T;MOVB	R16, (R7)(R15);MOVW	(R7)(R13), R15;ADD	$1, R15, R16;MOVW	R16, (R7)(R13);MOVD	(R7)(R19), R13;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R19;MOVWU	R15, R15;ADD	R13, R15, R13;MOVBU	(R7)(R16), R15;CMP	R13, R19;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;ADD	R20, R15, R19;MOVWU	R17, R17;SUB	R15, R21, R15;MOVW	R15, R15;AND	$31, R15, R15;SUB	$16, R19, R13;LSR	R15, R17, R16;dn:;MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	R13, (R7)(R15);CMPW	$14, R13;BGE	do;MOVW	R16, R15;MOVD	$65534, R16;ADD	R2, R16, R16;MOVW	R13, R17;AND	$31, R17, R17;LSL	R17, R16, R16;MOVW	R16, R16;ORR	R15, R16, R15;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R15, (R7)(R16);ADD	$3, R13, R13;JMP	dx;do:;ADD	$56, R1, R15;MOVW	(R7)(R15), R17;ADD	$1, R17, R19;MOVW	R19, (R7)(R15);SUB	$2, R2, R19;MOVW	R16, R16;MOVW	R13, R13;AND	$31, R13, R13;LSL	R13, R19, R13;MOVW	R13, R13;ORR	R16, R13, R13;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R13, (R7)(R16);ADD	$32, R1, R16;MOVD	(R7)(R16), R20;MOVD	24(R0), R22;MOVWU	R17, R17;ADD	R20, R17, R17;CMP	R17, R22;BLS	T;MOVB	R13, (R7)(R17);MOVW	(R7)(R15), R13;ADD	$1, R13, R17;MOVW	R17, (R7)(R15);MOVD	(R7)(R16), R15;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R17;MOVWU	R13, R13;ADD	R15, R13, R13;MOVBU	(R7)(R16), R15;CMP	R13, R17;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;MOVWU	R19, R16;SUB	R15, R21, R17;MOVW	R17, R17;AND	$31, R17, R17;LSR	R17, R16, R16;MOVD	·_consts+3288(SB), R17;ADD	R1, R17, R17;MOVH	R16, (R7)(R17);SUB	$13, R15, R13;JMP	dx;dp:;CMPW	R6, R3;BEQ	ds;MOVD	·_consts+3288(SB), R15;ADD	R15, R1, R15;MOVD	24(R0), R16;MOVWU	R6, R17;ADD	R17<<2, R1, R17;ADD	$2748, R17, R19;MOVHU	(R7)(R15), R20;CMP	R19, R16;BLS	T;MOVHU	(R7)(R19), R16;MOVW	R20, R19;MOVD	R13, R20;AND	$31, R20, R20;LSL	R20, R16, R20;MOVW	R20, R20;ORR	R19, R20, R19;MOVH	R19, (R7)(R15);ADD	$2750, R17, R15;MOVHU	(R7)(R15), R15;MOVD	$16, R17;SUB	R15, R17, R20;CMPW	R20, R13;BGT	dq;ADD	R13, R15, R13;JMP	dr;dq:;ADD	$56, R1, R13;MOVW	(R7)(R13), R20;ADD	$1, R20, R21;MOVW	R21, (R7)(R13);ADD	$32, R1, R21;MOVD	(R7)(R21), R22;MOVD	24(R0), R23;MOVWU	R20, R20;ADD	R22, R20, R20;CMP	R20, R23;BLS	T;MOVB	R19, (R7)(R20);MOVW	(R7)(R13), R19;ADD	$1, R19, R20;MOVW	R20, (R7)(R13);MOVD	(R7)(R21), R13;MOVD	·_consts+3312(SB), R20;ADD	R1, R20, R20;MOVD	24(R0), R21;MOVWU	R19, R19;ADD	R13, R19, R13;MOVBU	(R7)(R20), R19;CMP	R13, R21;BLS	T;MOVB	R19, (R7)(R13);MOVD	·_consts+3304(SB), R19;ADD	R1, R19, R19;MOVW	(R7)(R19), R19;MOVWU	R16, R16;SUB	R19, R17, R20;MOVW	R20, R20;AND	$31, R20, R20;LSR	R20, R16, R16;MOVD	·_consts+3288(SB), R20;ADD	R1, R20, R20;MOVH	R16, (R7)(R20);ADD	R15, R19, R15;SUB	$16, R15, R13;dr:;MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	R13, (R7)(R15);JMP	dt;ds:;MOVD	$16, R17;MOVD	R16, R2;dt:;MOVD	·_consts+3288(SB), R15;ADD	R1, R15, R15;MOVHU	(R7)(R15), R16;ADD	$2812, R1, R19;MOVHU	(R7)(R19), R19;MOVW	R16, R16;MOVW	R13, R20;AND	$31, R20, R20;LSL	R20, R19, R20;MOVW	R20, R20;ADD	$2814, R1, R21;MOVHU	(R7)(R21), R21;SUB	R21, R17, R22;ORR	R16, R20, R16;CMPW	R22, R13;BGT	du;ADD	R13, R21, R13;JMP	dv;du:;MOVH	R16, (R7)(R15);ADD	$56, R1, R13;MOVW	(R7)(R13), R15;ADD	$1, R15, R20;MOVW	R20, (R7)(R13);ADD	$32, R1, R20;MOVD	(R7)(R20), R22;MOVD	24(R0), R23;MOVWU	R15, R15;ADD	R22, R15, R15;CMP	R15, R23;BLS	T;MOVB	R16, (R7)(R15);MOVW	(R7)(R13), R15;ADD	$1, R15, R16;MOVW	R16, (R7)(R13);MOVD	(R7)(R20), R13;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R20;MOVWU	R15, R15;ADD	R13, R15, R13;MOVBU	(R7)(R16), R15;CMP	R13, R20;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;ADD	R21, R15, R20;MOVWU	R19, R19;SUB	R15, R17, R15;MOVW	R15, R15;AND	$31, R15, R15;SUB	$16, R20, R13;LSR	R15, R19, R16;dv:;MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	R13, (R7)(R15);CMPW	$15, R13;BGE	dw;MOVW	R16, R15;MOVD	$65533, R16;ADD	R2, R16, R16;MOVW	R13, R19;AND	$31, R19, R19;LSL	R19, R16, R16;MOVW	R16, R16;ORR	R15, R16, R15;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R15, (R7)(R16);ADD	$2, R13, R13;MOVD	$16, R21;JMP	dx;dw:;ADD	$56, R1, R15;MOVW	(R7)(R15), R19;ADD	$1, R19, R20;MOVW	R20, (R7)(R15);SUB	$3, R2, R20;MOVW	R16, R16;MOVW	R13, R13;AND	$31, R13, R13;LSL	R13, R20, R13;MOVW	R13, R13;ORR	R16, R13, R13;MOVD	·_consts+3288(SB), R16;ADD	R1, R16, R16;MOVH	R13, (R7)(R16);ADD	$32, R1, R16;MOVD	(R7)(R16), R21;MOVD	24(R0), R22;MOVWU	R19, R19;ADD	R21, R19, R19;CMP	R19, R22;BLS	T;MOVB	R13, (R7)(R19);MOVW	(R7)(R15), R13;ADD	$1, R13, R19;MOVW	R19, (R7)(R15);MOVD	(R7)(R16), R15;MOVD	·_consts+3312(SB), R16;ADD	R1, R16, R16;MOVD	24(R0), R19;MOVWU	R13, R13;ADD	R15, R13, R13;MOVBU	(R7)(R16), R15;CMP	R13, R19;BLS	T;MOVB	R15, (R7)(R13);MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	(R7)(R15), R15;AND	$65535, R20, R16;SUB	R15, R17, R19;MOVW	R19, R19;AND	$31, R19, R19;LSR	R19, R16, R16;MOVD	·_consts+3288(SB), R19;ADD	R1, R19, R19;MOVH	R16, (R7)(R19);SUB	$14, R15, R13;MOVD	$16, R21;dx:;MOVD	·_consts+3304(SB), R15;ADD	R1, R15, R15;MOVW	R13, (R7)(R15);JMP	e5;dy:;MOVD	·_consts+3304(SB), R13;ADD	R13, R1, R13;MOVD	24(R0), R15;MOVWU	R6, R17;ADD	R17<<2, R1, R19;ADD	$2748, R19, R19;ADD	R17<<2, R1, R17;MOVW	(R7)(R13), R13;CMP	R19, R15;BLS	T;MOVD	R9, 296(RSP);MOVW	R10, 200(RSP);MOVD	R17, 312(RSP);ADD	$2748, R17, R15;MOVD	R15, 208(RSP);JMP	e1;dz:;ADD	$1, R8, R6;MOVWU	R6, R6;CMP	R9, R6;BNE	de;JMP	dd;e0:;SUB	$1, R16, R16;e1:;SUB	$1, R5, R5;TBZ	$63, R5, e2;MOVW	R13, 152(RSP);MOVW	R16, 104(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l3+32(FP), R4
+MOVW	96(RSP), R6;MOVD	336(RSP), R7;MOVW	192(RSP), R8;MOVD	296(RSP), R9;MOVW	200(RSP), R10;MOVD	$4, R11;MOVD	$3, R12;MOVW	152(RSP), R13;MOVD	$7, R14;MOVD	208(RSP), R15;MOVW	104(RSP), R16;MOVD	312(RSP), R17;MOVD	R0, R5
+MOVD	m+0(FP), R0
+e2:;MOVHU	(R7)(R15), R19;MOVW	R13, R20;AND	$31, R20, R20;LSL	R20, R19, R20;MOVW	R20, R20;MOVD	·_consts+3288(SB), R21;ADD	R1, R21, R21;MOVHU	(R7)(R21), R22;MOVW	R22, R22;ORR	R22, R20, R20;MOVH	R20, (R7)(R21);ADD	$2750, R17, R21;MOVHU	(R7)(R21), R21;MOVD	$16, R22;SUB	R21, R22, R23;CMPW	R23, R13;BGT	e3;ADD	R13, R21, R13;JMP	e4;e3:;ADD	$56, R1, R13;MOVW	(R7)(R13), R23;ADD	$1, R23, R24;MOVW	R24, (R7)(R13);ADD	$32, R1, R24;MOVD	(R7)(R24), R25;MOVD	24(R0), R26;MOVWU	R23, R23;ADD	R25, R23, R23;CMP	R23, R26;BLS	T;MOVB	R20, (R7)(R23);MOVW	(R7)(R13), R20;ADD	$1, R20, R23;MOVW	R23, (R7)(R13);MOVD	(R7)(R24), R13;MOVD	·_consts+3312(SB), R23;ADD	R1, R23, R23;MOVD	24(R0), R24;MOVWU	R20, R20;ADD	R13, R20, R13;MOVBU	(R7)(R23), R20;CMP	R13, R24;BLS	T;MOVB	R20, (R7)(R13);MOVD	·_consts+3304(SB), R20;ADD	R1, R20, R20;MOVW	(R7)(R20), R20;MOVWU	R19, R19;SUB	R20, R22, R23;MOVW	R23, R23;AND	$31, R23, R23;LSR	R23, R19, R19;MOVD	·_consts+3288(SB), R23;ADD	R1, R23, R23;MOVH	R19, (R7)(R23);ADD	R21, R20, R19;SUB	$16, R19, R13;e4:;MOVD	·_consts+3304(SB), R19;ADD	R1, R19, R19;MOVW	R13, (R7)(R19);CMPW	$1, R16;BNE	e0;MOVD	$16, R21;e5:;CBZW	R10, e6;CMPW	R10, R6;MOVD	$6, R13;CSEL	EQ, R13, R14, R15;CSEL	EQ, R12, R11, R16;JMP	e7;e6:;MOVD	$6, R13;MOVD	$3, R16;MOVD	$138, R15;e7:;MOVD	R16, R13;MOVD	R6, R3;MOVD	ZR, R16;JMP	dz;e8:;SUB	$1, R19, R19;e9:;SUB	$1, R5, R5;TBZ	$63, R5, ea;MOVW	R14, 156(RSP);MOVW	R19, 112(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l3+32(FP), R4
+MOVW	100(RSP), R6;MOVD	336(RSP), R7;MOVW	192(RSP), R8;MOVD	312(RSP), R9;MOVW	204(RSP), R10;MOVW	164(RSP), R11;MOVD	$4, R12;MOVD	$3, R13;MOVW	156(RSP), R14;MOVD	$7, R15;MOVD	$138, R16;MOVD	216(RSP), R17;MOVW	112(RSP), R19;MOVD	304(RSP), R20;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ea:;MOVD	·_consts+3288(SB), R21;MOVHU	(R7)(R17), R22;MOVW	R14, R23;AND	$31, R23, R23;LSL	R23, R22, R23;MOVW	R23, R23;ADD	R1, R21, R21;MOVHU	(R7)(R21), R24;MOVW	R24, R24;ORR	R24, R23, R23;MOVH	R23, (R7)(R21);ADD	$2750, R20, R21;MOVHU	(R7)(R21), R21;MOVD	$16, R24;SUB	R21, R24, R25;CMPW	R25, R14;BGT	eb;ADD	R14, R21, R14;JMP	ec;eb:;ADD	$56, R1, R14;MOVW	(R7)(R14), R25;ADD	$1, R25, R26;MOVW	R26, (R7)(R14);ADD	$32, R1, R26;MOVD	(R7)(R26), R30;MOVD	24(R0), R2;MOVWU	R25, R25;ADD	R30, R25, R25;CMP	R25, R2;BLS	T;MOVB	R23, (R7)(R25);MOVW	(R7)(R14), R23;ADD	$1, R23, R25;MOVW	R25, (R7)(R14);MOVD	(R7)(R26), R14;MOVD	·_consts+3312(SB), R25;ADD	R1, R25, R25;MOVD	24(R0), R26;MOVWU	R23, R23;ADD	R14, R23, R14;MOVBU	(R7)(R25), R23;CMP	R14, R26;BLS	T;MOVB	R23, (R7)(R14);MOVD	·_consts+3304(SB), R23;ADD	R1, R23, R23;MOVW	(R7)(R23), R23;MOVWU	R22, R22;SUB	R23, R24, R25;MOVW	R25, R25;AND	$31, R25, R25;LSR	R25, R22, R22;MOVD	·_consts+3288(SB), R25;ADD	R1, R25, R25;MOVH	R22, (R7)(R25);ADD	R21, R23, R21;SUB	$16, R21, R14;ec:;MOVD	·_consts+3304(SB), R21;ADD	R1, R21, R21;MOVW	R14, (R7)(R21);CMPW	$1, R19;BNE	e8;MOVD	$16, R23;ed:;CBZW	R10, ee;CMPW	R10, R6;MOVD	$6, R14;CSEL	EQ, R14, R15, R17;CSEL	EQ, R13, R12, R19;JMP	ef;ee:;MOVD	$6, R14;MOVD	$3, R19;MOVD	$138, R17;ef:;MOVD	R19, R14;MOVD	R6, R3;MOVD	ZR, R19;JMP	db;eg:;SUB	$1, R4, R4;ADD	$4, R7, R7;MOVD	R15, R2;MOVD	R13, R10;MOVD	R8, R13;MOVD	R3, R8;MOVD	R14, R3;eh:;SUB	$1, R5, R5;TBZ	$63, R5, ei;MOVD	R7, 280(RSP);MOVW	R2, 132(RSP);MOVW	R10, 128(RSP);MOVW	R3, 88(RSP);MOVW	R13, 124(RSP);MOVW	R8, 120(RSP);MOVD	R4, 248(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	132(RSP), R2;MOVW	88(RSP), R3;MOVD	248(RSP), R4;MOVD	336(RSP), R6;MOVD	280(RSP), R7;MOVW	120(RSP), R8;MOVD	$7, R9;MOVW	128(RSP), R10;MOVD	$4, R11;MOVD	$3, R12;MOVW	124(RSP), R13;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ei:;MOVHU	(R6)(R7), R14;ADD	$1, R2, R15;CMPW	R15, R10;BLE	ej;CMPW	R14, R3;BEQ	er;ej:;CMPW	R15, R13;BGT	en;CBNZW	R3, el;CMPW	$9, R2;BLE	ek;ADD	$2820, R1, R8;MOVHU	(R6)(R8), R10;ADD	$1, R10, R10;MOVH	R10, (R6)(R8);JMP	eo;ek:;ADD	$2816, R1, R8;MOVHU	(R6)(R8), R10;ADD	$1, R10, R10;MOVH	R10, (R6)(R8);JMP	eo;el:;CMPW	R3, R8;BEQ	em;MOVD	24(R0), R8;MOVWU	R3, R10;ADD	R10<<2, R1, R10;ADD	$2748, R10, R10;CMP	R10, R8;BLS	T;MOVHU	(R6)(R10), R8;ADD	$1, R8, R8;MOVH	R8, (R6)(R10);em:;ADD	$2812, R1, R8;MOVHU	(R6)(R8), R10;ADD	$1, R10, R10;MOVH	R10, (R6)(R8);JMP	eo;en:;MOVD	24(R0), R8;MOVWU	R3, R10;ADD	R10<<2, R1, R10;ADD	$2748, R10, R10;CMP	R10, R8;BLS	T;MOVHU	(R6)(R10), R8;ADD	R2, R8, R8;ADD	$1, R8, R8;MOVH	R8, (R6)(R10);eo:;CBZW	R14, ep;CMPW	R14, R3;CSEL	EQ, R12, R11, R8;MOVD	$6, R10;CSEL	EQ, R10, R9, R13;JMP	eq;ep:;MOVD	$6, R10;MOVD	$138, R13;MOVD	$3, R8;eq:;MOVD	ZR, R15;JMP	es;er:;MOVD	R8, R3;MOVD	R13, R8;MOVD	R10, R13;MOVD	$6, R10;es:;CMP	$1, R4;BNE	eg;JMP	b8;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn17446(SB), $928-44
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD l3+32(FP), R4
+MOVD	256(R0), R16;TBZ	$63, R16, a0;MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	R0, R16
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R17;SUB	$176, R17, R19;MOVD	32(R0), R20;MOVD	R19, 64(R0);MOVD	24(R0), R21;CMP	R19, R21;BLS	T;MOVD	R17, 344(RSP);MOVD	R19, 416(RSP);SUB	$68, R17, R21;MOVD	R21, 896(RSP);MOVW	ZR, (R20)(R21);CBZ	R4, a1;MOVD	24(R0), R22;CMP	R22, R4;BHS	T;MOVD	(R20)(R4), R23;CMP	R22, R23;BHS	T;ADD	$32, R23, R22;MOVD	(R20)(R22), R20;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R22);CMP	R22, R20;BHS	ev;ADD	R20<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R20;CMP	R20, R16;BNE	eu;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R4, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R20;MOVD	256(R0), R16
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	896(RSP), R21;a1:;SUB	$88, R17, R22;MOVD	ZR, (R20)(R22);SUB	$96, R17, R22;MOVD	ZR, (R20)(R22);MOVD	24(R0), R22;CMP	R22, R1;BHS	T;ADD	$152, R1, R23;MOVD	(R20)(R23), R24;CBZ	R24, a2;CMP	R22, R3;BHS	T;MOVD	·_consts+3344(SB), R25;CMP	R22, R25;BHS	T;MOVD	R23, 888(RSP);MOVD	R24, 752(RSP);MOVD	R20, 904(RSP);MOVD	R3, R5;MOVD	$119427, R6;MOVD	$15, R7;JMP	ab;a2:;MOVD	$-536870184, R19;MOVW	R19, (R20)(R21);MOVD	ZR, R1;a3:;MOVW	(R20)(R21), R19;MOVW	R19, 244(RSP);CBZ	R4, a4;MOVD	24(R0), R21;CMP	R21, R4;BHS	T;MOVD	(R20)(R4), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R20)(R21), R20;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R21);CMP	R21, R20;BHS	a9;ADD	R20<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R20;CMP	R20, R16;BNE	a8;MOVD	R1, 824(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R4, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R20;MOVD	256(R0), R16;MOVD	824(RSP), R1;MOVD	344(RSP), R17;MOVW	244(RSP), R19;a4:;CBZ	R1, a5;MOVD	24(R0), R21;CMP	R21, R1;BHS	T;MOVD	(R20)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R20)(R21), R20;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R21);CMP	R21, R20;BHS	a7;ADD	R20<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R20;CMP	R20, R16;BNE	a6;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;MOVD	R16, R0;MOVW	244(RSP), R19;MOVD	R17, R16;MOVD	344(RSP), R17;a5:;MOVD	R17, 64(R0);MOVD	R16, 256(R0);MOVD	R19, R0
+MOVW R0, r0+40(FP)
+RET	(R30)
+a6:;MOVD	R16, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);a7:;MOVD	R20, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;a8:;MOVD	R16, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);a9:;MOVD	R20, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;aa:;ADD	$1, R3, R3;ADD	$1, R6, R6;SUB	$1, R7, R7;ab:;SUB	$1, R16, R16;TBZ	$63, R16, ac;MOVD	R3, 720(RSP);MOVD	R6, 712(RSP);MOVD	R7, 632(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	720(RSP), R3
+MOVD	l3+32(FP), R4
+MOVD	l2+24(FP), R5
+MOVD	712(RSP), R6;MOVD	632(RSP), R7;MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	904(RSP), R20;MOVD	896(RSP), R21;MOVD	888(RSP), R23;MOVD	752(RSP), R24;MOVD	R0, R16
+MOVD	m+0(FP), R0
+ac:;MOVBU	(R20)(R3), R22;MOVD	R22, R25;MOVBU	(R20)(R6), R30;MOVD	R30, R8;CMPW	R25, R8;BNE	ae;CBZW	R25, ad;CBNZ	R7, aa;ad:;MOVD	ZR, R22;JMP	af;ae:;MOVB	R22, R22;MOVB	R30, R25;SUB	R25, R22, R22;af:;CBZW	R22, ag;MOVD	24(R0), R22;CMP	R22, R5;BHS	T;MOVD	·_consts+3352(SB), R25;CMP	R22, R25;BHS	T;MOVD	R5, R3;MOVD	$336278, R6;MOVD	$23, R7;JMP	aj;ag:;MOVW	ZR, (R20)(R21);ah:;MOVD	ZR, R1;JMP	a3;ai:;ADD	$1, R5, R5;ADD	$1, R6, R6;SUB	$1, R7, R7;aj:;SUB	$1, R16, R16;TBZ	$63, R16, ak;MOVD	R5, 704(RSP);MOVD	R6, 696(RSP);MOVD	R7, 624(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	704(RSP), R5;MOVD	696(RSP), R6;MOVD	624(RSP), R7;MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	904(RSP), R20;MOVD	896(RSP), R21;MOVD	888(RSP), R23;MOVD	752(RSP), R24;MOVD	R0, R16
+MOVD	m+0(FP), R0
+ak:;MOVBU	(R20)(R5), R22;MOVD	R22, R25;MOVBU	(R20)(R6), R30;MOVD	R30, R8;CMPW	R25, R8;BNE	am;CBZW	R25, al;CBNZ	R7, ai;al:;MOVD	ZR, R22;JMP	an;am:;MOVB	R22, R22;MOVB	R30, R25;SUB	R25, R22, R22;an:;MOVD	24(R0), R25;CMP	R25, R3;BHS	T;MOVD	·_consts+3360(SB), R30;CMP	R25, R30;BHS	T;MOVW	R22, 256(RSP);MOVD	R3, R5;MOVD	$336250, R6;MOVD	$27, R7;JMP	ap;ao:;ADD	$1, R3, R3;ADD	$1, R6, R6;SUB	$1, R7, R7;ap:;SUB	$1, R16, R16;TBZ	$63, R16, aq;MOVD	R3, 688(RSP);MOVD	R6, 600(RSP);MOVD	R7, 616(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	688(RSP), R3
+MOVD	l3+32(FP), R4
+MOVD	l2+24(FP), R5
+MOVD	600(RSP), R6;MOVD	616(RSP), R7;MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	904(RSP), R20;MOVD	896(RSP), R21;MOVW	256(RSP), R22;MOVD	888(RSP), R23;MOVD	752(RSP), R24;MOVD	R0, R16
+MOVD	m+0(FP), R0
+aq:;MOVBU	(R20)(R3), R25;MOVD	R25, R30;MOVBU	(R20)(R6), R8;MOVD	R8, R9;CMPW	R30, R9;BNE	as;CBZW	R30, ar;CBNZ	R7, ao;ar:;MOVD	ZR, R25;JMP	at;as:;MOVB	R25, R25;MOVB	R8, R30;SUB	R30, R25, R25;at:;MOVD	24(R0), R30;CMP	R30, R5;BHS	T;MOVD	·_consts+3368(SB), R3;CMP	R30, R3;BHS	T;MOVW	R25, 268(RSP);MOVD	R5, R3;MOVD	$336225, R6;MOVD	$24, R7;JMP	av;au:;ADD	$1, R5, R5;ADD	$1, R6, R6;SUB	$1, R7, R7;av:;SUB	$1, R16, R16;TBZ	$63, R16, aw;MOVD	R5, 592(RSP);MOVD	R6, 584(RSP);MOVD	R7, 608(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	592(RSP), R5;MOVD	584(RSP), R6;MOVD	608(RSP), R7;MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	904(RSP), R20;MOVD	896(RSP), R21;MOVW	256(RSP), R22;MOVD	888(RSP), R23;MOVD	752(RSP), R24;MOVW	268(RSP), R25;MOVD	R0, R16
+MOVD	m+0(FP), R0
+aw:;MOVBU	(R20)(R5), R30;MOVD	R30, R8;MOVBU	(R20)(R6), R9;MOVD	R9, R10;CMPW	R8, R10;BNE	ay;CBZW	R8, ax;CBNZ	R7, au;ax:;MOVD	ZR, R30;JMP	az;ay:;MOVB	R30, R30;MOVB	R9, R5;SUB	R5, R30, R30;az:;CBZW	R22, b0;CBZW	R25, b0;MOVD	24(R0), R22;CMP	R22, R3;BHS	T;MOVD	·_consts+3400(SB), R25;CMP	R22, R25;BHS	T;MOVW	R30, 252(RSP);MOVD	R3, R5;MOVD	$336195, R6;MOVD	$29, R7;JMP	bg;b0:;MOVD	·_consts+3168(SB), R3;MOVD	(R20)(R3), R2;SUB	$1, R16, R3;MOVD	R3, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, b1;MOVD	896(RSP), R21;MOVD	$-536870212, R19;MOVW	R19, (R4)(R21);MOVD	R3, R0;MOVD	344(RSP), R17;MOVD	R4, R20;MOVD	ZR, R1;MOVD	R5, R16
+MOVD	l3+32(FP), R4
+JMP	a3;b1:;MOVD	344(RSP), R16;SUB	$104, R16, R17;MOVD	ZR, (R4)(R17);SUB	$112, R16, R19;MOVD	ZR, (R4)(R19);MOVD	24(R3), R19;CMP	R19, R0;BHS	T;MOVD	(R4)(R0), R20;CMP	R19, R20;BHS	T;ADD	$328, R20, R19;MOVD	(R4)(R19), R19;SUB	$1, R5, R20;MOVD	R20, 256(R3);LDP	40(R3), (R20, R21);CMP	R21, R19;BHS	be;ADD	R19<<4, R20, R19;LDP	(R19), (R19, R26);MOVD	Ty0(SB), R1;CMP	R1, R19;BNE	bd;MOVD	R17, 888(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	344(RSP), R19;SUB	$19, R19, R20;SUB	$24, R19, R21;SUB	$32, R19, R22;SUB	$40, R19, R23;SUB	$48, R19, R24;MOVD	256(R16), R25;MOVD	ZR, (R17)(R20);MOVD	ZR, (R17)(R21);MOVD	ZR, (R17)(R22);MOVD	ZR, (R17)(R23);MOVD	ZR, (R17)(R24);MOVD	24(R16), R20;CMP	R20, R0;BHS	T;MOVD	R0, 840(RSP);MOVD	R17, 904(RSP);MOVD	R21, 880(RSP);MOVD	R22, 872(RSP);MOVD	R23, 864(RSP);MOVD	R24, 856(RSP);MOVD	ZR, R1;JMP	b3;b2:;ADD	$1, R1, R1;MOVD	R4, R25;b3:;SUB	$1, R25, R4;TBZ	$63, R4, b4;MOVD	R1, 744(RSP);MOVD	R16, R0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	744(RSP), R1
+MOVD	m+0(FP), R16
+MOVD	904(RSP), R17;MOVD	344(RSP), R19;MOVD	880(RSP), R21;MOVD	872(RSP), R22;MOVD	864(RSP), R23;MOVD	856(RSP), R24;MOVD	R0, R4;MOVD	840(RSP), R0;b4:;ADD	R0, R1, R5;MOVBU	(R17)(R5), R5;CBNZW	R5, b2;SUB	$56, R19, R5;MOVD	ZR, (R17)(R5);SUB	$64, R19, R6;MOVD	ZR, (R17)(R6);CMP	$38, R1;BHS	b5;MOVD	R0, R3;MOVD	R19, R5;MOVD	R4, R7;MOVD	R16, R0;MOVD	R17, R4;JMP	b9;b5:;MOVD	24(R16), R6;CMP	R6, R0;BHS	T;ADD	$32, R0, R6;MOVW	(R17)(R6), R6;SUB	$16, R19, R7;MOVW	R6, (R17)(R7);ADD	$24, R0, R6;MOVD	(R17)(R6), R6;MOVD	R6, (R17)(R21);ADD	$16, R0, R6;MOVD	(R17)(R6), R6;MOVD	R6, (R17)(R22);ADD	$8, R0, R6;MOVD	(R17)(R6), R6;MOVD	R6, (R17)(R23);MOVD	(R17)(R0), R6;MOVD	R6, (R17)(R24);MOVD	64(R16), R6;SUB	$144, R6, R3;MOVD	R3, 64(R16);MOVD	24(R16), R7;CMP	R3, R7;BLS	T;MOVD	R5, 880(RSP);MOVD	R6, 336(RSP);SUB	$48, R19, R1;SUB	$64, R19, R5;MOVD	R5, 848(RSP);MOVD	R5, (R17)(R3);SUB	$128, R6, R5;SUB	$62, R19, R7;MOVD	R7, (R17)(R5);SUB	$120, R6, R5;SUB	$61, R19, R7;MOVD	R7, (R17)(R5);SUB	$112, R6, R5;SUB	$60, R19, R7;MOVD	R7, (R17)(R5);SUB	$104, R6, R5;SUB	$59, R19, R7;MOVD	R7, (R17)(R5);SUB	$96, R6, R5;SUB	$58, R19, R7;MOVD	R7, (R17)(R5);SUB	$88, R6, R5;SUB	$57, R19, R7;MOVD	R7, (R17)(R5);SUB	$80, R6, R5;SUB	$56, R19, R7;MOVD	R7, (R17)(R5);SUB	$72, R6, R5;SUB	$55, R19, R7;MOVD	R7, (R17)(R5);SUB	$64, R6, R5;SUB	$54, R19, R7;MOVD	R7, (R17)(R5);SUB	$56, R6, R5;SUB	$53, R19, R7;MOVD	R7, (R17)(R5);SUB	$48, R6, R5;SUB	$52, R19, R7;MOVD	R7, (R17)(R5);SUB	$40, R6, R5;SUB	$51, R19, R7;MOVD	R7, (R17)(R5);SUB	$32, R6, R5;SUB	$50, R19, R7;MOVD	R7, (R17)(R5);SUB	$24, R6, R5;SUB	$49, R19, R7;MOVD	R7, (R17)(R5);SUB	$16, R6, R5;SUB	$4, R6, R7;SUB	$136, R6, R8;SUB	$63, R19, R9;SUB	$1, R4, R4;SUB	$4, R6, R6;MOVD	R6, 872(RSP);MOVW	ZR, (R17)(R6);MOVD	R7, (R17)(R5);MOVD	R9, (R17)(R8);MOVD	R4, 256(R16);MOVD	R16, R0;MOVD	$164973, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn15562(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	872(RSP), R5;MOVW	(R4)(R5), R5;CMPW	$36, R5;BEQ	b6;MOVD	344(RSP), R5;MOVD	$-1, R6;JMP	b7;b6:;MOVD	344(RSP), R5;SUB	$12, R5, R6;MOVBU	(R4)(R6), R6;CMPW	$0, R6;CSETM	NE, R6;b7:;MOVD	256(R0), R7;MOVD	336(RSP), R8;MOVD	R8, 64(R0);CBZW	R6, b8;MOVD	840(RSP), R3;JMP	b9;b8:;MOVD	840(RSP), R3;ADD	$36, R3, R6;MOVBU	(R4)(R6), R6;CMPW	$58, R6;BEQ	ba;b9:;SUB	$112, R5, R5;LDP	·_consts+3376(SB), (R6, R8);MOVD	(R4)(R8), R8;MOVD	(R4)(R6), R6;MOVD	888(RSP), R9;MOVD	R6, (R4)(R9);MOVD	R8, (R4)(R5);SUB	$1, R7, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn17447(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;JMP	bb;ba:;MOVD	848(RSP), R6;MOVD	(R4)(R6), R6;MOVD	880(RSP), R8;MOVD	(R4)(R8), R8;MOVD	888(RSP), R9;MOVD	R8, (R4)(R9);SUB	$1, R7, R7;SUB	$112, R5, R2;MOVD	R6, (R4)(R2);MOVD	R7, 256(R0);ADD	$37, R3, R3
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn17447(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;bb:;MOVW	268(RSP), R1;CBZW	R1, bc;MOVD	R4, R0
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	896(RSP), R21;MOVD	R6, R16;MOVD	R5, R20;JMP	ah;bc:;MOVD	896(RSP), R21;MOVW	R0, (R5)(R21);MOVD	R4, R0
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	R6, R16;MOVD	R5, R20;JMP	ah;bd:;MOVD	R19, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);be:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bf:;ADD	$1, R3, R3;ADD	$1, R6, R6;SUB	$1, R7, R7;bg:;SUB	$1, R16, R16;TBZ	$63, R16, bh;MOVD	R3, 576(RSP);MOVD	R6, 568(RSP);MOVD	R7, 680(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	576(RSP), R3
+MOVD	l3+32(FP), R4
+MOVD	l2+24(FP), R5
+MOVD	568(RSP), R6;MOVD	680(RSP), R7;MOVD	344(RSP), R17;MOVD	416(RSP), R19;MOVD	904(RSP), R20;MOVD	896(RSP), R21;MOVD	888(RSP), R23;MOVD	752(RSP), R24;MOVW	252(RSP), R30;MOVD	R0, R16
+MOVD	m+0(FP), R0
+bh:;MOVBU	(R20)(R3), R22;MOVD	R22, R25;MOVBU	(R20)(R6), R8;MOVD	R8, R9;CMPW	R25, R9;BNE	bj;CBZW	R25, bi;CBNZ	R7, bf;bi:;MOVD	ZR, R22;JMP	bk;bj:;MOVB	R22, R22;MOVB	R8, R25;SUB	R25, R22, R22;bk:;CBZW	R30, bm;CBZW	R22, bm;MOVD	24(R0), R22;CMP	R22, R24;BHS	T;MOVD	(R20)(R24), R25;CMP	R22, R25;BHS	T;ADD	$104, R25, R22;MOVD	(R20)(R22), R20;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R22);CMP	R22, R20;BHS	et;ADD	R20<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R20;CMP	R20, R16;BNE	es;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R24, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;SUB	$1, R17, R17;MOVD	R17, 256(R16);MOVD	$2, R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	R0, R4;MOVD	R16, R0;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p58·Fn17439(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZW	R0, bl;MOVD	R17, 912(RSP)
+MOVD	l2+24(FP), R20
+MOVD	$366110, R0;MOVD	$761968, R1;JMP	bp;bl:;MOVD	896(RSP), R21;MOVD	$-536870207, R22;MOVW	R22, (R17)(R21);MOVD	R16, R0
+MOVD	l3+32(FP), R4
+MOVD	R19, R16;MOVD	R17, R20;MOVD	344(RSP), R17;JMP	ah;bm:;MOVD	·_consts+3168(SB), R3;MOVD	(R20)(R3), R2;SUB	$1, R16, R3;MOVD	R3, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBNZ	R0, bn;MOVD	32(R3), R20;MOVD	896(RSP), R21;MOVD	$-536870212, R19;MOVW	R19, (R20)(R21);MOVD	R3, R0;MOVD	344(RSP), R17;MOVD	ZR, R1;MOVD	R4, R16
+MOVD	l3+32(FP), R4
+JMP	a3;bn:;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVW	252(RSP), R4;CMPW	$0, R4;CSET	EQ, R2;MOVD	R3, R0
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p73·Fn17448(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R20;MOVD	256(R3), R16;MOVD	896(RSP), R21;MOVW	R0, (R20)(R21);MOVD	R3, R0
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	ZR, R1;JMP	a3;bo:;MOVD	R21, R0;MOVD	R20, R1;MOVD	R2, R20;bp:;MOVD	R1, 664(RSP);SUB	$1, R19, R19;TBZ	$63, R19, bq;MOVD	R0, 672(RSP);MOVD	R16, R0;MOVD	R19, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	664(RSP), R1
+MOVD	m+0(FP), R16
+MOVD	912(RSP), R17
+MOVD	l2+24(FP), R20
+MOVD	R0, R19;MOVD	672(RSP), R0;bq:;MOVD	24(R16), R21;CMP	R21, R0;BHS	T;CMP	R21, R20;BHS	T;MOVD	R20, R2;JMP	bs;br:;ADD	$1, R0, R0;ADD	$1, R20, R20;bs:;SUB	$1, R19, R19;TBZ	$63, R19, bt;MOVD	R0, 560(RSP);MOVD	R20, 552(RSP);MOVD	R16, R0;MOVD	R19, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	664(RSP), R1
+MOVD	l2+24(FP), R2
+MOVD	m+0(FP), R16
+MOVD	912(RSP), R17;MOVD	552(RSP), R20;MOVD	R0, R19;MOVD	560(RSP), R0;bt:;MOVBU	(R17)(R0), R21;MOVD	R21, R22;MOVBU	(R17)(R20), R23;MOVD	R23, R24;CMPW	R22, R24;BNE	bu;CBNZW	R22, br;MOVD	ZR, R20;JMP	bv;bu:;MOVB	R21, R20;MOVB	R23, R21;SUB	R21, R20, R20;bv:;CBZW	R20, bw;ADD	$16, R1, R20;MOVD	24(R16), R21;CMP	R20, R21;BLS	T;MOVD	(R17)(R20), R21;CBNZ	R21, bo;JMP	bx;bw:;MOVD	R1, R20;bx:;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$8, R20, R20;MOVW	(R17)(R20), R20;SUB	$1, R20, R21;CMPW	$1, R21;BGT	c5;CMPW	$1, R20;BEQ	c1;CMPW	$2, R20;BNE	c6;MOVD	·_consts+3464(SB), R3;MOVD	(R17)(R3), R2;SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0
+MOVD	l3+32(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, ch;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	er;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	eq;MOVD	R0, 776(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	776(RSP), R1;MOVD	(R17)(R1), R19;CMP	R16, R19;BHS	T;MOVD	256(R0), R16;ADD	$336, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R19);CMP	R19, R17;BHS	ep;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	eo;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	344(RSP), R20;SUB	$152, R20, R21;MOVD	R0, (R17)(R21);SUB	$160, R20, R20
+MOVD	l2+24(FP), R21
+MOVD	R21, (R17)(R20);MOVD	64(R16), R17;MOVD	R17, 384(RSP);SUB	$160, R17, R17;MOVD	R17, 288(RSP);MOVD	R17, 64(R16);SUB	$1, R19, R17;MOVD	R17, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn4676(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, by;SUB	$1, R17, R1;MOVD	R1, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn779(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;CBZW	R0, c0;JMP	bz;by:;MOVD	32(R16), R2;MOVD	R16, R1;MOVD	R17, R3;bz:;MOVD	24(R1), R4;MOVD	288(RSP), R5;CMP	R5, R4;BLS	T;MOVD	R2, 904(RSP);MOVD	R3, 504(RSP);MOVD	384(RSP), R4;SUB	$16, R4, R5;MOVD	R5, 880(RSP);MOVD	344(RSP), R6;SUB	$160, R6, R6;MOVD	R6, (R2)(R5);SUB	$112, R4, R4;MOVD	R4, 496(RSP);MOVD	R1, R0;MOVD	R4, R1;MOVD	ZR, R2;MOVD	$96, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	880(RSP), R4;MOVD	904(RSP), R5;MOVD	(R5)(R4), R4;MOVD	504(RSP), R5;SUB	$1, R5, R5
+MOVD	m+0(FP), R0
+MOVD	R5, 256(R0);MOVD	496(RSP), R1;MOVD	$96, R2;MOVD	$74711, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn12075(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);CMP	$16, R4;BLS	T;MOVD	256(R0), R1;MOVD	·_consts+3440(SB), R2;ADD	$16, R2, R2;MOVD	(R5)(R2), R2;MOVD	R2, 376(RSP);MOVD	384(RSP), R2;SUB	$8, R2, R2;MOVD	ZR, (R5)(R2);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn631(SB);MOVD 16(RSP), R0;MOVD	R0, 488(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	384(RSP), R2;SUB	$8, R2, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4607(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	384(RSP), R3;SUB	$128, R3, R4;MOVD	$194562, R5;MOVD	R5, (R1)(R4);SUB	$136, R3, R4;MOVD	$64, R5;MOVW	R5, (R1)(R4);SUB	$144, R3, R4;MOVD	376(RSP), R5;MOVD	R5, (R1)(R4);SUB	$120, R3, R4;MOVD	496(RSP), R5;MOVD	R5, (R1)(R4);SUB	$152, R3, R3;MOVD	$346153, R4;MOVD	R4, (R1)(R3);MOVD	288(RSP), R3;MOVD	488(RSP), R4;MOVD	R4, (R1)(R3);SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	$452838, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	R0, R1;c0:;MOVD	384(RSP), R16;MOVD	R16, 64(R1);MOVD	R1, R0
+MOVD	l2+24(FP), R1
+MOVD	R2, R17;MOVD	$1, R2;MOVD	R3, R16;MOVD	776(RSP), R4;MOVD	ZR, R21;MOVD	$1, R3;JMP	cw;c1:;MOVD	·_consts+3480(SB), R3;MOVD	(R17)(R3), R2;SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0
+MOVD	l3+32(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, ch;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	en;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	em;MOVD	R0, 784(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	784(RSP), R1;MOVD	(R17)(R1), R19;CMP	R16, R19;BHS	T;MOVD	256(R0), R16;ADD	$296, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R19);CMP	R19, R17;BHS	el;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	ek;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	344(RSP), R20;SUB	$168, R20, R20;MOVW	R0, (R17)(R20);MOVD	416(RSP), R20
+MOVD	l2+24(FP), R21
+MOVD	R21, (R17)(R20);MOVD	64(R16), R17;MOVD	R17, 400(RSP);SUB	$160, R17, R17;MOVD	R17, 296(RSP);MOVD	R17, 64(R16);SUB	$1, R19, R17;MOVD	R17, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn4676(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, c2;SUB	$1, R17, R1;MOVD	R1, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn779(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;CBZW	R0, c4;JMP	c3;c2:;MOVD	32(R16), R2;MOVD	R16, R1;MOVD	R17, R3;c3:;MOVD	24(R1), R4;MOVD	296(RSP), R5;CMP	R5, R4;BLS	T;MOVD	R2, 904(RSP);MOVD	R3, 504(RSP);MOVD	400(RSP), R4;SUB	$112, R4, R5;MOVD	R5, 432(RSP);SUB	$16, R4, R4;MOVD	R4, 880(RSP);MOVD	416(RSP), R6;MOVD	R6, (R2)(R4);MOVD	R1, R0;MOVD	R5, R1;MOVD	ZR, R2;MOVD	$96, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	880(RSP), R4;MOVD	904(RSP), R5;MOVD	(R5)(R4), R4;MOVD	504(RSP), R5;SUB	$1, R5, R5
+MOVD	m+0(FP), R0
+MOVD	R5, 256(R0);MOVD	432(RSP), R1;MOVD	$96, R2;MOVD	$321114, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn12075(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);CMP	$16, R4;BLS	T;MOVD	256(R0), R1;MOVD	·_consts+3440(SB), R2;ADD	$16, R2, R2;MOVD	(R5)(R2), R2;MOVD	R2, 392(RSP);MOVD	400(RSP), R2;SUB	$8, R2, R2;MOVD	ZR, (R5)(R2);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn631(SB);MOVD 16(RSP), R0;MOVD	R0, 424(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	400(RSP), R2;SUB	$8, R2, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4607(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	400(RSP), R3;SUB	$128, R3, R4;MOVD	$194562, R5;MOVD	R5, (R1)(R4);SUB	$136, R3, R4;MOVD	$64, R5;MOVW	R5, (R1)(R4);SUB	$144, R3, R4;MOVD	392(RSP), R5;MOVD	R5, (R1)(R4);SUB	$120, R3, R4;MOVD	432(RSP), R5;MOVD	R5, (R1)(R4);SUB	$152, R3, R3;MOVD	$346153, R4;MOVD	R4, (R1)(R3);MOVD	296(RSP), R3;MOVD	424(RSP), R4;MOVD	R4, (R1)(R3);SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	$452838, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	R0, R1;c4:;MOVD	400(RSP), R16;MOVD	R16, 64(R1);MOVD	R1, R0
+MOVD	l2+24(FP), R1
+MOVD	R2, R17;MOVD	$1, R2;MOVD	R3, R16;MOVD	784(RSP), R4;MOVD	ZR, R21;MOVD	$1, R3;JMP	cw;c5:;CMPW	$3, R20;BEQ	cg;CMPW	$4, R20;BEQ	c7;c6:;MOVD	R16, R3;MOVD	R17, R4;MOVD	R19, R5;JMP	ch;c7:;MOVD	·_consts+3424(SB), R3;MOVD	(R17)(R3), R2;MOVD	R2, 648(RSP);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0
+MOVD	l3+32(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0;MOVD	R0, 768(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, c8;MOVD	·_consts+3168(SB), R6;MOVD	(R4)(R6), R2;SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0
+MOVD	l3+32(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, ch;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$328, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	ej;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	ei;MOVD	R0, 760(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	760(RSP), R1;MOVD	(R19)(R1), R20;CMP	R17, R20;BHS	T;MOVD	256(R16), R17;ADD	$304, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	eh;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	eg;MOVD	R0, 408(RSP);MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;SUB	$1, R17, R17;MOVD	R17, 256(R16);MOVD	408(RSP), R1;MOVD	R0, R2;MOVD	R16, R0;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p92·Fn14921(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZ	R0, c9;MOVD	32(R16), R20;MOVD	R16, R3;MOVD	R20, R4;MOVD	R17, R5;JMP	ch;c8:;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	ef;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	ee;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R17;MOVD	R0, R16;MOVD	768(RSP), R0;c9:;MOVD	R0, 640(RSP);SUB	$1, R17, R3;MOVD	R3, 256(R16);MOVD	R0, R1;MOVD	648(RSP), R2;MOVD	R16, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0;MOVD	R0, 832(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, ca;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	ed;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	ec;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	832(RSP), R0
+MOVD	m+0(FP), R3
+ca:;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$320, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	eb;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	ea;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	344(RSP), R20;SUB	$128, R20, R21
+MOVD	l2+24(FP), R22
+MOVD	R22, (R17)(R21);SUB	$120, R20, R20;SUB	$1, R19, R19;MOVWU	R0, R21;MOVD	R21, 456(RSP);MOVD	R21, (R17)(R20);MOVD	64(R16), R17;MOVD	R17, 328(RSP);SUB	$160, R17, R17;MOVD	R17, 272(RSP);MOVD	R17, 64(R16);MOVD	R19, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn4676(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBZW	R0, cb;MOVD	32(R16), R4;JMP	cd;cb:;SUB	$1, R17, R1;MOVD	R1, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn779(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	256(R1), R3;CBNZW	R0, cc;MOVD	R1, R0;JMP	ce;cc:;MOVD	R1, R16;MOVD	R2, R4;MOVD	R3, R17;cd:;MOVD	24(R16), R5;MOVD	272(RSP), R6;CMP	R6, R5;BLS	T;MOVD	R4, 904(RSP);MOVD	R17, 504(RSP);MOVD	328(RSP), R5;SUB	$16, R5, R6;MOVD	R6, 880(RSP);MOVD	344(RSP), R7;SUB	$128, R7, R7;MOVD	R7, (R4)(R6);SUB	$112, R5, R1;MOVD	R1, 448(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	$96, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	880(RSP), R4;MOVD	904(RSP), R5;MOVD	(R5)(R4), R4;MOVD	504(RSP), R5;SUB	$1, R5, R5
+MOVD	m+0(FP), R0
+MOVD	R5, 256(R0);MOVD	448(RSP), R1;MOVD	$96, R2;MOVD	$80582, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn12075(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);CMP	$16, R4;BLS	T;MOVD	256(R0), R1;MOVD	·_consts+3440(SB), R2;ADD	$16, R2, R2;MOVD	(R5)(R2), R2;MOVD	R2, 320(RSP);MOVD	328(RSP), R2;SUB	$8, R2, R2;MOVD	ZR, (R5)(R2);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn631(SB);MOVD 16(RSP), R0;MOVD	R0, 440(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	328(RSP), R2;SUB	$8, R2, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4607(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	328(RSP), R3;SUB	$128, R3, R4;MOVD	$194562, R5;MOVD	R5, (R1)(R4);SUB	$136, R3, R4;MOVD	$64, R5;MOVW	R5, (R1)(R4);SUB	$144, R3, R4;MOVD	320(RSP), R5;MOVD	R5, (R1)(R4);SUB	$120, R3, R4;MOVD	448(RSP), R5;MOVD	R5, (R1)(R4);SUB	$152, R3, R3;MOVD	$346153, R4;MOVD	R4, (R1)(R3);MOVD	272(RSP), R3;MOVD	440(RSP), R4;MOVD	R4, (R1)(R3);SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	$452838, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;ce:;MOVD	328(RSP), R16;MOVD	R16, 64(R0);MOVD	832(RSP), R1;MOVD	(R2)(R1), R16;MOVD	24(R0), R17;CMP	R17, R16;BHS	T;ADD	$32, R16, R16;MOVD	(R2)(R16), R16;SUB	$1, R3, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	e9;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	e8;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R16;SUB	$1, R16, R16;MOVD	R16, 256(R0)
+MOVD	l2+24(FP), R1
+MOVD	832(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p80·Fn17449(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	832(RSP), R1;MOVD	(R17)(R1), R19;CMP	R16, R19;BHS	T;MOVD	256(R0), R16;ADD	$40, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R19);CMP	R19, R17;BHS	e7;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	e6;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R16;SUB	$1, R16, R16;MOVD	R16, 256(R0);MOVD	640(RSP), R1;MOVD	648(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0;MOVD	R0, 808(RSP)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZ	R0, cf;MOVD	24(R16), R20;CMP	R20, R0;BHS	T;MOVD	(R17)(R0), R21;CMP	R20, R21;BHS	T;ADD	$32, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	e5;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R1;CMP	R1, R17;BNE	e4;MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R16, R0;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	808(RSP), R0
+MOVD	m+0(FP), R16
+cf:;MOVD	24(R16), R20;CMP	R20, R0;BHS	T;MOVD	(R17)(R0), R21;CMP	R20, R21;BHS	T;ADD	$320, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	e3;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R1;CMP	R1, R17;BNE	e2;MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R16, R0;CALL	(R17)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	808(RSP), R1;MOVD	(R19)(R1), R20;CMP	R17, R20;BHS	T;MOVD	256(R16), R17;ADD	$40, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	e1;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	e0;MOVD	R0, 312(RSP);MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	312(RSP), R16;CMPW	$0, R16;CSET	NE, R16;MOVD	768(RSP), R17;CMP	$0, R17;CSET	NE, R17
+MOVD	l2+24(FP), R1
+MOVD	640(RSP), R4;MOVD	456(RSP), R21;MOVD	R17, R5;MOVD	R2, R17;MOVD	R16, R2;MOVD	R3, R16;MOVD	R5, R3;JMP	cw;cg:;MOVD	·_consts+3168(SB), R3;MOVD	(R17)(R3), R2;MOVD	R2, 480(RSP);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0
+MOVD	l3+32(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, ci;ch:;MOVD	896(RSP), R21;MOVD	$-536870206, R19;MOVW	R19, (R4)(R21);MOVD	R3, R0;MOVD	344(RSP), R17;MOVD	R5, R16;MOVD	R4, R20
+MOVD	l3+32(FP), R4
+JMP	ah;ci:;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	dz;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	dy;MOVD	R0, 792(RSP);MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	792(RSP), R1;MOVD	(R17)(R1), R19;CMP	R16, R19;BHS	T;MOVD	256(R0), R16;ADD	$328, R19, R19;MOVD	(R17)(R19), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R19);CMP	R19, R17;BHS	dx;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	dw;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	344(RSP), R20;SUB	$136, R20, R21;MOVD	R0, (R17)(R21);SUB	$144, R20, R20
+MOVD	l2+24(FP), R21
+MOVD	R21, (R17)(R20);MOVD	64(R16), R17;MOVD	R17, 368(RSP);SUB	$160, R17, R17;MOVD	R17, 280(RSP);MOVD	R17, 64(R16);SUB	$1, R19, R17;MOVD	R17, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn4676(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBZW	R0, cj;MOVD	32(R16), R4;JMP	cl;cj:;SUB	$1, R17, R1;MOVD	R1, 256(R16);MOVD	R16, R0;MOVD R0, 8(RSP);CALL Fn779(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;CBNZW	R0, ck;MOVD	R1, R0;JMP	cm;ck:;MOVD	32(R1), R4;MOVD	R1, R16;MOVD	R2, R17;cl:;MOVD	24(R16), R5;MOVD	280(RSP), R6;CMP	R6, R5;BLS	T;MOVD	R4, 904(RSP);MOVD	R17, 504(RSP);MOVD	344(RSP), R5;SUB	$144, R5, R5;MOVD	368(RSP), R6;SUB	$112, R6, R1;MOVD	R1, 472(RSP);SUB	$16, R6, R6;MOVD	R6, 880(RSP);MOVD	R5, (R4)(R6);MOVD	R16, R0;MOVD	ZR, R2;MOVD	$96, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	880(RSP), R4;MOVD	904(RSP), R5;MOVD	(R5)(R4), R4;MOVD	504(RSP), R5;SUB	$1, R5, R5
+MOVD	m+0(FP), R0
+MOVD	R5, 256(R0);MOVD	472(RSP), R1;MOVD	$96, R2;MOVD	$135027, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn12075(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);CMP	$16, R4;BLS	T;MOVD	256(R0), R1;MOVD	·_consts+3440(SB), R2;ADD	$16, R2, R2;MOVD	(R5)(R2), R2;MOVD	R2, 360(RSP);MOVD	368(RSP), R2;SUB	$8, R2, R2;MOVD	ZR, (R5)(R2);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn631(SB);MOVD 16(RSP), R0;MOVD	R0, 464(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	368(RSP), R2;SUB	$8, R2, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4607(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	368(RSP), R3;SUB	$128, R3, R4;MOVD	$194562, R5;MOVD	R5, (R1)(R4);SUB	$136, R3, R4;MOVD	$64, R5;MOVW	R5, (R1)(R4);SUB	$144, R3, R4;MOVD	360(RSP), R5;MOVD	R5, (R1)(R4);SUB	$120, R3, R4;MOVD	472(RSP), R5;MOVD	R5, (R1)(R4);SUB	$152, R3, R3;MOVD	$346153, R4;MOVD	R4, (R1)(R3);MOVD	280(RSP), R3;MOVD	464(RSP), R4;MOVD	R4, (R1)(R3);SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	$452838, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;cm:;MOVD	368(RSP), R3;MOVD	R3, 64(R0);SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	792(RSP), R1;MOVD	480(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14701(SB);MOVD 32(RSP), R0;MOVD	R0, 816(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, cn;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$32, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	dv;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	du;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	816(RSP), R0
+MOVD	m+0(FP), R3
+cn:;MOVD	24(R3), R16;CMP	R16, R0;BHS	T;MOVD	(R4)(R0), R17;CMP	R16, R17;BHS	T;ADD	$304, R17, R16;MOVD	(R4)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R3);LDP	40(R3), (R17, R19);CMP	R19, R16;BHS	dt;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	ds;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R3, R0;MOVD	ZR, R3;CALL	(R16)
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	816(RSP), R1;MOVD	(R19)(R1), R20;CMP	R17, R20;BHS	T;MOVD	256(R16), R17;ADD	$40, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	dr;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	dq;MOVD	R0, 352(RSP);MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17)
+MOVD	l2+24(FP), R2
+CMP	R16, R2;BHS	T;MOVD	·_consts+3448(SB), R19;CMP	R16, R19;BHS	T;MOVD	R17, 904(RSP);MOVD	256(R0), R16;MOVD	R2, R1;MOVD	$124595, R3;MOVD	$9, R4;JMP	cp;co:;ADD	$1, R2, R2;ADD	$1, R3, R3;SUB	$1, R4, R4;cp:;SUB	$1, R16, R16;TBZ	$63, R16, cq;MOVD	R2, 544(RSP);MOVD	R3, 536(RSP);MOVD	R4, 656(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l2+24(FP), R1
+MOVD	544(RSP), R2;MOVD	536(RSP), R3;MOVD	656(RSP), R4;MOVD	904(RSP), R17;MOVD	R0, R16
+MOVD	m+0(FP), R0
+cq:;MOVBU	(R17)(R2), R19;MOVD	R19, R20;MOVBU	(R17)(R3), R21;MOVD	R21, R22;CMPW	R20, R22;BNE	cs;CBZW	R20, cr;CBNZ	R4, co;cr:;MOVD	ZR, R19;JMP	ct;cs:;MOVB	R19, R19;MOVB	R21, R20;SUB	R20, R19, R19;ct:;MOVD	352(RSP), R20;MOVWU	R20, R21;CMPW	$1024, R20;BLO	cv;CBZW	R19, cu;MOVD	$1, R2;MOVD	$1, R3;MOVD	792(RSP), R4;JMP	cw;cu:;MOVD	896(RSP), R21;MOVD	$-536870181, R19;MOVW	R19, (R17)(R21)
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	904(RSP), R20;MOVD	792(RSP), R1;JMP	a3;cv:;MOVD	$1, R2;MOVD	$1, R3;MOVD	792(RSP), R4;cw:;MOVD	·_consts+3408(SB), R19;MOVD	24(R0), R20;CMP	R19, R20;BLS	T;MOVD	R17, 904(RSP);MOVD	R21, 528(RSP);MOVD	R4, 800(RSP);MOVW	R2, 264(RSP);MOVW	R3, 260(RSP);MOVD	$-160, R5;JMP	cy;cx:;ADD	$8, R5, R5;MOVD	R6, R1;cy:;MOVD	R5, 736(RSP);SUB	$1, R16, R16;TBZ	$63, R16, cz;MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l2+24(FP), R1
+MOVW	264(RSP), R2;MOVW	260(RSP), R3;MOVD	800(RSP), R4;MOVD	736(RSP), R5;MOVD	904(RSP), R17;MOVD	528(RSP), R21;MOVD	R0, R16
+MOVD	m+0(FP), R0
+cz:;MOVD	$761952, R19;ADD	R5, R19, R19;MOVD	24(R0), R20;MOVD	(R17)(R19), R19;CMP	R20, R1;BHS	T;CMP	R20, R19;BHS	T;MOVD	R1, R6;JMP	d1;d0:;ADD	$1, R1, R1;ADD	$1, R19, R19;d1:;SUB	$1, R16, R16;TBZ	$63, R16, d2;MOVD	R1, 520(RSP);MOVD	R19, 512(RSP);MOVD	R16, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVW	264(RSP), R2;MOVW	260(RSP), R3;MOVD	800(RSP), R4;MOVD	736(RSP), R5
+MOVD	l2+24(FP), R6
+MOVD	904(RSP), R17;MOVD	512(RSP), R19;MOVD	528(RSP), R21;MOVD	R0, R16
+MOVD	m+0(FP), R0
+d2:;MOVBU	(R17)(R1), R20;MOVD	R20, R22;MOVBU	(R17)(R19), R23;MOVD	R23, R24;CMPW	R22, R24;BNE	d3;CBNZW	R22, d0;MOVD	ZR, R19;JMP	d4;d3:;MOVB	R20, R19;MOVB	R23, R20;SUB	R20, R19, R19;d4:;CBZW	R19, d5;CBNZ	R5, cx;d5:;CBNZW	R19, d6;CMP	$1025, R21;BHS	db;d6:;SUB	$1, R16, R7;MOVD	R7, 256(R0);MOVD	344(RSP), R7;SUB	$68, R7, R5
+MOVD	l0+8(FP), R1
+MOVD	R6, R2
+MOVD	l1+16(FP), R3
+MOVD	416(RSP), R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p65·Fn17450(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBZW	R0, d7;MOVD	R6, R0
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	896(RSP), R21;MOVD	R7, R20;MOVD	800(RSP), R1;MOVD	R8, R16;JMP	a3;d7:;MOVW	264(RSP), R0;CBZW	R0, da;MOVD	888(RSP), R16;MOVD	(R7)(R16), R1;MOVD	24(R6), R17;CMP	R17, R1;BHS	T;MOVD	(R7)(R1), R19;CMP	R17, R19;BHS	T;ADD	$104, R19, R17;MOVD	(R7)(R17), R17;SUB	$1, R8, R19;MOVD	R19, 256(R6);LDP	40(R6), (R19, R20);CMP	R20, R17;BHS	dp;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	do;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R6, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19
+MOVD	l1+16(FP), R1
+CBNZ	R1, d8
+MOVD	l2+24(FP), R2
+JMP	dl;d8:
+MOVD	l2+24(FP), R2
+CBZ	R2, dl;MOVD	R0, 304(RSP);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$760656, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn15565(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;MOVD	304(RSP), R1;CBNZW	R1, d9;CMPW	$0, R0
+MOVD	l1+16(FP), R5
+MOVD	$760496, R6;CSEL	NE, R5, R6, R5;JMP	dk;d9:;MOVD	·_consts+3408(SB), R5;MOVD	24(R3), R6;CMP	R5, R6;BLS	T;MOVW	R0, 248(RSP);MOVD	32(R3), R5;MOVD	$-160, R1;JMP	dh;da:;SUB	$1, R8, R4;MOVD	R4, 256(R6);MOVD	R6, R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn17447(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;JMP	dc;db:;MOVD	896(RSP), R21;MOVD	$-536870181, R19;MOVW	R19, (R17)(R21)
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	904(RSP), R20;MOVD	800(RSP), R1;JMP	a3;dc:;MOVD	896(RSP), R16;MOVW	R0, (R5)(R16);MOVW	260(RSP), R0;CBZW	R0, dd;MOVD	R4, R0
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	R16, R21;MOVD	R5, R20;MOVD	800(RSP), R1;MOVD	R6, R16;JMP	a3;dd:;MOVD	24(R4), R17;MOVD	800(RSP), R1;CMP	R17, R1;BHS	T;MOVD	(R5)(R1), R19;CMP	R17, R19;BHS	T;ADD	$40, R19, R17;MOVD	(R5)(R17), R17;SUB	$1, R6, R19;MOVD	R19, 256(R4);LDP	40(R4), (R19, R20);CMP	R20, R17;BHS	df;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	de;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	R4, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R20;MOVD	256(R0), R16
+MOVD	l3+32(FP), R4
+MOVD	344(RSP), R17;MOVD	896(RSP), R21;JMP	ah;de:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);df:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;dg:;MOVD	32(R3), R5;ADD	$8, R1, R1;MOVW	248(RSP), R0;dh:;MOVD	R1, 728(RSP);SUB	$1, R4, R4;TBZ	$63, R4, di;MOVD	R5, 904(RSP);MOVD	R3, R0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	728(RSP), R1
+MOVD	m+0(FP), R3
+MOVD	904(RSP), R5;MOVD	R0, R4;di:;MOVD	$761952, R6;ADD	R1, R6, R6;MOVD	(R5)(R6), R2;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	R3, R0
+MOVD	l2+24(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn4460(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, dj;MOVD	728(RSP), R1;CBNZ	R1, dg;dj:;MOVW	248(RSP), R6;CMPW	$0, R6
+MOVD	l1+16(FP), R6
+MOVD	$760656, R7;CSEL	NE, R6, R7, R6;CMPW	$0, R0;CSEL	NE, R6, R7, R5;dk:;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	344(RSP), R4;SUB	$96, R4, R1;MOVD	R3, R0;MOVD	R5, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19
+MOVD	l2+24(FP), R2
+MOVD	R0, R16;dl:;MOVD	888(RSP), R20;MOVD	(R17)(R20), R1;MOVD	24(R16), R20;CMP	R20, R1;BHS	T;MOVD	(R17)(R1), R21;CMP	R20, R21;BHS	T;ADD	$32, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	dn;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	dm;MOVD	(R26), R17;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);MOVD	344(RSP), R19;SUB	$96, R19, R19;MOVD	R16, R0;MOVD	R2, R3;MOVD	800(RSP), R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R19, R2;CALL	(R17)
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;JMP	dc;dm:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dn:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;do:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dp:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;dq:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dr:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ds:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dt:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;du:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dv:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;dw:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dx:;MOVD	R17, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;dy:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);dz:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;e0:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);e1:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;e2:;MOVD	R17, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);e3:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;e4:;MOVD	R17, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);e5:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;e6:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);e7:;MOVD	R17, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;e8:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);e9:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ea:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);eb:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ec:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ed:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ee:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ef:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;eg:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);eh:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ei:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ej:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ek:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);el:;MOVD	R17, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;em:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);en:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;eo:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ep:;MOVD	R17, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;eq:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);er:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;es:;MOVD	R16, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);et:;MOVD	R20, R0;MOVD	R22, R1;CALL	Tbnd(SB);JMP T;eu:;MOVD	R16, R0;MOVD	R20, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ev:;MOVD	R20, R0;MOVD	R22, R1;CALL	Tbnd(SB);JMP T;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn17508(SB), $432-28
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD	256(R0), R6;TBZ	$63, R6, a0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;LDP	24(R0), (R7, R8);CMP	R7, R1;BHS	T;ADD	$181, R1, R7;MOVBU	(R8)(R7), R7;CBNZW	R7, bd;MOVD	64(R0), R7;MOVD	R7, 264(RSP);SUB	$16, R7, R9;MOVD	R9, 64(R0);MOVD	·_consts+3496(SB), R10;MOVWU	(R8)(R10), R8;AND	$16777215, R8, R8;CMP	$160, R8;BHS	a1;MOVD	R9, 368(RSP);SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	R9, R1;MOVD	$1000128, R2;MOVD	$160, R3;MOVD	$266244, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	368(RSP), R8;CMP	R8, R6;BLS	T;MOVD	256(R0), R3;MOVD	(R7)(R8), R4;JMP	a2;a1:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$1811440, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1049(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;MOVD	R4, R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+a2:;MOVD	R4, 296(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$160, R1;MOVD	$3129824, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14686(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	264(RSP), R4;MOVD	R4, 64(R0);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	296(RSP), R1;MOVD	$3139216, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15950(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);CMP	R4, R0;BHS	T;MOVD	R0, 400(RSP);ADD	$152, R0, R2;MOVD	256(R3), R4;MOVD	ZR, (R5)(R2);MOVD	$755776, R2;MOVD	R2, (R5)(R0);MOVD	$3139216, R1;JMP	a4;a3:;MOVD	400(RSP), R0;MOVD	R2, R3;MOVD	R16, R1;a4:;MOVD	R1, 328(RSP);SUB	$1, R4, R2;TBZ	$63, R2, a5;MOVD	R3, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	328(RSP), R1
+MOVD	m+0(FP), R3
+MOVD	R0, R2;a5:;SUB	$1, R2, R2;MOVD	R2, 256(R3);ADD	$36, R1, R1;MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn14687(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBNZW	R0, a6;MOVD	24(R2), R16;MOVD	328(RSP), R17;CMP	R16, R17;BHS	T;ADD	$16, R17, R16;MOVD	(R3)(R16), R16;CBNZ	R16, a3;a6:
+MOVD	l0+8(FP), R16
+ADD	$144, R16, R17;MOVD	400(RSP), R1;MOVD	R1, (R3)(R17);MOVD	(R3)(R1), R19;MOVD	24(R2), R20;CMP	R20, R19;BHS	T;ADD	$584, R19, R19;MOVD	(R3)(R19), R19;SUB	$1, R4, R20;MOVD	R20, 256(R2);LDP	40(R2), (R20, R21);CMP	R21, R19;BHS	d3;ADD	R19<<4, R20, R19;LDP	(R19), (R0, R26);MOVD	Ty0(SB), R19;CMP	R19, R0;BNE	d2;MOVD	R17, 416(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R2, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;CBNZW	R0, a8;CBZ	R1, a7;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	d1;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	d0;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	R0, R16;MOVD	416(RSP), R20;a7:;MOVD	ZR, (R17)(R20);JMP	ao;a8:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1648, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cz;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cy;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;CBNZW	R0, aa;CBZ	R1, a9;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cx;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cw;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	R0, R16;MOVD	416(RSP), R20;a9:;MOVD	ZR, (R17)(R20);JMP	ao;aa:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1472, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cv;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cu;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, ac;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1656, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	ct;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cs;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	416(RSP), R19;MOVD	(R16)(R19), R1;CBZ	R1, ab;MOVD	24(R0), R20;CMP	R20, R1;BHS	T;MOVD	(R16)(R1), R21;CMP	R20, R21;BHS	T;ADD	$40, R21, R20;MOVD	(R16)(R20), R16;SUB	$1, R17, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R20);CMP	R20, R16;BHS	cr;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	cq;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	416(RSP), R19;ab:;MOVD	ZR, (R16)(R19);MOVD	R17, R19;MOVD	R16, R17;MOVD	R0, R16;JMP	ao;ac:;MOVD	64(R16), R6;MOVD	R6, 256(RSP);SUB	$16, R6, R1;MOVD	R1, 64(R16);MOVD	·_consts+3504(SB), R7;MOVWU	(R17)(R7), R7;AND	$16777215, R7, R7;CMP	$144, R7;BHS	ad;MOVD	R1, 360(RSP);SUB	$1, R19, R6;MOVD	R6, 256(R16);MOVD	R16, R0;MOVD	$1000128, R2;MOVD	$144, R3;MOVD	$266244, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	360(RSP), R8;CMP	R8, R6;BLS	T;MOVD	256(R0), R3;MOVD	(R7)(R8), R4;JMP	ae;ad:;SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$1811376, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1049(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;MOVD	R4, R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+ae:;MOVD	R4, 320(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$144, R1;MOVD	$3129824, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14686(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	256(RSP), R4;MOVD	R4, 64(R0);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	320(RSP), R1;MOVD	$3139168, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15950(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);CMP	R4, R0;BHS	T;MOVD	R0, 376(RSP);MOVD	256(R3), R2;MOVD	$753408, R4;MOVD	R4, (R5)(R0);MOVD	$3139168, R1;JMP	ag;af:;MOVD	376(RSP), R0;MOVD	R2, R3;MOVD	R4, R2;MOVD	R16, R1;ag:;MOVD	R1, 288(RSP);SUB	$1, R2, R2;TBZ	$63, R2, ah;MOVD	R3, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	288(RSP), R1
+MOVD	m+0(FP), R3
+MOVD	R0, R2;ah:;SUB	$1, R2, R2;MOVD	R2, 256(R3);ADD	$36, R1, R1;MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn14687(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBNZW	R0, ai;MOVD	24(R2), R16;MOVD	288(RSP), R17;CMP	R16, R17;BHS	T;ADD	$16, R17, R16;MOVD	(R3)(R16), R16;CBNZ	R16, af;ai:
+MOVD	l0+8(FP), R16
+ADD	$136, R16, R17;MOVD	376(RSP), R1;MOVD	R1, (R3)(R17);MOVD	(R3)(R1), R19;MOVD	24(R2), R20;CMP	R20, R19;BHS	T;ADD	$584, R19, R19;MOVD	(R3)(R19), R19;SUB	$1, R4, R20;MOVD	R20, 256(R2);LDP	40(R2), (R20, R21);CMP	R21, R19;BHS	cp;ADD	R19<<4, R20, R19;LDP	(R19), (R0, R26);MOVD	Ty0(SB), R19;CMP	R19, R0;BNE	co;MOVD	R17, 408(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R2, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	408(RSP), R20;MOVD	(R17)(R20), R1;CBNZW	R0, ak;CBZ	R1, aj;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cn;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cm;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	R0, R16;MOVD	408(RSP), R20;aj:;MOVD	ZR, (R17)(R20);JMP	ao;ak:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1648, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cl;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ck;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	408(RSP), R20;MOVD	(R17)(R20), R1;CBNZW	R0, am;CBZ	R1, al;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	cj;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ci;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	R0, R16;MOVD	408(RSP), R20;al:;MOVD	ZR, (R17)(R20);JMP	ao;am:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1472, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	ch;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	cg;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, ap;MOVD	32(R16), R19;MOVD	408(RSP), R20;MOVD	(R19)(R20), R1;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R19)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1656, R22, R21;MOVD	(R19)(R21), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R21);CMP	R21, R19;BHS	cf;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ce;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	408(RSP), R19;MOVD	(R16)(R19), R1;CBZ	R1, an;MOVD	24(R0), R20;CMP	R20, R1;BHS	T;MOVD	(R16)(R1), R21;CMP	R20, R21;BHS	T;ADD	$40, R21, R20;MOVD	(R16)(R20), R16;SUB	$1, R17, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R20);CMP	R20, R16;BHS	cd;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	cc;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	408(RSP), R19;an:;MOVD	ZR, (R16)(R19);MOVD	R17, R19;MOVD	R16, R17;MOVD	R0, R16;ao:
+MOVD	l0+8(FP), R1
+MOVD	(R17)(R1), R20;MOVD	24(R16), R21;CMP	R21, R20;BHS	T;ADD	$1480, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	cb;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	ca;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l1+16(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17);MOVD	ZR, R0
+MOVW R0, r0+24(FP)
+RET	(R30)
+ap:;SUB	$1, R17, R2;MOVD	R2, 256(R16);MOVD	R16, R0
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p42·Fn17509(SB)
+MOVD	l0+8(FP), R2
+ADD	$152, R2, R3
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	(R5)(R3), R1;CMP	R4, R1;BHS	T;MOVD	(R5)(R1), R16;CMP	R4, R16;BHS	T;MOVD	256(R0), R17;ADD	$80, R16, R16;MOVD	(R5)(R16), R16;SUB	$1, R17, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	c9;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	c8;MOVD	R3, 408(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;SUB	$1, R17, R17;MOVD	R17, 256(R16);MOVWU	R0, R1;MOVD	R16, R0;MOVD	$32, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p92·Fn15267(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R16
+LDP	24(R16), (R17, R19);MOVD	416(RSP), R20;MOVD	(R19)(R20), R1;CMP	R17, R1;BHS	T;MOVD	(R19)(R1), R20;CMP	R17, R20;BHS	T;MOVD	256(R16), R17;ADD	$616, R20, R20;MOVD	(R19)(R20), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R20);CMP	R20, R19;BHS	c7;ADD	R19<<4, R17, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R19;CMP	R19, R17;BNE	c6;MOVD	R0, 352(RSP);MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	$161060, R2;MOVD	R0, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R16, R0;CALL	(R17)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	408(RSP), R19;MOVD	(R17)(R19), R1;CMP	R16, R1;BHS	T;MOVD	(R17)(R1), R20;CMP	R16, R20;BHS	T;MOVD	256(R0), R16;ADD	$88, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R20);CMP	R20, R17;BHS	c5;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	c4;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZW	R0, b0;MOVD	64(R16), R6;MOVD	R6, 272(RSP);SUB	$16, R6, R1;MOVD	R1, 64(R16);MOVD	·_consts+3520(SB), R7;MOVWU	(R17)(R7), R7;AND	$16777215, R7, R7;CMP	$168, R7;BHS	aq;MOVD	R1, 344(RSP);SUB	$1, R19, R6;MOVD	R6, 256(R16);MOVD	R16, R0;MOVD	$1000128, R2;MOVD	$168, R3;MOVD	$266244, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	344(RSP), R8;CMP	R8, R6;BLS	T;MOVD	256(R0), R3;MOVD	(R7)(R8), R4;JMP	ar;aq:;SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$1811504, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1049(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;MOVD	R4, R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+ar:;MOVD	R4, 312(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$168, R1;MOVD	$3129824, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14686(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	272(RSP), R4;MOVD	R4, 64(R0);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	312(RSP), R1;MOVD	$3139256, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn16098(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);CMP	R4, R0;BHS	T;MOVD	R0, 392(RSP);MOVD	256(R3), R2;MOVD	$758144, R4;MOVD	R4, (R5)(R0);SUB	$1, R2, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$3139256, R1;STP (R0, R1), 8(RSP);CALL Fn14739(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l0+8(FP), R3
+ADD	$168, R3, R4;MOVD	256(R0), R5;MOVD	392(RSP), R6;MOVD	R6, (R2)(R4);MOVD	408(RSP), R7;MOVD	(R2)(R7), R1;MOVD	24(R0), R8;CMP	R8, R1;BHS	T;MOVD	(R2)(R1), R16;CMP	R8, R16;BHS	T;ADD	$104, R16, R16;MOVD	(R2)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	c3;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	c2;MOVD	R4, 416(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	R0, 280(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R16;SUB	$1, R16, R16;MOVD	R16, 256(R0);MOVD	392(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn16155(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, as;MOVD	32(R16), R19;JMP	at;as:;MOVW	R0, 236(RSP);SUB	$1, R17, R3;MOVD	R3, 256(R16);MOVD	392(RSP), R3;ADD	$144, R3, R1;MOVD	R16, R0;MOVD	$760656, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R19;MOVD	392(RSP), R3;ADD	$160, R3, R3;MOVD	256(R0), R17;MOVD	280(RSP), R4;MOVB	R4, (R19)(R3);MOVW	236(RSP), R0
+MOVD	m+0(FP), R16
+at:;MOVD	416(RSP), R20;MOVD	(R19)(R20), R1;CBZW	R0, aw;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R19)(R1), R22;CMP	R21, R22;BHS	T;ADD	$944, R22, R21;MOVD	(R19)(R21), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R21);CMP	R21, R19;BHS	c1;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	c0;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	$166717, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	416(RSP), R19;MOVD	(R17)(R19), R1;CMP	R16, R1;BHS	T;MOVD	(R17)(R1), R20;CMP	R16, R20;BHS	T;MOVD	256(R0), R16;ADD	$1648, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R20);CMP	R20, R17;BHS	bz;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	by;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP)
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;CBZW	R0, au;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1472, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	bx;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bw;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, b0;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1656, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	bv;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bu;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	416(RSP), R19;MOVD	(R16)(R19), R20;CBZ	R20, az;JMP	ay;au:;CBNZ	R1, av;MOVD	R16, R0;MOVD	R17, R16;MOVD	R19, R17;MOVD	R20, R19;JMP	az;av:;MOVD	R16, R0;MOVD	R1, R20;MOVD	R17, R16;MOVD	R19, R17;MOVD	416(RSP), R19;JMP	ay;aw:;CBNZ	R1, ax;MOVD	R16, R0;MOVD	R19, R16;MOVD	R20, R19;JMP	az;ax:;MOVD	R16, R0;MOVD	R1, R20;MOVD	R19, R16;MOVD	416(RSP), R19;ay:;MOVD	24(R0), R21;CMP	R21, R20;BHS	T;MOVD	(R16)(R20), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R16)(R21), R16;SUB	$1, R17, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R21);CMP	R21, R16;BHS	bt;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	bs;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R20, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R19;MOVD	256(R0), R17;MOVD	R19, R16;MOVD	416(RSP), R19;az:;MOVD	ZR, (R16)(R19);MOVD	R17, R19;MOVD	R16, R17;MOVD	R0, R16;b0:;MOVD	64(R16), R6;MOVD	R6, 248(RSP);SUB	$16, R6, R1;MOVD	R1, 64(R16);MOVD	·_consts+3520(SB), R7;MOVWU	(R17)(R7), R7;AND	$16777215, R7, R7;CMP	$168, R7;BHS	b1;MOVD	R1, 336(RSP);SUB	$1, R19, R6;MOVD	R6, 256(R16);MOVD	R16, R0;MOVD	$1000128, R2;MOVD	$168, R3;MOVD	$266244, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	336(RSP), R8;CMP	R8, R6;BLS	T;MOVD	256(R0), R3;MOVD	(R7)(R8), R4;JMP	b2;b1:;SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$1811504, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1049(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;MOVD	R4, R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+b2:;MOVD	R4, 304(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$168, R1;MOVD	$3129824, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn14686(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	248(RSP), R4;MOVD	R4, 64(R0);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	304(RSP), R1;MOVD	$3139256, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn16098(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);CMP	R4, R0;BHS	T;MOVD	R0, 384(RSP);MOVD	256(R3), R2;MOVD	$758144, R4;MOVD	R4, (R5)(R0);SUB	$1, R2, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$3139256, R1;STP (R0, R1), 8(RSP);CALL Fn14739(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l0+8(FP), R3
+ADD	$160, R3, R4;MOVD	256(R0), R5;MOVD	384(RSP), R6;MOVD	R6, (R2)(R4);MOVD	408(RSP), R7;MOVD	(R2)(R7), R1;MOVD	24(R0), R7;CMP	R7, R1;BHS	T;MOVD	(R2)(R1), R16;CMP	R7, R16;BHS	T;ADD	$104, R16, R16;MOVD	(R2)(R16), R16;SUB	$1, R5, R17;MOVD	R17, 256(R0);LDP	40(R0), (R17, R19);CMP	R19, R16;BHS	br;ADD	R16<<4, R17, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	bq;MOVD	R4, 416(RSP);MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	R0, 240(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R16;SUB	$1, R16, R16;MOVD	R16, 256(R0);MOVD	384(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn16155(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R16
+MOVD	256(R16), R17;CBNZW	R0, b3;MOVD	32(R16), R19;JMP	b4;b3:;MOVW	R0, 232(RSP);SUB	$1, R17, R3;MOVD	R3, 256(R16);MOVD	384(RSP), R3;ADD	$144, R3, R1;MOVD	R16, R0;MOVD	$760496, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R19;MOVD	384(RSP), R3;ADD	$160, R3, R3;MOVD	256(R0), R17;MOVD	240(RSP), R4;MOVB	R4, (R19)(R3);MOVW	232(RSP), R0
+MOVD	m+0(FP), R16
+b4:;MOVD	416(RSP), R20;MOVD	(R19)(R20), R1;CBNZW	R0, b5;CBZ	R1, ba;JMP	b9;b5:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R19)(R1), R22;CMP	R21, R22;BHS	T;ADD	$944, R22, R21;MOVD	(R19)(R21), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R21);CMP	R21, R19;BHS	bp;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bo;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	$156189, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R16, R17);MOVD	416(RSP), R19;MOVD	(R17)(R19), R1;CMP	R16, R1;BHS	T;MOVD	(R17)(R1), R20;CMP	R16, R20;BHS	T;MOVD	256(R0), R16;ADD	$1648, R20, R20;MOVD	(R17)(R20), R17;SUB	$1, R16, R16;MOVD	R16, 256(R0);LDP	40(R0), (R16, R20);CMP	R20, R17;BHS	bn;ADD	R17<<4, R16, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R17;CMP	R17, R16;BNE	bm;MOVD	(R26), R16;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP)
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;CBZW	R0, b7;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1472, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	bl;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bk;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBNZW	R0, bb;MOVD	416(RSP), R20;MOVD	(R17)(R20), R1;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R17)(R1), R22;CMP	R21, R22;BHS	T;ADD	$1656, R22, R21;MOVD	(R17)(R21), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R21);CMP	R21, R17;BHS	bj;ADD	R17<<4, R19, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bi;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R17;MOVD	416(RSP), R19;MOVD	(R16)(R19), R20;CBNZ	R20, b6;MOVD	R19, R20;MOVD	R16, R19;MOVD	R0, R16;JMP	ba;b6:;MOVD	R20, R1;MOVD	R16, R19;MOVD	R0, R16;MOVD	416(RSP), R20;JMP	b9;b7:;CBNZ	R1, b8;MOVD	R19, R0;MOVD	R17, R19;MOVD	R0, R17;JMP	ba;b8:;MOVD	R19, R0;MOVD	R17, R19;MOVD	R0, R17;b9:;MOVD	24(R16), R21;CMP	R21, R1;BHS	T;MOVD	(R19)(R1), R22;CMP	R21, R22;BHS	T;ADD	$40, R22, R21;MOVD	(R19)(R21), R19;SUB	$1, R17, R17;MOVD	R17, 256(R16);LDP	40(R16), (R17, R21);CMP	R21, R19;BHS	bh;ADD	R19<<4, R17, R17;LDP	(R17), (R0, R26);MOVD	Ty0(SB), R17;CMP	R17, R0;BNE	bg;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R16, R0;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R17)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R19;MOVD	256(R0), R17;MOVD	R0, R16;MOVD	416(RSP), R20;ba:;MOVD	ZR, (R19)(R20);MOVD	R19, R0;MOVD	R17, R19;MOVD	R0, R17;bb:;MOVD	352(RSP), R0;CBNZ	R0, bc;MOVD	R16, R0;MOVD	R19, R6;JMP	bd;bc:;MOVD	24(R16), R20;CMP	R20, R0;BHS	T;MOVD	(R17)(R0), R21;CMP	R20, R21;BHS	T;ADD	$40, R21, R20;MOVD	(R17)(R20), R17;SUB	$1, R19, R19;MOVD	R19, 256(R16);LDP	40(R16), (R19, R20);CMP	R20, R17;BHS	bf;ADD	R17<<4, R19, R17;LDP	(R17), (R17, R26);MOVD	Ty0(SB), R1;CMP	R1, R17;BNE	be;MOVD	(R26), R17;MOVD	ZR, 56(RSP);STP	(ZR, ZR), 64(RSP);STP	(ZR, ZR), 80(RSP);MOVD	R0, R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;MOVD	R16, R0;CALL	(R17)
+MOVD	m+0(FP), R16
+MOVD	256(R16), R6;MOVD	R16, R0;bd:;MOVD	R6, 256(R0);MOVD	$1, R0
+MOVW R0, r0+24(FP)
+RET	(R30)
+be:;MOVD	R17, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bf:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;bg:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bh:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bi:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bj:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bk:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bl:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bm:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bn:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;bo:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bp:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bq:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);br:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;bs:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bt:;MOVD	R16, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bu:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bv:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;bw:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bx:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;by:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bz:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;c0:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c1:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;c2:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c3:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;c4:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c5:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;c6:;MOVD	R17, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c7:;MOVD	R19, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;c8:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);c9:;MOVD	R16, R0;MOVD	R19, R1;CALL	Tbnd(SB);JMP T;ca:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cb:;MOVD	R17, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;cc:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cd:;MOVD	R16, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;ce:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cf:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cg:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ch:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;ci:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cj:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;ck:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cl:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cm:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cn:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;co:;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cp:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cq:;MOVD	R16, R0;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cr:;MOVD	R16, R0;MOVD	R20, R1;CALL	Tbnd(SB);JMP T;cs:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ct:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cu:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cv:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cw:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cx:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;cy:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);cz:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;d0:;MOVD	R17, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);d1:;MOVD	R17, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;d2:;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);d3:;MOVD	R19, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn2549(SB), $864-44
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD l3+32(FP), R4
+MOVD	256(R0), R5;TBZ	$63, R5, a0;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	R0, R5
+MOVD	m+0(FP), R0
+a0:;LDP	24(R0), (R6, R7);CMP	R6, R2;BHS	T;MOVD	R7, 848(RSP);MOVD	ZR, R6;JMP	a2;a1:;ADD	$1, R6, R6;a2:;SUB	$1, R5, R5;TBZ	$63, R5, a3;MOVD	R6, 808(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	808(RSP), R6;MOVD	848(RSP), R7;MOVD	R0, R5
+MOVD	m+0(FP), R0
+a3:;ADD	R6, R2, R8;MOVBU	(R7)(R8), R8;CBNZW	R8, a1;CBZ	R6, a4;MOVD	24(R0), R6;CMP	R6, R3;BHS	T;MOVD	ZR, R6;JMP	a7;a4:;MOVD	$4, R1;a5:;MOVD	R5, 256(R0);MOVD	R1, R0
+MOVW R0, r0+40(FP)
+RET	(R30)
+a6:;ADD	$1, R6, R6;a7:;SUB	$1, R5, R5;TBZ	$63, R5, a8;MOVD	R6, 800(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	l3+32(FP), R4
+MOVD	800(RSP), R6;MOVD	848(RSP), R7;MOVD	R0, R5
+MOVD	m+0(FP), R0
+a8:;ADD	R6, R3, R8;MOVBU	(R7)(R8), R8;CBNZW	R8, a6;CBNZ	R6, a9;MOVD	$4, R1;JMP	a5;a9:;ADD	$16, R1, R1;MOVD	R1, 368(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3)
+MOVD	l0+8(FP), R4
+CMP	R2, R4;BHS	T;ADD	$32, R4, R5;MOVD	256(R0), R6;MOVD	(R3)(R5), R7;CBZ	R7, aa
+MOVD	l1+16(FP), R7
+CMP	R2, R7;BHS	T;MOVD	R3, 848(RSP);MOVD	R5, 840(RSP);MOVD	ZR, R1;JMP	ad;aa:;MOVD	$5, R1;ab:;MOVW	R1, 100(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	368(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R5;MOVW	100(RSP), R1;JMP	a5;ac:;ADD	$1, R1, R1;MOVD	R2, R6;ad:;MOVD	R1, 792(RSP);SUB	$1, R6, R2;TBZ	$63, R2, ae;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	792(RSP), R1;MOVD	848(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	840(RSP), R5
+MOVD	l1+16(FP), R7
+MOVD	R0, R2
+MOVD	m+0(FP), R0
+ae:;ADD	R1, R7, R6;MOVBU	(R3)(R6), R6;CBNZW	R6, ac;CBNZ	R1, af;MOVD	ZR, R6;JMP	ao;af:;AND	$3, R1, R6;CMP	$4, R1;BHS	ag;MOVD	ZR, R8;MOVD	ZR, R9;JMP	aj;ag:;MOVD	24(R0), R8;CMP	R8, R7;BHS	T;MOVD	R6, 360(RSP);MOVD	ZR, R8;MOVD	ZR, R9;ah:;SUB	$1, R2, R2;TBZ	$63, R2, ai;MOVD	R8, 504(RSP);MOVW	R9, 160(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	792(RSP), R1;MOVD	848(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	840(RSP), R5;MOVD	360(RSP), R6
+MOVD	l1+16(FP), R7
+MOVD	504(RSP), R8;MOVW	160(RSP), R9;MOVD	R0, R2
+MOVD	m+0(FP), R0
+ai:;ADD	R8, R7, R10;MOVBU	(R3)(R10), R11;ADD	R11, R9, R9;ADD	R9<<10, R9, R9;ADD	$1, R10, R11;MOVBU	(R3)(R11), R11;MOVWU	R9, R12;EOR	R12>>6, R9, R9;ADD	R11, R9, R9;ADD	R9<<10, R9, R9;ADD	$2, R10, R11;MOVBU	(R3)(R11), R11;MOVWU	R9, R12;EOR	R12>>6, R9, R9;ADD	R9, R11, R9;ADD	R9<<10, R9, R9;ADD	$3, R10, R10;MOVBU	(R3)(R10), R10;MOVWU	R9, R11;EOR	R11>>6, R9, R9;ADD	R9, R10, R9;ADD	R9<<10, R9, R9;MOVWU	R9, R10;ADD	$4, R8, R8;AND	$-4, R1, R11;EOR	R10>>6, R9, R9;CMP	R8, R11;BNE	ah;CBZ	R6, an;aj:;ADD	R8, R7, R8;MOVD	24(R0), R10;CMP	R8, R10;BHI	al;JMP	T;ak:;SUB	$1, R6, R6;ADD	$1, R8, R8;MOVD	R2, R9;MOVD	R1, R2;al:;SUB	$1, R2, R1;TBZ	$63, R1, am;MOVD	R8, 704(RSP);MOVW	R9, 156(RSP);MOVD	R6, 352(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	848(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	840(RSP), R5;MOVD	352(RSP), R6
+MOVD	l1+16(FP), R7
+MOVD	704(RSP), R8;MOVW	156(RSP), R9;MOVD	R0, R1
+MOVD	m+0(FP), R0
+am:;MOVBU	(R3)(R8), R2;ADD	R2, R9, R2;ADD	R2<<10, R2, R2;MOVWU	R2, R9;EOR	R9>>6, R2, R2;CMP	$1, R6;BNE	ak;MOVD	R2, R9;MOVD	R1, R2;an:;ADD	R9<<3, R9, R6;ao:;MOVD	(R3)(R5), R8;ADD	$8, R4, R9;MOVD	R9, 832(RSP);MOVD	(R3)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;JMP	aq;ap:;MOVD	R2, R7;MOVD	R1, R2;aq:;SUB	$1, R2, R1;TBZ	$63, R1, ar;MOVD	R6, 696(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	848(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	840(RSP), R5;MOVD	696(RSP), R6
+MOVD	l1+16(FP), R7
+MOVD	832(RSP), R9;MOVD	R0, R1
+MOVD	m+0(FP), R0
+ar:;MOVD	24(R0), R2;CMP	R2, R6;BHS	T;MOVD	(R3)(R6), R6;CBZ	R6, ay;ADD	$16, R6, R8;CMP	R8, R2;BLS	T;CMP	R2, R7;BHS	T;MOVD	R6, 696(RSP);MOVD	R7, R2;MOVD	$63, R10;JMP	at;as:;ADD	$1, R8, R8;ADD	$1, R7, R7;SUB	$1, R10, R10;at:;SUB	$1, R1, R1;TBZ	$63, R1, au;MOVD	R8, 688(RSP);MOVD	R7, 680(RSP);MOVD	R10, 496(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l1+16(FP), R2
+MOVD	848(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	840(RSP), R5;MOVD	696(RSP), R6;MOVD	680(RSP), R7;MOVD	688(RSP), R8;MOVD	832(RSP), R9;MOVD	496(RSP), R10;MOVD	R0, R1
+MOVD	m+0(FP), R0
+au:;MOVBU	(R3)(R8), R11;MOVD	R11, R12;MOVBU	(R3)(R7), R13;MOVD	R13, R14;CMPW	R12, R14;BNE	aw;CBZW	R12, av;CBNZ	R10, as;av:;MOVD	ZR, R7;JMP	ax;aw:;MOVB	R11, R7;MOVB	R13, R8;SUB	R8, R7, R7;ax:;CBNZW	R7, ap;JMP	ep;ay:;MOVD	64(R0), R2;MOVD	R2, 264(RSP);SUB	$16, R2, R2;MOVD	R2, 184(RSP);MOVD	R2, 64(R0);LDP	·_consts+24(SB), (R2, R4);MOVD	(R3)(R2), R2;MOVD	R2, 784(RSP);SUB	$1, R1, R1;MOVD	(R3)(R4), R2;MOVD	R2, 256(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4652(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVWU	R0, R4;MOVD	784(RSP), R5;ADD	R4<<12, R5, R4;CMP	R4, R2;BLS	T;ADD	$28, R4, R6;MOVD	256(R1), R7;MOVW	(R3)(R6), R6;CBNZW	R6, az;MOVD	·_consts+56(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	184(RSP), R1;MOVD	R5, R3;MOVD	$68, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;JMP	b0;az:;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	184(RSP), R1;MOVD	256(RSP), R2;MOVD	R5, R3;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;b0:;MOVD	24(R0), R4;MOVD	184(RSP), R7;CMP	R7, R4;BLS	T;MOVD	(R5)(R7), R2;MOVD	264(RSP), R4;MOVD	R4, 64(R0);CBZ	R2, b2
+MOVD	l0+8(FP), R4
+ADD	$4, R4, R4;MOVW	(R5)(R4), R7;CMPW	$1023, R7;BEQ	b1;MOVD	24(R0), R7
+MOVD	l1+16(FP), R8
+CMP	R7, R8;BHS	T;MOVD	R2, 448(RSP);MOVD	R4, 824(RSP);MOVD	R5, 848(RSP);MOVD	ZR, R1;JMP	b4;b1:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$1737328, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$5, R1;JMP	ab;b2:;MOVD	$3, R1;JMP	ab;b3:;MOVD	R3, R1;b4:;SUB	$1, R6, R6;TBZ	$63, R6, b5;MOVD	R1, 648(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	648(RSP), R1;MOVD	448(RSP), R2;MOVD	824(RSP), R4;MOVD	848(RSP), R5
+MOVD	l1+16(FP), R8
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+b5:;ADD	R1, R8, R7;MOVBU	(R5)(R7), R7;ADD	$1, R1, R3;CBNZW	R7, b3;ADD	$16, R2, R1;MOVD	R1, 440(RSP);CMP	$64, R3;BHS	b6;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R8, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	448(RSP), R2;MOVD	R4, R6;JMP	b7;b6:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R8, R2;MOVD	$63, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0;MOVD	448(RSP), R2;ADD	$79, R2, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);CMP	R4, R5;BLS	T;MOVD	256(R0), R5;MOVB	ZR, (R6)(R4);b7:;MOVD	R6, 848(RSP);ADD	$88, R2, R3;MOVD	R3, 192(RSP)
+MOVD	l2+24(FP), R4
+MOVD	R3, R1;JMP	b9;b8:;MOVD	R7, R4;b9:;SUB	$1, R5, R5;TBZ	$63, R5, ba;MOVD	R3, 640(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	192(RSP), R1;MOVD	448(RSP), R2;MOVD	640(RSP), R3
+MOVD	l2+24(FP), R4
+MOVD	848(RSP), R6;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ba:;MOVD	24(R0), R7;CMP	R7, R3;BHS	T;MOVD	(R6)(R3), R3;CBZ	R3, bh;ADD	$16, R3, R8;CMP	R8, R7;BLS	T;CMP	R7, R4;BHS	T;MOVD	R3, 640(RSP);MOVD	R4, R7;MOVD	$31, R9;JMP	bc;bb:;ADD	$1, R8, R8;ADD	$1, R4, R4;SUB	$1, R9, R9;bc:;SUB	$1, R5, R5;TBZ	$63, R5, bd;MOVD	R8, 624(RSP);MOVD	R4, 616(RSP);MOVD	R9, 480(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	192(RSP), R1;MOVD	448(RSP), R2;MOVD	640(RSP), R3;MOVD	616(RSP), R4;MOVD	848(RSP), R6
+MOVD	l2+24(FP), R7
+MOVD	624(RSP), R8;MOVD	480(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+bd:;MOVBU	(R6)(R8), R10;MOVD	R10, R11;MOVBU	(R6)(R4), R12;MOVD	R12, R13;CMPW	R11, R13;BNE	bf;CBZW	R11, be;CBNZ	R9, bb;be:;MOVD	ZR, R4;JMP	bg;bf:;MOVB	R10, R4;MOVB	R12, R8;SUB	R8, R4, R4;bg:;CBNZW	R4, b8;JMP	eo;bh:;MOVD	64(R0), R1;MOVD	R1, 248(RSP);SUB	$16, R1, R1;MOVD	R1, 176(RSP);MOVD	R1, 64(R0);LDP	·_consts(SB), (R1, R2);MOVD	(R6)(R1), R1;MOVD	R1, 776(RSP);SUB	$1, R5, R1;MOVD	(R6)(R2), R2;MOVD	R2, 240(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4652(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVWU	R0, R4;MOVD	776(RSP), R5;ADD	R4<<12, R5, R4;CMP	R4, R2;BLS	T;ADD	$28, R4, R6;MOVD	256(R1), R7;MOVW	(R3)(R6), R6;CBNZW	R6, bi;MOVD	·_consts+72(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	176(RSP), R1;MOVD	R5, R3;MOVD	$68, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;JMP	bj;bi:;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	176(RSP), R1;MOVD	240(RSP), R2;MOVD	R5, R3;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;bj:;MOVD	24(R0), R4;MOVD	176(RSP), R7;CMP	R7, R4;BLS	T;MOVD	(R5)(R7), R4;MOVD	248(RSP), R7;MOVD	R7, 64(R0);MOVD	24(R0), R7
+MOVD	l3+32(FP), R8
+CMP	R7, R8;BHS	T;ADD	$8, R8, R9;MOVD	(R5)(R9), R9;CMP	R7, R4;BHS	T;ADD	$56, R4, R7;MOVD	R9, (R5)(R7);MOVD	(R5)(R8), R7;ADD	$48, R4, R8;MOVD	R7, (R5)(R8);MOVD	24(R0), R7
+MOVD	l2+24(FP), R2
+CMP	R7, R2;BHS	T;MOVD	R4, 232(RSP);MOVD	R5, 848(RSP);MOVD	ZR, R1;JMP	bl;bk:;MOVD	R3, R1;bl:;SUB	$1, R6, R6;TBZ	$63, R6, bm;MOVD	R1, 608(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	608(RSP), R1
+MOVD	l2+24(FP), R2
+MOVD	232(RSP), R4;MOVD	848(RSP), R5;MOVD	R0, R6
+MOVD	m+0(FP), R0
+bm:;ADD	R1, R2, R7;MOVBU	(R5)(R7), R7;ADD	$1, R1, R3;CBNZW	R7, bk;ADD	$16, R4, R1;CMP	$32, R3;BLO	bn;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$31, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	232(RSP), R5;ADD	$47, R5, R6;MOVD	256(R0), R7;MOVB	ZR, (R4)(R6);JMP	bo;bn:;SUB	$1, R6, R4;MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R7;MOVD	232(RSP), R5;bo:;MOVD	24(R0), R2;MOVD	192(RSP), R3;CMP	R3, R2;BLS	T;MOVD	(R4)(R3), R6;CBZ	R6, bp;CMP	R2, R6;BHS	T;ADD	$8, R6, R2;MOVD	(R4)(R2), R2;CMP	R3, R2;BNE	em;MOVD	R6, (R4)(R5);MOVD	(R4)(R3), R2;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;ADD	$8, R2, R2;MOVD	R5, (R4)(R2);JMP	bq;bp:;MOVD	ZR, (R4)(R5);bq:;MOVD	R5, (R4)(R3);ADD	$8, R5, R2;MOVD	R3, (R4)(R2);MOVD	448(RSP), R2;ADD	$16, R2, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVD	R3, 816(RSP);MOVD	R4, 848(RSP);MOVD	ZR, R1;JMP	bs;br:;ADD	$1, R1, R1;MOVD	R5, R7;bs:;MOVD	R1, 768(RSP);SUB	$1, R7, R5;TBZ	$63, R5, bt;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	768(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	R0, R5
+MOVD	m+0(FP), R0
+bt:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, br;CBNZ	R1, bu;MOVD	ZR, R6;JMP	c3;bu:;AND	$3, R1, R6;CMP	$4, R1;BHS	bv;MOVD	ZR, R7;MOVD	ZR, R8;JMP	by;bv:;MOVD	24(R0), R7;CMP	R3, R7;BLS	T;MOVD	R6, 344(RSP);MOVD	ZR, R7;MOVD	ZR, R8;bw:;SUB	$1, R5, R5;TBZ	$63, R5, bx;MOVD	R7, 472(RSP);MOVW	R8, 164(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	768(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	344(RSP), R6;MOVD	472(RSP), R7;MOVW	164(RSP), R8;MOVD	R0, R5
+MOVD	m+0(FP), R0
+bx:;ADD	R7, R2, R9;ADD	$16, R9, R10;MOVBU	(R4)(R10), R10;ADD	R10, R8, R8;ADD	R8<<10, R8, R8;ADD	$17, R9, R10;MOVBU	(R4)(R10), R10;MOVWU	R8, R11;EOR	R11>>6, R8, R8;ADD	R10, R8, R8;ADD	R8<<10, R8, R8;ADD	$18, R9, R10;MOVBU	(R4)(R10), R10;MOVWU	R8, R11;EOR	R11>>6, R8, R8;ADD	R8, R10, R8;ADD	R8<<10, R8, R8;ADD	$19, R9, R9;MOVBU	(R4)(R9), R9;MOVWU	R8, R10;EOR	R10>>6, R8, R8;ADD	R8, R9, R8;ADD	R8<<10, R8, R8;MOVWU	R8, R9;ADD	$4, R7, R7;AND	$-4, R1, R10;EOR	R9>>6, R8, R8;CMP	R7, R10;BNE	bw;CBZ	R6, c2;by:;ADD	R7, R2, R7;ADD	$16, R7, R7;MOVD	24(R0), R9;CMP	R7, R9;BHI	c0;JMP	T;bz:;SUB	$1, R6, R6;ADD	$1, R7, R7;MOVD	R5, R8;MOVD	R1, R5;c0:;SUB	$1, R5, R1;TBZ	$63, R1, c1;MOVD	R7, 600(RSP);MOVW	R8, 128(RSP);MOVD	R6, 336(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	336(RSP), R6;MOVD	600(RSP), R7;MOVW	128(RSP), R8;MOVD	R0, R1
+MOVD	m+0(FP), R0
+c1:;MOVBU	(R4)(R7), R5;ADD	R5, R8, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R8;EOR	R8>>6, R5, R5;CMP	$1, R6;BNE	bz;MOVD	R5, R8;MOVD	R1, R5;c2:;ADD	R8<<3, R8, R6;c3:;MOVD	840(RSP), R7;MOVD	(R4)(R7), R8;MOVD	832(RSP), R9;MOVD	(R4)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVD	24(R0), R11;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;CMP	R6, R11;BLS	T;MOVD	(R4)(R6), R6;CBZ	R6, cu;CMP	R3, R11;BLS	T;MOVD	ZR, R1;JMP	c5;c4:;ADD	$1, R1, R1;c5:;MOVD	R1, 760(RSP);SUB	$1, R5, R5;TBZ	$63, R5, c6;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	760(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+c6:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, c4;CBNZ	R1, c7;MOVD	ZR, R6;JMP	cg;c7:;AND	$3, R1, R6;CMP	$4, R1;BHS	c8;MOVD	ZR, R8;MOVD	ZR, R10;JMP	cb;c8:;MOVD	24(R0), R8;CMP	R3, R8;BLS	T;MOVD	R6, 328(RSP);MOVD	ZR, R8;MOVD	ZR, R10;c9:;SUB	$1, R5, R5;TBZ	$63, R5, ca;MOVD	R8, 464(RSP);MOVW	R10, 124(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	760(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	328(RSP), R6;MOVD	840(RSP), R7;MOVD	464(RSP), R8;MOVD	832(RSP), R9;MOVW	124(RSP), R10;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ca:;ADD	R8, R2, R11;ADD	$16, R11, R12;MOVBU	(R4)(R12), R12;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$17, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$18, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R10, R12, R10;ADD	R10<<10, R10, R10;ADD	$19, R11, R11;MOVBU	(R4)(R11), R11;MOVWU	R10, R12;EOR	R12>>6, R10, R10;ADD	R10, R11, R10;ADD	R10<<10, R10, R10;MOVWU	R10, R11;ADD	$4, R8, R8;AND	$-4, R1, R12;EOR	R11>>6, R10, R10;CMP	R8, R12;BNE	c9;CBZ	R6, cf;cb:;ADD	R8, R2, R8;ADD	$16, R8, R8;MOVD	24(R0), R11;CMP	R8, R11;BHI	cd;JMP	T;cc:;SUB	$1, R6, R6;ADD	$1, R8, R8;MOVD	R5, R10;MOVD	R1, R5;cd:;SUB	$1, R5, R1;TBZ	$63, R1, ce;MOVD	R8, 592(RSP);MOVW	R10, 120(RSP);MOVD	R6, 320(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	320(RSP), R6;MOVD	840(RSP), R7;MOVD	592(RSP), R8;MOVD	832(RSP), R9;MOVW	120(RSP), R10;MOVD	R0, R1
+MOVD	m+0(FP), R0
+ce:;MOVBU	(R4)(R8), R5;ADD	R5, R10, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R10;EOR	R10>>6, R5, R5;CMP	$1, R6;BNE	cc;MOVD	R5, R10;MOVD	R1, R5;cf:;ADD	R10<<3, R10, R6;cg:;MOVD	(R4)(R7), R8;MOVD	(R4)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVD	24(R0), R11;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;CMP	R6, R11;BLS	T;MOVD	(R4)(R6), R6;CMP	R11, R6;BHS	T;ADD	$8, R6, R6;MOVD	(R4)(R6), R6;CMP	R3, R11;BLS	T;MOVD	R6, 272(RSP);MOVD	ZR, R1;JMP	ci;ch:;ADD	$1, R1, R1;ci:;MOVD	R1, 752(RSP);SUB	$1, R5, R5;TBZ	$63, R5, cj;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	752(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	272(RSP), R6;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+cj:;ADD	R1, R2, R8;ADD	$16, R8, R8;MOVBU	(R4)(R8), R8;CBNZW	R8, ch;CBNZ	R1, ck;MOVD	ZR, R8;JMP	ct;ck:;AND	$3, R1, R8;CMP	$4, R1;BHS	cl;MOVD	ZR, R10;MOVD	ZR, R11;JMP	co;cl:;MOVD	24(R0), R10;CMP	R3, R10;BLS	T;MOVD	R8, 312(RSP);MOVD	ZR, R10;MOVD	ZR, R11;cm:;SUB	$1, R5, R5;TBZ	$63, R5, cn;MOVD	R10, 456(RSP);MOVW	R11, 116(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	752(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	272(RSP), R6;MOVD	840(RSP), R7;MOVD	312(RSP), R8;MOVD	832(RSP), R9;MOVD	456(RSP), R10;MOVW	116(RSP), R11;MOVD	R0, R5
+MOVD	m+0(FP), R0
+cn:;ADD	R10, R2, R12;ADD	$16, R12, R13;MOVBU	(R4)(R13), R13;ADD	R13, R11, R11;ADD	R11<<10, R11, R11;ADD	$17, R12, R13;MOVBU	(R4)(R13), R13;MOVWU	R11, R14;EOR	R14>>6, R11, R11;ADD	R13, R11, R11;ADD	R11<<10, R11, R11;ADD	$18, R12, R13;MOVBU	(R4)(R13), R13;MOVWU	R11, R14;EOR	R14>>6, R11, R11;ADD	R11, R13, R11;ADD	R11<<10, R11, R11;ADD	$19, R12, R12;MOVBU	(R4)(R12), R12;MOVWU	R11, R13;EOR	R13>>6, R11, R11;ADD	R11, R12, R11;ADD	R11<<10, R11, R11;MOVWU	R11, R12;ADD	$4, R10, R10;AND	$-4, R1, R13;EOR	R12>>6, R11, R11;CMP	R10, R13;BNE	cm;CBZ	R8, cs;co:;ADD	R10, R2, R10;ADD	$16, R10, R10;MOVD	24(R0), R12;CMP	R10, R12;BHI	cq;JMP	T;cp:;SUB	$1, R8, R8;ADD	$1, R10, R10;MOVD	R5, R11;MOVD	R1, R5;cq:;SUB	$1, R5, R1;TBZ	$63, R1, cr;MOVD	R10, 584(RSP);MOVW	R11, 112(RSP);MOVD	R8, 304(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	272(RSP), R6;MOVD	840(RSP), R7;MOVD	304(RSP), R8;MOVD	832(RSP), R9;MOVD	584(RSP), R10;MOVW	112(RSP), R11;MOVD	R0, R1
+MOVD	m+0(FP), R0
+cr:;MOVBU	(R4)(R10), R5;ADD	R5, R11, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R11;EOR	R11>>6, R5, R5;CMP	$1, R8;BNE	cp;MOVD	R5, R11;MOVD	R1, R5;cs:;ADD	R11<<3, R11, R8;ct:;MOVD	(R4)(R7), R10;MOVD	(R4)(R9), R11;MOVWU	R8, R12;EOR	R12>>11, R8, R8;ADD	R8<<15, R8, R8;MOVWU	R8, R8;AND	R8, R11, R8;ADD	R8<<3, R10, R8;CMP	R8, R6;BNE	cv;cu:;MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	ZR, R1;JMP	d5;cv:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	440(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn4458(SB);MOVD 24(RSP), R0;CBZ	R0, cw
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;AND	$3, R0, R4;CMP	$4, R0;BLO	d2;MOVD	R0, 632(RSP);MOVD	R4, 392(RSP);MOVD	ZR, R1;JMP	cz;cw:;CALL Hp2(SB);cx:;HINT	$0;JMP	cx;cy:;MOVD	R5, R1;cz:;SUB	$1, R3, R3;TBZ	$63, R3, d0;MOVD	R1, 384(RSP);MOVD	R2, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	384(RSP), R1
+MOVD	m+0(FP), R2
+MOVD	392(RSP), R4;MOVD	R0, R3;MOVD	632(RSP), R0;d0:;ADD	$4, R1, R5;AND	$-4, R0, R6;CMP	R5, R6;BNE	cy;CBNZ	R4, d2;JMP	cw;d1:;SUB	$1, R4, R4;MOVD	R1, R3;d2:;SUB	$1, R3, R1;TBZ	$63, R1, d3;MOVD	R4, 376(RSP);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	376(RSP), R4;MOVD	R0, R1;d3:;CMP	$1, R4;BNE	d1;JMP	cw;d4:;ADD	$1, R1, R1;d5:;MOVD	R1, 744(RSP);SUB	$1, R5, R5;TBZ	$63, R5, d6;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	744(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+d6:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, d4;CBNZ	R1, d7;MOVD	ZR, R6;JMP	dg;d7:;AND	$3, R1, R6;CMP	$4, R1;BHS	d8;MOVD	ZR, R8;MOVD	ZR, R10;JMP	db;d8:;MOVD	24(R0), R8;CMP	R3, R8;BLS	T;MOVD	R6, 296(RSP);MOVD	ZR, R8;MOVD	ZR, R10;d9:;SUB	$1, R5, R5;TBZ	$63, R5, da;MOVD	R8, 536(RSP);MOVW	R10, 108(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	744(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	296(RSP), R6;MOVD	840(RSP), R7;MOVD	536(RSP), R8;MOVD	832(RSP), R9;MOVW	108(RSP), R10;MOVD	R0, R5
+MOVD	m+0(FP), R0
+da:;ADD	R8, R2, R11;ADD	$16, R11, R12;MOVBU	(R4)(R12), R12;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$17, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$18, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R10, R12, R10;ADD	R10<<10, R10, R10;ADD	$19, R11, R11;MOVBU	(R4)(R11), R11;MOVWU	R10, R12;EOR	R12>>6, R10, R10;ADD	R10, R11, R10;ADD	R10<<10, R10, R10;MOVWU	R10, R11;ADD	$4, R8, R8;AND	$-4, R1, R12;EOR	R11>>6, R10, R10;CMP	R8, R12;BNE	d9;CBZ	R6, df;db:;ADD	R8, R2, R8;ADD	$16, R8, R8;MOVD	24(R0), R11;CMP	R8, R11;BHI	dd;JMP	T;dc:;SUB	$1, R6, R6;ADD	$1, R8, R8;MOVD	R5, R10;MOVD	R1, R5;dd:;SUB	$1, R5, R1;TBZ	$63, R1, de;MOVD	R8, 576(RSP);MOVW	R10, 144(RSP);MOVD	R6, 288(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	288(RSP), R6;MOVD	840(RSP), R7;MOVD	576(RSP), R8;MOVD	832(RSP), R9;MOVW	144(RSP), R10;MOVD	R0, R1
+MOVD	m+0(FP), R0
+de:;MOVBU	(R4)(R8), R5;ADD	R5, R10, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R10;EOR	R10>>6, R5, R5;CMP	$1, R6;BNE	dc;MOVD	R5, R10;MOVD	R1, R5;df:;ADD	R10<<3, R10, R6;dg:;MOVD	(R4)(R7), R8;MOVD	(R4)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVD	24(R0), R11;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;CMP	R6, R11;BLS	T;MOVD	(R4)(R6), R6;CMP	R11, R2;BHS	T;MOVD	R6, (R4)(R2);CBZ	R6, du;MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	ZR, R1;JMP	di;dh:;ADD	$1, R1, R1;di:;MOVD	R1, 736(RSP);SUB	$1, R5, R5;TBZ	$63, R5, dj;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	736(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+dj:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, dh;CBNZ	R1, dk;MOVD	ZR, R6;JMP	dt;dk:;AND	$3, R1, R6;CMP	$4, R1;BHS	dl;MOVD	ZR, R8;MOVD	ZR, R10;JMP	do;dl:;MOVD	24(R0), R8;CMP	R3, R8;BLS	T;MOVD	R6, 280(RSP);MOVD	ZR, R8;MOVD	ZR, R10;dm:;SUB	$1, R5, R5;TBZ	$63, R5, dn;MOVD	R8, 528(RSP);MOVW	R10, 140(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	736(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	280(RSP), R6;MOVD	840(RSP), R7;MOVD	528(RSP), R8;MOVD	832(RSP), R9;MOVW	140(RSP), R10;MOVD	R0, R5
+MOVD	m+0(FP), R0
+dn:;ADD	R8, R2, R11;ADD	$16, R11, R12;MOVBU	(R4)(R12), R12;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$17, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$18, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R10, R12, R10;ADD	R10<<10, R10, R10;ADD	$19, R11, R11;MOVBU	(R4)(R11), R11;MOVWU	R10, R12;EOR	R12>>6, R10, R10;ADD	R10, R11, R10;ADD	R10<<10, R10, R10;MOVWU	R10, R11;ADD	$4, R8, R8;AND	$-4, R1, R12;EOR	R11>>6, R10, R10;CMP	R8, R12;BNE	dm;CBZ	R6, ds;do:;ADD	R8, R2, R8;ADD	$16, R8, R8;MOVD	24(R0), R11;CMP	R8, R11;BHI	dq;JMP	T;dp:;SUB	$1, R6, R6;ADD	$1, R8, R8;MOVD	R5, R10;MOVD	R1, R5;dq:;SUB	$1, R5, R1;TBZ	$63, R1, dr;MOVD	R8, 568(RSP);MOVW	R10, 136(RSP);MOVD	R6, 432(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	432(RSP), R6;MOVD	840(RSP), R7;MOVD	568(RSP), R8;MOVD	832(RSP), R9;MOVW	136(RSP), R10;MOVD	R0, R1
+MOVD	m+0(FP), R0
+dr:;MOVBU	(R4)(R8), R5;ADD	R5, R10, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R10;EOR	R10>>6, R5, R5;CMP	$1, R6;BNE	dp;MOVD	R5, R10;MOVD	R1, R5;ds:;ADD	R10<<3, R10, R6;dt:;MOVD	(R4)(R7), R8;MOVD	(R4)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVD	24(R0), R11;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;CMP	R6, R11;BLS	T;MOVD	(R4)(R6), R6;CMP	R11, R6;BHS	T;ADD	$8, R6, R6;MOVD	R2, (R4)(R6);du:;MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	ZR, R1;JMP	dw;dv:;ADD	$1, R1, R1;dw:;MOVD	R1, 728(RSP);SUB	$1, R5, R5;TBZ	$63, R5, dx;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	728(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+dx:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, dv;CBNZ	R1, dy;MOVD	ZR, R6;JMP	e7;dy:;AND	$3, R1, R6;CMP	$4, R1;BHS	dz;MOVD	ZR, R8;MOVD	ZR, R10;JMP	e2;dz:;MOVD	24(R0), R8;CMP	R3, R8;BLS	T;MOVD	R6, 424(RSP);MOVD	ZR, R8;MOVD	ZR, R10;e0:;SUB	$1, R5, R5;TBZ	$63, R5, e1;MOVD	R8, 520(RSP);MOVW	R10, 132(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	728(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	424(RSP), R6;MOVD	840(RSP), R7;MOVD	520(RSP), R8;MOVD	832(RSP), R9;MOVW	132(RSP), R10;MOVD	R0, R5
+MOVD	m+0(FP), R0
+e1:;ADD	R8, R2, R11;ADD	$16, R11, R12;MOVBU	(R4)(R12), R12;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$17, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R12, R10, R10;ADD	R10<<10, R10, R10;ADD	$18, R11, R12;MOVBU	(R4)(R12), R12;MOVWU	R10, R13;EOR	R13>>6, R10, R10;ADD	R10, R12, R10;ADD	R10<<10, R10, R10;ADD	$19, R11, R11;MOVBU	(R4)(R11), R11;MOVWU	R10, R12;EOR	R12>>6, R10, R10;ADD	R10, R11, R10;ADD	R10<<10, R10, R10;MOVWU	R10, R11;ADD	$4, R8, R8;AND	$-4, R1, R12;EOR	R11>>6, R10, R10;CMP	R8, R12;BNE	e0;CBZ	R6, e6;e2:;ADD	R8, R2, R8;ADD	$16, R8, R8;MOVD	24(R0), R11;CMP	R8, R11;BHI	e4;JMP	T;e3:;SUB	$1, R6, R6;ADD	$1, R8, R8;MOVD	R5, R10;MOVD	R1, R5;e4:;SUB	$1, R5, R1;TBZ	$63, R1, e5;MOVD	R8, 560(RSP);MOVW	R10, 152(RSP);MOVD	R6, 416(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	416(RSP), R6;MOVD	840(RSP), R7;MOVD	560(RSP), R8;MOVD	832(RSP), R9;MOVW	152(RSP), R10;MOVD	R0, R1
+MOVD	m+0(FP), R0
+e5:;MOVBU	(R4)(R8), R5;ADD	R5, R10, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R10;EOR	R10>>6, R5, R5;CMP	$1, R6;BNE	e3;MOVD	R5, R10;MOVD	R1, R5;e6:;ADD	R10<<3, R10, R6;e7:;MOVD	(R4)(R7), R8;MOVD	(R4)(R9), R10;MOVWU	R6, R11;EOR	R11>>11, R6, R6;ADD	R6<<15, R6, R6;MOVD	24(R0), R11;MOVWU	R6, R6;AND	R6, R10, R6;ADD	R6<<3, R8, R6;CMP	R6, R11;BLS	T;MOVD	R2, (R4)(R6);MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	ZR, R1;JMP	e9;e8:;ADD	$1, R1, R1;e9:;MOVD	R1, 720(RSP);SUB	$1, R5, R5;TBZ	$63, R5, ea;MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	720(RSP), R1;MOVD	448(RSP), R2;MOVD	816(RSP), R3;MOVD	848(RSP), R4;MOVD	840(RSP), R7;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ea:;ADD	R1, R2, R6;ADD	$16, R6, R6;MOVBU	(R4)(R6), R6;CBNZW	R6, e8;CBZ	R1, ec;AND	$3, R1, R6;CMP	$4, R1;BHS	eb;MOVD	ZR, R3;MOVD	ZR, R8;JMP	eh;eb:;MOVD	24(R0), R8;CMP	R3, R8;BLS	T;MOVD	R6, 408(RSP);MOVD	ZR, R3;MOVD	ZR, R8;JMP	ef;ec:;MOVD	ZR, R1;ed:;MOVD	(R4)(R7), R3;MOVD	(R4)(R9), R6;ADD	$8, R2, R2;MOVWU	R1, R7;EOR	R7>>11, R1, R7;ADD	R7<<15, R7, R7;MOVWU	R7, R7;AND	R7, R6, R6;ADD	R6<<3, R3, R3;MOVD	R3, (R4)(R2);MOVD	824(RSP), R2;MOVW	(R4)(R2), R3;ADD	$1, R3, R3;MOVW	R3, (R4)(R2);ee:;MOVD	R5, R6;MOVD	ZR, R1;JMP	ab;ef:;SUB	$1, R5, R5;TBZ	$63, R5, eg;MOVD	R3, 512(RSP);MOVW	R8, 148(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	720(RSP), R1;MOVD	448(RSP), R2;MOVD	512(RSP), R3;MOVD	848(RSP), R4;MOVD	408(RSP), R6;MOVD	840(RSP), R7;MOVW	148(RSP), R8;MOVD	832(RSP), R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+eg:;ADD	R3, R2, R10;ADD	$16, R10, R11;MOVBU	(R4)(R11), R11;ADD	R11, R8, R8;ADD	R8<<10, R8, R8;ADD	$17, R10, R11;MOVBU	(R4)(R11), R11;MOVWU	R8, R12;EOR	R12>>6, R8, R8;ADD	R11, R8, R8;ADD	R8<<10, R8, R8;ADD	$18, R10, R11;MOVBU	(R4)(R11), R11;MOVWU	R8, R12;EOR	R12>>6, R8, R8;ADD	R8, R11, R8;ADD	R8<<10, R8, R8;ADD	$19, R10, R10;MOVBU	(R4)(R10), R10;MOVWU	R8, R11;EOR	R11>>6, R8, R8;ADD	R8, R10, R8;ADD	R8<<10, R8, R8;MOVWU	R8, R10;ADD	$4, R3, R3;AND	$-4, R1, R11;EOR	R10>>6, R8, R8;CMP	R3, R11;BNE	ef;CBZ	R6, ei;eh:;ADD	R3, R2, R3;ADD	$16, R3, R3;MOVD	24(R0), R10;CMP	R3, R10;BHI	ek;JMP	T;ei:;ADD	R8<<3, R8, R1;JMP	ed;ej:;SUB	$1, R6, R6;ADD	$1, R3, R3;MOVD	R5, R8;MOVD	R1, R5;ek:;SUB	$1, R5, R1;TBZ	$63, R1, el;MOVD	R3, 552(RSP);MOVW	R8, 104(RSP);MOVD	R6, 400(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R2;MOVD	552(RSP), R3;MOVD	848(RSP), R4;MOVD	400(RSP), R6;MOVD	840(RSP), R7;MOVW	104(RSP), R8;MOVD	832(RSP), R9;MOVD	R0, R1
+MOVD	m+0(FP), R0
+el:;MOVBU	(R4)(R3), R5;ADD	R5, R8, R5;ADD	R5<<10, R5, R5;MOVWU	R5, R8;EOR	R8>>6, R5, R5;CMP	$1, R6;BNE	ej;MOVD	R5, R8;MOVD	R1, R5;JMP	ei;em:;CALL Hp2(SB);en:;HINT	$0;JMP	en;eo:;SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$1737392, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$5, R1;JMP	ab;ep:;ADD	$88, R6, R2;MOVD	R2, 200(RSP)
+MOVD	l2+24(FP), R4
+MOVD	R2, R5;JMP	er;eq:;MOVD	R6, R4;er:;SUB	$1, R1, R1;TBZ	$63, R1, es;MOVD	R2, 672(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	672(RSP), R2;MOVD	848(RSP), R3
+MOVD	l2+24(FP), R4
+MOVD	200(RSP), R5;MOVD	R0, R1
+MOVD	m+0(FP), R0
+es:;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;MOVD	(R3)(R2), R2;CBZ	R2, ez;ADD	$16, R2, R7;CMP	R7, R6;BLS	T;CMP	R6, R4;BHS	T;MOVD	R2, 672(RSP);MOVD	R4, R6;MOVD	$31, R8;JMP	eu;et:;ADD	$1, R7, R7;ADD	$1, R4, R4;SUB	$1, R8, R8;eu:;SUB	$1, R1, R1;TBZ	$63, R1, ev;MOVD	R7, 664(RSP);MOVD	R4, 656(RSP);MOVD	R8, 488(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	672(RSP), R2;MOVD	848(RSP), R3;MOVD	656(RSP), R4;MOVD	200(RSP), R5
+MOVD	l2+24(FP), R6
+MOVD	664(RSP), R7;MOVD	488(RSP), R8;MOVD	R0, R1
+MOVD	m+0(FP), R0
+ev:;MOVBU	(R3)(R7), R9;MOVD	R9, R10;MOVBU	(R3)(R4), R11;MOVD	R11, R12;CMPW	R10, R12;BNE	ex;CBZW	R10, ew;CBNZ	R8, et;ew:;MOVD	ZR, R4;JMP	ey;ex:;MOVB	R9, R4;MOVB	R11, R7;SUB	R7, R4, R4;ey:;CBNZW	R4, eq;JMP	f9;ez:;MOVD	64(R0), R2;MOVD	R2, 224(RSP);SUB	$16, R2, R2;MOVD	R2, 168(RSP);MOVD	R2, 64(R0);LDP	·_consts(SB), (R2, R4);MOVD	(R3)(R2), R2;MOVD	R2, 712(RSP);SUB	$1, R1, R1;MOVD	(R3)(R4), R2;MOVD	R2, 216(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4652(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVWU	R0, R4;MOVD	712(RSP), R5;ADD	R4<<12, R5, R4;CMP	R4, R2;BLS	T;ADD	$28, R4, R6;MOVD	256(R1), R7;MOVW	(R3)(R6), R6;CBNZW	R6, f0;MOVD	·_consts+72(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	168(RSP), R1;MOVD	R5, R3;MOVD	$68, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;JMP	f1;f0:;SUB	$1, R7, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	168(RSP), R1;MOVD	216(RSP), R2;MOVD	R5, R3;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;f1:;MOVD	24(R0), R4;MOVD	168(RSP), R7;CMP	R7, R4;BLS	T;MOVD	(R5)(R7), R4;MOVD	224(RSP), R7;MOVD	R7, 64(R0);MOVD	24(R0), R7
+MOVD	l3+32(FP), R8
+CMP	R7, R8;BHS	T;ADD	$8, R8, R9;MOVD	(R5)(R9), R9;CMP	R7, R4;BHS	T;ADD	$56, R4, R7;MOVD	R9, (R5)(R7);MOVD	(R5)(R8), R7;ADD	$48, R4, R8;MOVD	R7, (R5)(R8);MOVD	24(R0), R7
+MOVD	l2+24(FP), R2
+CMP	R7, R2;BHS	T;MOVD	R4, 208(RSP);MOVD	R5, 848(RSP);MOVD	ZR, R1;JMP	f3;f2:;MOVD	R3, R1;f3:;SUB	$1, R6, R6;TBZ	$63, R6, f4;MOVD	R1, 544(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R1
+MOVD	l2+24(FP), R2
+MOVD	208(RSP), R4;MOVD	848(RSP), R5;MOVD	R0, R6
+MOVD	m+0(FP), R0
+f4:;ADD	R1, R2, R7;MOVBU	(R5)(R7), R7;ADD	$1, R1, R3;CBNZW	R7, f2;ADD	$16, R4, R1;CMP	$32, R3;BLO	f5;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$31, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	208(RSP), R5;ADD	$47, R5, R6;MOVD	256(R0), R7;MOVB	ZR, (R4)(R6);JMP	f6;f5:;SUB	$1, R6, R4;MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4924(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R7;MOVD	208(RSP), R5;f6:;MOVD	24(R0), R2;MOVD	200(RSP), R3;CMP	R3, R2;BLS	T;MOVD	(R4)(R3), R6;CBZ	R6, f7;CMP	R2, R6;BHS	T;ADD	$8, R6, R2;MOVD	(R4)(R2), R2;CMP	R3, R2;BNE	em;MOVD	R6, (R4)(R5);MOVD	(R4)(R3), R2;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;ADD	$8, R2, R2;MOVD	R5, (R4)(R2);JMP	f8;f7:;MOVD	ZR, (R4)(R5);f8:;MOVD	R5, (R4)(R3);ADD	$8, R5, R2;MOVD	R3, (R4)(R2);MOVD	R7, R5;JMP	ee;f9:;MOVD	R1, R6;MOVD	$5, R1;JMP	ab;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn3299(SB), $816-20
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVW l1+16(FP), R2
+MOVD	256(R0), R1;TBZ	$63, R1, a0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	R0, R1
+MOVD	m+0(FP), R0
+a0:;MOVD	32(R0), R2;MOVD	64(R0), R3;MOVD	R3, 432(RSP);SUB	$16, R3, R4;MOVD	R4, 304(RSP);MOVD	R4, 64(R0);MOVD	·_consts+88(SB), R5;MOVBU	(R2)(R5), R5;CBNZW	R5, a2;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0;MOVD	R0, 424(RSP)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	·_consts+96(SB), R3;MOVD	(R1)(R3), R1;MOVD	R1, 480(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);ADD	$40, R1, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	424(RSP), R1;MOVD	480(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p88·Fn2326(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+88(SB), R2;MOVD	256(R0), R3;MOVD	$1, R4;MOVB	R4, (R1)(R2);MOVD	·_consts+112(SB), R2;MOVD	(R1)(R2), R2;MOVD	24(R0), R4;CMP	R4, R2;BHS	T;ADD	$112, R2, R4;MOVHU	(R1)(R4), R5;ORR	$4, R5, R5;MOVH	R5, (R1)(R4);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2533868, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1565(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	·_consts+120(SB), R4;MOVD	256(R0), R5;MOVW	(R3)(R4), R6;AND	$-2, R6, R7;MOVW	R7, (R3)(R4);TBNZ	$1, R6, a1;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$747, R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1573(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R1;MOVD	432(RSP), R3;MOVD	304(RSP), R4;JMP	a2;a1:;SUB	$1, R5, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	ZR, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1572(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+120(SB), R1;MOVW	(R2)(R1), R3;EOR	$3, R3, R3;MOVD	256(R0), R4;MOVW	R3, (R2)(R1);MOVD	432(RSP), R3;MOVD	R4, R1;MOVD	304(RSP), R4;a2:;MOVD	·_consts+128(SB), R5;MOVW	(R2)(R5), R6;ADD	$1, R6, R6;MOVW	R6, (R2)(R5);MOVD	·_consts+120(SB), R5;MOVW	(R2)(R5), R6;EOR	$3, R6, R6;MOVW	R6, (R2)(R5);MOVD	·_consts+112(SB), R5;MOVD	(R2)(R5), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;MOVD	R5, 296(RSP);ADD	$1928, R5, R3;SUB	$1, R1, R1;MOVW	(R2)(R3), R2;MOVW	R2, 244(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, a3;MOVW	244(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	a4;a3:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	296(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;a4:;MOVD	·_consts+144(SB), R2;MOVD	(R1)(R2), R2;MOVD	R2, 336(RSP);JMP	a6;a5:;MOVD	336(RSP), R2;a6:;SUB	$1, R3, R3;TBZ	$63, R3, a7;MOVD	R1, 768(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	768(RSP), R1;MOVD	336(RSP), R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+a7:;MOVD	ZR, R4;JMP	a9;a8:;MOVD	R2, R4;MOVD	336(RSP), R2;a9:;SUB	$1, R3, R3;TBZ	$63, R3, aa;MOVD	R1, 800(RSP);MOVD	R4, 624(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	800(RSP), R1;MOVD	336(RSP), R2;MOVD	624(RSP), R4;MOVD	R0, R3
+MOVD	m+0(FP), R0
+aa:;CBNZ	R4, ab;MOVD	$2506680, R4;ab:;MOVD	24(R0), R5;CMP	R5, R4;BHS	T;MOVD	R4, 760(RSP);MOVD	(R1)(R4), R5;CMP	R5, R4;BEQ	bl;JMP	ad;ac:;MOVD	336(RSP), R2;MOVD	R4, R5;MOVD	760(RSP), R4;ad:;MOVD	R5, 448(RSP);SUB	$1, R3, R3;TBZ	$63, R3, ae;MOVD	R1, 792(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	792(RSP), R1;MOVD	336(RSP), R2;MOVD	760(RSP), R4;MOVD	448(RSP), R5;MOVD	R0, R3
+MOVD	m+0(FP), R0
+ae:;LDP	·_consts+152(SB), (R6, R7);MOVW	(R1)(R6), R6;MOVW	(R1)(R7), R7;CMPW	R6, R7;BLE	bl;MOVD	·_consts+168(SB), R6;MOVW	(R1)(R6), R6;CBNZW	R6, bl;MOVD	·_consts+112(SB), R6;MOVD	(R1)(R6), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;MOVD	R6, 288(RSP);ADD	$1928, R6, R2;SUB	$1, R3, R3;MOVW	(R1)(R2), R1;MOVW	R1, 240(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R1, R2);MOVD	448(RSP), R3;CMP	R1, R3;BHS	T;ADD	$8, R3, R9;MOVD	256(R0), R10;MOVD	(R2)(R9), R11;CBNZ	R11, af;MOVW	240(RSP), R11;ORR	$805306368, R11, R11;MOVWU	R11, R11;MOVD	R11, (R2)(R9);JMP	ag;af:;SUB	$1, R10, R4;MOVD	R4, 256(R0);MOVD	R3, R1;MOVD	288(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R10;MOVD	448(RSP), R3;ag:;ADD	$113, R3, R9;MOVD	R9, 752(RSP);MOVHU	(R2)(R9), R11;TBNZ	$0, R11, ba;MOVD	·_consts+248(SB), R12;MOVW	(R2)(R12), R13;ADD	$1, R13, R13;MOVW	R13, (R2)(R12);ADD	$84, R3, R12;MOVW	(R2)(R12), R13;LSL	$2, R13, R13;ADD	$4095, R13, R14;CMPW	R14, R13;BHI	ce;ORR	$1, R11, R4;MOVH	R4, (R2)(R9);MOVD	·_consts+112(SB), R5;MOVD	(R2)(R5), R5;ADD	$96, R3, R6;MOVD	R5, (R2)(R6);MOVD	·_consts+184(SB), R5;MOVW	(R2)(R5), R5;AND	$-9, R5, R5;AND	$-4096, R14, R6;CBZW	R6, az;MOVD	R12, 744(RSP);MOVW	R6, 268(RSP);CBZW	R5, ak;MOVD	·_consts+192(SB), R1;MOVD	(R2)(R1), R1;CMP	R1, R3;BHS	ah;MOVD	ZR, R1;JMP	aj;ah:;MOVD	·_consts+200(SB), R1;MOVD	(R2)(R1), R1;CMP	R1, R3;BLO	ai;MOVD	ZR, R1;JMP	aj;ai:;MOVD	R3, R1;aj:;MOVD	R1, 488(RSP);SUB	$1, R10, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	488(RSP), R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$28508165, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	752(RSP), R1;MOVHU	(R2)(R1), R4;MOVD	256(R0), R10;MOVD	448(RSP), R3;MOVD	R1, R9;ak:;ORR	$2, R4, R4;MOVH	R4, (R2)(R9);SUB	$1, R10, R4;MOVD	R4, 256(R0);MOVD	R3, R1;MOVD	$10, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p15·Fn3243(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	448(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	64(R0), R5;MOVD	R5, 440(RSP);SUB	$32, R5, R6;MOVD	R6, 328(RSP);MOVD	256(R0), R7;MOVD	R6, 64(R0);MOVD	·_consts+376(SB), R8;MOVW	(R4)(R8), R4;CBNZW	R4, al;SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	$2533952, R1;MOVD	$32, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15717(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2533984, R1;MOVD	$32, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15717(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R1;MOVD	ZR, R2;MOVD	$2533952, R3;MOVD	$32, R4;MOVD	$2533984, R5;MOVD	R4, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	$2534016, R9;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);STPW (R6, R7), 56(RSP);MOVW R8, 64(RSP);MOVD R9, 72(RSP);CALL github·com∕goccy∕xnuwasm2go∕p80·Fn15714(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	·_consts+376(SB), R4;MOVD	256(R0), R7;MOVD	$1, R5;MOVW	R5, (R3)(R4);al:;SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	$2506300, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	744(RSP), R3;MOVW	(R2)(R3), R3;LSL	$2, R3, R3;ADD	$4095, R3, R4;MOVD	256(R0), R5;CMPW	R4, R3;BHI	cd;MOVD	24(R0), R6;MOVD	328(RSP), R7;CMP	R7, R6;BLS	T;MOVD	440(RSP), R6;SUB	$8, R6, R7;MOVD	ZR, (R2)(R7);SUB	$16, R6, R7;MOVD	448(RSP), R8;MOVD	R8, (R2)(R7);ADD	$88, R8, R7;MOVD	R7, 752(RSP);MOVD	(R2)(R7), R3;AND	$-4096, R4, R7;SUB	$1, R5, R8;SUB	$16, R6, R4;MOVW	R7, R2;MOVD	R2, 560(RSP);MOVD	R8, 256(R0);MOVD	R3, R1;MOVD	$2534016, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p89·Fn15715(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	·_consts+392(SB), R8;MOVD	(R6)(R8), R9;MOVD	560(RSP), R10;ADD	R10>>12, R9, R9;MOVD	R9, (R6)(R8);SUB	$1, R7, R6;MOVD	R6, 256(R0);MOVD	$2506300, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	440(RSP), R8;MOVD	R8, 64(R0);MOVD	·_consts+384(SB), R8;MOVW	(R6)(R8), R8;CBZW	R8, at;MOVD	·_consts+400(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, am;MOVD	$2536400, R1;JMP	au;am:;MOVD	·_consts+408(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, an;MOVD	$2536464, R1;JMP	au;an:;MOVD	·_consts+416(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, ao;MOVD	$2536528, R1;JMP	au;ao:;MOVD	·_consts+424(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, ap;MOVD	$2536592, R1;JMP	au;ap:;MOVD	·_consts+432(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, aq;MOVD	$2536656, R1;JMP	au;aq:;MOVD	·_consts+440(SB), R8;MOVW	(R6)(R8), R8;CBNZW	R8, ar;MOVD	$2536720, R1;JMP	au;ar:;MOVD	·_consts+448(SB), R8;MOVW	(R6)(R8), R8;CBZW	R8, as;MOVD	ZR, R1;JMP	au;as:;MOVD	$2536784, R1;JMP	au;at:;MOVD	$2536336, R1;au:;MOVD	24(R0), R8;CMP	R8, R1;BHS	T;MOVD	R1, 344(RSP);ADD	$56, R1, R8;MOVW	ZR, (R6)(R8);ADD	$48, R1, R8;MOVD	$750, R9;MOVD	R9, (R6)(R8);ADD	$40, R1, R8;MOVD	R1, (R6)(R8);MOVD	752(RSP), R8;MOVD	(R6)(R8), R6;ADD	$32, R1, R2;MOVD	R2, 552(RSP);SUB	$1, R7, R7;MOVD	R7, 256(R0);MOVW	268(RSP), R3;MOVD	448(RSP), R4;MOVD	R1, R5;MOVD	R6, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p54·Fn3303(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBNZW	R0, av;MOVD	344(RSP), R2;MOVD	$1, R3;MOVW	R3, (R7)(R2);MOVD	·_consts+152(SB), R2;MOVW	(R7)(R2), R3;ADD	$1, R3, R3;MOVW	R3, (R7)(R2);JMP	b4;av:;MOVD	344(RSP), R5;ADD	$4, R5, R5;MOVW	(R7)(R5), R9;CBZW	R9, ay;MOVD	·_consts+112(SB), R2;MOVD	(R7)(R2), R2;MOVD	24(R6), R3;CMP	R3, R2;BHS	T;MOVW	R0, 252(RSP);MOVD	R5, 752(RSP);MOVD	R2, 736(RSP);ADD	$1928, R2, R1;SUB	$1, R8, R2;MOVW	(R7)(R1), R1;MOVW	R1, 248(RSP);MOVD	R2, 256(R6);MOVD	R6, R0;MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, aw;MOVW	248(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	ax;aw:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	736(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;ax:;MOVD	752(RSP), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+208(SB), R2;MOVW	(R1)(R2), R4;SUB	$1, R4, R4;MOVW	R4, (R1)(R2);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R8;MOVW	252(RSP), R0
+MOVD	m+0(FP), R6
+ay:;MOVD	552(RSP), R5;MOVD	(R7)(R5), R2;SUB	$1, R8, R5;MOVD	R5, 256(R6);MOVD	448(RSP), R1;MOVW	268(RSP), R3;MOVD	R0, R4;MOVD	R6, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn3304(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R8;MOVD	R0, R6;JMP	b4;az:;CBZW	R5, b3;MOVD	·_consts+192(SB), R1;MOVD	(R2)(R1), R1;CMP	R1, R3;BHS	b0;MOVD	ZR, R1;JMP	b2;b0:;MOVD	·_consts+200(SB), R1;MOVD	(R2)(R1), R1;CMP	R1, R3;BLO	b1;MOVD	ZR, R1;JMP	b2;b1:;MOVD	R3, R1;b2:;MOVD	R1, 496(RSP);SUB	$1, R10, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	496(RSP), R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	R0, R6;MOVD	ZR, R7;MOVD	R1, R0;MOVD	$28508165, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);CALL Fn10626(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R10;MOVD	448(RSP), R3;b3:;SUB	$1, R10, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p63·Fn3247(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	·_consts+256(SB), R2;MOVW	(R7)(R2), R3;ADD	$1, R3, R3;MOVD	256(R0), R8;MOVW	R3, (R7)(R2);MOVD	R0, R6;b4:;LDP	·_consts+264(SB), (R2, R3);MOVW	(R7)(R2), R2;MOVW	(R7)(R3), R3;MOVD	·_consts+280(SB), R4;MOVW	(R7)(R4), R4;ADD	R2, R3, R2;MOVD	ZR, R3;SUB	R4, R3, R4;CMPW	R2, R4;BNE	b7;MOVD	·_consts+168(SB), R2;MOVW	(R7)(R2), R2;CBNZW	R2, b7;MOVD	·_consts+296(SB), R2;MOVW	(R7)(R2), R2;CMPW	$1, R2;BEQ	b5;LDP	·_consts+304(SB), (R2, R4);MOVW	(R7)(R2), R2;MOVW	(R7)(R4), R4;UBFX	$2, R4, $30, R5;CMPW	R5, R2;BHI	b5;MOVD	·_consts+320(SB), R2;MOVW	(R7)(R2), R2;CMPW	$1, R2;BEQ	b5;LDP	·_consts+328(SB), (R2, R5);MOVD	(R7)(R2), R2;MOVW	(R7)(R5), R5;SUB	R4, R5, R4;MOVWU	R4, R4;CMP	R2, R4;BLO	b7;b5:;MOVD	·_consts+344(SB), R2;MOVW	(R7)(R2), R2;CBNZW	R2, b7;SUB	$1, R8, R2;MOVD	R2, 256(R6);MOVD	R6, R0;MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+344(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R2;CBNZW	R2, b6;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$2533820, R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL Fn1582(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;b6:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R8;MOVD	ZR, R3;MOVD	R0, R6;b7:;MOVD	·_consts+112(SB), R2;MOVD	(R7)(R2), R2;MOVD	24(R6), R4;CMP	R4, R2;BHS	T;MOVD	R2, 728(RSP);ADD	$1928, R2, R1;SUB	$1, R8, R2;MOVW	(R7)(R1), R1;MOVW	R1, 216(RSP);MOVD	R2, 256(R6);MOVD	R6, R0;MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, b8;MOVW	216(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	b9;b8:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	728(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;b9:;MOVD	·_consts+208(SB), R2;MOVW	(R1)(R2), R2;CBZW	R2, cw;JMP	ch;ba:;SUB	$1, R10, R2;MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+184(SB), R3;MOVW	(R2)(R3), R3;MOVD	256(R0), R4;TSTW	$-9, R3;BEQ	be;MOVD	·_consts+192(SB), R3;MOVD	(R2)(R3), R3;MOVD	448(RSP), R1;CMP	R3, R1;BHS	bb;MOVD	ZR, R3;JMP	bd;bb:;MOVD	·_consts+200(SB), R3;MOVD	(R2)(R3), R3;CMP	R3, R1;BLO	bc;MOVD	ZR, R3;JMP	bd;bc:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4873(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	448(RSP), R1;MOVD	R3, R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+bd:;MOVD	R3, 504(RSP);ADD	$96, R1, R3;MOVD	(R2)(R3), R1;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2131(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	$28508169, R1;MOVD	R0, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	R2, R0;MOVD	504(RSP), R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVD R6, 56(RSP);CALL Fn10625(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R4;be:;MOVD	752(RSP), R1;MOVHU	(R2)(R1), R3;ORR	$4, R3, R3;MOVH	R3, (R2)(R1);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	$20, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn1654(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	448(RSP), R3;ADD	$96, R3, R4;MOVD	(R1)(R4), R4;SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	R3, R1;MOVD	$1, R2;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVW R5, 48(RSP);MOVD R6, 56(RSP);CALL github·com∕goccy∕xnuwasm2go∕p70·Fn1318(SB);MOVW 64(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+184(SB), R2;MOVW	(R1)(R2), R2;MOVD	256(R0), R3;TSTW	$-9, R2;BEQ	bi;MOVD	·_consts+192(SB), R7;MOVD	(R1)(R7), R7;MOVD	448(RSP), R8;CMP	R7, R8;BHS	bf;MOVD	ZR, R1;JMP	bh;bf:;MOVD	·_consts+200(SB), R7;MOVD	(R1)(R7), R7;CMP	R7, R8;BLO	bg;MOVD	ZR, R1;JMP	bh;bg:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Fn4873(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R0, R1;MOVD	R2, R0;bh:;SUB	$1, R3, R7;MOVD	R7, 256(R0);MOVD	R1, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	$28508170, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVD R6, 56(RSP);CALL Fn10625(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;bi:;MOVD	·_consts+112(SB), R2;MOVD	(R1)(R2), R2;MOVD	24(R0), R4;CMP	R4, R2;BHS	T;MOVD	R2, 656(RSP);ADD	$1928, R2, R2;SUB	$1, R3, R3;MOVW	(R1)(R2), R1;MOVW	R1, 180(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, bj;MOVW	180(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	bk;bj:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	656(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;bk:;MOVD	760(RSP), R2;MOVD	(R1)(R2), R4;CMP	R4, R2;BNE	ac;JMP	cf;bl:;MOVD	·_consts+208(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, c1;JMP	bn;bm:;MOVD	336(RSP), R2;MOVD	760(RSP), R4;bn:;SUB	$1, R3, R3;TBZ	$63, R3, bo;MOVD	R1, 784(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	784(RSP), R1;MOVD	336(RSP), R2;MOVD	760(RSP), R4;MOVD	R0, R3
+MOVD	m+0(FP), R0
+bo:;MOVD	·_consts+216(SB), R5;MOVW	(R1)(R5), R5;CBNZW	R5, bv;MOVD	·_consts+456(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, bp;MOVD	$2536400, R5;JMP	bw;bp:;MOVD	·_consts+464(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, bq;MOVD	$2536464, R5;JMP	bw;bq:;MOVD	·_consts+472(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, br;MOVD	$2536528, R5;JMP	bw;br:;MOVD	·_consts+480(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, bs;MOVD	$2536592, R5;JMP	bw;bs:;MOVD	·_consts+488(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, bt;MOVD	$2536656, R5;JMP	bw;bt:;MOVD	·_consts+496(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, bu;MOVD	$2536720, R5;JMP	bw;bu:;MOVD	·_consts+504(SB), R5;MOVW	(R1)(R5), R5;CBZW	R5, c1;MOVD	$2536784, R5;JMP	bw;bv:;MOVD	$2536336, R5;bw:;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;MOVD	R5, 352(RSP);ADD	$8, R5, R2;MOVD	R2, 752(RSP);SUB	$1, R3, R3;ADD	$24, R5, R4;MOVD	R4, 744(RSP);MOVW	(R1)(R2), R2;MOVW	R2, 176(RSP);MOVD	R3, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	744(RSP), R4;MOVD	(R3)(R4), R4;MOVD	752(RSP), R5;MOVW	(R3)(R5), R5;CMP	R2, R4;BHS	T;MOVD	R4, 312(RSP);MOVW	R5, 172(RSP);MOVD	256(R0), R2;ADD	$24, R4, R4;MOVD	(R3)(R4), R1;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	312(RSP), R3;ADD	$72, R3, R4;MOVW	(R2)(R4), R5;SUB	$1, R5, R6;ADD	$64, R3, R7;MOVD	256(R0), R8;MOVW	R6, (R2)(R4);MOVW	(R2)(R7), R4;TBZ	$2, R4, bx;CMPW	$1, R5;BNE	bx;ADD	$64, R3, R1;AND	$-5, R4, R4;MOVW	R4, (R2)(R1);SUB	$1, R8, R4;MOVD	R4, 256(R0);MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL Fn1582(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R8;bx:;SUB	$1, R8, R2;MOVD	R2, 256(R0);MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	172(RSP), R1;CBZW	R1, by;MOVD	352(RSP), R4;ADD	$32, R4, R4;MOVD	(R2)(R4), R1;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn3314(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+512(SB), R3;MOVD	(R2)(R3), R4;ADD	$1, R4, R4;MOVD	256(R0), R5;MOVD	R4, (R2)(R3);MOVD	R5, R3;by:;MOVD	352(RSP), R5;ADD	$16, R5, R6;MOVD	(R2)(R6), R1;ADD	$32, R5, R6;MOVD	(R2)(R6), R6;ADD	$12, R5, R5;MOVW	(R2)(R5), R5;SUB	$1, R3, R7;MOVD	R7, 256(R0);MOVW	176(RSP), R7;CMPW	$0, R7;MOVD	$5, R7;CSEL	NE, R7, ZR, R4;MOVD	R6, R2;MOVD	R5, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn3304(SB);MOVD	·_consts+112(SB), R5
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	(R7)(R5), R5;CMP	R6, R5;BHS	T;MOVD	R5, 648(RSP);MOVD	256(R0), R1;ADD	$1928, R5, R2;SUB	$1, R1, R1;MOVW	(R7)(R2), R2;MOVW	R2, 196(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, bz;MOVW	196(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	c0;bz:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	648(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;c0:;MOVD	352(RSP), R2;MOVD	ZR, (R1)(R2);MOVD	·_consts+152(SB), R2;MOVW	(R1)(R2), R4;SUB	$1, R4, R4;MOVW	R4, (R1)(R2);MOVD	·_consts+208(SB), R2;MOVW	(R1)(R2), R4;SUB	$1, R4, R5;MOVW	R5, (R1)(R2);CMPW	$1, R4;BNE	bm;c1:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn11352(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);CMP	R3, R0;BHS	T;ADD	$361, R0, R3;MOVBU	(R4)(R3), R3;MOVD	256(R2), R5;CMPW	$1, R3;BNE	c2;SUB	$1, R5, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$1, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL github·com∕goccy∕xnuwasm2go∕p34·Fn6058(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	R0, R2;c2:;MOVD	·_consts+112(SB), R3;MOVD	(R4)(R3), R3;MOVD	24(R2), R6;CMP	R6, R3;BHS	T;MOVD	R3, 640(RSP);ADD	$1928, R3, R1;SUB	$1, R5, R3;MOVW	(R4)(R1), R1;MOVW	R1, 192(RSP);MOVD	R3, 256(R2);MOVD	R2, R0;MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, c3;MOVW	192(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	c4;c3:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	640(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;c4:;MOVD	·_consts+208(SB), R2;MOVW	(R1)(R2), R2;CBZW	R2, c5;MOVD	336(RSP), R2;MOVD	760(RSP), R4;JMP	a9;c5:;MOVD	·_consts+224(SB), R2;MOVD	(R1)(R2), R2;MOVD	$2506680, R4;CMP	R4, R2;BEQ	c6;MOVD	$2506680, R2;JMP	c8;c6:;MOVD	·_consts+232(SB), R2;MOVD	(R1)(R2), R2;MOVD	$2506696, R4;CMP	R4, R2;BEQ	c7;MOVD	$2506696, R2;JMP	c8;c7:;MOVD	·_consts+240(SB), R2;MOVD	(R1)(R2), R2;MOVD	$2506712, R4;CMP	R4, R2;BEQ	c9;MOVD	$2506712, R2;c8:;LDP	·_consts+152(SB), (R4, R5);MOVW	(R1)(R4), R4;MOVW	(R1)(R5), R5;CMPW	R4, R5;BLE	c9;MOVD	·_consts+168(SB), R4;MOVW	(R1)(R4), R4;CBZW	R4, a8;c9:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2533868, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1565(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+120(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R5;AND	$-2, R5, R6;MOVW	R6, (R2)(R3);TBNZ	$1, R5, ca;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$747, R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1573(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;JMP	cb;ca:;SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	ZR, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1572(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	·_consts+120(SB), R1;MOVW	(R4)(R1), R2;EOR	$3, R2, R2;MOVD	256(R0), R5;MOVW	R2, (R4)(R1);cb:;MOVD	·_consts+112(SB), R2;MOVD	(R4)(R2), R2;MOVD	24(R0), R3;CMP	R3, R2;BHS	T;MOVD	R2, 632(RSP);ADD	$1928, R2, R1;SUB	$1, R5, R2;MOVW	(R4)(R1), R1;MOVW	R1, 188(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, cc;MOVW	188(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	a5;cc:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	632(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;JMP	a5;cd:;MOVD	24(R0), R3;MOVD	328(RSP), R4;CMP	R4, R3;BLS	T;MOVD	440(RSP), R3;SUB	$24, R3, R3;MOVD	$471, R6;MOVW	R6, (R2)(R3);MOVD	$182313, R3;MOVD	R3, (R2)(R4);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$278212, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	dd;ce:;MOVD	24(R0), R9;MOVD	304(RSP), R11;CMP	R11, R9;BLS	T;MOVD	432(RSP), R9;SUB	$8, R9, R9;MOVD	$471, R12;MOVW	R12, (R2)(R9);MOVD	$182313, R9;MOVD	R9, (R2)(R11);MOVD	64(R0), R9;SUB	$16, R9, R12;MOVD	R12, 64(R0);MOVD	24(R0), R13;CMP	R12, R13;BLS	T;SUB	$8, R9, R12;MOVD	R11, (R2)(R12);SUB	$1, R10, R10;MOVD	R10, 256(R0);SUB	$8, R9, R2;MOVD	$278212, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	cg;cf:;MOVD	336(RSP), R2;MOVD	760(RSP), R4;JMP	bl;cg:;HINT	$0;JMP	cg;ch:;SUB	$1, R3, R2;TBZ	$63, R2, ci;MOVD	R1, 784(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	784(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+ci:;MOVD	·_consts+216(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, cp;MOVD	·_consts+456(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, co;MOVD	·_consts+464(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, cn;MOVD	·_consts+472(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, cm;MOVD	·_consts+480(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, cl;MOVD	·_consts+488(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, ck;MOVD	·_consts+496(SB), R3;MOVW	(R1)(R3), R3;CBNZW	R3, cj;MOVD	·_consts+504(SB), R3;MOVW	(R1)(R3), R3;CBZW	R3, cv;MOVD	$2536784, R3;JMP	cq;cj:;MOVD	$2536720, R3;JMP	cq;ck:;MOVD	$2536656, R3;JMP	cq;cl:;MOVD	$2536592, R3;JMP	cq;cm:;MOVD	$2536528, R3;JMP	cq;cn:;MOVD	$2536464, R3;JMP	cq;co:;MOVD	$2536400, R3;JMP	cq;cp:;MOVD	$2536336, R3;cq:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;MOVD	R3, 416(RSP);ADD	$8, R3, R4;MOVD	R4, 752(RSP);SUB	$1, R2, R2;ADD	$24, R3, R3;MOVD	R3, 744(RSP);MOVW	(R1)(R4), R3;MOVW	R3, 212(RSP);MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	744(RSP), R4;MOVD	(R3)(R4), R4;MOVD	752(RSP), R5;MOVW	(R3)(R5), R5;CMP	R2, R4;BHS	T;MOVD	R4, 320(RSP);MOVW	R5, 208(RSP);MOVD	256(R0), R2;ADD	$24, R4, R4;MOVD	(R3)(R4), R1;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn5330(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	320(RSP), R3;ADD	$72, R3, R4;MOVW	(R2)(R4), R5;SUB	$1, R5, R6;ADD	$64, R3, R7;MOVD	256(R0), R8;MOVW	R6, (R2)(R4);MOVW	(R2)(R7), R4;TBZ	$2, R4, cr;CMPW	$1, R5;BNE	cr;ADD	$64, R3, R1;AND	$-5, R4, R4;MOVW	R4, (R2)(R1);SUB	$1, R8, R4;MOVD	R4, 256(R0);MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL Fn1582(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R8;cr:;SUB	$1, R8, R2;MOVD	R2, 256(R0);MOVD	$2533800, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	208(RSP), R1;CBZW	R1, cs;MOVD	416(RSP), R4;ADD	$32, R4, R4;MOVD	(R2)(R4), R1;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn3314(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+512(SB), R3;MOVD	(R2)(R3), R4;ADD	$1, R4, R4;MOVD	256(R0), R5;MOVD	R4, (R2)(R3);MOVD	R5, R3;cs:;MOVD	416(RSP), R5;ADD	$16, R5, R6;MOVD	(R2)(R6), R1;ADD	$32, R5, R6;MOVD	(R2)(R6), R6;ADD	$12, R5, R5;MOVW	(R2)(R5), R5;SUB	$1, R3, R7;MOVD	R7, 256(R0);MOVW	212(RSP), R7;CMPW	$0, R7;MOVD	$5, R7;CSEL	NE, R7, ZR, R4;MOVD	R6, R2;MOVD	R5, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL Fn3304(SB);MOVD	·_consts+112(SB), R5
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	(R7)(R5), R5;CMP	R6, R5;BHS	T;MOVD	R5, 720(RSP);MOVD	256(R0), R1;ADD	$1928, R5, R2;SUB	$1, R1, R1;MOVW	(R7)(R2), R2;MOVW	R2, 204(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+136(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R4;CBNZ	R4, ct;MOVW	204(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R2);JMP	cu;ct:;SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2506320, R1;MOVD	720(RSP), R2;MOVD	$2, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;cu:;MOVD	416(RSP), R2;MOVD	ZR, (R1)(R2);MOVD	·_consts+152(SB), R2;MOVW	(R1)(R2), R4;SUB	$1, R4, R4;MOVW	R4, (R1)(R2);MOVD	·_consts+208(SB), R2;MOVW	(R1)(R2), R4;SUB	$1, R4, R5;MOVW	R5, (R1)(R2);CMPW	$1, R4;BNE	ch;JMP	cw;cv:;MOVD	R2, R3;cw:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2506320, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+352(SB), R3;MOVWU	(R2)(R3), R3;MOVD	R3, R4;MOVD	256(R0), R5;CMP	$4, R4;BLS	cx;MOVD	R2, R1;MOVD	R5, R3;JMP	bi;cx:;MOVD	R2, 776(RSP);MOVD	R5, 472(RSP);CMPW	$2, R3;BGT	d5;CMPW	$1, R3;BNE	d0;MOVD	·_consts+568(SB), R3;LDP	·_consts+528(SB), (R4, R6);MOVW	(R2)(R4), R4;MOVW	(R2)(R6), R6;LDP	·_consts+544(SB), (R7, R8);MOVW	(R2)(R7), R7;MOVW	(R2)(R8), R8;ADD	R4, R6, R4;ADD	R4, R7, R4;MOVD	24(R0), R6;MOVW	(R2)(R3), R3;ADD	R4, R8, R4;MOVD	336(RSP), R7;CMP	R6, R7;BHS	T;MOVW	R4, 260(RSP);ADD	$44, R7, R5;MOVW	(R2)(R5), R2;ADD	R4, R2, R2;ADD	R2, R2, R2;ADD	R2<<2, R2, R0;CMPW	$0, R3;MOVD	$10, R2;CSEL	NE, R3, R2, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	260(RSP), R2;CMPW	R2, R0;BHI	cz;MOVD	·_consts+576(SB), R2;MOVD	776(RSP), R3;MOVD	(R3)(R2), R2;CBNZ	R2, cy;MOVD	·_consts+584(SB), R2;MOVW	(R3)(R2), R2;CMPW	$1, R2;BEQ	cy
+MOVD	m+0(FP), R0
+MOVD	R3, R1;MOVD	472(RSP), R3;JMP	bi;cy:;MOVD	·_consts+288(SB), R2;MOVD	$1, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+592(SB), R2;MOVW	(R3)(R2), R4;ADD	$1, R4, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+368(SB), R2
+MOVD	m+0(FP), R0
+MOVD	64(R0), R4;SUB	$16, R4, R5;MOVD	(R3)(R2), R1;MOVD	R5, 64(R0);MOVD	24(R0), R2;CMP	R5, R2;BLS	T;MOVD	R1, 696(RSP);MOVD	R4, 368(RSP);SUB	$4, R4, R2;MOVW	ZR, (R3)(R2);MOVD	472(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 228(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	696(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 512(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	368(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 616(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	696(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	$1, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	512(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	228(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	696(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	696(RSP), R1;MOVD	616(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	368(RSP), R3;MOVD	R3, 64(R0);MOVD	$1, R1;MOVD	$2, R3;MOVD	$4, R4;JMP	dc;cz:;MOVD	·_consts+288(SB), R2;MOVD	776(RSP), R3;MOVW	ZR, (R3)(R2);MOVD	·_consts+560(SB), R2;MOVW	(R3)(R2), R4;ADD	$1, R4, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+368(SB), R2
+MOVD	m+0(FP), R0
+MOVD	64(R0), R4;SUB	$16, R4, R5;MOVD	(R3)(R2), R1;MOVD	R5, 64(R0);MOVD	24(R0), R2;CMP	R5, R2;BLS	T;MOVD	R1, 704(RSP);MOVD	R4, 376(RSP);SUB	$4, R4, R2;MOVW	ZR, (R3)(R2);MOVD	472(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 232(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	704(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 528(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	376(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 520(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	704(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	528(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	232(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	704(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	704(RSP), R1;MOVD	520(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	376(RSP), R3;MOVD	R3, 64(R0);JMP	db;d0:;CMPW	$2, R3;BNE	d4;MOVD	·_consts+568(SB), R3;LDP	·_consts+528(SB), (R4, R6);MOVW	(R2)(R4), R4;MOVW	(R2)(R6), R6;LDP	·_consts+544(SB), (R7, R8);MOVW	(R2)(R7), R7;MOVW	(R2)(R8), R8;ADD	R4, R6, R4;ADD	R4, R7, R4;MOVD	24(R0), R6;MOVW	(R2)(R3), R3;ADD	R4, R8, R4;MOVD	336(RSP), R7;CMP	R6, R7;BHS	T;MOVW	R4, 256(RSP);ADD	$44, R7, R5;MOVW	(R2)(R5), R2;ADD	R4, R2, R2;ADD	R2, R2, R2;ADD	R2<<2, R2, R0;CMPW	$0, R3;MOVD	$10, R2;CSEL	NE, R3, R2, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	256(RSP), R2;CMPW	R2, R0;BHI	d3;MOVD	·_consts+576(SB), R2;MOVD	776(RSP), R3;MOVD	(R3)(R2), R2;CBZ	R2, d1
+MOVD	m+0(FP), R0
+MOVD	R3, R1;MOVD	472(RSP), R3;JMP	bi;d1:;MOVD	·_consts+584(SB), R2;MOVW	(R3)(R2), R2;CBZW	R2, d2
+MOVD	m+0(FP), R0
+MOVD	R3, R1;MOVD	472(RSP), R3;JMP	bi;d2:;MOVD	·_consts+288(SB), R2;MOVD	$2, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+360(SB), R2;MOVW	(R3)(R2), R4;ADD	$1, R4, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+368(SB), R2
+MOVD	m+0(FP), R0
+MOVD	64(R0), R4;SUB	$16, R4, R5;MOVD	(R3)(R2), R1;MOVD	R5, 64(R0);MOVD	24(R0), R2;CMP	R5, R2;BLS	T;MOVD	R1, 680(RSP);MOVD	R4, 408(RSP);SUB	$4, R4, R2;MOVW	ZR, (R3)(R2);MOVD	472(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 220(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	680(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 592(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	408(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 584(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	680(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	$2, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	592(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	220(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	680(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	680(RSP), R1;MOVD	584(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	408(RSP), R4;MOVD	R4, 64(R0);JMP	d6;d3:;MOVD	·_consts+288(SB), R2;MOVD	776(RSP), R3;MOVW	ZR, (R3)(R2);MOVD	·_consts+560(SB), R2;MOVW	(R3)(R2), R4;ADD	$1, R4, R4;MOVW	R4, (R3)(R2);MOVD	·_consts+368(SB), R2
+MOVD	m+0(FP), R0
+MOVD	64(R0), R4;SUB	$16, R4, R5;MOVD	(R3)(R2), R1;MOVD	R5, 64(R0);MOVD	24(R0), R2;CMP	R5, R2;BLS	T;MOVD	R1, 688(RSP);MOVD	R4, 360(RSP);SUB	$4, R4, R2;MOVW	ZR, (R3)(R2);MOVD	472(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 224(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	688(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 608(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	360(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 600(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	688(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	608(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	224(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	688(RSP), R1;MOVD	600(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	360(RSP), R3;MOVD	R3, 64(R0);JMP	db;d4:;MOVD	·_consts+288(SB), R3;MOVD	$2, R4;MOVW	R4, (R2)(R3);MOVD	·_consts+360(SB), R3;MOVW	(R2)(R3), R4;ADD	$1, R4, R4;MOVW	R4, (R2)(R3);MOVD	·_consts+368(SB), R3;MOVD	64(R0), R4;SUB	$16, R4, R6;MOVD	(R2)(R3), R1;MOVD	R6, 64(R0);MOVD	24(R0), R3;CMP	R6, R3;BLS	T;MOVD	R1, 712(RSP);MOVD	R4, 384(RSP);SUB	$4, R4, R3;MOVW	ZR, (R2)(R3);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 200(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	712(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 544(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	384(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 536(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	712(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	$2, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	544(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	200(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	712(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	712(RSP), R1;MOVD	536(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	384(RSP), R4;MOVD	R4, 64(R0);JMP	d6;d5:;CMPW	$3, R3;BNE	d9;MOVD	·_consts+568(SB), R3;LDP	·_consts+528(SB), (R4, R6);MOVW	(R2)(R4), R4;MOVW	(R2)(R6), R6;LDP	·_consts+544(SB), (R7, R8);MOVW	(R2)(R7), R7;MOVW	(R2)(R8), R8;ADD	R4, R6, R4;ADD	R4, R7, R4;MOVD	24(R0), R6;MOVW	(R2)(R3), R3;ADD	R4, R8, R4;MOVD	336(RSP), R7;CMP	R6, R7;BHS	T;MOVW	R4, 284(RSP);ADD	$44, R7, R5;MOVD	R5, 752(RSP);MOVW	(R2)(R5), R2;ADD	R4, R2, R2;MOVD	$11, R4;MULW	R2, R4, R0;CMPW	$0, R3;CSEL	NE, R3, R4, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	284(RSP), R2;CMPW	R2, R0;BHS	d7;MOVD	·_consts+288(SB), R2;MOVD	$2, R3;MOVD	776(RSP), R4;MOVW	R3, (R4)(R2);MOVD	·_consts+360(SB), R2;MOVW	(R4)(R2), R3;ADD	$1, R3, R3;MOVW	R3, (R4)(R2);MOVD	·_consts+368(SB), R2
+MOVD	m+0(FP), R0
+MOVD	64(R0), R3;SUB	$16, R3, R5;MOVD	(R4)(R2), R1;MOVD	R5, 64(R0);MOVD	24(R0), R2;CMP	R5, R2;BLS	T;MOVD	R1, 672(RSP);MOVD	R3, 400(RSP);SUB	$4, R3, R2;MOVW	ZR, (R4)(R2);MOVD	472(RSP), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 236(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	672(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 576(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	400(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 568(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	672(RSP), R1;MOVD	ZR, R2;MOVD	$35, R3;MOVD	$2, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	576(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	236(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	672(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	672(RSP), R1;MOVD	568(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	400(RSP), R4;MOVD	R4, 64(R0);d6:;MOVD	$1, R1;MOVD	$4, R4;MOVD	R3, R5;MOVD	$1, R3;JMP	dc;d7:;MOVD	·_consts+520(SB), R3;MOVD	776(RSP), R4;MOVW	(R4)(R3), R3;MOVD	752(RSP), R5;MOVW	(R4)(R5), R4;ADD	R2, R4, R2;ADD	R2, R2, R2;ADD	R2<<2, R2, R0;CMPW	$0, R3;MOVD	$10, R2;CSEL	NE, R3, R2, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	284(RSP), R2;CMPW	R2, R0;BHI	d8
+MOVD	m+0(FP), R0
+MOVD	776(RSP), R1;MOVD	472(RSP), R3;JMP	bi;d8:;MOVD	·_consts+600(SB), R4;MOVD	776(RSP), R2;MOVW	(R2)(R4), R5;ADD	$1, R5, R5;MOVW	R5, (R2)(R4)
+MOVD	m+0(FP), R0
+MOVD	ZR, R1;MOVD	$4, R3;MOVD	$8, R4;MOVD	472(RSP), R5;JMP	dc;d9:;LDP	·_consts+520(SB), (R3, R4);MOVW	(R2)(R4), R4;LDP	·_consts+536(SB), (R6, R7);MOVW	(R2)(R6), R6;MOVW	(R2)(R7), R7;MOVD	·_consts+552(SB), R8;MOVW	(R2)(R8), R8;ADD	R4, R6, R4;ADD	R7, R4, R4;MOVD	24(R0), R6;MOVW	(R2)(R3), R3;ADD	R8, R4, R4;MOVD	336(RSP), R7;CMP	R6, R7;BHS	T;MOVW	R4, 264(RSP);ADD	$44, R7, R5;MOVW	(R2)(R5), R2;ADD	R2, R4, R2;MOVD	$11, R4;MULW	R4, R2, R0;CMPW	$0, R3;CSEL	NE, R3, R4, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	264(RSP), R2;CMPW	R2, R0;BLO	da
+MOVD	m+0(FP), R0
+MOVD	776(RSP), R1;MOVD	472(RSP), R3;JMP	bi;da:;MOVD	·_consts+560(SB), R3;MOVD	776(RSP), R2;MOVW	(R2)(R3), R4;ADD	$1, R4, R4;MOVW	R4, (R2)(R3)
+MOVD	m+0(FP), R0
+MOVD	472(RSP), R5;db:;MOVD	$1, R1;MOVD	$3, R3;MOVD	$6, R4;dc:;MOVD	·_consts+368(SB), R6;MOVD	64(R0), R7;SUB	$16, R7, R8;MOVD	(R2)(R6), R6;MOVD	R8, 64(R0);MOVD	24(R0), R9;CMP	R8, R9;BLS	T;MOVD	R6, 664(RSP);MOVD	R7, 392(RSP);MOVW	R1, 280(RSP);MOVW	R3, 272(RSP);MOVW	R4, 276(RSP);SUB	$4, R7, R3;MOVW	ZR, (R2)(R3);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Fn2118(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0;MOVW	R0, 184(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	664(RSP), R3;ADD	$80, R3, R1;MOVD	R1, 464(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	392(RSP), R3;SUB	$4, R3, R6;MOVD	R6, 456(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	664(RSP), R1;MOVD	ZR, R2;MOVD	$36, R3;MOVW	280(RSP), R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);MOVD R6, 40(RSP);CALL Fn2333(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	464(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVW	184(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn4677(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	664(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn2119(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	664(RSP), R1;MOVD	456(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2334(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R3;MOVD	392(RSP), R2;MOVD	R2, 64(R0);MOVD	·_consts+352(SB), R2;MOVW	272(RSP), R4;MOVW	R4, (R1)(R2);MOVD	·_consts+160(SB), R2;MOVW	276(RSP), R4;MOVW	R4, (R1)(R2);JMP	bi;dd:;HINT	$0;JMP	dd;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn3591(SB), $1360-40
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	R4, 800(RSP);MOVD	64(R0), R4;MOVD	R4, 512(RSP);SUB	$400, R4, R5;MOVD	R5, 624(RSP);SUB	$136, R4, R1;MOVD	R1, 1296(RSP);MOVD	32(R0), R4;MOVD	R4, 1304(RSP);MOVD	R5, 64(R0);MOVD	ZR, R2;MOVD	$112, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	24(R0), R4;MOVD	624(RSP), R5;CMP	R5, R4;BLS	T;MOVD	512(RSP), R9;SUB	$144, R9, R10;MOVD	1304(RSP), R11;MOVD	ZR, (R11)(R10);MOVD	24(R0), R12
+MOVD	l1+16(FP), R13
+CMP	R12, R13;BHS	T;ADD	$88, R13, R14;MOVD	(R11)(R14), R15;MOVD	·_consts+616(SB), R16;MOVD	(R11)(R16), R16;CMP	R15, R16;BNE	a1;SUB	$384, R9, R10;MOVD	$12747, R12;MOVW	R12, (R11)(R10);SUB	$392, R9, R9;MOVD	$328893, R10;MOVD	R10, (R11)(R9);MOVD	R13, (R11)(R5);MOVD	64(R0), R9;SUB	$16, R9, R10;MOVD	R10, 64(R0);MOVD	24(R0), R12;CMP	R10, R12;BLS	T;SUB	$8, R9, R10;MOVD	R5, (R11)(R10);MOVD	800(RSP), R10;SUB	$1, R10, R10;MOVD	R10, 256(R0);SUB	$8, R9, R2;MOVD	$256228, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	ig;a1:
+MOVW	l2+24(FP), R3
+CMPW	$15, R3;BLS	a2;MOVD	800(RSP), R4;MOVD	ZR, R1;JMP	ao;a2:;CMP	R12, R15;BHS	T;MOVD	R10, 1288(RSP);MOVD	R14, 1280(RSP);ADD	$60, R15, R3;MOVD	64(R0), R4;MOVD	R4, 504(RSP);SUB	$32, R4, R4;MOVD	R4, 1056(RSP);MOVD	800(RSP), R5;SUB	$1, R5, R5;MOVBU	(R11)(R3), R3;MOVB	R3, 167(RSP);MOVD	R4, 64(R0);MOVD	·_consts+632(SB), R3;MOVD	(R11)(R3), R1;MOVD	R5, 256(R0);MOVD	$32772, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn2625(SB);MOVD 32(RSP), R0;MOVD	R0, 272(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	·_consts+648(SB), R4;MOVD	256(R0), R5;MOVD	(R3)(R4), R6;CBZ	R6, a3;MOVD	24(R0), R2;CMP	R2, R6;BHS	T;MOVD	R6, 872(RSP);MOVD	(R3)(R6), R2;MOVD	R2, (R3)(R4);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	R2, 1304(RSP);MOVD	256(R0), R2;MOVD	R2, 800(RSP);MOVD	872(RSP), R1;MOVD	ZR, R2;MOVD	$4096, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	504(RSP), R7;MOVD	1304(RSP), R2;MOVD	800(RSP), R10;MOVD	872(RSP), R6;JMP	a4;a3:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB);MOVD	·_consts+664(SB), R2
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	(R4)(R2), R2;MOVD	1056(RSP), R6;CMP	R6, R3;BLS	T;MOVD	256(R0), R7;MOVD	504(RSP), R8;SUB	$8, R8, R9;MOVD	$11, R10;MOVD	R10, (R4)(R9);MOVD	R10, (R4)(R6);SUB	$1, R7, R7;MOVD	R7, 256(R0);SUB	$24, R8, R1;MOVD	$4096, R3;MOVD	ZR, R4;MOVD	$2097537, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);MOVD R6, 56(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn3448(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	504(RSP), R7;SUB	$16, R7, R8;MOVD	(R2)(R8), R8;SUB	$24, R7, R9;MOVW	(R2)(R9), R9;MOVD	256(R0), R10;CMPW	$0, R9;CSEL	EQ, R8, ZR, R6;a4:;MOVD	24(R0), R4;MOVD	272(RSP), R5;CMP	R4, R5;BHS	T;MOVD	R6, (R2)(R5);ADD	$80, R5, R4;MOVD	R4, 1272(RSP);MOVD	ZR, (R2)(R4);ADD	$48, R5, R4;MOVD	$140737454800896, R6;MOVD	R6, (R2)(R4);ADD	$40, R5, R4;MOVD	ZR, (R2)(R4);MOVBU	167(RSP), R4;AND	$1, R4, R6;ADD	$60, R5, R7;MOVB	R6, (R2)(R7);ADD	$56, R5, R6;UBFIZ	$24, R4, $8, R4;SBFX	$31, R4, $1, R4;AND	$3, R4, R4;MOVW	R4, (R2)(R6);SUB	$1, R10, R4;MOVD	R4, 256(R0);ADD	$8, R5, R1;MOVD	ZR, R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn15616(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+CBNZ	R1, a5;MOVD	32(R0), R5;JMP	a6;a5:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn1070(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+a6:;MOVD	272(RSP), R6;ADD	$32, R6, R7;MOVD	R1, (R5)(R7);MOVD	504(RSP), R5;MOVD	R5, 64(R0);CBZ	R6, an;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$2371608, R1
+MOVD	l1+16(FP), R2
+MOVD	$224, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn3435(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, a7
+MOVD	l1+16(FP), R1
+JMP	a8;a7:;MOVD	32(R4), R6;MOVD	·_consts+656(SB), R7;MOVD	(R6)(R7), R7
+MOVD	l1+16(FP), R1
+LSR	$8, R1, R8;AND	$34359738352, R8, R8;ADD	R8, R7, R7;MOVD	$34359738368, R9;ADD	R9, R7, R7;MOVD	24(R4), R9;CMP	R7, R9;BLS	T;MOVHU	(R6)(R7), R7;AND	$1023, R7, R7;CMPW	$15, R7;BEQ	a9;a8:;SUB	$1, R5, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	R1, R2;MOVD	$15, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2567(SB);CALL Hp2(SB);JMP	if;a9:;ADD	$136, R1, R7;MOVW	(R6)(R7), R9;ADD	$1, R9, R10;MOVW	R10, (R6)(R7);MOVD	$268435455, R10;SUB	R10, R9, R9;CMNW	R10, R9;BHI	aa;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn15619(SB);CALL Hp2(SB);JMP	ie;aa:;MOVD	·_consts+112(SB), R9;MOVD	(R6)(R9), R2;MOVD	24(R4), R9;CMP	R9, R2;BHS	T;MOVD	R8, 1264(RSP);MOVD	R7, 1048(RSP);ADD	$1244, R2, R9;MOVW	(R6)(R9), R10;ADD	$1, R10, R10;MOVW	R10, (R6)(R9);ADD	$8, R1, R9;MOVD	R9, 1256(RSP);MOVD	(R6)(R9), R10;AND	$-4294836225, R10, R10;CMP	$65536, R10;BNE	ab;ADD	$12, R1, R10;MOVW	(R6)(R10), R11;CMPW	$0, R11;MOVD	$2, R12;CSEL	NE, R11, R12, R12;MOVW	R12, (R6)(R10);CBZW	R11, ac;ab:;MOVD	R2, 1024(RSP);SUB	$1, R5, R5;MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1210(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R5
+MOVD	l1+16(FP), R1
+MOVD	1024(RSP), R2;MOVD	R0, R4;ac:;ADD	$1928, R2, R3;MOVW	(R6)(R3), R3;ADD	$4, R1, R7;MOVD	R7, 1248(RSP);MOVW	R3, (R6)(R7);ADD	$40, R1, R3;ADD	$48, R1, R7;ADD	$68, R1, R8;MOVD	R8, 1240(RSP);MOVHU	(R6)(R8), R8;MOVW	R8, 188(RSP)
+MOVW	l2+24(FP), R8
+AND	$4, R8, R8;UBFX	$2, R8, $30, R8;MOVW	R8, 236(RSP);SUB	$1, R5, R5;MOVD	(R6)(R3), R3;MOVD	R3, 496(RSP);MOVD	(R6)(R7), R3;MOVD	R3, 488(RSP);MOVD	R5, 256(R4);MOVD	R4, R0;MOVD	$15, R1;MOVD	$32772, R2;MOVD R0, 8(RSP);STPW (R1, R2), 16(RSP);CALL Fn2626(SB);MOVD 24(RSP), R0;MOVD	R0, 688(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3);MOVD	R0, R1;MOVW	188(RSP), R2;MOVD	R3, R0;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p99·Fn3678(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVWU	236(RSP), R5;CMPW	$0, R5;MOVD	$5, R5;MOVD	$4, R6;CSEL	NE, R5, R6, R5;MOVD	688(RSP), R6;CMP	R3, R6;BHS	T;MOVW	R5, 216(RSP);MOVD	256(R0), R5;ADD	$120, R6, R7;MOVD	R7, 1232(RSP);MOVD	$140737454800896, R8;MOVD	R8, (R4)(R7);ADD	$112, R6, R7;MOVD	R7, 1224(RSP);MOVD	$9223372036854775807, R8;MOVD	R8, (R4)(R7);ADD	$104, R6, R7;MOVD	R7, 1216(RSP);MOVD	R8, (R4)(R7);SUB	$1, R5, R4;MOVD	R4, 256(R0);ADD	$136, R6, R1;MOVD	R1, 1208(RSP);MOVD	ZR, R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn15616(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	688(RSP), R1;ADD	$88, R1, R5;MOVD	256(R0), R6;MOVD	272(RSP), R7;MOVD	R7, (R4)(R5);MOVW	216(RSP), R2;TBNZ	$2, R2, ad;MOVD	·_consts+672(SB), R7;MOVD	(R4)(R7), R7;ADD	$1, R7, R7;ADD	$192, R1, R8;MOVD	R7, (R4)(R8);MOVD	·_consts+672(SB), R8;MOVD	R7, (R4)(R8);ad:;MOVD	R5, 1200(RSP);ADD	$68, R1, R7;MOVD	R7, 1192(RSP);MOVHU	(R4)(R7), R8;MOVW	R8, R8;AND	$31, R8, R8;MOVD	$-1, R9;LSL	R8, R9, R8;ADD	$48, R1, R9;ADD	$40, R1, R10;MOVW	R8, R8;MOVD	488(RSP), R11;AND	R8, R11, R11;MVN	R8, R12;MOVWU	R12, R12;MOVD	496(RSP), R13;ADD	R13, R12, R12;AND	R8, R12, R8;MOVD	R11, (R4)(R9);MOVD	R8, (R4)(R10);TBZ	$1, R2, ae;ADD	$176, R1, R8;MOVW	(R4)(R8), R9;ORR	$65536, R9, R9;MOVW	R9, (R4)(R8);ae:;ADD	$176, R1, R5;MOVD	R5, 1184(RSP);MOVW	(R4)(R5), R7;MOVD	·_consts+680(SB), R8;MOVW	(R4)(R8), R8;AND	$-16777217, R7, R7;UBFIZ	$9, R2, $1, R9;ORR	R7, R9, R7;UBFIZ	$24, R8, $1, R8;ORR	R7, R8, R7;MOVW	R7, (R4)(R5);SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$1714888, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1194(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	688(RSP), R1;ADD	$16, R1, R5
+MOVD	l1+16(FP), R6
+ADD	$192, R6, R7;ADD	$192, R1, R8;ADD	$176, R6, R9;MOVD	256(R0), R10;MOVD	ZR, (R4)(R5);MOVD	(R4)(R7), R5;MOVD	R5, (R4)(R8);MOVD	·_consts+112(SB), R5;MOVD	(R4)(R5), R2;MOVD	24(R0), R5;MOVW	(R4)(R9), R7;CMP	R5, R2;BHS	T;MOVD	R9, 1176(RSP);MOVW	R7, 184(RSP);ADD	$1244, R2, R5;MOVW	(R4)(R5), R8;ADD	$1, R8, R8;MOVW	R8, (R4)(R5);ADD	$8, R1, R5;MOVD	R5, 1168(RSP);MOVD	(R4)(R5), R8;AND	$-4294836225, R8, R8;CMP	$65536, R8;BNE	af;ADD	$12, R1, R8;MOVW	(R4)(R8), R11;CMPW	$0, R11;MOVD	$2, R12;CSEL	NE, R11, R12, R13;MOVW	R13, (R4)(R8);CBZW	R11, ag;af:;MOVD	R2, 1016(RSP);SUB	$1, R10, R4;MOVD	R4, 256(R0);MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1210(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R10;MOVD	688(RSP), R1;MOVD	1016(RSP), R2;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVW	184(RSP), R7;MOVD	1176(RSP), R9;MOVD	$2, R12;ag:;ADD	$1928, R2, R8;MOVW	(R4)(R8), R8;ADD	$4, R1, R11;MOVW	R8, (R4)(R11);MOVD	1184(RSP), R8;MOVW	(R4)(R8), R13;AND	$-4097, R13, R13;AND	$4096, R7, R7;ORR	R13, R7, R7;MOVW	R7, (R4)(R8);MOVD	64(R0), R7;SUB	$16, R7, R2;MOVD	R2, 64(R0);MOVD	·_consts+112(SB), R13;MOVD	24(R0), R14;MOVD	(R4)(R13), R13;CMP	R2, R14;BLS	T;SUB	$8, R7, R14;MOVD	$-4294967296, R15;MOVD	R15, (R4)(R14);MOVD	24(R0), R15;MOVW	(R4)(R11), R16;CMP	R15, R13;BHS	T;ADD	$1928, R13, R15;MOVW	(R4)(R15), R15;CMPW	R16, R15;BNE	ai;MOVD	R11, 1160(RSP);MOVD	R7, 520(RSP);MOVW	ZR, (R4)(R11);MOVD	(R4)(R5), R15;AND	$4294967295, R15, R16;MOVD	R16, (R4)(R5);MOVD	R16, (R4)(R14);TST	$1879048192, R15;BEQ	ah;MOVD	R13, 984(RSP);MOVD	R16, (R4)(R2);SUB	$1, R10, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1205(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R10;MOVD	688(RSP), R1;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	520(RSP), R7;MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;MOVD	$2, R12;MOVD	984(RSP), R13;ah:;ADD	$1244, R13, R14;MOVW	(R4)(R14), R15;SUB	$1, R15, R16;MOVW	R16, (R4)(R14);CBNZW	R15, aj;ai:;CALL Hp2(SB);JMP	id;aj:;ADD	$1217, R13, R14;MOVBU	(R4)(R14), R14;TBZ	$2, R14, ak;SUB	$1, R10, R3;MOVD	R3, 256(R0);MOVD	R1, R2;MOVD	R13, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1203(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R10;MOVD	688(RSP), R1;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	520(RSP), R7;MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;MOVD	$2, R12;ak:;MOVD	R7, 64(R0);MOVD	·_consts+112(SB), R7;MOVD	(R4)(R7), R2;MOVD	24(R0), R7;CMP	R7, R2;BHS	T;ADD	$1244, R2, R7;MOVW	(R4)(R7), R13;ADD	$1, R13, R13;MOVW	R13, (R4)(R7);MOVD	(R4)(R5), R7;AND	$-4294836225, R7, R7;CMP	$65536, R7;BNE	al;ADD	$12, R1, R7;MOVW	(R4)(R7), R13;CMPW	$0, R13;CSEL	NE, R13, R12, R12;MOVW	R12, (R4)(R7);CBZW	R13, am;al:;MOVD	R2, 1008(RSP);SUB	$1, R10, R4;MOVD	R4, 256(R0);MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1210(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R10;MOVD	688(RSP), R1;MOVD	1008(RSP), R2;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;am:;ADD	$1928, R2, R3;MOVW	(R4)(R3), R3;MOVW	R3, (R4)(R11);ADD	$104, R6, R3;MOVD	(R4)(R3), R3;MOVD	1216(RSP), R7;MOVD	R3, (R4)(R7);ADD	$112, R6, R3;MOVD	(R4)(R3), R3;MOVD	1224(RSP), R7;MOVD	R3, (R4)(R7);ADD	$120, R6, R3;MOVD	(R4)(R3), R3;MOVD	1232(RSP), R7;MOVD	R3, (R4)(R7);MOVW	(R4)(R8), R3;MOVW	(R4)(R9), R7;AND	$-16385, R3, R3;AND	$16384, R7, R7;ORR	R3, R7, R3;MOVW	R3, (R4)(R8);MOVD	1280(RSP), R3;MOVD	(R4)(R3), R7;MOVD	24(R0), R12;CMP	R12, R7;BHS	T;ADD	$80, R7, R7;MOVD	(R4)(R7), R7;CBNZ	R7, ia;JMP	ap;an:;MOVD	512(RSP), R9;MOVD	ZR, R1;ao:;MOVD	R9, 64(R0);MOVD	R4, 256(R0);MOVD	R1, R0
+MOVD R0, r0+32(FP)
+RET	(R30)
+ap:;MOVD	512(RSP), R2;SUB	$152, R2, R3
+MOVW	l2+24(FP), R5
+MOVW	R5, (R4)(R3);SUB	$160, R2, R3;MOVD	$545056, R5;MOVD	R5, (R4)(R3);SUB	$168, R2, R3;MOVD	$775, R5;MOVD	R5, (R4)(R3);SUB	$176, R2, R3;MOVD	$1073741824, R5;MOVD	R5, (R4)(R3);SUB	$184, R2, R3;MOVD	$3132544, R5;MOVD	R5, (R4)(R3);SUB	$104, R2, R3;SUB	$184, R2, R5;MOVD	R5, (R4)(R3);SUB	$192, R2, R3;MOVD	R6, (R4)(R3);SUB	$192, R2, R2;MOVD	R2, 672(RSP);MOVD	(R4)(R2), R1;MOVD	R1, 744(RSP);SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn1220(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	744(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p93·Fn1214(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	1296(RSP), R1;MOVD	744(RSP), R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	$69926, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);CALL github·com∕goccy∕xnuwasm2go∕p28·Fn4298(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, aq;MOVD	32(R2), R4;MOVD	672(RSP), R5;MOVD	$2989, R6;MOVD	R6, (R4)(R5);JMP	ar;aq:;MOVW	R0, 212(RSP);SUB	$1, R3, R1;MOVD	R1, 256(R2);MOVD	R2, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;MOVD	R3, 1304(RSP);ADD	$1256, R0, R4;MOVD	512(RSP), R5;SUB	$112, R5, R6;SUB	$120, R5, R7;SUB	$92, R5, R5;MOVD	256(R1), R8;MOVD	R8, 800(RSP);MOVD	ZR, (R3)(R4);MOVD	ZR, (R3)(R6);MOVD	ZR, (R3)(R7);MOVD	R1, R0;MOVD	R5, R1;MOVD	ZR, R2;MOVD	$68, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVW	212(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	672(RSP), R5;MOVD	800(RSP), R3;MOVD	1304(RSP), R4;ar:;CBNZW	R0, b0;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	1296(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4304(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, as;MOVD	·_consts+688(SB), R9;MOVD	(R4)(R9), R9;MOVD	R9, 864(RSP)
+MOVW	l2+24(FP), R10
+AND	$2, R10, R11;CMP	$0, R9;MOVD	$1073872896, R12;MOVD	$131072, R13;CSEL	EQ, R12, R13, R12;MOVW	R12, 208(RSP);CMPW	$0, R11;MOVD	$26, R11;MOVD	$18, R13;CSEL	NE, R11, R13, R11;MOVW	R11, 204(RSP);MOVD	ZR, R1;JMP	c6;as:;MOVD	512(RSP), R1;SUB	$96, R1, R1;MOVD	R1, 1288(RSP);SUB	$1, R5, R2;MOVW	(R4)(R1), R1;MOVW	R1, 172(RSP);MOVD	R2, 256(R3);MOVD	R3, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVD	256(R1), R4;CMP	R2, R0;BHS	T;ADD	$1256, R0, R5;MOVD	ZR, (R3)(R5);MOVD	512(RSP), R5;SUB	$92, R5, R6;MOVW	(R3)(R6), R7;AND	$12, R7, R8;CMPW	$8, R8;BEQ	at;SUB	$120, R5, R6;MOVD	(R3)(R6), R6;MOVD	1296(RSP), R10;MOVD	R6, R8;JMP	aw;at:;MOVD	1288(RSP), R8;MOVBU	(R3)(R8), R8;TBNZ	$2, R8, au;SUB	$64, R5, R8;MOVD	(R3)(R8), R8;MOVD	1296(RSP), R10;JMP	av;au:;SUB	$40, R5, R9;MOVD	(R3)(R9), R9;SUB	$88, R5, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R11;MOVD	R11, (R3)(R10);MOVD	1296(RSP), R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R8;av:;MOVD	R8, (R3)(R10);SUB	$40, R5, R8;MOVD	ZR, (R3)(R8);SUB	$48, R5, R8;MOVD	(R3)(R8), R8;SUB	$120, R5, R9;MOVD	R8, (R3)(R9);SUB	$32, R5, R9;MOVD	(R3)(R9), R11;MOVD	ZR, (R3)(R9);SUB	$112, R5, R9;MOVD	R11, (R3)(R9);AND	$-13, R7, R7;MOVW	R7, (R3)(R6);SUB	$56, R5, R7;MOVD	(R3)(R7), R7;SUB	$128, R5, R9;MOVD	R7, (R3)(R9);aw:;MOVW	172(RSP), R0;TBZ	$2, R0, ax;SUB	$112, R5, R6;MOVD	(R3)(R6), R2;CBZ	R2, ay;MOVD	24(R1), R6;CMP	R6, R2;BHS	T;ADD	$40, R2, R6;MOVD	(R3)(R6), R6;AND	$3, R6, R6;CMP	$3, R6;BEQ	ay;SUB	$1, R4, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	R8, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R1;MOVD	512(RSP), R5;JMP	ay;ax:;SUB	$1, R4, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R10, R1;STP (R0, R1), 8(RSP);CALL Fn4317(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R1;MOVD	512(RSP), R5;ay:;MOVD	R4, 800(RSP);CMP	$192, R5;BEQ	az;SUB	$48, R5, R6;MOVD	(R3)(R6), R6;MOVD	672(RSP), R7;MOVD	R6, (R3)(R7);az:;MOVD	R3, 1304(RSP);SUB	$112, R5, R4;MOVD	ZR, (R3)(R4);SUB	$120, R5, R4;MOVD	ZR, (R3)(R4);SUB	$92, R5, R4;MOVD	R1, R0;MOVD	R4, R1;MOVD	ZR, R2;MOVD	$68, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R2
+MOVD	800(RSP), R3;MOVD	1304(RSP), R4;b0:;MOVD	1200(RSP), R5;MOVD	(R4)(R5), R1;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p93·Fn4820(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3
+MOVW	l2+24(FP), R1
+TBNZ	$2, R1, b1;MOVD	688(RSP), R1;JMP	b6;b1:;MOVD	64(R0), R4;SUB	$32, R4, R5;MOVD	R5, 64(R0);MOVD	688(RSP), R1;ADD	$177, R1, R6;MOVBU	(R2)(R6), R6;TBZ	$1, R6, b5;ADD	$168, R1, R6;MOVD	(R2)(R6), R6;CBZ	R6, b5;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$8, R6, R8;MOVWU	(R2)(R8), R9;ADD	R6, R9, R9;CMP	R9, R7;BLS	T;MOVD	R2, 1344(RSP);MOVD	R3, 1152(RSP);MOVD	R4, 312(RSP);MOVD	R5, 1080(RSP);MOVD	R6, 1072(RSP);ADD	$12, R6, R3;MOVW	(R2)(R3), R4;ADD	$8, R9, R5;MOVW	(R2)(R5), R7;SUB	R4, R7, R4;MOVW	R4, (R2)(R5);MOVW	ZR, (R2)(R3);MOVWU	(R2)(R5), R3;MOVD	·_consts+712(SB), R4;MOVD	(R2)(R4), R5;ADD	$1, R5, R1;MOVD	(R2)(R6), R6;MOVD	R6, 560(RSP);MOVD	R1, (R2)(R4);MOVD	·_consts+720(SB), R4;MOVD	(R2)(R4), R4;MOVWU	(R2)(R8), R2;ADD	R3, R2, R2;MOVD	R2, 552(RSP);ADD	$12, R2, R3;MOVD	R3, 768(RSP);MADD	R4, R2, R5, R2;ADD	$12, R2, R0;STP (R0, R1), 8(RSP);CALL Hp6(SB);MOVD 24(RSP), R0;MOVD	·_consts+720(SB), R2;MOVD	1344(RSP), R3;MOVD	R0, (R3)(R2);MOVD	·_consts+728(SB), R2;MOVD	(R3)(R2), R4;MOVD	768(RSP), R5;CMP	R5, R4;BHS	b2;MOVD	R5, (R3)(R2);b2:;MOVD	552(RSP), R8;MOVD	$4107, R9;ADD	R9, R8, R8;AND	$34359734272, R8, R8;MOVD	R8, 760(RSP);MOVD	560(RSP), R9;CMP	R8, R9;BHI	b3
+MOVD	m+0(FP), R0
+MOVD	1072(RSP), R6;MOVD	R3, R2;MOVD	1152(RSP), R3;JMP	b4;b3:
+MOVD	m+0(FP), R0
+MOVD	24(R0), R10;MOVD	1080(RSP), R7;CMP	R7, R10;BLS	T;MOVD	312(RSP), R10;SUB	$8, R10, R11;MOVD	$18, R12;MOVD	R12, (R3)(R11);MOVD	688(RSP), R12;ADD	$168, R12, R12;MOVD	R12, 544(RSP);LSR	$4, R12, R12;MOVD	$1347595483, R13;MULW	R12, R13, R12;SUB	$4, R10, R13;SUB	$24, R10, R14;MOVD	1152(RSP), R15;SUB	$1, R15, R15;SUB	$24, R10, R1;ADD	$4096, R9, R4;ADD	$4096, R8, R5;SUB	$16, R10, R8;MOVD	R8, 1288(RSP);RORW	$16, R12, R9;EOR	R9, R12, R9;MOVD	$4278255360, R10;AND	R9, R10, R9;RORW	$8, R12, R10;EOR	R9>>8, R10, R9;EOR	R9, R12, R9;LSL	$2, R9, R9;ORR	$1, R9, R9;MOVW	R9, (R3)(R13);MOVD	ZR, (R3)(R8);MOVD	ZR, (R3)(R14);MOVD	(R3)(R11), R8;MOVD	R8, (R3)(R7);MOVD	·_consts+664(SB), R8;MOVD	(R3)(R8), R2;MOVD	R15, 256(R0);MOVD	1072(RSP), R3;MOVD	$8421636, R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVW R6, 56(RSP);MOVD R7, 64(RSP);CALL Fn3462(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1288(RSP), R8;MOVD	(R2)(R8), R6;MOVD	256(R0), R3;MOVD	544(RSP), R8;MOVD	R6, (R2)(R8);b4:;MOVD	24(R0), R4;CMP	R4, R6;BHS	T;MOVD	760(RSP), R4;MOVD	R4, (R2)(R6);MOVD	688(RSP), R1;MOVD	312(RSP), R4;b5:;MOVD	R4, 64(R0);b6:;MOVD	·_consts+112(SB), R4;MOVD	(R2)(R4), R4;MOVD	24(R0), R5;CMP	R5, R4;BHS	T;ADD	$1244, R4, R5;MOVW	(R2)(R5), R6;ADD	$1, R6, R6;MOVW	R6, (R2)(R5);MOVD	1256(RSP), R5;MOVD	(R2)(R5), R6;AND	$-4294836225, R6, R6;CMP	$65536, R6;BEQ	b7
+MOVD	l1+16(FP), R6
+JMP	b8;b7:
+MOVD	l1+16(FP), R6
+ADD	$12, R6, R7;MOVW	(R2)(R7), R8;CMPW	$0, R8;MOVD	$2, R9;CSEL	NE, R8, R9, R9;MOVW	R9, (R2)(R7);CBZW	R8, b9;b8:;MOVD	R4, 992(RSP);SUB	$1, R3, R5;MOVD	R5, 256(R0);MOVD	R6, R1;MOVD	R4, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1210(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	688(RSP), R1;MOVD	992(RSP), R4;MOVD	1256(RSP), R5
+MOVD	l1+16(FP), R6
+b9:;ADD	$1928, R4, R4;MOVW	(R2)(R4), R4;MOVD	1248(RSP), R7;MOVW	R4, (R2)(R7);MOVD	64(R0), R4;SUB	$16, R4, R8;MOVD	R8, 64(R0);MOVD	·_consts+112(SB), R9;MOVD	24(R0), R10;MOVD	(R2)(R9), R9;CMP	R8, R10;BLS	T;SUB	$8, R4, R10;MOVD	$-4294967296, R11;MOVD	R11, (R2)(R10);MOVD	24(R0), R12;MOVD	1160(RSP), R13;MOVW	(R2)(R13), R14;CMP	R12, R9;BHS	T;ADD	$1928, R9, R12;MOVW	(R2)(R12), R12;CMPW	R14, R12;BNE	bb;MOVD	R4, 304(RSP);MOVD	R8, 1032(RSP);MOVD	R10, 1288(RSP);MOVW	ZR, (R2)(R13);MOVD	1168(RSP), R12;MOVD	(R2)(R12), R13;AND	$4294967295, R13, R14;MOVD	R14, (R2)(R12);MOVD	R14, (R2)(R10);TST	$1879048192, R13;BEQ	ba;MOVD	R9, 896(RSP);MOVD	R14, (R2)(R8);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1205(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	688(RSP), R1;MOVD	304(RSP), R4;MOVD	1256(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	1248(RSP), R7;MOVD	1032(RSP), R8;MOVD	896(RSP), R9;MOVD	1288(RSP), R10;MOVD	$-4294967296, R11;ba:;ADD	$1244, R9, R12;MOVW	(R2)(R12), R13;SUB	$1, R13, R14;MOVW	R14, (R2)(R12);CBNZW	R13, bc;bb:;CALL Hp2(SB);JMP	c4;bc:;ADD	$1217, R9, R12;MOVBU	(R2)(R12), R12;TBZ	$2, R12, bd;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R1, R2;MOVD	R9, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1203(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	688(RSP), R1;MOVD	304(RSP), R4;MOVD	1256(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	1248(RSP), R7;MOVD	1032(RSP), R8;MOVD	1288(RSP), R10;MOVD	$-4294967296, R11;bd:;MOVD	R8, 64(R0);MOVD	·_consts+112(SB), R9;MOVD	24(R0), R12;MOVD	(R2)(R9), R9;CMP	R8, R12;BLS	T;MOVD	R11, (R2)(R10);MOVD	24(R0), R11;MOVW	(R2)(R7), R12;CMP	R11, R9;BHS	T;ADD	$1928, R9, R11;MOVW	(R2)(R11), R11;CMPW	R12, R11;BNE	bf;MOVW	ZR, (R2)(R7);MOVD	(R2)(R5), R7;AND	$4294967295, R7, R11;MOVD	R11, (R2)(R5);MOVD	R11, (R2)(R10);TST	$1879048192, R7;BEQ	be;MOVD	R9, 888(RSP);MOVD	R11, (R2)(R8);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R6, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1205(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	688(RSP), R1;MOVD	304(RSP), R4
+MOVD	l1+16(FP), R6
+MOVD	888(RSP), R9;be:;ADD	$1244, R9, R5;MOVW	(R2)(R5), R7;SUB	$1, R7, R8;MOVW	R8, (R2)(R5);CBNZW	R7, bg;bf:;CALL Hp2(SB);JMP	c3;bg:;ADD	$1217, R9, R5;MOVBU	(R2)(R5), R5;TBZ	$2, R5, bh;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R9, R1;MOVD	R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1203(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	304(RSP), R4
+MOVD	l1+16(FP), R6
+bh:;MOVD	R4, 64(R0);SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	$2371608, R1;MOVD	R6, R2;MOVD	$224, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn3435(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, bi;MOVD	32(R4), R3;MOVD	·_consts+656(SB), R6;MOVD	(R3)(R6), R6;MOVD	1264(RSP), R7;ADD	R7, R6, R6;MOVD	$34359738368, R7;ADD	R7, R6, R6;MOVD	24(R4), R7;CMP	R6, R7;BLS	T;MOVHU	(R3)(R6), R6;AND	$1023, R6, R6;CMPW	$15, R6;BEQ	bj;bi:;SUB	$1, R5, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	$15, R1
+MOVD	l1+16(FP), R2
+MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2567(SB);CALL Hp2(SB);JMP	c2;bj:;MOVD	1048(RSP), R1;MOVW	(R3)(R1), R2;SUB	$1, R2, R6;MOVW	R6, (R3)(R1);CBNZW	R2, bk;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn15617(SB);CALL Hp2(SB);JMP	c1;bk:;CMPW	$1, R2;BEQ	bl;MOVD	R4, R0;MOVD	512(RSP), R9;MOVD	R5, R4;MOVD	688(RSP), R1;JMP	ao;bl:;MOVD	64(R4), R2;SUB	$48, R2, R6;MOVD	R6, 64(R4);MOVD	24(R4), R7;CMP	R6, R7;BLS	T;MOVD	R2, 328(RSP);SUB	$24, R2, R6;MOVD	R6, 1288(RSP);MOVD	ZR, (R3)(R6);SUB	$16, R2, R6;MOVD	R6, 1272(RSP);SUB	$24, R2, R2;MOVD	R2, 1296(RSP);MOVD	R2, (R3)(R6);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1209(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1176(RSP), R3;MOVW	(R2)(R3), R4;ORR	$1024, R4, R5;AND	$6291456, R4, R4;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);CMPW	$2097152, R4;BNE	bm
+MOVD	l1+16(FP), R1
+JMP	br;bm:;CMPW	$4194304, R4;BEQ	bn
+MOVD	l1+16(FP), R1
+JMP	bs;bn:
+MOVD	l1+16(FP), R1
+ADD	$24, R1, R9;MOVD	(R2)(R9), R9;ADD	$24, R1, R10;CMP	R10, R9;BEQ	br;MOVD	R10, 536(RSP);JMP	bp;bo:
+MOVD	l1+16(FP), R1
+MOVD	1176(RSP), R3;MOVD	R10, R6;MOVD	R11, R10;bp:;MOVD	R9, 880(RSP);SUB	$1, R6, R4;TBZ	$63, R4, bq;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	880(RSP), R9;MOVD	R0, R4
+MOVD	m+0(FP), R0
+bq:;SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	R9, R1;MOVD	$2, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn4271(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+MOVD	880(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4268(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+MOVD	880(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4251(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	880(RSP), R5;CMP	R3, R5;BHS	T;MOVD	(R4)(R5), R9;MOVD	256(R0), R10;MOVD	536(RSP), R11;CMP	R11, R9;BNE	bo;MOVD	1176(RSP), R9;MOVW	(R4)(R9), R5
+MOVD	l1+16(FP), R1
+MOVD	R9, R3;MOVD	R4, R2;MOVD	R10, R6;br:;AND	$-6291457, R5, R5;MOVW	R5, (R2)(R3);bs:;TBZ	$9, R5, bt;ADD	$168, R1, R9;MOVD	(R2)(R9), R10;CBZ	R10, bt;MOVD	24(R0), R7;CMP	R7, R10;BHS	T;MOVD	R9, 1256(RSP);MOVD	(R2)(R10), R7;MOVD	328(RSP), R8;SUB	$8, R8, R9;MOVD	$18, R11;MOVD	R11, (R2)(R9);ADD	$168, R1, R11;LSR	$4, R11, R11;MOVD	$1347595483, R12;MULW	R11, R12, R11;SUB	$4, R8, R12;SUB	$32, R8, R13;SUB	$1, R6, R6;ADD	$4096, R7, R3;SUB	$32, R8, R5;RORW	$16, R11, R7;EOR	R7, R11, R7;MOVD	$4278255360, R8;AND	R7, R8, R7;RORW	$8, R11, R8;EOR	R7>>8, R8, R7;EOR	R7, R11, R7;LSL	$2, R7, R7;ORR	$1, R7, R7;MOVW	R7, (R2)(R12);MOVD	(R2)(R9), R7;MOVD	R7, (R2)(R13);MOVD	·_consts+664(SB), R7;MOVD	(R2)(R7), R1;MOVD	R6, 256(R0);MOVD	R10, R2;MOVD	$8388608, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn3463(SB);MOVD 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	1256(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	1176(RSP), R7;MOVW	(R2)(R7), R8;AND	$-513, R8, R8;MOVW	R8, (R2)(R7)
+MOVD	l1+16(FP), R1
+bt:;MOVD	1240(RSP), R9;MOVHU	(R2)(R9), R9;MOVD	328(RSP), R10;SUB	$40, R10, R11;MOVD	ZR, (R2)(R11);SUB	$8, R10, R11;MOVD	ZR, (R2)(R11);SUB	$1, R6, R11;MOVD	R11, 256(R0);MOVW	R9, R9;AND	$31, R9, R9;MOVD	$-1, R11;LSL	R9, R11, R9;SUB	$40, R10, R5;MOVW	R9, R3;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R6;MOVD	1296(RSP), R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);STP (R5, R6), 48(RSP);STP (R7, R8), 64(RSP);CALL Fn3522(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;MOVD	1288(RSP), R11;MOVD	(R9)(R11), R12;CBNZ	R12, by;bu:;MOVD	1280(RSP), R3;MOVD	(R9)(R3), R1;CBZ	R1, bv;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4787(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;bv:
+MOVD	l1+16(FP), R1
+ADD	$144, R1, R3;MOVD	(R9)(R3), R3;CBZ	R3, bw;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn3683(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R10
+MOVD	l1+16(FP), R1
+bw:;SUB	$1, R10, R3;MOVD	R3, 256(R0);MOVD	$1714888, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1195(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn3679(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$15, R1
+MOVD	l1+16(FP), R2
+MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2603(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	328(RSP), R3;MOVD	R3, 64(R0);MOVD	512(RSP), R9;MOVD	688(RSP), R1;JMP	ao;bx:;MOVD	R5, R11;MOVD	R4, R10;MOVD	R6, R12;MOVD	R3, R9;by:;SUB	$1, R10, R1;TBZ	$63, R1, bz;MOVD	R9, 1304(RSP);MOVD	R12, 808(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	1304(RSP), R9;MOVD	1288(RSP), R11;MOVD	808(RSP), R12;MOVD	R0, R1
+MOVD	m+0(FP), R0
+bz:;MOVD	24(R0), R3;CMP	R3, R12;BHS	T;MOVD	(R9)(R12), R3;MOVD	R3, (R9)(R11);CBNZ	R3, c0;MOVD	1272(RSP), R3;MOVD	1296(RSP), R4;MOVD	R4, (R9)(R3);c0:;MOVD	ZR, (R9)(R12);SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	ZR, R1;MOVD	R12, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn3492(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1288(RSP), R5;MOVD	(R3)(R5), R6;CBNZ	R6, bx;MOVD	R3, R9;MOVD	R4, R10;JMP	bu;c1:;HINT	$0;JMP	c1;c2:;JMP	c2;c3:;HINT	$0;JMP	c3;c4:;HINT	$0;JMP	c4;c5:;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVW	220(RSP), R1;c6:;MOVD	R4, 1304(RSP);MOVD	R0, 568(RSP);MOVW	R1, 220(RSP);SUB	$1, R5, R13;TBZ	$63, R13, c7;MOVD	R3, R0;MOVD	R13, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	220(RSP), R1
+MOVD	m+0(FP), R3
+MOVD	1304(RSP), R4;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	R0, R13;MOVD	568(RSP), R0;c7:;TBZ	$2, R10, c8;MOVD	·_consts+704(SB), R14;MOVW	(R4)(R14), R14;CBNZW	R14, fa;c8:;MOVD	64(R3), R14;SUB	$32, R14, R2;MOVD	R2, 64(R3);MOVD	24(R3), R15;CMP	R15, R0;BHS	T;ADD	$56, R0, R16;MOVD	R16, 1272(RSP);MOVW	(R4)(R16), R17;UBFX	$15, R17, $2, R19;CMPW	$1, R19;BNE	cl;ADD	$40, R0, R19;MOVD	(R4)(R19), R19;TBNZ	$1, R19, ck;TBZ	$30, R17, c9;MOVD	·_consts+688(SB), R17;MOVD	(R4)(R17), R17;JMP	ca;c9:;SBFX	$26, R19, $37, R19;AND	$-64, R19, R17;ca:;CBNZ	R17, cb
+MOVD	l1+16(FP), R20
+MOVD	$3, R19;JMP	cu;cb:;TBNZ	$3, R10, cc
+MOVD	l1+16(FP), R20
+JMP	ch;cc:;CMP	R15, R17;BHS	T;ADD	$124, R17, R19;MOVW	(R4)(R19), R19;AND	$196608, R19, R19;CMPW	$196608, R19;BNE	cd;ADD	$178, R17, R19;MOVBU	(R4)(R19), R19;TSTW	$112, R19;BNE	cd
+MOVD	l1+16(FP), R20
+JMP	ch;cd:;ADD	$88, R17, R19;MOVD	(R4)(R19), R19;ADD	$1, R19, R20;CMP	$1, R20;BHI	cf;CMPW	$1, R20;BNE	ce
+MOVD	l1+16(FP), R20
+JMP	ch;ce:;MOVD	·_consts+744(SB), R20;MOVD	(R4)(R20), R19;cf:;CBNZ	R19, cg
+MOVD	l1+16(FP), R20
+JMP	ch;cg:;CMP	R15, R19;BHS	T;ADD	$40, R19, R19;MOVD	(R4)(R19), R19
+MOVD	l1+16(FP), R20
+CMP	R19, R20;BNE	ch;MOVD	$2, R19;JMP	cu;ch:;CMP	R15, R17;BHS	T;ADD	$112, R17, R15;MOVW	(R4)(R15), R15;CMPW	$4, R15;BEQ	ci;MOVD	$4, R19;JMP	cu;ci:;ADD	$60, R0, R15;MOVHU	(R4)(R15), R15;CBZW	R15, cj;MOVD	$4, R19;JMP	cu;cj:;ADD	$126, R17, R15;MOVBU	(R4)(R15), R15;AND	$32, R15, R15;CMPW	$0, R15;MOVD	$4, R15;MOVD	$3, R17;CSEL	NE, R15, R17, R19;JMP	cu;ck:
+MOVD	l1+16(FP), R20
+MOVD	$1, R19;JMP	cu;cl:;CMPW	$2, R19;BNE	ct;TBZ	$0, R10, cs;TBZ	$7, R17, cs;ADD	$40, R0, R19;MOVD	(R4)(R19), R19;TBZ	$1, R19, cm
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;JMP	cu;cm:;TBZ	$30, R17, co;MOVD	·_consts+688(SB), R17;MOVD	(R4)(R17), R17;CBNZ	R17, cn
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;JMP	cu;cn:;CMP	R15, R17;BHS	T;ADD	$80, R17, R17;MOVD	(R4)(R17), R17;CBNZ	R17, cq
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;JMP	cu;co:;ADD	R19, R19, R17;AND	$-8589934592, R17, R17;CBNZ	R17, cp
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;JMP	cu;cp:;CMP	R17->27, R15;BLS	T;ASR	$27, R17, R17;ADD	$80, R17, R17;MOVD	(R4)(R17), R17;CBNZ	R17, cq
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;JMP	cu;cq:;CMP	R15, R17;BHS	T;MOVD	R14, 456(RSP);ADD	$8, R17, R2;MOVD	(R4)(R2), R1;SUB	$1, R13, R2;MOVD	R2, 256(R3);MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn3336(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBNZW	R0, cr;MOVD	568(RSP), R0;MOVW	220(RSP), R1;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	456(RSP), R14;MOVD	1272(RSP), R16
+MOVD	l1+16(FP), R20
+MOVD	R4, R13;MOVD	$2, R19;MOVD	R3, R4;MOVD	R2, R3;JMP	cu;cr:;MOVD	568(RSP), R0;MOVW	220(RSP), R1;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	456(RSP), R14;MOVD	1272(RSP), R16;MOVD	R4, R13;MOVD	R3, R4;MOVD	R2, R3;cs:
+MOVD	l1+16(FP), R20
+MOVD	$1, R19;JMP	cu;ct:;CMPW	$3, R19;BEQ	f9
+MOVD	l1+16(FP), R20
+MOVD	$2, R19;cu:;MOVD	R14, 64(R3);TBZ	$2, R10, cz;CMPW	$1, R19;BEQ	cz;CBNZW	R1, cz;MOVD	·_consts+112(SB), R5;MOVD	(R4)(R5), R2;MOVD	24(R3), R5;CMP	R5, R2;BHS	T;MOVW	R19, 168(RSP);ADD	$1244, R2, R5;MOVW	(R4)(R5), R6;ADD	$1, R6, R6;MOVW	R6, (R4)(R5);MOVD	1256(RSP), R5;MOVD	(R4)(R5), R6;AND	$-4294836225, R6, R6;CMP	$65536, R6;BNE	cv;ADD	$12, R20, R6;MOVW	(R4)(R6), R7;CMPW	$0, R7;MOVD	$2, R8;CSEL	NE, R7, R8, R14;MOVW	R14, (R4)(R6);CBZW	R7, cw;cv:;MOVD	R2, 1000(RSP);SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	R20, R1;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1210(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R13;MOVD	568(RSP), R0;MOVD	1000(RSP), R2
+MOVD	m+0(FP), R3
+MOVD	l1+16(FP), R20
+cw:;ADD	$1928, R2, R5;MOVW	(R4)(R5), R5;MOVD	1248(RSP), R6;MOVW	R5, (R4)(R6);SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R20, R1;MOVD	R0, R2;MOVD	R3, R0;MOVD	688(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p33·Fn3595(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	64(R4), R6;SUB	$16, R6, R2;MOVD	256(R4), R7;MOVD	R2, 64(R4);MOVD	·_consts+112(SB), R8;MOVD	24(R4), R9;MOVD	(R5)(R8), R1;CMP	R2, R9;BLS	T;SUB	$8, R6, R9;MOVD	$-4294967296, R10;MOVD	R10, (R5)(R9);MOVD	24(R4), R11;MOVD	1248(RSP), R12;MOVW	(R5)(R12), R13;CMP	R11, R1;BHS	T;ADD	$1928, R1, R11;MOVW	(R5)(R11), R11;CMPW	R13, R11;BNE	f8;MOVW	R0, 180(RSP);MOVD	R6, 448(RSP);MOVW	ZR, (R5)(R12);MOVD	1256(RSP), R11;MOVD	(R5)(R11), R13;AND	$4294967295, R13, R14;MOVD	R14, (R5)(R11);MOVD	R14, (R5)(R9);TST	$1879048192, R13;BEQ	cx;MOVD	R1, 936(RSP);MOVD	R14, (R5)(R2);SUB	$1, R7, R3;MOVD	R3, 256(R4);MOVD	R4, R0
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1205(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R7;MOVW	180(RSP), R0;MOVD	936(RSP), R1
+MOVD	m+0(FP), R4
+MOVD	448(RSP), R6;MOVD	$-4294967296, R10;MOVD	1256(RSP), R11;MOVD	1248(RSP), R12;cx:;ADD	$1244, R1, R9;MOVW	(R5)(R9), R13;SUB	$1, R13, R14;MOVW	R14, (R5)(R9);CBZW	R13, f8;ADD	$1217, R1, R9;MOVBU	(R5)(R9), R9;TBZ	$2, R9, cy;SUB	$1, R7, R3;MOVD	R3, 256(R4);MOVD	R4, R0
+MOVD	l1+16(FP), R2
+STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1203(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R7;MOVW	180(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	448(RSP), R6;MOVD	$-4294967296, R10;MOVD	1256(RSP), R11;MOVD	1248(RSP), R12;cy:;MOVD	R6, 64(R4);MOVD	568(RSP), R0;MOVD	R4, R3;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	1272(RSP), R16;MOVW	168(RSP), R19
+MOVD	l1+16(FP), R20
+MOVD	R5, R4;MOVD	R7, R13;MOVW	180(RSP), R1;cz:;MOVW	R1, 220(RSP);CMPW	$2, R19;BNE	dy;MOVD	512(RSP), R14;SUB	$120, R14, R15;ADD	$40, R0, R17;MOVD	R17, 1232(RSP);MOVW	(R4)(R16), R19;MOVD	(R4)(R15), R15;MOVD	R15, 928(RSP);MOVD	(R4)(R17), R21;TBZ	$1, R21, d4;TBZ	$17, R19, d3;AND	$-4, R21, R19;MOVD	24(R3), R21;MOVD	1200(RSP), R22;MOVD	(R4)(R22), R23;CMP	R19, R21;BLS	T;ADD	$88, R19, R19;ADD	$16, R0, R21;MOVD	(R4)(R21), R21;ADD	$24, R0, R24;MOVD	(R4)(R24), R24;SUB	R21, R24, R25;ORR	R25, R21, R25;MOVD	(R4)(R19), R19;TST	$2097151, R25;BEQ	d0;MOVD	$4, R2;JMP	d2;d0:;MOVD	R23, 912(RSP);MOVD	R19, 712(RSP);MOVD	R21, 704(RSP);MOVD	R24, 480(RSP);MOVD	·_consts+736(SB), R5;MOVD	(R4)(R5), R1;SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$32768, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn2625(SB);MOVD 32(RSP), R0;MOVD	R0, 1040(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVD	712(RSP), R1;CBZ	R1, d1;MOVD	$2646496, R6;CMP	R6, R1;BEQ	d1;SUB	$1, R5, R4;MOVD	R4, 256(R3);ADD	$8, R1, R1;MOVD	R3, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	1040(RSP), R0;MOVD	712(RSP), R1
+MOVD	m+0(FP), R3
+d1:;MOVD	24(R3), R2;CMP	R2, R0;BHS	T;ADD	$16, R0, R2;MOVD	704(RSP), R6;MOVD	R6, (R4)(R2);ADD	$8, R0, R2;MOVD	R1, (R4)(R2);ADD	$24, R0, R2;MOVD	480(RSP), R6;MOVD	R6, (R4)(R2);SUB	$1, R5, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	912(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R2;ADD	$80, R4, R4;MOVD	(R3)(R4), R5;MOVD	1040(RSP), R6;MOVD	R5, (R3)(R6);MOVD	R6, (R3)(R4);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R13;MOVD	568(RSP), R0;MOVW	220(RSP), R1
+MOVD	m+0(FP), R3
+MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	512(RSP), R14;MOVD	928(RSP), R15;MOVD	1272(RSP), R16;MOVD	1232(RSP), R17
+MOVD	l1+16(FP), R20
+MOVD	1200(RSP), R22;MOVD	ZR, R2;d2:;CBNZW	R2, f0;MOVD	ZR, R2;JMP	df;d3:;MOVD	1200(RSP), R22;MOVD	ZR, R2;JMP	df;d4:;TBZ	$30, R19, d5;MOVD	R9, R2;JMP	d6;d5:;SBFX	$26, R21, $37, R5;AND	$-64, R5, R5;MOVD	R9, R2;MOVD	R5, R9;d6:;CBZ	R9, d8;MOVD	24(R3), R5;CMP	R5, R9;BHS	T;ADD	$112, R9, R5;MOVW	(R4)(R5), R5;CMPW	$4, R5;BEQ	d7;MOVD	1200(RSP), R22;MOVD	R9, R2;MOVD	864(RSP), R9;JMP	df;d7:;SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	1296(RSP), R1;MOVD	R0, R2;MOVD	R3, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p51·Fn3508(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R13;MOVW	220(RSP), R1;MOVD	R4, R3;MOVD	864(RSP), R9
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	512(RSP), R14;MOVD	928(RSP), R15;MOVD	1272(RSP), R16;MOVD	1232(RSP), R17
+MOVD	l1+16(FP), R20
+MOVD	1200(RSP), R22;MOVD	R5, R4;MOVD	R0, R2;MOVD	568(RSP), R0;JMP	df;d8:;ADD	$24, R0, R5;ADD	$16, R0, R6;MOVD	24(R3), R7;MOVD	(R4)(R5), R5;MOVD	(R4)(R6), R6;CMP	R7, R15;BHS	T;MOVD	R5, 440(RSP);MOVD	R6, 432(RSP);ADD	$192, R15, R5;MOVD	·_consts+776(SB), R6;MOVD	(R4)(R6), R1;SUB	$1, R13, R6;MOVD	(R4)(R5), R4;MOVD	R4, 424(RSP);MOVD	R6, 256(R3);MOVD	R3, R0;MOVD	$32768, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn2625(SB);MOVD 32(RSP), R0;MOVD	R0, 280(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	R4, 1304(RSP);MOVD	256(R3), R4;MOVD	R4, 800(RSP);MOVD	R0, R1;MOVD	$545616, R2;MOVD	R3, R0;MOVD	$248, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R0
+MOVD	24(R0), R3;MOVD	280(RSP), R4;CMP	R3, R4;BHS	T;ADD	$232, R4, R5;MOVD	424(RSP), R6;MOVD	1304(RSP), R7;MOVD	R6, (R7)(R5);MOVD	·_consts+784(SB), R5;MOVD	(R7)(R5), R5;CMP	R5, R4;BLO	d9;MOVD	·_consts+792(SB), R6;MOVD	(R7)(R6), R6;CMP	R6, R4;BLO	da;d9:;LSR	$6, R4, R5;JMP	db;da:;SUB	R5, R4, R0;MOVD	$48, R1;CBZ R1, gcasmdivs8676;CMN $1, R1;BEQ gcasmdivs8676;SDIV R1, R0, R0;B gcasmdivd8676;gcasmdivs8676:;STP (R0, R1), 8(RSP);CALL ·gcasmH8(SB);MOVD 24(RSP), R0;gcasmdivd8676:;ORR	$-2147483648, R0, R5
+MOVD	m+0(FP), R0
+MOVD	280(RSP), R4;MOVD	1304(RSP), R7;db:;ADD	$4, R4, R6;MOVW	R5, (R7)(R6);MOVW	R5, (R7)(R4);ADD	$184, R4, R5;ADD	$192, R4, R6;MOVD	R5, (R7)(R6);ADD	$184, R4, R6;MOVD	R5, (R7)(R6);MOVD	800(RSP), R5;SUB	$1, R5, R5;MOVD	R5, 256(R0);ADD	$8, R4, R1;MOVD	$1714976, R2;MOVD	$2544312, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1194(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	280(RSP), R6;ADD	$24, R6, R7;MOVD	440(RSP), R8;MOVD	432(RSP), R9;SUB	R9, R8, R8;ADD	$4095, R8, R8;AND	$-4096, R8, R8;MOVD	R8, (R4)(R7);SUB	$1, R5, R4;MOVD	R4, 256(R0);ADD	$40, R6, R1;MOVD	ZR, R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn15616(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	1232(RSP), R5;MOVD	(R4)(R5), R6;AND	$-4, R6, R6;MOVD	568(RSP), R7;ADD	$48, R7, R8;MOVD	256(R0), R9;MOVD	R6, (R4)(R5);MOVD	(R4)(R8), R6;AND	$4095, R6, R6;MOVD	R6, (R4)(R8);MOVW	ZR, (R4)(R5);MOVD	280(RSP), R1;CBNZ	R1, dc;MOVD	864(RSP), R3;MOVD	ZR, R6;MOVW	208(RSP), R2;JMP	de;dc:;MOVD	864(RSP), R3;CMP	R3, R1;BEQ	dd;LSR	$6, R1, R6;MOVD	$131072, R2;JMP	de;dd:;MOVD	ZR, R6;MOVD	$1073872896, R2;de:;ADD	$44, R7, R8;MOVW	R6, (R4)(R8);MOVD	1272(RSP), R6;MOVW	(R4)(R6), R8;MOVD	$-1111621633, R10;AND	R8, R10, R8;ORR	R2, R8, R8;MOVW	R8, (R4)(R6);MOVD	R7, R0;MOVW	220(RSP), R1
+MOVD	m+0(FP), R3
+MOVW	l2+24(FP), R10
+MOVW	204(RSP), R11;MOVW	208(RSP), R12;MOVD	512(RSP), R14;MOVD	928(RSP), R15;MOVD	R6, R16;MOVD	R5, R17
+MOVD	l1+16(FP), R20
+MOVD	1200(RSP), R22;MOVD	280(RSP), R2;MOVD	R9, R13;MOVD	864(RSP), R9;df:;MOVBU	(R4)(R17), R5;TBNZ	$1, R5, di;MOVD	R2, 264(RSP);MOVD	·_consts+800(SB), R5;MOVD	(R4)(R5), R5;CMP	R5, R2;BNE	dg;MOVD	·_consts+808(SB), R2;MOVW	(R4)(R2), R5;ADD	$1, R5, R5;MOVW	R5, (R4)(R2);SUB	$1, R13, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$2, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn1154(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R13;MOVD	264(RSP), R2;MOVD	R0, R3;dg:;SUB	$1, R13, R4;MOVD	R4, 256(R3);ADD	$8, R2, R1;MOVD	R1, 1144(RSP);MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn1209(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	256(R0), R4;MOVD	264(RSP), R5;CMP	R2, R5;BHS	T;ADD	$112, R5, R2;MOVW	(R3)(R2), R6;CMPW	$4, R6;BNE	dh;MOVD	$2, R6;MOVW	R6, (R3)(R2);dh:;ADD	$176, R5, R2;MOVW	(R3)(R2), R5;ORR	$33554432, R5, R5;MOVW	R5, (R3)(R2);SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	1144(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1222(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R13;MOVD	R0, R3;di:;SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$16, R1;MOVD	$32772, R2;MOVD R0, 8(RSP);STPW (R1, R2), 16(RSP);CALL Fn2626(SB);MOVD 24(RSP), R0;MOVD	R0, 296(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVD	1232(RSP), R6;MOVD	(R4)(R6), R7;TBNZ	$1, R7, dl;MOVD	568(RSP), R8;ADD	$59, R8, R9;MOVBU	(R4)(R9), R9;TBZ	$6, R9, dj;MOVD	·_consts+688(SB), R7;MOVD	(R4)(R7), R7;MOVD	·_consts+768(SB), R9;MOVD	(R4)(R9), R9;CMP	R7, R9;BEQ	dm;JMP	dk;dj:;MOVD	·_consts+768(SB), R9;MOVD	(R4)(R9), R9;SBFX	$26, R7, $37, R7;AND	$-64, R7, R7;CMP	R7, R9;BEQ	dm;dk:;CBZ	R7, dm;MOVD	R7, 904(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn3756(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	904(RSP), R2;ADD	$40, R2, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	904(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn3757(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	296(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	1232(RSP), R6;MOVD	568(RSP), R8;JMP	dm;dl:;AND	$-4, R7, R4;MOVD	R4, 592(RSP);SUB	$1, R5, R5;MOVD	R5, 256(R3);MOVD	R3, R0;MOVD	$15, R1;MOVD	$224, R2;MOVD	R4, R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	592(RSP), R4;ADD	$136, R4, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	296(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	1232(RSP), R6;MOVD	568(RSP), R8;dm:;ADD	$32, R8, R7;MOVD	24(R3), R9;MOVD	(R4)(R7), R7;CMP	R9, R0;BHS	T;ADD	$8, R0, R9;ADD	$48, R8, R10;ADD	$48, R0, R11;ADD	$40, R0, R12;MOVD	R12, 1232(RSP);ADD	$24, R8, R13;ADD	$24, R0, R14;ADD	$16, R8, R8;ADD	$16, R0, R15;ADD	$32, R0, R16;MOVD	R16, 1224(RSP);MOVD	R7, (R4)(R16);MOVD	ZR, (R4)(R9);MOVD	ZR, (R4)(R0);MOVD	1272(RSP), R7;MOVD	(R4)(R7), R7;SUB	$1, R5, R5;ADD	$32, R0, R2;MOVD	R2, 1144(RSP);ADD	$60, R0, R9;MOVD	R9, 1216(RSP);ADD	$56, R0, R9;MOVD	R9, 1136(RSP);MOVD	R7, (R4)(R9);MOVD	(R4)(R10), R7;MOVD	R7, (R4)(R11);MOVD	(R4)(R6), R6;MOVD	R6, (R4)(R12);MOVD	(R4)(R13), R6;MOVD	R6, (R4)(R14);MOVD	(R4)(R8), R6;MOVD	R6, (R4)(R15);MOVD	$196608, R6;MOVD	R6, (R4)(R16);MOVD	·_consts+112(SB), R6;MOVD	(R4)(R6), R1;MOVD	R5, 256(R3);MOVD	R3, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1219(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1216(RSP), R5;MOVW	ZR, (R3)(R5);MOVD	1136(RSP), R5;MOVW	(R3)(R5), R6;MOVD	$-524290, R7;AND	R7, R6, R7;MOVW	R7, (R3)(R5);MOVD	24(R0), R8;MOVD	928(RSP), R9;CMP	R8, R9;BHS	T;ADD	$177, R9, R8;MOVBU	(R3)(R8), R8;TBZ	$3, R8, dr;TBZ	$22, R6, dr;SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn14511(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	·_consts+760(SB), R3;MOVD	(R2)(R3), R3;CMP	R3, R0;BEQ	dn;MOVD	24(R1), R3;CMP	R3, R0;BHS	T;ADD	$96, R0, R3;MOVW	(R2)(R3), R2;JMP	do;dn:;MOVD	ZR, R2;do:;MOVW	R2, 200(RSP);MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2724(SB);MOVD 24(RSP), R0;MOVD	R0, 840(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn11308(SB);MOVD 24(RSP), R0;MOVD	R0, 584(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	$1, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn11291(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R1, R2);MOVD	840(RSP), R3;CMP	R1, R3;BHS	T;ADD	$992, R3, R4;MOVW	(R2)(R4), R5;AND	$8388608, R5, R5;MOVD	256(R0), R6;CMPW	$0, R5;MOVD	584(RSP), R5;CSEL	NE, R5, ZR, R5;CBNZ	R5, dp;MOVD	$366316, R3;JMP	dq;dp:;MOVD	R4, 1216(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn11308(SB);MOVD 24(RSP), R0;MOVD	R0, 576(RSP)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn11291(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1216(RSP), R3;MOVW	(R2)(R3), R3;AND	$8388608, R3, R3;MOVD	256(R0), R6;CMPW	$0, R3;MOVD	576(RSP), R3;CSEL	NE, R3, ZR, R3;ADD	$1404, R3, R3;dq:;MOVD	512(RSP), R4;SUB	$328, R4, R5;MOVD	$116916, R7;MOVD	R7, (R2)(R5);SUB	$336, R4, R5;MOVD	$69741, R7;MOVD	R7, (R2)(R5);SUB	$344, R4, R5;MOVD	R3, (R2)(R5);SUB	$352, R4, R3;MOVW	200(RSP), R5;MOVW	R5, (R2)(R3);MOVD	64(R0), R3;SUB	$16, R3, R5;MOVD	R5, 64(R0);MOVD	24(R0), R7;CMP	R5, R7;BLS	T;MOVD	R3, 360(RSP);SUB	$352, R4, R4;SUB	$8, R3, R3;MOVD	R4, (R2)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$454136, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	360(RSP), R5;MOVD	R5, 64(R0);MOVD	1136(RSP), R5;MOVW	(R3)(R5), R6;MOVD	$-4203009, R7;AND	R7, R6, R7;dr:;MOVD	1232(RSP), R6;MOVD	(R3)(R6), R8;AND	$-2, R8, R8;MOVD	R8, (R3)(R6);MOVD	1272(RSP), R8;MOVW	(R3)(R8), R9;ORR	$1, R9, R10;MOVW	R10, (R3)(R8);TBZ	$24, R7, ds;MOVD	$-386007042, R8;AND	R8, R7, R7;ORR	$131072, R7, R7;JMP	dt;ds:;MOVD	$-369098754, R8;AND	R8, R7, R7;dt:;ORR	$1, R7, R6;AND	$98304, R9, R7;MOVD	512(RSP), R8;SUB	$368, R8, R9;SUB	$360, R8, R10;SUB	$376, R8, R11;SUB	$16, R8, R12;SUB	$24, R8, R13;SUB	$8, R8, R14;SUB	$1, R4, R15;SUB	$368, R8, R16;SUB	$376, R8, R4;MOVD	$-369103105, R8;AND	R6, R8, R8;CMPW	$65536, R7;CSEL	EQ, R8, R6, R6;MOVW	R6, (R3)(R5);MOVD	ZR, (R3)(R9);MOVD	ZR, (R3)(R10);MOVD	$1, R5;MOVD	R5, (R3)(R11);MOVD	ZR, (R3)(R12);MOVD	ZR, (R3)(R13);MOVD	R5, (R3)(R14);MOVD	R15, 256(R0);MOVD	688(RSP), R1;MOVD	296(RSP), R2;MOVD	R16, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn3707(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	64(R0), R6;SUB	$32, R6, R2;MOVD	256(R0), R7;MOVD	R2, 64(R0);MOVD	1232(RSP), R8;MOVD	(R5)(R8), R8;TBZ	$1, R8, du;MOVD	296(RSP), R1;JMP	dx;du:;MOVD	296(RSP), R1;ADD	$59, R1, R3;MOVBU	(R5)(R3), R3;TBZ	$6, R3, dv;MOVD	·_consts+688(SB), R3;MOVD	(R5)(R3), R3;JMP	dw;dv:;SBFX	$26, R8, $37, R4;AND	$-64, R4, R3;dw:;MOVD	·_consts+768(SB), R4;MOVD	(R5)(R4), R4;CMP	R4, R3;BEQ	f1;dx:;MOVD	24(R0), R3;MOVD	1224(RSP), R4;MOVW	(R5)(R4), R4;CMP	R2, R3;BLS	T;MOVD	R6, 352(RSP);SUB	$4, R6, R3;MOVW	R4, (R5)(R3);TSTW	$65280, R4;BNE	i1;MOVD	1144(RSP), R2;MOVW	(R5)(R2), R8;MOVD	$65791, R9;AND	R9, R4, R10;CMPW	R4, R8;CSEL	EQ, R10, R8, R10;MOVW	R10, (R5)(R2);BEQ	i3;MOVD	R5, 1336(RSP);MOVD	R3, 1272(RSP);JMP	i5;dy:;CMPW	$3, R19;BEQ	ee;CMPW	$4, R19;BNE	ez;ADD	$60, R0, R5;MOVHU	(R4)(R5), R5;CBZW	R5, dz;MOVD	1184(RSP), R5;JMP	e8;dz:;MOVW	(R4)(R16), R5;TBZ	$30, R5, e0;CBZ	R9, e1;MOVD	R9, R2;JMP	e3;e0:;ADD	$44, R0, R6;MOVWU	(R4)(R6), R6;UBFIZ	$33, R6, $31, R6;CBNZ	R6, e2;e1:;TBNZ	$22, R5, e5;MOVD	1184(RSP), R5;JMP	e8;e2:;ASR	$27, R6, R6;MOVD	R9, R2;MOVD	R6, R9;e3:;TBNZ	$22, R5, e4;MOVD	1184(RSP), R5;MOVD	R2, R9;JMP	e8;e4:;MOVD	24(R3), R5;CMP	R5, R9;BHS	T;ADD	$124, R9, R5;MOVW	(R4)(R5), R5;TBNZ	$21, R5, e7;MOVD	R2, R9;e5:;ADD	$177, R20, R5;MOVBU	(R4)(R5), R5;TBZ	$3, R5, e6;MOVD	1184(RSP), R5;JMP	e8;e6:;MOVD	1184(RSP), R5;MOVW	(R4)(R5), R6;ORR	$256, R6, R6;MOVW	R6, (R4)(R5);JMP	e8;e7:;MOVD	1184(RSP), R5;MOVD	R2, R9;e8:;MOVD	512(RSP), R6;SUB	$120, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, e9;MOVD	$12, R7;JMP	ea;e9:;MOVD	24(R3), R8;CMP	R8, R7;BHS	T;ADD	$68, R7, R7;MOVHU	(R4)(R7), R7;ea:;MOVD	64(R3), R8;SUB	$16, R8, R14;MOVD	R14, 64(R3);MOVD	24(R3), R15;MOVD	$2375296, R16;CMP	R16, R15;BLS	T;MOVD	R8, 376(RSP);MOVD	R14, 816(RSP);MOVW	R7, 192(RSP);LDP	2375296(R4), (R2, R5);SUB	$1, R13, R6;MOVD	R6, 256(R3);MOVD	R3, R0;MOVD	R14, R1;MOVD	R5, R3;MOVD	$4, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);MOVD	256(R0), R7;MOVD	816(RSP), R8;CMP	R8, R5;BLS	T;MOVD	(R6)(R8), R2;MOVD	376(RSP), R3;MOVD	R3, 64(R0);MOVD	24(R0), R3;CMP	R3, R2;BHS	T;MOVD	R2, 528(RSP);MOVD	$1, R3;MOVH	R3, (R6)(R2);ADD	$68, R2, R3;MOVW	192(RSP), R4;MOVH	R4, (R6)(R3);ADD	$24, R2, R1;MOVD	R1, 792(RSP);ADD	$24, R2, R3;MOVD	R3, 1272(RSP);MOVD	R1, (R6)(R3);ADD	$32, R2, R3;MOVD	R3, 1232(RSP);MOVD	R1, (R6)(R3);ADD	$70, R2, R2;MOVHU	(R6)(R2), R3;ORR	$1, R3, R3;MOVH	R3, (R6)(R2);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn4267(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	568(RSP), R4;ADD	$16, R4, R5;MOVD	(R2)(R5), R5;MOVD	528(RSP), R6;ADD	$8, R6, R7;MOVD	R7, 1224(RSP);MOVD	R5, (R2)(R7);ADD	$24, R4, R7;MOVD	(R2)(R7), R7;ADD	$16, R6, R8;MOVD	R8, 1216(RSP);SUB	R5, R7, R5;MOVD	R5, (R2)(R8);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	1296(RSP), R1;MOVD	R4, R2;MOVW	204(RSP), R3;MOVD	R6, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);MOVD R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p41·Fn3585(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, eb;MOVD	32(R2), R5;MOVD	512(RSP), R6;SUB	$16, R6, R7;MOVD	ZR, (R5)(R7);SUB	$24, R6, R8;MOVD	ZR, (R5)(R8);SUB	$8, R6, R9;MOVD	$1, R10;MOVD	R10, (R5)(R9);MOVD	1272(RSP), R10;MOVD	(R5)(R10), R11;MOVD	792(RSP), R12;CMP	R12, R11;BEQ	ht;MOVD	R7, 1232(RSP);MOVD	R8, 1224(RSP);MOVD	R9, 1216(RSP);JMP	hg;eb:;MOVD	64(R2), R4;SUB	$32, R4, R5;MOVD	R5, 64(R2);MOVD	528(RSP), R0;CBZ	R0, ha;MOVD	R4, 368(RSP);MOVD	R5, 256(RSP);SUB	$1, R3, R4;MOVD	R4, 256(R2);MOVD	$18, R1;MOVD	R0, R3;MOVD	R2, R0;MOVD	$72, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	528(RSP), R2;MOVHU	(R4)(R2), R5;MOVD	256(R0), R6;CMPW	$1, R5;BNE	ec;MOVD	1272(RSP), R3;MOVD	(R4)(R3), R4;MOVD	792(RSP), R5;CMP	R5, R4;BEQ	h9;JMP	hd;ec:;CMPW	$2, R5;BNE	h9;MOVD	1216(RSP), R5;MOVD	(R4)(R5), R3;MOVD	·_consts+816(SB), R5;MOVD	(R4)(R5), R5;CMP	R3, R5;BHS	ed;MOVD	1232(RSP), R5;MOVBU	(R4)(R5), R5;CMPW	$1, R5;BNE	f2;ed:;MOVD	1224(RSP), R5;MOVD	(R4)(R5), R7;CBNZ	R7, f3;MOVD	1272(RSP), R5;MOVD	(R4)(R5), R2;MOVD	ZR, (R4)(R5);SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	528(RSP), R2;JMP	h9;ee:;MOVD	64(R3), R5;SUB	$16, R5, R6;MOVD	R6, 64(R3);MOVD	24(R3), R7;MOVD	$2374912, R8;CMP	R8, R7;BLS	T;MOVD	R5, 344(RSP);MOVD	R6, 832(RSP);LDP	2374912(R4), (R2, R5);SUB	$1, R13, R7;MOVD	R7, 256(R3);MOVD	R3, R0;MOVD	R6, R1;MOVD	R5, R3;MOVD	$32772, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL Fn2577(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);MOVD	256(R0), R7;MOVD	832(RSP), R8;CMP	R8, R5;BLS	T;MOVD	(R6)(R8), R3;MOVD	344(RSP), R4;MOVD	R4, 64(R0);MOVD	568(RSP), R4;ADD	$32, R4, R5;MOVD	24(R0), R8;MOVD	(R6)(R5), R5;CMP	R8, R3;BHS	T;MOVD	R3, 336(RSP);ADD	$8, R4, R8;ADD	$56, R3, R9;MOVD	R9, 1232(RSP);ADD	$48, R4, R10;ADD	$48, R3, R11;ADD	$40, R4, R12;ADD	$40, R3, R13;MOVD	R13, 1224(RSP);ADD	$24, R4, R14;ADD	$24, R3, R15;ADD	$16, R4, R16;ADD	$16, R3, R17;ADD	$36, R3, R19;ADD	$8, R3, R20;ADD	$32, R3, R21;MOVD	R21, 1216(RSP);MOVD	R5, (R6)(R21);MOVD	(R6)(R8), R5;MOVD	R5, (R6)(R20);MOVD	(R6)(R4), R4;MOVD	R4, (R6)(R3);MOVD	1272(RSP), R4;MOVD	(R6)(R4), R4;MOVD	R4, (R6)(R9);MOVD	(R6)(R10), R4;MOVD	R4, (R6)(R11);MOVD	(R6)(R12), R4;MOVD	R4, (R6)(R13);MOVD	(R6)(R14), R4;MOVD	R4, (R6)(R15);MOVD	(R6)(R16), R4;MOVD	R4, (R6)(R17);MOVW	ZR, (R6)(R19);MOVD	ZR, (R6)(R20);MOVD	ZR, (R6)(R3);MOVD	$196608, R4;MOVW	R4, (R6)(R21);MOVD	·_consts+112(SB), R4;MOVD	(R6)(R4), R1;SUB	$1, R7, R4;MOVD	R4, 256(R0);ADD	$32, R3, R2;MOVD	R2, 1144(RSP);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1219(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	336(RSP), R2;ADD	$60, R2, R4
+MOVD	l1+16(FP), R5
+ADD	$177, R5, R6;MOVD	256(R0), R7;MOVW	ZR, (R3)(R4);MOVD	1232(RSP), R4;MOVW	(R3)(R4), R8;MOVD	$-524290, R9;AND	R9, R8, R9;MOVW	R9, (R3)(R4);MOVBU	(R3)(R6), R6;TBZ	$3, R6, ej;TBZ	$22, R8, ej;SUB	$1, R7, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn14511(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	·_consts+760(SB), R3;MOVD	(R2)(R3), R3;CMP	R3, R0;BEQ	ef;MOVD	24(R1), R3;CMP	R3, R0;BHS	T;ADD	$96, R0, R3;MOVW	(R2)(R3), R2;JMP	eg;ef:;MOVD	ZR, R2;eg:;MOVW	R2, 196(RSP);MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2724(SB);MOVD 24(RSP), R0;MOVD	R0, 824(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R0, R2;MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn11308(SB);MOVD 24(RSP), R0;MOVD	R0, 616(RSP)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	$1, R2;MOVD	R0, R3;MOVD	R1, R0;MOVD	R3, R1;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn11291(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R1, R2);MOVD	824(RSP), R3;CMP	R1, R3;BHS	T;ADD	$992, R3, R4;MOVW	(R2)(R4), R5;AND	$8388608, R5, R5;MOVD	256(R0), R6;CMPW	$0, R5;MOVD	616(RSP), R5;CSEL	NE, R5, ZR, R5;CBNZ	R5, eh;MOVD	$366316, R3;JMP	ei;eh:;MOVD	R4, 1136(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn11308(SB);MOVD 24(RSP), R0;MOVD	R0, 608(RSP)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	R2, R0;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn11291(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1136(RSP), R3;MOVW	(R2)(R3), R3;AND	$8388608, R3, R3;MOVD	256(R0), R6;CMPW	$0, R3;MOVD	608(RSP), R3;CSEL	NE, R3, ZR, R3;ADD	$1404, R3, R3;ei:;MOVD	512(RSP), R4;SUB	$232, R4, R5;MOVD	$116916, R7;MOVD	R7, (R2)(R5);SUB	$240, R4, R5;MOVD	$69741, R7;MOVD	R7, (R2)(R5);SUB	$248, R4, R5;MOVD	R3, (R2)(R5);SUB	$256, R4, R3;MOVW	196(RSP), R5;MOVW	R5, (R2)(R3);MOVD	64(R0), R3;SUB	$16, R3, R5;MOVD	R5, 64(R0);MOVD	24(R0), R7;CMP	R5, R7;BLS	T;MOVD	R3, 392(RSP);SUB	$256, R4, R4;SUB	$8, R3, R3;MOVD	R4, (R2)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$454136, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7;MOVD	392(RSP), R4;MOVD	R4, 64(R0);MOVD	1232(RSP), R4;MOVW	(R3)(R4), R5;MOVD	$-4203009, R6;AND	R6, R5, R9;MOVD	336(RSP), R2
+MOVD	l1+16(FP), R5
+ej:;MOVD	1224(RSP), R10;MOVD	(R3)(R10), R11;AND	$-2, R11, R12;MOVD	R12, (R3)(R10);TBZ	$24, R9, ek;MOVD	$-386007041, R12;AND	R12, R9, R9;ORR	$131072, R9, R9;JMP	el;ek:;MOVD	$-369098753, R12;AND	R12, R9, R9;el:;MOVW	R9, (R3)(R4);MOVD	1272(RSP), R12;MOVW	(R3)(R12), R12;AND	$524288, R12, R12;ORR	R12, R9, R12;ORR	$131072, R12, R12;MOVW	R12, (R3)(R4);TBZ	$30, R9, em;MOVD	864(RSP), R9;JMP	en;em:;SBFX	$26, R11, $37, R11;AND	$-64, R11, R9;en:;MOVD	512(RSP), R11;SUB	$144, R11, R12;CBNZ	R9, eo;MOVD	ZR, (R3)(R12);MOVD	$1, R1;JMP	es;eo:;MOVD	R12, 600(RSP);MOVD	R9, 1064(RSP);MOVD	·_consts+800(SB), R6;MOVD	(R3)(R6), R6;CMP	R6, R9;BNE	ep;MOVD	·_consts+808(SB), R2;MOVW	(R3)(R2), R4;ADD	$1, R4, R4;MOVW	R4, (R3)(R2);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	$2, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL Fn1154(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R7;MOVD	1064(RSP), R9;ep:;ADD	$8, R9, R1;MOVD	R1, 696(RSP);SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1209(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	1064(RSP), R4;CMP	R2, R4;BHS	T;ADD	$112, R4, R5;MOVW	(R3)(R5), R3;MOVD	256(R0), R5;CMPW	$2, R3;BEQ	er;CMPW	$4, R3;BNE	eq;SUB	$1, R5, R3;MOVD	R3, 256(R0);ADD	$40, R4, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn15624(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1064(RSP), R5;ADD	$124, R5, R5;MOVW	(R3)(R5), R6;ORR	$1048576, R6, R6;MOVW	R6, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	696(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1222(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7;MOVD	600(RSP), R4;MOVD	$4294967297, R5;MOVD	R5, (R3)(R4);MOVD	336(RSP), R2;MOVD	1232(RSP), R4
+MOVD	l1+16(FP), R5
+MOVD	1224(RSP), R10;MOVD	512(RSP), R11;MOVD	$1, R1;JMP	es;eq:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	696(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1222(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7;MOVD	336(RSP), R2;MOVD	1232(RSP), R4
+MOVD	l1+16(FP), R5
+MOVD	1224(RSP), R10;MOVD	512(RSP), R11;MOVD	ZR, R1;JMP	es;er:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	696(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1222(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7;MOVD	336(RSP), R2;MOVD	1232(RSP), R4
+MOVD	l1+16(FP), R5
+MOVD	1224(RSP), R10;MOVD	512(RSP), R11;MOVD	ZR, R1;es:;CBZW	R1, f5;MOVW	(R3)(R4), R5;MOVD	1288(RSP), R6;MOVW	(R3)(R6), R6;BFI	$6, R6, $1, R5;MOVW	R5, (R3)(R4);SUB	$272, R11, R5;MOVD	ZR, (R3)(R5);SUB	$264, R11, R5;MOVD	ZR, (R3)(R5);SUB	$280, R11, R5;MOVD	$1, R6;MOVD	R6, (R3)(R5);SUB	$16, R11, R5;MOVD	ZR, (R3)(R5);SUB	$24, R11, R5;MOVD	ZR, (R3)(R5);SUB	$8, R11, R5;MOVD	R6, (R3)(R5);SUB	$1, R7, R5;MOVD	R5, 256(R0);SUB	$272, R11, R3;SUB	$280, R11, R4;MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn3707(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	64(R0), R6;SUB	$32, R6, R2;MOVD	256(R0), R7;MOVD	R2, 64(R0);MOVD	1224(RSP), R8;MOVD	(R5)(R8), R8;TBZ	$1, R8, et;MOVD	336(RSP), R1;JMP	ew;et:;MOVD	336(RSP), R1;ADD	$59, R1, R3;MOVBU	(R5)(R3), R3;TBZ	$6, R3, eu;MOVD	·_consts+688(SB), R3;MOVD	(R5)(R3), R3;JMP	ev;eu:;SBFX	$26, R8, $37, R4;AND	$-64, R4, R3;ev:;MOVD	·_consts+768(SB), R4;MOVD	(R5)(R4), R4;CMP	R4, R3;BEQ	f4;ew:;MOVD	24(R0), R3;MOVD	1216(RSP), R4;MOVW	(R5)(R4), R4;CMP	R2, R3;BLS	T;MOVD	R6, 384(RSP);SUB	$4, R6, R3;MOVW	R4, (R5)(R3);TSTW	$65280, R4;BNE	ex;MOVD	1144(RSP), R2;MOVW	(R5)(R2), R8;MOVD	$65791, R9;AND	R9, R4, R10;CMPW	R4, R8;CSEL	EQ, R10, R8, R10;MOVW	R10, (R5)(R2);BEQ	h4;MOVD	R5, 1328(RSP);MOVD	R3, 1272(RSP);JMP	h6;ex:;MOVW	(R5)(R3), R3;SUB	$8, R6, R4;MOVW	R3, (R5)(R4);SUB	$1, R7, R3;MOVD	R3, 256(R0);SUB	$8, R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4249(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R3;ey:;MOVD	·_consts+112(SB), R4;MOVD	(R5)(R4), R1;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	1144(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1221(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R13;MOVD	384(RSP), R3;MOVD	R3, 64(R0);MOVD	R0, R3;ez:;SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	1296(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4304(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZ	R0, c5;JMP	as;f0:;SUB	$312, R14, R9;MOVD	$12474, R10;MOVW	R10, (R4)(R9);SUB	$320, R14, R9;MOVD	$328893, R10;MOVD	R10, (R4)(R9);MOVD	64(R3), R9;SUB	$16, R9, R10;MOVD	R10, 64(R3);MOVD	24(R3), R11;CMP	R10, R11;BLS	T;SUB	$8, R9, R10;SUB	$320, R14, R11;MOVD	R11, (R4)(R10);SUB	$1, R13, R10;MOVD	R10, 256(R3);SUB	$8, R9, R2;MOVD	R3, R0;MOVD	$315500, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	i8;f1:;MOVD	24(R0), R3;CMP	R2, R3;BLS	T;SUB	$24, R6, R3;MOVD	$913, R4;MOVW	R4, (R5)(R3);MOVD	$330654, R3;MOVD	R3, (R5)(R2);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	$297357, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	i0;f2:;MOVD	1224(RSP), R5;f3:;MOVD	368(RSP), R7;SUB	$8, R7, R8;MOVD	24(R0), R9;MOVD	(R4)(R5), R5;CMP	R8, R9;BLS	T;MOVD	$9175, R9;MOVW	R9, (R4)(R8);SUB	$16, R7, R8;MOVD	24(R0), R9;CMP	R8, R9;BLS	T;MOVD	$328893, R9;MOVD	R9, (R4)(R8);MOVD	24(R0), R8;MOVD	256(RSP), R2;CMP	R2, R8;BLS	T;SUB	$24, R7, R7;MOVD	R5, (R4)(R7);MOVD	R3, (R4)(R2);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$276613, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	hb;f4:;MOVD	24(R0), R3;CMP	R2, R3;BLS	T;SUB	$24, R6, R3;MOVD	$913, R4;MOVW	R4, (R5)(R3);MOVD	$330654, R3;MOVD	R3, (R5)(R2);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	$297357, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	h3;f5:;ADD	$59, R2, R9;MOVBU	(R3)(R9), R9;TBZ	$6, R9, f6;MOVD	·_consts+688(SB), R9;MOVD	(R3)(R9), R9;JMP	f7;f6:;ADD	$44, R2, R10;MOVWU	(R3)(R10), R10;UBFIZ	$33, R10, $31, R10;ASR	$27, R10, R9;f7:;MOVD	24(R0), R10;CMP	R10, R9;BHS	T;ADD	$112, R9, R9;MOVW	(R3)(R9), R9;SUB	$288, R11, R10;MOVD	$12949, R12;MOVW	R12, (R3)(R10);SUB	$296, R11, R10;MOVD	$328893, R12;MOVD	R12, (R3)(R10);SUB	$304, R11, R10;MOVW	R9, (R3)(R10);MOVD	64(R0), R9;SUB	$16, R9, R10;MOVD	R10, 64(R0);MOVD	24(R0), R12;CMP	R10, R12;BLS	T;SUB	$8, R9, R10;SUB	$304, R11, R11;MOVD	R11, (R3)(R10);SUB	$1, R7, R10;MOVD	R10, 256(R0);SUB	$8, R9, R2;MOVD	$304493, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	h2;f8:;CALL Hp2(SB);JMP	h1;f9:;SUB	$16, R14, R5;CMP	R5, R15;BLS	T;MOVD	$12711, R6;MOVW	R6, (R4)(R5);MOVD	24(R3), R5;CMP	R2, R5;BLS	T;SUB	$24, R14, R5;MOVD	$328893, R6;MOVD	R6, (R4)(R5);MOVD	$3, R5;MOVW	R5, (R4)(R2);SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$297535, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	h0;fa:;MOVD	64(R3), R5;MOVD	R5, 416(RSP);SUB	$32, R5, R6;MOVD	R6, 64(R3);MOVD	688(RSP), R1;ADD	$177, R1, R7;MOVBU	(R4)(R7), R7;TBZ	$1, R7, fe;ADD	$168, R1, R7;MOVD	(R4)(R7), R7;CBZ	R7, fe;MOVD	24(R3), R2;CMP	R2, R7;BHS	T;ADD	$8, R7, R8;MOVWU	(R4)(R8), R9;ADD	R7, R9, R9;CMP	R9, R2;BLS	T;MOVD	R6, 248(RSP);MOVD	R7, 240(RSP);MOVD	R13, 1152(RSP);ADD	$8, R9, R2;MOVW	(R4)(R2), R3;ADD	$12, R7, R5;MOVW	(R4)(R5), R6;SUB	R6, R3, R3;MOVW	R3, (R4)(R2);MOVW	ZR, (R4)(R5);MOVWU	(R4)(R2), R2;MOVD	·_consts+712(SB), R3;MOVD	(R4)(R3), R5;ADD	$1, R5, R1;MOVD	(R4)(R7), R6;MOVD	R6, 664(RSP);MOVD	R1, (R4)(R3);MOVD	·_consts+720(SB), R3;MOVD	(R4)(R3), R3;MOVWU	(R4)(R8), R4;ADD	R2, R4, R2;MOVD	R2, 656(RSP);ADD	$12, R2, R4;MOVD	R4, 736(RSP);MADD	R3, R2, R5, R2;ADD	$12, R2, R0;STP (R0, R1), 8(RSP);CALL Hp6(SB);MOVD 24(RSP), R0;MOVD	·_consts+720(SB), R2;MOVD	1304(RSP), R3;MOVD	R0, (R3)(R2);MOVD	·_consts+728(SB), R2;MOVD	(R3)(R2), R4;MOVD	736(RSP), R5;CMP	R5, R4;BHS	fb;MOVD	R5, (R3)(R2);fb:;MOVD	656(RSP), R8;MOVD	$4107, R9;ADD	R9, R8, R8;AND	$34359734272, R8, R8;MOVD	R8, 728(RSP);MOVD	664(RSP), R9;CMP	R8, R9;BHI	fc
+MOVD	m+0(FP), R0
+MOVD	240(RSP), R7;MOVD	R3, R4;MOVD	1152(RSP), R13;JMP	fd;fc:
+MOVD	m+0(FP), R0
+MOVD	24(R0), R10;MOVD	248(RSP), R7;CMP	R7, R10;BLS	T;MOVD	688(RSP), R10;ADD	$168, R10, R10;MOVD	R10, 648(RSP);LSR	$4, R10, R10;MOVD	$1347595483, R11;MULW	R10, R11, R10;MOVD	416(RSP), R11;SUB	$4, R11, R12;SUB	$24, R11, R13;SUB	$8, R11, R14;MOVD	$18, R15;MOVD	R15, (R3)(R14);MOVD	1152(RSP), R15;SUB	$1, R15, R15;SUB	$24, R11, R1;ADD	$4096, R9, R4;ADD	$4096, R8, R5;SUB	$16, R11, R8;MOVD	R8, 1288(RSP);RORW	$16, R10, R9;EOR	R9, R10, R9;MOVD	$4278255360, R11;AND	R9, R11, R9;RORW	$8, R10, R11;EOR	R9>>8, R11, R9;EOR	R9, R10, R9;LSL	$2, R9, R9;ORR	$1, R9, R9;MOVW	R9, (R3)(R12);MOVD	ZR, (R3)(R8);MOVD	ZR, (R3)(R13);MOVD	(R3)(R14), R8;MOVD	R8, (R3)(R7);MOVD	·_consts+664(SB), R8;MOVD	(R3)(R8), R2;MOVD	R15, 256(R0);MOVD	240(RSP), R3;MOVD	$8421636, R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVW R6, 56(RSP);MOVD R7, 64(RSP);CALL Fn3462(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	1288(RSP), R8;MOVD	(R4)(R8), R7;MOVD	256(R0), R13;MOVD	648(RSP), R8;MOVD	R7, (R4)(R8);fd:;MOVD	24(R0), R3;CMP	R3, R7;BHS	T;MOVD	728(RSP), R3;MOVD	R3, (R4)(R7);MOVD	688(RSP), R1;MOVD	R0, R3;MOVD	416(RSP), R5;fe:;SUB	$16, R5, R2;MOVD	R2, 64(R3);MOVD	·_consts+112(SB), R6;MOVD	24(R3), R7;MOVD	(R4)(R6), R6;CMP	R2, R7;BLS	T;SUB	$8, R5, R7;MOVD	$-4294967296, R8;MOVD	R8, (R4)(R7);MOVD	24(R3), R8;MOVD	1160(RSP), R9;MOVW	(R4)(R9), R10;CMP	R8, R6;BHS	T;ADD	$1928, R6, R8;MOVW	(R4)(R8), R8;CMPW	R10, R8;BNE	fg;MOVW	ZR, (R4)(R9);MOVD	1168(RSP), R8;MOVD	(R4)(R8), R9;AND	$4294967295, R9, R10;MOVD	R10, (R4)(R8);MOVD	R10, (R4)(R7);TST	$1879048192, R9;BEQ	ff;MOVD	R6, 960(RSP);MOVD	R10, (R4)(R2);SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1205(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R13;MOVD	688(RSP), R1;MOVD	R0, R3;MOVD	416(RSP), R5;MOVD	960(RSP), R6;ff:;ADD	$1244, R6, R7;MOVW	(R4)(R7), R8;SUB	$1, R8, R9;MOVW	R9, (R4)(R7);CBNZW	R8, fh;fg:;CALL Hp2(SB);JMP	gz;fh:;ADD	$1217, R6, R7;MOVBU	(R4)(R7), R7;TBZ	$2, R7, fi;SUB	$1, R13, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	R1, R2;MOVD	R6, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1203(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R13;MOVD	R0, R3;MOVD	416(RSP), R5;fi:;MOVD	R5, 64(R3);MOVD	512(RSP), R1;SUB	$96, R1, R1;MOVD	R1, 1288(RSP);SUB	$1, R13, R2;MOVW	(R4)(R1), R1;MOVW	R1, 176(RSP);MOVD	R2, 256(R3);MOVD	R3, R0;MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVD	256(R1), R4;CMP	R2, R0;BHS	T;ADD	$1256, R0, R5;MOVD	ZR, (R3)(R5);MOVD	512(RSP), R5;SUB	$92, R5, R6;MOVW	(R3)(R6), R7;AND	$12, R7, R8;CMPW	$8, R8;BEQ	fj;SUB	$120, R5, R6;MOVD	(R3)(R6), R6;MOVD	1296(RSP), R10;MOVD	R6, R8;JMP	fm;fj:;MOVD	1288(RSP), R8;MOVBU	(R3)(R8), R8;TBNZ	$2, R8, fk;SUB	$64, R5, R8;MOVD	(R3)(R8), R8;MOVD	1296(RSP), R10;JMP	fl;fk:;SUB	$40, R5, R9;MOVD	(R3)(R9), R9;SUB	$88, R5, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R11;MOVD	R11, (R3)(R10);MOVD	1296(RSP), R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R8;fl:;MOVD	R8, (R3)(R10);SUB	$40, R5, R8;MOVD	ZR, (R3)(R8);SUB	$48, R5, R8;MOVD	(R3)(R8), R8;SUB	$120, R5, R9;MOVD	R8, (R3)(R9);SUB	$32, R5, R9;MOVD	(R3)(R9), R11;MOVD	ZR, (R3)(R9);SUB	$112, R5, R9;MOVD	R11, (R3)(R9);AND	$-13, R7, R7;MOVW	R7, (R3)(R6);SUB	$56, R5, R7;MOVD	(R3)(R7), R7;SUB	$128, R5, R9;MOVD	R7, (R3)(R9);fm:;MOVW	176(RSP), R0;TBZ	$2, R0, fn;SUB	$112, R5, R6;MOVD	(R3)(R6), R2;CBZ	R2, fo;MOVD	24(R1), R6;CMP	R6, R2;BHS	T;ADD	$40, R2, R6;MOVD	(R3)(R6), R6;AND	$3, R6, R6;CMP	$3, R6;BEQ	fo;SUB	$1, R4, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	R8, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R1;MOVD	512(RSP), R5;JMP	fo;fn:;SUB	$1, R4, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	R10, R1;STP (R0, R1), 8(RSP);CALL Fn4317(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	R0, R1;MOVD	512(RSP), R5;fo:;MOVD	R4, 800(RSP);CMP	$192, R5;BEQ	fp;SUB	$48, R5, R6;MOVD	(R3)(R6), R6;MOVD	672(RSP), R7;MOVD	R6, (R3)(R7);fp:;SUB	$112, R5, R4;MOVD	ZR, (R3)(R4);SUB	$120, R5, R4;MOVD	ZR, (R3)(R4);SUB	$92, R5, R4;MOVD	R1, R0;MOVD	R4, R1;MOVD	ZR, R2;MOVD	$68, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	800(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	$2371608, R1;MOVD	688(RSP), R2;MOVD	$224, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn3435(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, fq;MOVD	688(RSP), R1;JMP	fr;fq:;MOVD	32(R4), R6;MOVD	·_consts+656(SB), R7;MOVD	(R6)(R7), R7;MOVD	688(RSP), R1;LSR	$8, R1, R8;AND	$34359738352, R8, R8;ADD	R8, R7, R7;MOVD	$34359738368, R8;ADD	R8, R7, R7;MOVD	24(R4), R8;CMP	R7, R8;BLS	T;MOVHU	(R6)(R7), R7;AND	$1023, R7, R7;CMPW	$15, R7;BEQ	fs;fr:;SUB	$1, R5, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	R1, R2;MOVD	$15, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2567(SB);CALL Hp2(SB);JMP	gy;fs:;MOVD	1208(RSP), R7;MOVW	(R6)(R7), R8;SUB	$1, R8, R9;MOVW	R9, (R6)(R7);CBZW	R8, fw;CMPW	$1, R8;BEQ	ft;MOVD	R4, R0;JMP	gb;ft:;MOVD	64(R4), R2;SUB	$48, R2, R3;MOVD	R3, 64(R4);MOVD	24(R4), R7;CMP	R3, R7;BLS	T;MOVD	R2, 408(RSP);SUB	$24, R2, R3;MOVD	R3, 1288(RSP);MOVD	ZR, (R6)(R3);SUB	$16, R2, R3;MOVD	R3, 1272(RSP);SUB	$24, R2, R2;MOVD	R2, 1296(RSP);MOVD	R2, (R6)(R3);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1209(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1184(RSP), R3;MOVW	(R2)(R3), R4;ORR	$1024, R4, R5;AND	$6291456, R4, R4;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);CMPW	$2097152, R4;BNE	fu;MOVD	688(RSP), R1;JMP	g1;fu:;CMPW	$4194304, R4;BEQ	fv;MOVD	688(RSP), R1;JMP	g2;fv:;MOVD	688(RSP), R1;ADD	$24, R1, R9;MOVD	(R2)(R9), R9;ADD	$24, R1, R10;CMP	R10, R9;BEQ	g1;MOVD	R10, 640(RSP);JMP	fz;fw:;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL Fn15617(SB);CALL Hp2(SB);fx:;HINT	$0;JMP	fx;fy:;MOVD	688(RSP), R1;MOVD	1184(RSP), R3;MOVD	R10, R6;MOVD	R11, R10;fz:;MOVD	R9, 952(RSP);SUB	$1, R6, R4;TBZ	$63, R4, g0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	952(RSP), R9;MOVD	R0, R4
+MOVD	m+0(FP), R0
+g0:;SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	R9, R1;MOVD	$2, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn4271(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	688(RSP), R1;MOVD	952(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4268(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	688(RSP), R1;MOVD	952(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4251(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	952(RSP), R5;CMP	R3, R5;BHS	T;MOVD	(R4)(R5), R9;MOVD	256(R0), R10;MOVD	640(RSP), R11;CMP	R11, R9;BNE	fy;MOVD	1184(RSP), R9;MOVW	(R4)(R9), R5;MOVD	688(RSP), R1;MOVD	R9, R3;MOVD	R4, R2;MOVD	R10, R6;g1:;AND	$-6291457, R5, R5;MOVW	R5, (R2)(R3);g2:;TBZ	$9, R5, g3;ADD	$168, R1, R9;MOVD	(R2)(R9), R10;CBZ	R10, g3;MOVD	24(R0), R7;CMP	R7, R10;BHS	T;MOVD	R9, 1256(RSP);MOVD	(R2)(R10), R7;ADD	$168, R1, R8;LSR	$4, R8, R8;MOVD	$1347595483, R9;MULW	R8, R9, R8;MOVD	408(RSP), R9;SUB	$4, R9, R11;SUB	$8, R9, R12;MOVD	$18, R13;MOVD	R13, (R2)(R12);SUB	$32, R9, R13;SUB	$1, R6, R6;ADD	$4096, R7, R3;SUB	$32, R9, R5;RORW	$16, R8, R7;EOR	R7, R8, R7;MOVD	$4278255360, R9;AND	R7, R9, R7;RORW	$8, R8, R9;EOR	R7>>8, R9, R7;EOR	R7, R8, R7;LSL	$2, R7, R7;ORR	$1, R7, R7;MOVW	R7, (R2)(R11);MOVD	(R2)(R12), R7;MOVD	R7, (R2)(R13);MOVD	·_consts+664(SB), R7;MOVD	(R2)(R7), R1;MOVD	R6, 256(R0);MOVD	R10, R2;MOVD	$8388608, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn3463(SB);MOVD 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	1256(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	1184(RSP), R7;MOVW	(R2)(R7), R8;AND	$-513, R8, R8;MOVW	R8, (R2)(R7);MOVD	688(RSP), R1;g3:;MOVD	1192(RSP), R9;MOVHU	(R2)(R9), R9;MOVD	408(RSP), R10;SUB	$40, R10, R11;MOVD	ZR, (R2)(R11);SUB	$8, R10, R11;MOVD	ZR, (R2)(R11);SUB	$1, R6, R11;MOVD	R11, 256(R0);MOVW	R9, R9;AND	$31, R9, R9;MOVD	$-1, R11;LSL	R9, R11, R9;SUB	$40, R10, R5;MOVW	R9, R3;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R6;MOVD	1296(RSP), R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);STP (R5, R6), 48(RSP);STP (R7, R8), 64(RSP);CALL Fn3522(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;MOVD	1288(RSP), R11;MOVD	(R9)(R11), R12;CBZ	R12, g8;JMP	g5;g4:;MOVD	R5, R11;MOVD	R4, R10;MOVD	R6, R12;MOVD	R3, R9;g5:;SUB	$1, R10, R1;TBZ	$63, R1, g6;MOVD	R9, 1304(RSP);MOVD	R12, 856(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	1304(RSP), R9;MOVD	1288(RSP), R11;MOVD	856(RSP), R12;MOVD	R0, R1
+MOVD	m+0(FP), R0
+g6:;MOVD	24(R0), R3;CMP	R3, R12;BHS	T;MOVD	(R9)(R12), R3;MOVD	R3, (R9)(R11);CBNZ	R3, g7;MOVD	1272(RSP), R3;MOVD	1296(RSP), R4;MOVD	R4, (R9)(R3);g7:;MOVD	ZR, (R9)(R12);SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	ZR, R1;MOVD	R12, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn3492(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1288(RSP), R5;MOVD	(R3)(R5), R6;CBNZ	R6, g4;MOVD	R3, R9;MOVD	R4, R10;g8:;MOVD	1200(RSP), R3;MOVD	(R9)(R3), R1;CBZ	R1, g9;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4787(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;g9:;MOVD	688(RSP), R1;ADD	$144, R1, R3;MOVD	(R9)(R3), R3;CBZ	R3, ga;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn3683(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R10;MOVD	688(RSP), R1;ga:;SUB	$1, R10, R3;MOVD	R3, 256(R0);MOVD	$1714888, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1195(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	688(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn3679(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$15, R1;MOVD	688(RSP), R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2603(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R5;MOVD	408(RSP), R3;MOVD	R3, 64(R0);gb:;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$2371608, R1
+MOVD	l1+16(FP), R2
+MOVD	$224, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn3435(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, gc;MOVD	32(R4), R3;MOVD	·_consts+656(SB), R6;MOVD	(R3)(R6), R6;MOVD	1264(RSP), R7;ADD	R7, R6, R6;MOVD	$34359738368, R7;ADD	R7, R6, R6;MOVD	24(R4), R7;CMP	R6, R7;BLS	T;MOVHU	(R3)(R6), R6;AND	$1023, R6, R6;CMPW	$15, R6;BEQ	gd;gc:;SUB	$1, R5, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	$15, R1
+MOVD	l1+16(FP), R2
+MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2567(SB);CALL Hp2(SB);JMP	gx;gd:;MOVD	1048(RSP), R1;MOVW	(R3)(R1), R6;SUB	$1, R6, R7;MOVW	R7, (R3)(R1);CBNZW	R6, ge;SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn15617(SB);CALL Hp2(SB);JMP	gw;ge:;CMPW	$1, R6;BEQ	gf;MOVD	R4, R0;JMP	gr;gf:;MOVD	64(R4), R2;SUB	$48, R2, R6;MOVD	R6, 64(R4);MOVD	24(R4), R7;CMP	R6, R7;BLS	T;MOVD	R2, 472(RSP);SUB	$24, R2, R6;MOVD	R6, 1288(RSP);MOVD	ZR, (R3)(R6);SUB	$16, R2, R6;MOVD	R6, 1272(RSP);SUB	$24, R2, R2;MOVD	R2, 1296(RSP);MOVD	R2, (R3)(R6);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1209(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	1176(RSP), R3;MOVW	(R2)(R3), R4;ORR	$1024, R4, R5;AND	$6291456, R4, R4;MOVD	256(R0), R6;MOVW	R5, (R2)(R3);CMPW	$2097152, R4;BNE	gg
+MOVD	l1+16(FP), R1
+JMP	gl;gg:;CMPW	$4194304, R4;BEQ	gh
+MOVD	l1+16(FP), R1
+JMP	gm;gh:
+MOVD	l1+16(FP), R1
+ADD	$24, R1, R9;MOVD	(R2)(R9), R9;ADD	$24, R1, R10;CMP	R10, R9;BEQ	gl;MOVD	R10, 680(RSP);JMP	gj;gi:
+MOVD	l1+16(FP), R1
+MOVD	1176(RSP), R3;MOVD	R10, R6;MOVD	R11, R10;gj:;MOVD	R9, 944(RSP);SUB	$1, R6, R4;TBZ	$63, R4, gk;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	944(RSP), R9;MOVD	R0, R4
+MOVD	m+0(FP), R0
+gk:;SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	R9, R1;MOVD	$2, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn4271(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+MOVD	944(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4268(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+MOVD	944(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4251(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	944(RSP), R5;CMP	R3, R5;BHS	T;MOVD	(R4)(R5), R9;MOVD	256(R0), R10;MOVD	680(RSP), R11;CMP	R11, R9;BNE	gi;MOVD	1176(RSP), R9;MOVW	(R4)(R9), R5
+MOVD	l1+16(FP), R1
+MOVD	R9, R3;MOVD	R4, R2;MOVD	R10, R6;gl:;AND	$-6291457, R5, R5;MOVW	R5, (R2)(R3);gm:;TBZ	$9, R5, gn;ADD	$168, R1, R9;MOVD	(R2)(R9), R10;CBZ	R10, gn;MOVD	24(R0), R7;CMP	R7, R10;BHS	T;MOVD	R9, 1256(RSP);MOVD	(R2)(R10), R7;MOVD	472(RSP), R8;SUB	$8, R8, R9;MOVD	$18, R11;MOVD	R11, (R2)(R9);ADD	$168, R1, R11;LSR	$4, R11, R11;MOVD	$1347595483, R12;MULW	R11, R12, R11;SUB	$4, R8, R12;SUB	$32, R8, R13;SUB	$1, R6, R6;ADD	$4096, R7, R3;SUB	$32, R8, R5;RORW	$16, R11, R7;EOR	R7, R11, R7;MOVD	$4278255360, R8;AND	R7, R8, R7;RORW	$8, R11, R8;EOR	R7>>8, R8, R7;EOR	R7, R11, R7;LSL	$2, R7, R7;ORR	$1, R7, R7;MOVW	R7, (R2)(R12);MOVD	(R2)(R9), R7;MOVD	R7, (R2)(R13);MOVD	·_consts+664(SB), R7;MOVD	(R2)(R7), R1;MOVD	R6, 256(R0);MOVD	R10, R2;MOVD	$8388608, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn3463(SB);MOVD 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6;MOVD	1256(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	1176(RSP), R7;MOVW	(R2)(R7), R8;AND	$-513, R8, R8;MOVW	R8, (R2)(R7)
+MOVD	l1+16(FP), R1
+gn:;MOVD	1240(RSP), R9;MOVHU	(R2)(R9), R9;MOVD	472(RSP), R10;SUB	$40, R10, R11;MOVD	ZR, (R2)(R11);SUB	$8, R10, R11;MOVD	ZR, (R2)(R11);SUB	$1, R6, R11;MOVD	R11, 256(R0);MOVW	R9, R9;AND	$31, R9, R9;MOVD	$-1, R11;LSL	R9, R11, R9;SUB	$40, R10, R5;MOVW	R9, R3;MOVD	ZR, R2;MOVD	ZR, R4;MOVD	ZR, R6;MOVD	1296(RSP), R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);STP (R5, R6), 48(RSP);STP (R7, R8), 64(RSP);CALL Fn3522(SB);MOVW 80(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;MOVD	1288(RSP), R11;MOVD	(R9)(R11), R12;CBNZ	R12, gt;go:;MOVD	1280(RSP), R3;MOVD	(R9)(R3), R1;CBZ	R1, gp;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn4787(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R10;gp:
+MOVD	l1+16(FP), R1
+ADD	$144, R1, R3;MOVD	(R9)(R3), R3;CBZ	R3, gq;SUB	$1, R10, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn3683(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R10
+MOVD	l1+16(FP), R1
+gq:;SUB	$1, R10, R3;MOVD	R3, 256(R0);MOVD	$1714888, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1195(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn3679(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$15, R1
+MOVD	l1+16(FP), R2
+MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2603(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	472(RSP), R4;MOVD	R4, 64(R0);gr:;MOVD	64(R0), R4;SUB	$16, R4, R6;MOVD	R6, 64(R0);MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	R4, 464(RSP);SUB	$8, R4, R4;MOVD	ZR, (R3)(R4);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$457986, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	464(RSP), R3;MOVD	R3, 64(R0);MOVD	512(RSP), R9;MOVD	ZR, R1;JMP	ao;gs:;MOVD	R5, R11;MOVD	R4, R10;MOVD	R6, R12;MOVD	R3, R9;gt:;SUB	$1, R10, R1;TBZ	$63, R1, gu;MOVD	R9, 1304(RSP);MOVD	R12, 848(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	1304(RSP), R9;MOVD	1288(RSP), R11;MOVD	848(RSP), R12;MOVD	R0, R1
+MOVD	m+0(FP), R0
+gu:;MOVD	24(R0), R3;CMP	R3, R12;BHS	T;MOVD	(R9)(R12), R3;MOVD	R3, (R9)(R11);CBNZ	R3, gv;MOVD	1272(RSP), R3;MOVD	1296(RSP), R4;MOVD	R4, (R9)(R3);gv:;MOVD	ZR, (R9)(R12);SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	ZR, R1;MOVD	R12, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn3492(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1288(RSP), R5;MOVD	(R3)(R5), R6;CBNZ	R6, gs;MOVD	R3, R9;MOVD	R4, R10;JMP	go;gw:;HINT	$0;JMP	gw;gx:;JMP	gx;gy:;HINT	$0;JMP	gy;gz:;HINT	$0;JMP	gz;h0:;HINT	$0;JMP	h0;h1:;HINT	$0;JMP	h1;h2:;JMP	h2;h3:;HINT	$0;JMP	h3;h4:;MOVW	R4, (R5)(R3);MOVD	R7, R3;JMP	ey;h5:;MOVD	R7, R8;MOVD	R4, R7;h6:;SUB	$1, R7, R4;TBZ	$63, R4, h7;MOVW	R8, 228(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	336(RSP), R1;MOVD	1144(RSP), R2;MOVD	1272(RSP), R3;MOVD	1328(RSP), R5;MOVD	384(RSP), R6;MOVW	228(RSP), R8;MOVD	$65791, R9;MOVD	R0, R4
+MOVD	m+0(FP), R0
+h7:;TSTW	$65280, R8;BNE	h8;MOVW	(R5)(R2), R7;AND	R9, R8, R10;CMPW	R7, R8;CSEL	EQ, R10, R7, R10;MOVW	R10, (R5)(R2);BNE	h5;MOVD	R4, R7;MOVD	R8, R4;JMP	h4;h8:;MOVW	R8, (R5)(R3);MOVD	R4, R7;JMP	ex;h9:;SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$18, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn2603(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	R0, R2;MOVD	368(RSP), R4;ha:;MOVD	R4, 64(R2);MOVD	R3, R13;MOVD	R2, R3;JMP	ez;hb:;JMP	hb;hc:;MOVD	528(RSP), R2;MOVD	R5, R6;MOVD	R3, R4;MOVD	1272(RSP), R3;MOVD	792(RSP), R5;hd:;MOVD	R4, 784(RSP);SUB	$1, R6, R1;TBZ	$63, R1, he;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	528(RSP), R2;MOVD	784(RSP), R4;MOVD	R0, R1
+MOVD	m+0(FP), R0
+he:;SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	R2, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p99·Fn3706(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	784(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p95·Fn3509(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	1272(RSP), R4;MOVD	(R3)(R4), R3;MOVD	256(R0), R5;MOVD	792(RSP), R6;CMP	R6, R3;BNE	hc;MOVD	528(RSP), R2;MOVD	R5, R6;JMP	h9;hf:;MOVD	R0, R2;MOVD	1232(RSP), R7;MOVD	1224(RSP), R8;MOVD	1216(RSP), R9;MOVD	R5, R10;MOVD	792(RSP), R12;MOVD	R6, R11;MOVD	R3, R5;MOVD	512(RSP), R6;MOVD	R4, R3;hg:;MOVD	R11, 288(RSP);SUB	$1, R3, R1;TBZ	$63, R1, hh;MOVD	R5, 1304(RSP);MOVD	R2, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	1304(RSP), R5;MOVD	512(RSP), R6;MOVD	1232(RSP), R7;MOVD	1224(RSP), R8;MOVD	1216(RSP), R9;MOVD	1272(RSP), R10;MOVD	288(RSP), R11;MOVD	792(RSP), R12;MOVD	R0, R1;hh:;MOVD	24(R2), R3;CMP	R3, R11;BHS	T;ADD	$8, R11, R4;MOVD	(R5)(R4), R13;CMP	R3, R13;BHS	T;MOVD	(R5)(R13), R14;CMP	R14, R11;BNE	hp;MOVD	(R5)(R11), R14;CMP	R3, R14;BHS	T;ADD	$8, R14, R3;MOVD	(R5)(R3), R15;CMP	R15, R11;BNE	hp;ADD	$32, R11, R7;MOVD	R7, 1136(RSP);SUB	$1, R1, R8;ADD	$32, R11, R9;MOVD	R9, 1144(RSP);SUB	$200, R6, R10;MOVD	R10, 1128(RSP);SUB	$208, R6, R10;MOVD	R10, 1120(RSP);SUB	$216, R6, R10;MOVD	R10, 1112(RSP);SUB	$208, R6, R10;MOVD	R10, 1104(RSP);SUB	$216, R6, R6;MOVD	R6, 1096(RSP);ADD	$40, R11, R6;MOVD	R6, 1088(RSP);MOVD	528(RSP), R6;ADD	$64, R6, R6;MOVW	(R5)(R6), R10;SUB	$1, R10, R10;MOVW	R10, (R5)(R6);MOVD	R14, (R5)(R13);MOVD	R13, (R5)(R3);MOVD	ZR, (R5)(R11);MOVD	ZR, (R5)(R4);MOVD	$196608, R3;MOVW	R3, (R5)(R7);MOVD	·_consts+112(SB), R3;MOVD	(R5)(R3), R1;MOVD	R8, 256(R2);MOVD	R2, R0;MOVD	R9, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1219(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	1232(RSP), R5;MOVD	(R3)(R5), R5;MOVD	1128(RSP), R6;MOVD	R5, (R3)(R6);MOVD	1224(RSP), R5;MOVD	(R3)(R5), R5;MOVD	1120(RSP), R6;MOVD	R5, (R3)(R6);MOVD	1216(RSP), R5;MOVD	(R3)(R5), R5;MOVD	1112(RSP), R6;MOVD	R5, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	688(RSP), R1;MOVD	288(RSP), R2;MOVD	1104(RSP), R3;MOVD	1096(RSP), R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn3707(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	64(R0), R4;SUB	$32, R4, R2;MOVD	256(R0), R5;MOVD	R2, 64(R0);MOVD	1088(RSP), R6;MOVD	(R3)(R6), R6;TBZ	$1, R6, hi;MOVD	288(RSP), R1;JMP	hl;hi:;MOVD	288(RSP), R1;ADD	$59, R1, R7;MOVBU	(R3)(R7), R7;TBZ	$6, R7, hj;MOVD	·_consts+688(SB), R6;MOVD	(R3)(R6), R6;JMP	hk;hj:;SBFX	$26, R6, $37, R7;AND	$-64, R7, R6;hk:;MOVD	·_consts+768(SB), R7;MOVD	(R3)(R7), R7;CMP	R7, R6;BEQ	ho;hl:;MOVD	24(R0), R6;MOVD	1136(RSP), R7;MOVW	(R3)(R7), R7;CMP	R2, R6;BLS	T;MOVD	R4, 400(RSP);SUB	$4, R4, R6;MOVW	R7, (R3)(R6);TSTW	$65280, R7;BNE	hm;MOVD	1144(RSP), R2;MOVW	(R3)(R2), R8;MOVD	$65791, R9;AND	R9, R7, R10;CMPW	R7, R8;CSEL	EQ, R10, R8, R10;MOVW	R10, (R3)(R2);BEQ	hv;MOVD	R3, 1320(RSP);MOVD	R6, 1136(RSP);JMP	hx;hm:;MOVW	(R3)(R6), R6;SUB	$8, R4, R7;MOVW	R6, (R3)(R7);SUB	$1, R5, R3;MOVD	R3, 256(R0);SUB	$8, R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4249(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;hn:;MOVD	·_consts+112(SB), R5;MOVD	(R3)(R5), R1;SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	1144(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1221(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	400(RSP), R5;MOVD	R5, 64(R0);MOVD	1272(RSP), R5;MOVD	(R3)(R5), R6;MOVD	792(RSP), R7;CMP	R7, R6;BNE	hf;JMP	hs;ho:;MOVD	24(R0), R6;CMP	R2, R6;BLS	T;SUB	$24, R4, R4;MOVD	$913, R6;MOVW	R6, (R3)(R4);MOVD	$330654, R4;MOVD	R4, (R3)(R2);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$297357, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	hr;hp:;CALL Hp2(SB);hq:;HINT	$0;JMP	hq;hr:;JMP	hr;hs:;MOVD	R0, R2;MOVD	512(RSP), R6;MOVD	R3, R5;MOVD	R4, R3;ht:;MOVD	24(R2), R7;CMP	$3456, R7;BLS	T;LDP	·_consts+832(SB), (R8, R9);ADD	$3456, R8, R8;ADD	$3456, R9, R9;MOVD	(R5)(R9), R1;MOVD	(R5)(R8), R8;CMP	R7, R1;BHS	T;ADD	$52, R1, R7;MOVHU	(R5)(R7), R4;CBZ	R4, hu;MOVD	R8, 320(RSP);MOVD	R1, 920(RSP);MOVD	R4, 776(RSP);MOVD	R3, 800(RSP);MOVD	R2, R0;MOVD	528(RSP), R1;MOVD	ZR, R2;MOVD	R4, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	920(RSP), R1
+MOVD	m+0(FP), R2
+MOVD	800(RSP), R3;MOVD	776(RSP), R4;MOVD	320(RSP), R8;hu:;SUB	$1, R3, R5;MOVD	R5, 256(R2);MOVD	R2, R0;MOVD	R8, R2;MOVD	528(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL Fn2591(SB)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R13;JMP	ez;hv:;MOVW	R7, (R3)(R6);MOVD	R5, R4;JMP	hn;hw:;MOVD	R7, R8;hx:;SUB	$1, R5, R5;TBZ	$63, R5, hy;MOVW	R8, 224(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	288(RSP), R1;MOVD	1144(RSP), R2;MOVD	1320(RSP), R3;MOVD	400(RSP), R4;MOVD	1136(RSP), R6;MOVW	224(RSP), R8;MOVD	$65791, R9;MOVD	R0, R5
+MOVD	m+0(FP), R0
+hy:;TSTW	$65280, R8;BNE	hz;MOVW	(R3)(R2), R7;AND	R9, R8, R10;CMPW	R7, R8;CSEL	EQ, R10, R7, R10;MOVW	R10, (R3)(R2);BNE	hw;MOVD	R8, R7;JMP	hv;hz:;MOVW	R8, (R3)(R6);JMP	hm;i0:;HINT	$0;JMP	i0;i1:;MOVW	(R5)(R3), R3;SUB	$8, R6, R4;MOVW	R3, (R5)(R4);SUB	$1, R7, R3;MOVD	R3, 256(R0);SUB	$8, R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn4249(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R3;i2:;MOVD	·_consts+112(SB), R4;MOVD	(R5)(R4), R1;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	1144(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1221(SB)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R13;MOVD	352(RSP), R4;MOVD	R4, 64(R3);JMP	ez;i3:;MOVW	R4, (R5)(R3);MOVD	R7, R3;JMP	i2;i4:;MOVD	R7, R8;MOVD	R4, R7;i5:;SUB	$1, R7, R4;TBZ	$63, R4, i6;MOVW	R8, 232(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	296(RSP), R1;MOVD	1144(RSP), R2;MOVD	1272(RSP), R3;MOVD	1336(RSP), R5;MOVD	352(RSP), R6;MOVW	232(RSP), R8;MOVD	$65791, R9;MOVD	R0, R4
+MOVD	m+0(FP), R0
+i6:;TSTW	$65280, R8;BNE	i7;MOVW	(R5)(R2), R7;AND	R9, R8, R10;CMPW	R7, R8;CSEL	EQ, R10, R7, R10;MOVW	R10, (R5)(R2);BNE	i4;MOVD	R4, R7;MOVD	R8, R4;JMP	i3;i7:;MOVW	R8, (R5)(R3);MOVD	R4, R7;JMP	i1;i8:;HINT	$0;JMP	i8;i9:;MOVD	688(RSP), R1;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;MOVD	R3, R10;MOVD	R4, R7;MOVD	R2, R4;MOVD	1280(RSP), R3;ia:;MOVD	R7, 976(RSP);SUB	$1, R10, R10;TBZ	$63, R10, ib;MOVD	R4, 1312(RSP);MOVD	R10, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	688(RSP), R1;MOVD	1280(RSP), R3;MOVD	1312(RSP), R4;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	976(RSP), R7;MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;MOVD	R0, R10
+MOVD	m+0(FP), R0
+ib:;MOVD	24(R0), R12;CMP	R12, R7;BHS	T;ADD	$24, R7, R12;MOVD	(R4)(R12), R12;ADD	$16, R7, R13;MOVD	(R4)(R13), R13;SUB	R13, R12, R14;ORR	R13, R14, R14;TST	$2097151, R14;BNE	ap;MOVD	R12, 632(RSP);MOVD	R13, 752(RSP);ADD	$8, R7, R3;MOVD	·_consts+736(SB), R5;MOVD	(R4)(R5), R1;SUB	$1, R10, R5;MOVD	(R4)(R3), R3;MOVD	R3, 720(RSP);MOVD	R5, 256(R0);MOVD	$32768, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn2625(SB);MOVD 32(RSP), R0;MOVD	R0, 968(RSP)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVD	720(RSP), R1;CBZ	R1, ic;MOVD	$2646496, R6;CMP	R6, R1;BEQ	ic;SUB	$1, R5, R4;MOVD	R4, 256(R3);ADD	$8, R1, R1;MOVD	R3, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	968(RSP), R0;MOVD	720(RSP), R1
+MOVD	m+0(FP), R3
+ic:;MOVD	24(R3), R2;CMP	R2, R0;BHS	T;ADD	$24, R0, R2;MOVD	632(RSP), R6;MOVD	R6, (R4)(R2);ADD	$16, R0, R2;MOVD	752(RSP), R6;MOVD	R6, (R4)(R2);ADD	$8, R0, R2;MOVD	R1, (R4)(R2);SUB	$1, R5, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4636(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	1272(RSP), R4;MOVD	(R2)(R4), R5;MOVD	968(RSP), R6;MOVD	R5, (R2)(R6);MOVD	R6, (R2)(R4);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2646608, R1;STP (R0, R1), 8(RSP);CALL Fn4640(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	976(RSP), R4;MOVD	(R2)(R4), R4;CBNZ	R4, i9;MOVD	688(RSP), R1;MOVD	1168(RSP), R5
+MOVD	l1+16(FP), R6
+MOVD	1184(RSP), R8;MOVD	1176(RSP), R9;MOVD	1160(RSP), R11;MOVD	R3, R10;MOVD	R2, R4;MOVD	1280(RSP), R3;JMP	ap;id:;HINT	$0;JMP	id;ie:;HINT	$0;JMP	ie;if:;JMP	if;ig:;HINT	$0;JMP	ig;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn4510(SB), $544-12
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVW l0+8(FP), R1
+MOVD	256(R0), R2;TBZ	$63, R2, a0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVW	l0+8(FP), R1
+MOVD	R0, R2
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R3;MOVD	R3, 312(RSP);SUB	$16, R3, R4;MOVD	R4, 240(RSP);MOVD	32(R0), R5;MOVD	R4, 64(R0);CBNZW	R1, a5;MOVD	·_consts+856(SB), R6;MOVW	(R5)(R6), R6;CBZW	R6, a1;MOVD	·_consts+872(SB), R6;MOVD	$1, R7;MOVW	R7, (R5)(R6);a1:;MOVD	·_consts+888(SB), R6;MOVW	ZR, (R5)(R6);MOVD	·_consts+904(SB), R6;MOVBU	(R5)(R6), R6;CBZW	R6, a5;MOVD	·_consts+920(SB), R6;MOVHU	(R5)(R6), R6;CBNZW	R6, a2;MOVD	·_consts+960(SB), R6;MOVD	(R5)(R6), R6;CBNZ	R6, a5;a2:;MOVD	·_consts+112(SB), R1;SUB	$1, R2, R2;MOVD	(R5)(R1), R1;MOVD	R1, 504(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+928(SB), R2;MOVW	(R1)(R2), R3;MOVD	$16777216, R4;ADD	R4, R3, R4;UBFX	$24, R3, $8, R5;UBFX	$16, R3, $8, R3;MOVD	256(R0), R6;MOVW	R4, (R1)(R2);CMPW	R5, R3;BNE	a3;MOVD	24(R0), R2;MOVD	504(RSP), R3;CMP	R2, R3;BHS	T;ADD	$1928, R3, R2;MOVW	(R1)(R2), R2;MOVD	·_consts+936(SB), R3;MOVW	R2, (R1)(R3);JMP	a4;a3:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$2569480, R1;MOVD	R5, R2;MOVD	504(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R6;a4:;MOVD	·_consts+944(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+952(SB), R2;MOVWU	(R1)(R2), R3;MOVW	ZR, (R1)(R2);MOVD	R3, 304(RSP);MOVD	·_consts+960(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 296(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	296(RSP), R2;MOVD	304(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R2;a5:;MOVD	·_consts+112(SB), R1;SUB	$1, R2, R2;MOVD	(R5)(R1), R1;MOVD	R1, 496(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+928(SB), R2;MOVW	(R1)(R2), R3;MOVD	$16777216, R4;ADD	R4, R3, R4;UBFX	$24, R3, $8, R5;UBFX	$16, R3, $8, R3;MOVD	256(R0), R6;MOVW	R4, (R1)(R2);CMPW	R5, R3;BNE	a6;MOVD	24(R0), R2;MOVD	496(RSP), R3;CMP	R2, R3;BHS	T;ADD	$1928, R3, R2;MOVW	(R1)(R2), R2;MOVD	·_consts+936(SB), R3;MOVW	R2, (R1)(R3);JMP	a7;a6:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$2569480, R1;MOVD	R5, R2;MOVD	496(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R6;a7:;MOVD	·_consts+976(SB), R2;MOVW	(R1)(R2), R3;MOVW	R3, 180(RSP);CBNZW	R3, a8;MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	ZR, R3;MOVD	ZR, R4;JMP	a9;a8:;MOVW	ZR, (R1)(R2);MOVD	·_consts+984(SB), R2;MOVW	(R1)(R2), R4;MOVW	R4, 188(RSP);MOVW	ZR, (R1)(R2);MOVD	·_consts+992(SB), R2;SUB	$1, R6, R5;MOVWU	R3, R3;MOVD	R3, 360(RSP);MOVWU	R4, R3;MOVD	R3, 192(RSP);MOVW	(R1)(R2), R3;MOVW	R3, 128(RSP);MOVW	ZR, (R1)(R2);MOVD	·_consts+1000(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 288(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+1008(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 280(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+1016(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 272(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+1024(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 264(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);MOVD	R5, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	288(RSP), R2;MOVD	360(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	280(RSP), R2;MOVD	360(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	272(RSP), R2;MOVD	360(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	264(RSP), R2;MOVD	192(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVW	188(RSP), R3;MOVW	128(RSP), R4;a9:
+MOVW	l0+8(FP), R5
+CBZW	R5, ai;MOVD	·_consts+904(SB), R6;MOVBU	(R1)(R6), R6;CBNZW	R6, aa;MOVD	R3, R7;MOVD	R4, R6;MOVW	180(RSP), R4;MOVD	ZR, R5;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R3;JMP	af;aa:;LDP	·_consts+1032(SB), (R6, R7);MOVW	(R1)(R6), R6;MOVW	(R1)(R7), R7;MULW	R6, R7, R8;CBNZW	R8, ab;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R8;MOVD	ZR, R9;JMP	af;ab:;MOVW	R6, 176(RSP);MOVW	R7, 164(RSP);MOVW	R8, 172(RSP);SUB	$1, R2, R6;MOVWU	R8, R3;MOVD	R3, 224(RSP);MOVD	R6, 256(R0);MOVD	240(RSP), R1;MOVD	$1000032, R2;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	240(RSP), R1;CMP	R1, R6;BLS	T;MOVD	256(R0), R6;SUB	$1, R6, R6;MOVW	164(RSP), R8;MOVWU	R8, R8;MOVD	R8, 408(RSP);MOVD	(R7)(R1), R7;MOVD	R7, 432(RSP);MOVD	R6, 256(R0);MOVD	$1000032, R2;MOVD	224(RSP), R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;SUB	$1, R7, R7;MOVD	240(RSP), R1;MOVD	(R6)(R1), R6;MOVD	R6, 424(RSP);MOVD	R7, 256(R0);MOVD	$1000032, R2;MOVD	224(RSP), R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;SUB	$1, R7, R7;MOVD	240(RSP), R1;MOVD	(R6)(R1), R6;MOVD	R6, 416(RSP);MOVD	R7, 256(R0);MOVD	$1000032, R2;MOVD	408(RSP), R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	240(RSP), R8;MOVD	(R6)(R8), R9;MOVD	R9, 400(RSP);MOVD	432(RSP), R1;CBZ	R1, ac;MOVD	424(RSP), R2;CBZ	R2, ac;MOVD	416(RSP), R3;CBZ	R3, ac;CBNZ	R9, ad;ac:;SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	R1, R2;MOVD	224(RSP), R3;MOVD	$1000032, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	424(RSP), R2;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	416(RSP), R2;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$1000032, R1;MOVD	400(RSP), R2;MOVD	408(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	ZR, R3;MOVD	ZR, R7;MOVD	ZR, R6;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R8;MOVD	ZR, R9;JMP	af;ad:;MOVD	R6, 520(RSP);MOVD	R7, 256(RSP);MOVD	ZR, R2;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	424(RSP), R1;MOVD	$32, R2;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	416(RSP), R1;MOVD	$112, R2;MOVD	224(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	408(RSP), R0;CBZ	R0, ae;MOVD	400(RSP), R1;MOVD	ZR, R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);ae:
+MOVD	m+0(FP), R0
+MOVD	256(RSP), R2;MOVD	520(RSP), R1;MOVD	400(RSP), R3;MOVW	164(RSP), R7;MOVW	176(RSP), R6;MOVW	172(RSP), R4;MOVD	424(RSP), R5;MOVD	432(RSP), R8;MOVD	416(RSP), R9;af:;MOVD	R5, 384(RSP);MOVD	R8, 392(RSP);MOVD	R9, 376(RSP);MOVD	R3, 216(RSP);MOVW	R7, 156(RSP);MOVW	R6, 152(RSP);MOVW	R4, 160(RSP);MOVD	·_consts+112(SB), R3;SUB	$1, R2, R2;MOVD	(R1)(R3), R1;MOVD	R1, 488(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+928(SB), R2;MOVW	(R1)(R2), R3;MOVD	$16777216, R4;ADD	R4, R3, R4;UBFX	$24, R3, $8, R5;UBFX	$16, R3, $8, R3;MOVD	256(R0), R6;MOVW	R4, (R1)(R2);CMPW	R5, R3;BNE	ag;MOVD	24(R0), R2;MOVD	488(RSP), R3;CMP	R2, R3;BHS	T;ADD	$1928, R3, R2;MOVW	(R1)(R2), R2;MOVD	·_consts+936(SB), R3;MOVW	R2, (R1)(R3);JMP	ah;ag:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$2569480, R1;MOVD	R5, R2;MOVD	488(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R6;ah:;MOVD	·_consts+1008(SB), R2;MOVD	384(RSP), R3;MOVD	R3, (R1)(R2);MOVD	·_consts+1000(SB), R2;MOVD	392(RSP), R3;MOVD	R3, (R1)(R2);MOVD	·_consts+1016(SB), R2;MOVD	376(RSP), R3;MOVD	R3, (R1)(R2);MOVD	·_consts+1024(SB), R2;MOVD	216(RSP), R3;MOVD	R3, (R1)(R2);MOVD	·_consts+984(SB), R2;MOVW	156(RSP), R4;MOVW	R4, (R1)(R2);MOVD	·_consts+992(SB), R2;MOVW	152(RSP), R4;MOVW	R4, (R1)(R2);MOVD	·_consts+976(SB), R2;MOVW	160(RSP), R4;MOVW	R4, (R1)(R2);CBZ	R3, aj;MOVD	·_consts+1040(SB), R2;MOVW	(R1)(R2), R2;CBZW	R2, aj;MOVD	24(R0), R2;CMP	R2, R3;BHS	T;MOVD	R1, 520(RSP);MOVD	ZR, R2;JMP	da;ai:;MOVD	312(RSP), R1;MOVD	R1, 64(R0);MOVD	R2, 256(R0)
+RET	(R30)
+aj:;MOVD	·_consts+1048(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+1056(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+1064(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+1072(SB), R2;MOVD	$1, R3;MOVW	R3, (R1)(R2);MOVD	·_consts+1080(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+1032(SB), R2;MOVW	(R1)(R2), R2;MOVD	·_consts+1088(SB), R3;MOVW	R2, (R1)(R3);MOVD	·_consts+1096(SB), R2;MOVD	ZR, (R1)(R2);MOVD	·_consts+1104(SB), R2;MOVW	(R1)(R2), R2;CBZW	R2, ak;MOVD	24(R0), R3;MOVWU	R2, R2;CMP	R3, R2;BHS	T;MOVD	·_consts+1120(SB), R4;ADD	R2, R4, R2;MOVBU	(R1)(R2), R2;CMP	R2<<2, R3;BLS	T;LDP	·_consts+1136(SB), (R3, R4);ADD	R2<<2, R3, R3;MOVW	(R1)(R3), R3;MOVW	R3, (R1)(R4);LDP	·_consts+1152(SB), (R3, R4);ADD	R2<<2, R3, R2;MOVW	(R1)(R2), R2;MOVW	R2, (R1)(R4);ak:;MOVD	·_consts+1168(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+1176(SB), R2;MOVD	$112, R3;MOVB	R3, (R1)(R2);MOVD	·_consts+1184(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	R1, 520(RSP);MOVD	·_consts+1104(SB), R2;MOVD	256(R0), R3;MOVW	(R1)(R2), R2;CBZW	R2, av;LDP	·_consts+1192(SB), (R2, R4);MOVW	(R1)(R2), R2;MOVW	(R1)(R4), R4;UBFX	$2, R4, $30, R5;MULW	R2, R5, R2;CBZW	R2, av;MOVD	·_consts+1208(SB), R5;MOVW	(R1)(R5), R5;UBFX	$2, R5, $30, R6;CBZW	R6, av;MOVW	R4, 124(RSP);MOVW	R2, 184(RSP);MOVW	R5, 168(RSP);MOVD	·_consts+1216(SB), R6;MOVD	(R1)(R6), R6;MOVD	R6, 456(RSP);UBFX	$2, R5, $3, R7;MOVD	R7, 448(RSP);MOVD	R6, R8;al:;MOVD	R6, 200(RSP);SUB	$1, R3, R3;TBZ	$63, R3, am;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVW	184(RSP), R2;MOVW	124(RSP), R4;MOVW	168(RSP), R5;MOVD	200(RSP), R6;MOVD	448(RSP), R7;MOVD	456(RSP), R8;MOVD	R0, R3
+MOVD	m+0(FP), R0
+am:;MOVD	·_consts+1160(SB), R9;MOVW	(R1)(R9), R9;MOVW	R9, 120(RSP);CMPW	$32, R5;BHS	an;MOVD	ZR, R10;JMP	aq;an:;MOVD	24(R0), R10;CMP	R10, R6;BHS	T;MOVD	ZR, R10;ao:;SUB	$1, R3, R3;TBZ	$63, R3, ap;MOVD	R10, 352(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVW	184(RSP), R2;MOVW	124(RSP), R4;MOVW	168(RSP), R5;MOVD	200(RSP), R6;MOVD	448(RSP), R7;MOVD	456(RSP), R8;MOVW	120(RSP), R9;MOVD	352(RSP), R10;MOVD	R0, R3
+MOVD	m+0(FP), R0
+ap:;ADD	R10, R6, R11;MOVW	R9, (R1)(R11);ADD	$28, R11, R12;MOVW	R9, (R1)(R12);ADD	$24, R11, R12;MOVW	R9, (R1)(R12);ADD	$20, R11, R12;MOVW	R9, (R1)(R12);ADD	$16, R11, R12;MOVW	R9, (R1)(R12);ADD	$12, R11, R12;MOVW	R9, (R1)(R12);ADD	$8, R11, R12;MOVW	R9, (R1)(R12);ADD	$4, R11, R11;MOVW	R9, (R1)(R11);ADD	$32, R10, R10;AND	$4294967264, R5, R11;CMP	R10, R11;BNE	ao;CBZ	R7, au;UBFX	$2, R5, $30, R10;AND	$1073741816, R10, R10;aq:;ADD	R10<<2, R6, R10;MOVD	24(R0), R11;CMP	R10, R11;BLS	T;MOVD	R7, R11;JMP	as;ar:;SUB	$1, R7, R7;ADD	$4, R10, R10;as:;SUB	$1, R3, R3;TBZ	$63, R3, at;MOVD	R10, 480(RSP);MOVD	R7, 440(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVW	184(RSP), R2;MOVW	124(RSP), R4;MOVW	168(RSP), R5;MOVD	200(RSP), R6;MOVD	440(RSP), R7;MOVD	456(RSP), R8;MOVW	120(RSP), R9;MOVD	480(RSP), R10;MOVD	448(RSP), R11;MOVD	R0, R3
+MOVD	m+0(FP), R0
+at:;MOVW	R9, (R1)(R10);CMP	$1, R7;BNE	ar;MOVD	R11, R7;au:;UBFX	$2, R4, $30, R9;ADD	R9<<2, R6, R6;MOVWU	R2, R9;ADD	R9<<2, R8, R9;CMP	R6, R9;BHI	al;av:;MOVD	·_consts+1184(SB), R2;MOVD	·_consts+1168(SB), R4;MOVD	·_consts+1104(SB), R5;MOVW	(R1)(R2), R2;MOVW	(R1)(R4), R4;MOVW	(R1)(R5), R5;CBZW	R5, aw;MOVD	·_consts+1216(SB), R6;MOVD	(R1)(R6), R6;MOVD	·_consts+1200(SB), R7;MOVW	(R1)(R7), R7;MULW	R2, R5, R2;MULW	R4, R7, R4;MOVWU	R2, R2;ADD	R2, R6, R2;UBFIZ	$4, R4, $28, R4;ADD	R2, R4, R2;MOVD	$16, R4;JMP	d3;aw:;MOVD	·_consts+904(SB), R2;MOVBU	(R1)(R2), R2;CBNZW	R2, ax;MOVD	R0, R1;MOVD	520(RSP), R0;MOVD	R3, R2;JMP	b3;ax:;MOVD	·_consts+920(SB), R2;MOVHU	(R1)(R2), R2;MOVD	·_consts+1104(SB), R4;MOVW	(R1)(R4), R4;MOVW	R4, 148(RSP);AND	$65535, R4, R5;MOVW	R5, 140(RSP);CMPW	R5, R2;BNE	ay;MOVD	·_consts+960(SB), R2;MOVD	(R1)(R2), R2;CBZ	R2, ay;MOVD	R0, R1;MOVD	520(RSP), R0;MOVD	R3, R2;JMP	b3;ay:;MOVD	·_consts+112(SB), R2;SUB	$1, R3, R3;MOVD	(R1)(R2), R1;MOVD	R1, 472(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+928(SB), R2;MOVW	(R1)(R2), R3;MOVD	$16777216, R4;ADD	R4, R3, R4;UBFX	$24, R3, $8, R5;UBFX	$16, R3, $8, R3;MOVD	256(R0), R6;MOVW	R4, (R1)(R2);CMPW	R5, R3;BNE	az;MOVD	24(R0), R2;MOVD	472(RSP), R3;CMP	R2, R3;BHS	T;ADD	$1928, R3, R2;MOVW	(R1)(R2), R2;MOVD	·_consts+936(SB), R3;MOVW	R2, (R1)(R3);JMP	b0;az:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$2569480, R1;MOVD	R5, R2;MOVD	472(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R6;b0:;MOVD	·_consts+944(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+952(SB), R2;MOVWU	(R1)(R2), R3;MOVW	ZR, (R1)(R2);MOVD	R3, 328(RSP);MOVD	·_consts+960(SB), R2;MOVD	(R1)(R2), R3;MOVD	R3, 320(RSP);MOVD	ZR, (R1)(R2);MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	$1000032, R1;MOVD	320(RSP), R2;MOVD	328(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;MOVW	140(RSP), R0;CBNZW	R0, b1;MOVD	32(R1), R0;JMP	b3;b1:;SUB	$1, R2, R2;MOVD	R2, 512(RSP);MOVW	148(RSP), R2;MOVH	R2, R2;ADD	$7, R2, R0;MOVD	$8, R1;CBZW R1, gcasmdivs3536;CMNW $1, R1;BEQ gcasmdivs3536;SDIVW R1, R0, R0;B gcasmdivd3536;gcasmdivs3536:;STPW (R0, R1), 8(RSP);CALL Hp5(SB);MOVW 16(RSP), R0;gcasmdivd3536:;MOVW	R0, 136(RSP);MOVD	512(RSP), R2
+MOVD	m+0(FP), R3
+MOVD	R2, 256(R3);UBFIZ	$15, R0, $17, R2;MOVD	R3, R0;MOVD	240(RSP), R1;MOVD	R2, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	$1000032, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	240(RSP), R4;CMP	R4, R2;BLS	T;MOVD	256(R0), R2;MOVD	(R3)(R4), R4;CBZ	R4, b2;MOVD	R3, 528(RSP);MOVD	R4, 344(RSP);MOVW	140(RSP), R5;SUB	$8, R5, R6;MOVW	R6, 116(RSP);MOVW	136(RSP), R7;MOVD	ZR, R1;JMP	b5;b2:;MOVD	R0, R1;MOVD	R3, R0;b3:;MOVD	·_consts+872(SB), R3;MOVW	ZR, (R0)(R3);MOVD	·_consts+888(SB), R3;MOVD	$1, R4;MOVW	R4, (R0)(R3);MOVD	R1, R0;JMP	ai;b4:;ADD	$1, R1, R1;b5:;MOVD	R1, 368(RSP);SUB	$1, R2, R2;TBZ	$63, R2, b6;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	368(RSP), R1;MOVD	528(RSP), R3;MOVD	344(RSP), R4;MOVW	140(RSP), R5;MOVW	116(RSP), R6;MOVW	136(RSP), R7;MOVD	R0, R2
+MOVD	m+0(FP), R0
+b6:;LSL	$4, R1, R8;SBFIZ	$7, R7, $25, R9;MADD	R1, R4, R9, R9;MOVD	$1025360, R10;ADD	R8, R10, R8;MOVD	$16, R10;JMP	b8;b7:;SUB	$1, R10, R10;ADD	$1, R8, R8;b8:;SUB	$1, R2, R2;TBZ	$63, R2, b9;MOVD	R9, 232(RSP);MOVD	R8, 336(RSP);MOVW	R10, 132(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	368(RSP), R1;MOVD	528(RSP), R3;MOVD	344(RSP), R4;MOVW	140(RSP), R5;MOVW	116(RSP), R6;MOVW	136(RSP), R7;MOVD	336(RSP), R8;MOVD	232(RSP), R9;MOVW	132(RSP), R10;MOVD	R0, R2
+MOVD	m+0(FP), R0
+b9:;CMPW	$8, R6;BGT	bc;CMPW	$8, R5;BNE	ba;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;AND	$1, R12, R12;MOVD	ZR, R13;SUB	R12, R13, R12;CMP	R11, R9;BHS	T;MOVB	R12, (R3)(R9);ADD	$1, R9, R9;JMP	bh;ba:;CMPW	$16, R5;BNE	bb;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;AND	$1, R12, R12;MOVD	ZR, R13;SUB	R12, R13, R12;CMP	R11, R9;BHS	T;MOVH	R12, (R3)(R9);ADD	$2, R9, R9;JMP	bj;bb:;CMPW	$8, R6;JMP	bf;bc:;CMPW	$30, R5;BEQ	bd;CMPW	$32, R5;BNE	be;bd:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;AND	$1, R12, R11;MOVD	ZR, R12;SUB	R11, R12, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	bg;be:;CMPW	$8, R6;bf:;MOVD	ZR, R12;bg:;BGT	bl;CMPW	$8, R5;BNE	bi;MOVD	ZR, R13;bh:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$6, R12, $2, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	bp;bi:;CMPW	$16, R5;BNE	bk;MOVD	ZR, R13;bj:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$6, R12, $2, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	br;bk:;CMPW	$8, R6;JMP	bo;bl:;CMPW	$30, R5;BEQ	bm;CMPW	$32, R5;BNE	bn;bm:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$6, R13, $2, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	bo;bn:;CMPW	$8, R6;bo:;BGT	bt;CMPW	$8, R5;BNE	bq;MOVD	ZR, R13;bp:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$5, R12, $3, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	bx;bq:;CMPW	$16, R5;BNE	bs;MOVD	ZR, R13;br:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$5, R12, $3, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	bz;bs:;CMPW	$8, R6;JMP	bw;bt:;CMPW	$30, R5;BEQ	bu;CMPW	$32, R5;BNE	bv;bu:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$5, R13, $3, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	bw;bv:;CMPW	$8, R6;bw:;BGT	c1;CMPW	$8, R5;BNE	by;MOVD	ZR, R13;bx:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$4, R12, $4, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	c5;by:;CMPW	$16, R5;BNE	c0;MOVD	ZR, R13;bz:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$4, R12, $4, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	c7;c0:;CMPW	$8, R6;JMP	c4;c1:;CMPW	$30, R5;BEQ	c2;CMPW	$32, R5;BNE	c3;c2:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$4, R13, $4, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	c4;c3:;CMPW	$8, R6;c4:;BGT	c9;CMPW	$8, R5;BNE	c6;MOVD	ZR, R13;c5:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$3, R12, $5, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	cd;c6:;CMPW	$16, R5;BNE	c8;MOVD	ZR, R13;c7:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$3, R12, $5, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	cf;c8:;CMPW	$8, R6;JMP	cc;c9:;CMPW	$30, R5;BEQ	ca;CMPW	$32, R5;BNE	cb;ca:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$3, R13, $5, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	cc;cb:;CMPW	$8, R6;cc:;BGT	ch;CMPW	$8, R5;BNE	ce;MOVD	ZR, R13;cd:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$2, R12, $6, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	cl;ce:;CMPW	$16, R5;BNE	cg;MOVD	ZR, R13;cf:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$2, R12, $6, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	cn;cg:;CMPW	$8, R6;JMP	ck;ch:;CMPW	$30, R5;BEQ	ci;CMPW	$32, R5;BNE	cj;ci:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$2, R13, $6, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	ck;cj:;CMPW	$8, R6;ck:;BGT	cp;CMPW	$8, R5;BNE	cm;MOVD	ZR, R13;cl:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$1, R12, $7, R11;UBFX	$7, R11, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	ct;cm:;CMPW	$16, R5;BNE	co;MOVD	ZR, R13;cn:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R12;CMP	R11, R9;BHS	T;SBFIZ	$1, R12, $7, R11;UBFX	$7, R11, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	cv;co:;CMPW	$8, R6;JMP	cs;cp:;CMPW	$30, R5;BEQ	cq;CMPW	$32, R5;BNE	cr;cq:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVBU	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFIZ	$1, R13, $7, R11;SBFX	$7, R11, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;CMPW	$8, R6;JMP	cs;cr:;CMPW	$8, R6;cs:;BGT	cw;CMPW	$8, R5;BNE	cu;MOVD	ZR, R13;ct:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVB	(R3)(R8), R12;CMP	R11, R9;BHS	T;UBFX	$7, R12, $25, R11;MOVB	R11, (R3)(R9);ADD	$1, R9, R9;JMP	cz;cu:;CMPW	$16, R5;BNE	cy;MOVD	ZR, R13;cv:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVB	(R3)(R8), R12;CMP	R11, R9;BHS	T;UBFX	$7, R12, $25, R11;MOVH	R11, (R3)(R9);ADD	$2, R9, R9;JMP	cz;cw:;CMPW	$30, R5;BEQ	cx;CMPW	$32, R5;BNE	cy;cx:;MOVD	24(R0), R11;CMP	R11, R8;BHS	T;MOVB	(R3)(R8), R13;CMP	R11, R9;BHS	T;SBFX	$7, R13, $25, R11;MOVW	R11, (R3)(R9);ADD	$4, R9, R9;MOVD	ZR, R13;JMP	cz;cy:;MOVD	ZR, R13;cz:;CMPW	$1, R10;BNE	b7;CMP	$255, R1;BNE	b4;MOVD	·_consts+920(SB), R1;MOVW	148(RSP), R4;MOVH	R4, (R3)(R1);MOVD	·_consts+112(SB), R1;SUB	$1, R2, R2;MOVD	(R3)(R1), R1;MOVD	R1, 464(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+928(SB), R2;MOVW	(R1)(R2), R3;MOVD	$16777216, R4;ADD	R4, R3, R4;UBFX	$24, R3, $8, R5;UBFX	$16, R3, $8, R3;MOVD	256(R0), R6;MOVW	R4, (R1)(R2);CMPW	R5, R3;BNE	d0;MOVD	24(R0), R2;MOVD	464(RSP), R3;CMP	R2, R3;BHS	T;ADD	$1928, R3, R2;MOVW	(R1)(R2), R2;MOVD	·_consts+936(SB), R3;MOVW	R2, (R1)(R3);JMP	d1;d0:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$2569480, R1;MOVD	R5, R2;MOVD	464(RSP), R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Fn1251(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R6;d1:;MOVW	136(RSP), R2;LSL	$15, R2, R3;LSL	$7, R2, R2;MOVD	·_consts+952(SB), R4;MOVW	R3, (R1)(R4);MOVD	·_consts+960(SB), R3;MOVD	344(RSP), R4;MOVD	R4, (R1)(R3);MOVD	·_consts+944(SB), R3;MOVW	R2, (R1)(R3);MOVD	·_consts+936(SB), R2;MOVW	ZR, (R1)(R2);MOVD	·_consts+968(SB), R2;MOVBU	(R1)(R2), R3;ADD	$1, R3, R3;MOVB	R3, (R1)(R2);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R1
+MOVD	32(R1), R0;MOVD	256(R1), R2;JMP	b3;d2:;ADD	R2, R5, R2;SUB	$1, R4, R4;d3:;SUB	$1, R3, R3;TBZ	$63, R3, d4;MOVD	R2, 248(RSP);MOVW	R4, 144(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVD	248(RSP), R2;MOVW	144(RSP), R4;MOVD	R0, R3
+MOVD	m+0(FP), R0
+d4:;MOVD	·_consts+1104(SB), R5;MOVW	(R1)(R5), R5;CMPW	$8, R5;BNE	d5;MOVD	24(R0), R5;CMP	R5, R2;BHS	T;MOVW	(R1)(R2), R5;MVN	R5, R5;MOVW	R5, (R1)(R2);MOVD	$4, R5;JMP	d7;d5:;CMPW	$16, R5;BNE	d6;MOVD	24(R0), R5;CMP	R5, R2;BHS	T;MOVW	(R1)(R2), R5;MVN	R5, R5;MOVW	R5, (R1)(R2);ADD	$4, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$8, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);MOVD	$12, R5;JMP	d7;d6:;CMPW	$32, R5;BNE	d8;MOVD	24(R0), R5;CMP	R5, R2;BHS	T;MOVW	(R1)(R2), R5;MVN	R5, R5;MOVW	R5, (R1)(R2);ADD	$4, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$8, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$12, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$16, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$20, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);ADD	$24, R2, R5;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);MOVD	$28, R5;d7:;ADD	R2, R5, R5;MOVD	24(R0), R6;CMP	R5, R6;BLS	T;MOVW	(R1)(R5), R6;MVN	R6, R6;MOVW	R6, (R1)(R5);d8:;MOVD	·_consts+1200(SB), R5;MOVWU	(R1)(R5), R5;CMPW	$1, R4;BNE	d2;JMP	aw;d9:;MOVD	R6, R2;MOVD	R4, R6;da:;SUB	$1, R6, R4;TBZ	$63, R4, db;MOVD	R2, 208(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	520(RSP), R1;MOVD	208(RSP), R2;MOVD	216(RSP), R3;MOVD	R0, R4
+MOVD	m+0(FP), R0
+db:;ADD	R3, R2, R5;ADD	$1, R2, R6;TST	$7, R2;CSET	EQ, R2;MOVB	R2, (R1)(R5);MOVD	·_consts+1040(SB), R2;MOVWU	(R1)(R2), R2;CMP	R6, R2;BHI	d9;MOVD	R4, R6;JMP	aj;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn6211(SB), $576-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD	256(R0), R6;TBZ	$63, R6, a0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R7;SUB	$384, R7, R8;MOVD	32(R0), R9;MOVD	R8, 64(R0);MOVD	24(R0), R10;CMP	R10, R1;BHS	T;MOVD	R7, 392(RSP);MOVD	R8, 360(RSP);ADD	$16, R1, R11;MOVD	R11, 536(RSP);MOVD	·_consts+1232(SB), R12;MOVW	(R9)(R12), R12;MOVD	(R9)(R11), R13;MOVD	R13, 416(RSP);CMPW	$6, R12;BGT	a1;MOVD	·_consts+1248(SB), R12;MOVBU	(R9)(R12), R12;TBZ	$5, R12, a2;a1:;ADD	$32, R1, R12;SUB	$128, R7, R14;MOVD	(R9)(R12), R12;CMP	R14, R10;BLS	T;MOVD	R2, (R9)(R14);SUB	$96, R7, R10;AND	$255, R2, R14;MOVD	R14, (R9)(R10);SUB	$112, R7, R10;UBFX	$16, R2, $13, R14;MOVD	R14, (R9)(R10);AND	$2147483648, R2, R10;SUB	$120, R7, R14;AND	$1073741824, R2, R15;SUB	$116, R7, R16;SUB	$104, R7, R17;UBFX	$8, R2, $24, R19;MOVB	R19, R19;CMP	$0, R10;MOVD	$32, R10;MOVD	$73, R20;CSEL	EQ, R10, R20, R20;MOVW	R20, (R9)(R14);CMP	$0, R15;MOVD	$79, R14;CSEL	EQ, R10, R14, R10;MOVW	R10, (R9)(R16);MOVW	R19, (R9)(R17);MOVD	24(R0), R10;CMP	R8, R10;BLS	T;SUB	$144, R7, R8;MOVD	$167810, R10;MOVD	R10, (R9)(R8);SUB	$136, R7, R8;MOVD	R12, (R9)(R8);MOVD	·_consts+1264(SB), R8;MOVD	(R9)(R8), R2;SUB	$1, R6, R6;MOVD	R6, 256(R0);SUB	$144, R7, R5;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$1846224, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R9;MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	392(RSP), R7;MOVD	360(RSP), R8;MOVD	536(RSP), R11;MOVD	416(RSP), R13;a2:;MOVD	$2150132090, R10;CMP	R10, R2;BLE	an;MOVD	$3223873847, R4;CMP	R4, R2;BLE	a8;MOVD	$3223873848, R4;CMP	R4, R2;BEQ	a3;MOVD	$3223873915, R4;CMP	R4, R2;BEQ	a9;MOVD	$3224135992, R4;CMP	R4, R2;BNE	bo;MOVD	24(R0), R2;CMP	R2, R3;BHS	T;ADD	$36, R3, R2;MOVD	(R9)(R2), R2;JMP	a4;a3:;MOVD	24(R0), R2;CMP	R2, R3;BHS	T;ADD	$36, R3, R4;MOVWU	(R9)(R4), R2;a4:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;MOVD	R2, 472(RSP);ADD	$32, R3, R2;MOVD	$1, R4;MOVW	R4, (R9)(R2);ADD	$20, R3, R2;MOVD	$4294967296, R3;MOVD	R3, (R9)(R2);ADD	$32, R13, R1;MOVD	R1, 432(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	256(R2), R5;MOVD	416(RSP), R6;CMP	R3, R6;BHS	T;ADD	$576, R6, R7;MOVW	(R4)(R7), R8;ADD	R8<<3, R6, R8;ADD	$544, R8, R8;CMP	R8, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R5, 368(RSP);MOVD	R7, 536(RSP);MOVD	ZR, (R4)(R8);MOVW	(R4)(R7), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	416(RSP), R2;ADD	$8, R2, R4;MOVW	(R3)(R4), R4;MOVD	$5, R5;AND	R4, R5, R4;CMPW	$4, R4;BEQ	a5
+MOVD	l2+24(FP), R4
+MOVD	$2, R0;JMP	a6;a5:
+MOVD	l2+24(FP), R4
+ADD	$24, R4, R5;MOVW	(R3)(R5), R6;ORR	$2, R6, R6;MOVW	R6, (R3)(R5);MOVD	$32, R0;a6:;ADD	$28, R4, R5;MOVW	R0, (R3)(R5);ADD	$16, R4, R5;MOVW	R0, (R3)(R5);ADD	$616, R2, R5;MOVW	(R3)(R5), R6;ADD	R6<<3, R2, R2;ADD	$584, R2, R2
+MOVD	m+0(FP), R6
+MOVD	24(R6), R7;CMP	R2, R7;BLS	T;MOVD	R5, 536(RSP);MOVD	ZR, (R3)(R2);MOVW	(R3)(R5), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	432(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	472(RSP), R1;CBNZ	R1, a7;MOVD	392(RSP), R7;MOVD	ZR, R1;MOVD	R2, R6;JMP	bp;a7:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l2+24(FP), R4
+ADD	$16, R4, R4;MOVD	R1, R2;MOVD	$4, R3;MOVD	R4, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R6;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R4, R0;JMP	bp;a8:;MOVD	$2150132091, R4;CMP	R4, R2;BNE	am;a9:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$16, R3, R4;MOVD	(R9)(R4), R4;CMP	$38, R4;BHI	al;MOVD	$1, R5;LSL	R4, R5, R5;MOVD	$2150132091, R10;CMP	R10, R2;BNE	aa;MOVD	$49651473179, R10;TST	R10, R5;BNE	ab;MOVD	$22, R1;JMP	bp;aa:;MOVD	$3223873915, R10;CMP	R10, R2;BNE	ab;MOVD	$49651473179, R10;TST	R10, R5;BEQ	ab;MOVD	$22, R1;JMP	bp;ab:;MOVD	R5, 296(RSP);MOVD	$500104340708, R10;TST	R10, R5;BNE	ad;MOVD	R4, 464(RSP);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;MOVD	256(R1), R4;ADD	$8, R0, R5;MOVD	(R3)(R5), R3;SUB	$1, R4, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	R3, R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn10729(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, ac;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R4, R6;MOVD	R3, R0;JMP	bp;ac:;MOVD	32(R3), R9;MOVD	R3, R0
+MOVD	l2+24(FP), R3
+MOVD	296(RSP), R5;MOVD	392(RSP), R7;MOVD	360(RSP), R8;MOVD	416(RSP), R13;MOVD	R4, R6;MOVD	464(RSP), R4;ad:;ADD	$24, R3, R10;MOVD	(R9)(R10), R11;CMP	$80, R11;BHI	ak;LSL	$4, R4, R4;MOVD	$570800, R12;ADD	R4, R12, R12;MOVD	24(R0), R14;CMP	R12, R14;BLS	T;MOVD	$570808, R14;ADD	R4, R14, R4;MOVWU	(R9)(R4), R4;CMP	R11, R4;BEQ	ae;MOVD	$22, R1;JMP	bp;ae:;MOVD	R10, 536(RSP);MOVD	R11, 456(RSP);MOVD	R12, 288(RSP);MOVD	R9, 544(RSP);MOVD	R6, 368(RSP);SUB	$80, R7, R1;MOVD	R1, 528(RSP);MOVD	ZR, R2;MOVD	$80, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	296(RSP), R4;MOVD	$814392352, R5;TST	R5, R4;BNE	af
+MOVD	l2+24(FP), R4
+ADD	$32, R4, R4;MOVD	544(RSP), R5;MOVD	(R5)(R4), R1;MOVD	368(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	528(RSP), R2;MOVD	456(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, ag;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R5, R6;MOVD	R4, R0;JMP	bp;af:
+MOVD	m+0(FP), R4
+MOVD	368(RSP), R5;ag:;MOVD	416(RSP), R2;ADD	$32, R2, R1;MOVD	R1, 496(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	416(RSP), R5;CMP	R3, R5;BHS	T;ADD	$576, R5, R6;MOVW	(R4)(R6), R7;ADD	R7<<3, R5, R7;ADD	$544, R7, R7;CMP	R7, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R6, 520(RSP);MOVD	256(R2), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R4)(R7);MOVW	(R4)(R6), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	288(RSP), R2;MOVD	(R3)(R2), R2;MOVD	368(RSP), R3;SUB	$1, R3, R3
+MOVD	m+0(FP), R0
+MOVD	R3, 256(R0);LDP	40(R0), (R3, R4);CMP	R4, R2;BHS	ct;ADD	R2<<4, R3, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	cs;MOVD	(R26), R16;MOVD	ZR, 88(RSP);STP	(ZR, ZR), 96(RSP);STP	(ZR, ZR), 112(RSP);MOVD	416(RSP), R1;MOVD	528(RSP), R2;MOVD	$80, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	416(RSP), R16;ADD	$616, R16, R17
+MOVD	m+0(FP), R19
+LDP	24(R19), (R20, R21);MOVW	(R21)(R17), R22;ADD	R22<<3, R16, R16;ADD	$584, R16, R16;CMP	R16, R20;BLS	T;MOVD	R0, 376(RSP);MOVD	R21, 544(RSP);MOVD	R17, 520(RSP);MOVD	256(R19), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R21)(R16);MOVW	(R21)(R17), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	496(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	376(RSP), R1;CBNZW	R1, aj;MOVD	296(RSP), R9;MOVD	$49651473179, R10;TST	R10, R9;BNE	ai;MOVD	32(R0), R9
+MOVD	l2+24(FP), R10
+ADD	$32, R10, R10;MOVD	536(RSP), R11;MOVD	(R9)(R11), R3;MOVD	(R9)(R10), R10;CMP	$81, R3;BLO	ah;MOVD	392(RSP), R11;SUB	$152, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$61, R13;MOVW	R13, (R9)(R12);SUB	$160, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$182220, R13;MOVD	R13, (R9)(R12);SUB	$168, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$80, R13;MOVD	R13, (R9)(R12);SUB	$176, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	R3, (R9)(R12);MOVD	24(R0), R12;MOVD	360(RSP), R13;CMP	R13, R12;BLS	T;SUB	$192, R11, R12;MOVD	R10, (R9)(R12);SUB	$184, R11, R10;MOVD	528(RSP), R12;MOVD	R12, (R9)(R10);MOVD	64(R0), R10;SUB	$16, R10, R12;MOVD	R12, 64(R0);MOVD	24(R0), R13;CMP	R12, R13;BLS	T;SUB	$8, R10, R12;SUB	$192, R11, R11;MOVD	R11, (R9)(R12);SUB	$1, R2, R9;MOVD	R9, 256(R0);SUB	$8, R10, R2;MOVD	$305837, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	cr;ah:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	528(RSP), R1;MOVD	R10, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R6;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R4, R0;JMP	bp;ai:;MOVD	392(RSP), R7;MOVD	ZR, R1;MOVD	R2, R6;JMP	bp;aj:;MOVD	392(RSP), R7;MOVD	R2, R6;JMP	bp;ak:;MOVD	$22, R1;JMP	bp;al:;MOVD	$22, R1;JMP	bp;am:;MOVD	$2151704858, R4;CMP	R4, R2;BEQ	b7;MOVD	$3223087483, R4;CMP	R4, R2;BNE	bo;JMP	bc;an:;MOVD	$2149607692, R10;SUB	R10, R2, R10;CMP	$48, R10;BHI	bb;CMPW	$38, R10;BGT	b0;CMPW	$4, R10;BGT	az;MOVD	$2149607693, R3;SUB	R3, R2, R2;CMPW	$2, R2;BLS	bo;CMPW	$4, R10;BNE	b7;ADD	$190, R1, R2;MOVHU	(R9)(R2), R3;MOVD	$65, R4;AND	R3, R4, R3;CMPW	$1, R3;BEQ	au;CMPW	$64, R3;BEQ	ao;MOVD	ZR, R1;JMP	bp;ao:;MOVD	R2, 520(RSP);ADD	$32, R13, R1;MOVD	R1, 488(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	256(R2), R5;MOVD	416(RSP), R6;CMP	R3, R6;BHS	T;ADD	$576, R6, R7;MOVW	(R4)(R7), R8;ADD	R8<<3, R6, R8;ADD	$544, R8, R8;CMP	R8, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R5, 368(RSP);MOVD	R7, 512(RSP);MOVD	ZR, (R4)(R8);MOVW	(R4)(R7), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	512(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	536(RSP), R2;MOVD	(R3)(R2), R2
+MOVD	l0+8(FP), R0
+CBNZ	R0, ap;MOVD	520(RSP), R6;MOVD	ZR, R7;JMP	aq;ap:;MOVD	520(RSP), R6;MOVHU	(R3)(R6), R7;aq:;TBZ	$6, R7, at;ADD	$72, R2, R1
+MOVD	m+0(FP), R7
+MOVD	64(R7), R8;SUB	$32, R8, R5;MOVD	R5, 64(R7);MOVD	24(R7), R9;CMP	R1, R9;BLS	T;MOVD	R2, 320(RSP);MOVD	(R3)(R1), R9;CBNZ	R9, ar;MOVD	368(RSP), R5;JMP	cb;ar:;ADD	$104, R2, R10;MOVW	(R3)(R10), R11;ORR	$2, R11, R12;MOVW	R12, (R3)(R10);TBNZ	$0, R11, as;MOVD	368(RSP), R5;JMP	ca;as:;MOVD	R1, 344(RSP);MOVD	R8, 408(RSP);MOVD	R5, 328(RSP);MOVD	R9, 448(RSP);MOVD	R10, 536(RSP);MOVD	368(RSP), R4;JMP	c1;at:;MOVD	368(RSP), R0;JMP	bz;au:;ADD	$32, R13, R1;MOVD	R1, 480(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	416(RSP), R5;CMP	R3, R5;BHS	T;ADD	$576, R5, R6;MOVW	(R4)(R6), R7;ADD	R7<<3, R5, R7;ADD	$544, R7, R7;CMP	R7, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R6, 520(RSP);MOVD	256(R2), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R4)(R7);MOVW	(R4)(R6), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2;MOVD	536(RSP), R4;MOVD	(R3)(R4), R3;MOVD	R3, 336(RSP)
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn7287(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;TBZ	$6, R0, av;MOVD	32(R2), R4;MOVD	ZR, R0;JMP	ay;av:;SUB	$1, R3, R4;MOVD	R4, 256(R2);MOVD	R2, R0
+MOVD	l0+8(FP), R1
+MOVD	$64, R2;MOVD	R2, R3;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p95·Fn7286(SB);MOVW 32(RSP), R0;MOVW	R0, 264(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	336(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p67·Fn6241(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	336(RSP), R6;CMP	R4, R6;BHS	T;MOVD	(R5)(R6), R2;CMP	R4, R2;BHS	T;ADD	$190, R2, R2;MOVBU	(R5)(R2), R2;MOVD	256(R0), R3;TBNZ	$6, R2, aw;MOVD	R0, R2;MOVD	R5, R4;MOVW	264(RSP), R0;JMP	ay;aw:;ADD	$8, R6, R2;MOVBU	(R5)(R2), R2;TBZ	$0, R2, ax;MOVD	R0, R2;MOVD	R5, R4;MOVW	264(RSP), R0;JMP	ay;ax:;ADD	$80, R6, R2;MOVD	$1279, R4;MOVD	R4, (R5)(R2);MOVD	·_consts+1272(SB), R2;MOVW	(R5)(R2), R2;ADD	$88, R6, R4;MOVD	R2, (R5)(R4);ADD	$72, R6, R2;MOVD	R6, (R5)(R2);SUB	$1, R3, R2;MOVD	R2, 256(R0);ADD	$72, R6, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p61·Fn6243(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R4;MOVD	256(R2), R3;MOVW	264(RSP), R0;ay:;MOVD	416(RSP), R5;ADD	$616, R5, R6;MOVW	(R4)(R6), R7;ADD	R7<<3, R5, R5;ADD	$584, R5, R5;MOVD	24(R2), R7;CMP	R5, R7;BLS	T;MOVD	R6, 536(RSP);MOVD	R4, 544(RSP);MOVD	R3, 368(RSP);MOVW	R0, 280(RSP);MOVD	ZR, (R4)(R5);MOVW	(R4)(R6), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	480(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R6;MOVD	R2, R0;MOVD	392(RSP), R7;MOVW	280(RSP), R1;JMP	bp;az:;CMPW	$36, R10;BLE	bo;MOVD	ZR, R1;JMP	bp;b0:;CMPW	$40, R10;BGT	b3;CMPW	$39, R10;BEQ	bo;MOVD	24(R0), R2;CMP	R2, R3;BHS	T;ADD	$16, R3, R2;MOVW	(R9)(R2), R3;CMPW	$576, R3;BGE	b1;MOVD	$22, R1;JMP	bp;b1:;MOVD	R2, 536(RSP);ADD	$32, R13, R1;MOVD	R1, 440(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	416(RSP), R5;CMP	R3, R5;BHS	T;ADD	$576, R5, R6;MOVW	(R4)(R6), R7;ADD	R7<<3, R5, R7;ADD	$544, R7, R7;CMP	R7, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R6, 520(RSP);ADD	$408, R5, R3;MOVD	R3, 512(RSP);MOVD	256(R2), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R4)(R7);MOVW	(R4)(R6), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	536(RSP), R2;MOVW	(R3)(R2), R2;MOVD	512(RSP), R4;MOVD	(R3)(R4), R4;CBZ	R4, b2;MOVW	R2, 272(RSP)
+MOVD	m+0(FP), R0
+MOVD	368(RSP), R6;JMP	bu;b2:;MOVD	416(RSP), R4;MOVD	(R3)(R4), R5
+MOVD	m+0(FP), R6
+MOVD	24(R6), R7;CMP	R7, R5;BHS	T;ADD	$232, R5, R5;MOVW	R2, (R3)(R5);ADD	$616, R4, R2;MOVW	(R3)(R2), R5;ADD	R5<<3, R4, R4;ADD	$584, R4, R4;MOVD	24(R6), R5;CMP	R4, R5;BLS	T;MOVD	R2, 536(RSP);MOVD	ZR, (R3)(R4);MOVW	(R3)(R2), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	440(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R6;MOVD	R2, R0;MOVD	392(RSP), R7;MOVD	ZR, R1;JMP	bp;b3:;CMPW	$47, R10;BLE	bo;CMPW	$48, R10;BNE	b7;MOVD	24(R0), R10;CMP	R10, R3;BHS	T;ADD	$16, R3, R7;MOVBU	(R9)(R7), R7;SUB	$1, R6, R6;MOVD	R6, 256(R0);ADD	$18, R3, R2;MOVD	R7, R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);CALL Fn7327(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, b4;MOVD	R6, R0;MOVD	ZR, R1;MOVD	R7, R6;MOVD	392(RSP), R7;JMP	bp;b4:;MOVD	32(R6), R8;MOVD	·_consts+1232(SB), R9;MOVW	(R8)(R9), R9;CMPW	$4, R9;BGT	b5;MOVD	·_consts+1248(SB), R9;MOVBU	(R8)(R9), R9;TBZ	$5, R9, b6;b5:
+MOVD	l0+8(FP), R9
+ADD	$32, R9, R9;MOVD	392(RSP), R10;SUB	$256, R10, R11;MOVD	24(R6), R12;MOVD	(R8)(R9), R9;CMP	R11, R12;BLS	T;MOVW	R0, (R8)(R11);MOVD	24(R6), R11;MOVD	360(RSP), R12;CMP	R12, R11;BLS	T;MOVW	R0, 276(RSP);SUB	$272, R10, R11;MOVD	$167810, R12;MOVD	R12, (R8)(R11);SUB	$264, R10, R11;MOVD	R9, (R8)(R11);MOVD	·_consts+1264(SB), R9;MOVD	(R8)(R9), R2;SUB	$1, R7, R7;MOVD	R7, 256(R6);SUB	$272, R10, R5;MOVD	R6, R0;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$1846272, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	R6, R0;MOVW	276(RSP), R1;MOVD	R7, R6;MOVD	392(RSP), R7;JMP	bp;b6:;MOVD	R0, R1;MOVD	R6, R0;MOVD	R7, R6;MOVD	392(RSP), R7;JMP	bp;b7:;CBZ	R1, ba;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6450(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6345(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l0+8(FP), R1
+ADD	$190, R1, R3;MOVHU	(R2)(R3), R4;ORR	$1, R4, R5;EOR	R4, R5, R4;MOVD	256(R0), R6;MOVH	R5, (R2)(R3);MOVH	R4, R3;TBZ	$31, R3, b9;ADD	$1880, R1, R3;MOVD	(R2)(R3), R3;CBZ	R3, b8;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn8445(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+b8:;ADD	$1888, R1, R3;MOVD	(R2)(R3), R2;CBZ	R2, b9;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn9971(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+b9:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R6;MOVD	R2, R0;MOVD	392(RSP), R7;ba:;MOVD	ZR, R1;JMP	bp;bb:;MOVD	$2149345659, R4;CMP	R4, R2;BNE	bo;bc:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$16, R3, R4;MOVW	(R9)(R4), R4;CMPW	$38, R4;BHI	bn;MOVWU	R4, R5;MOVD	$1, R10;LSL	R5, R10, R5;MOVD	$2150132091, R10;CMP	R10, R2;BNE	bd;MOVD	$49651473179, R10;TST	R10, R5;BNE	bd;MOVD	$22, R1;JMP	bp;bd:;MOVD	R5, 504(RSP);MOVD	$500104340708, R10;TST	R10, R5;BNE	bf;MOVW	R4, 284(RSP);SUB	$1, R6, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;MOVD	256(R1), R4;ADD	$8, R0, R5;MOVD	(R3)(R5), R3;SUB	$1, R4, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	R3, R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn10729(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, be;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R4, R6;MOVD	R3, R0;JMP	bp;be:;MOVD	32(R3), R9;MOVD	R3, R0
+MOVD	l2+24(FP), R3
+MOVD	504(RSP), R5;MOVD	392(RSP), R7;MOVD	360(RSP), R8;MOVD	416(RSP), R13;MOVD	R4, R6;MOVW	284(RSP), R4;bf:;ADD	$20, R3, R10;MOVW	(R9)(R10), R11;CMPW	$80, R11;BHI	bm;UBFIZ	$4, R4, $32, R4;MOVD	$570176, R12;ADD	R4, R12, R12;MOVD	24(R0), R14;CMP	R12, R14;BLS	T;MOVD	$570184, R14;ADD	R4, R14, R4;MOVW	(R9)(R4), R4;CMPW	R11, R4;BEQ	bg;MOVD	$22, R1;JMP	bp;bg:;MOVD	R10, 536(RSP);MOVW	R11, 268(RSP);MOVD	R12, 304(RSP);MOVD	R9, 544(RSP);MOVD	R6, 368(RSP);SUB	$80, R7, R1;MOVD	R1, 528(RSP);MOVD	ZR, R2;MOVD	$80, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	504(RSP), R4;MOVD	$814392352, R5;TST	R5, R4;BNE	bh
+MOVD	l2+24(FP), R4
+ADD	$24, R4, R4;MOVD	544(RSP), R5;MOVWU	(R5)(R4), R1;MOVD	368(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVW	268(RSP), R4;MOVWU	R4, R3;MOVD	528(RSP), R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, bi;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R5, R6;MOVD	R4, R0;JMP	bp;bh:
+MOVD	m+0(FP), R4
+MOVD	368(RSP), R5;bi:;MOVD	416(RSP), R2;ADD	$32, R2, R1;MOVD	R1, 424(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	416(RSP), R5;CMP	R3, R5;BHS	T;ADD	$576, R5, R6;MOVW	(R4)(R6), R7;ADD	R7<<3, R5, R7;ADD	$544, R7, R7;CMP	R7, R3;BLS	T;MOVD	R4, 544(RSP);MOVD	R6, 520(RSP);MOVD	256(R2), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R4)(R7);MOVW	(R4)(R6), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	304(RSP), R2;MOVD	(R3)(R2), R2;MOVD	368(RSP), R3;SUB	$1, R3, R3
+MOVD	m+0(FP), R0
+MOVD	R3, 256(R0);LDP	40(R0), (R3, R4);CMP	R4, R2;BHS	bs;ADD	R2<<4, R3, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R1;CMP	R1, R16;BNE	br;MOVD	(R26), R16;MOVD	ZR, 88(RSP);STP	(ZR, ZR), 96(RSP);STP	(ZR, ZR), 112(RSP);MOVD	416(RSP), R1;MOVD	528(RSP), R2;MOVD	$80, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	416(RSP), R16;ADD	$616, R16, R17
+MOVD	m+0(FP), R19
+LDP	24(R19), (R20, R21);MOVW	(R21)(R17), R22;ADD	R22<<3, R16, R16;ADD	$584, R16, R16;CMP	R16, R20;BLS	T;MOVD	R0, 384(RSP);MOVD	R21, 544(RSP);MOVD	R17, 520(RSP);MOVD	256(R19), R2;MOVD	R2, 368(RSP);MOVD	ZR, (R21)(R16);MOVW	(R21)(R17), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	424(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	384(RSP), R1;CBNZW	R1, bl;MOVD	504(RSP), R9;MOVD	$49651473179, R10;TST	R10, R9;BNE	bk;MOVD	32(R0), R9
+MOVD	l2+24(FP), R10
+ADD	$24, R10, R10;MOVWU	(R9)(R10), R10;MOVD	536(RSP), R11;MOVWU	(R9)(R11), R3;CMP	$81, R3;BLO	bj;MOVD	392(RSP), R11;SUB	$200, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$61, R13;MOVW	R13, (R9)(R12);SUB	$208, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$182220, R13;MOVD	R13, (R9)(R12);SUB	$216, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	$80, R13;MOVD	R13, (R9)(R12);SUB	$224, R11, R12;MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	R3, (R9)(R12);MOVD	24(R0), R12;MOVD	360(RSP), R13;CMP	R13, R12;BLS	T;SUB	$240, R11, R12;MOVD	R10, (R9)(R12);SUB	$232, R11, R10;MOVD	528(RSP), R12;MOVD	R12, (R9)(R10);MOVD	64(R0), R10;SUB	$16, R10, R12;MOVD	R12, 64(R0);MOVD	24(R0), R13;CMP	R12, R13;BLS	T;SUB	$8, R10, R12;SUB	$240, R11, R11;MOVD	R11, (R9)(R12);SUB	$1, R2, R9;MOVD	R9, 256(R0);SUB	$8, R10, R2;MOVD	$305837, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	bq;bj:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	528(RSP), R1;MOVD	R10, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R6;MOVD	392(RSP), R7;MOVD	R0, R1;MOVD	R4, R0;JMP	bp;bk:;MOVD	392(RSP), R7;MOVD	ZR, R1;MOVD	R2, R6;JMP	bp;bl:;MOVD	392(RSP), R7;MOVD	R2, R6;JMP	bp;bm:;MOVD	$22, R1;JMP	bp;bn:;MOVD	$22, R1;JMP	bp;bo:;MOVD	$102, R1;bp:;MOVD	R7, 64(R0);MOVD	R6, 256(R0);MOVD	R1, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+bq:;JMP	bq;br:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);bs:;CALL	Tbnd(SB);JMP T;bt:;MOVD	R1, R6;MOVD	R7, R4;bu:;SUB	$1, R6, R1;TBZ	$63, R1, bv;MOVD	R4, 312(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	272(RSP), R2;MOVD	544(RSP), R3;MOVD	312(RSP), R4;MOVD	R0, R1
+MOVD	m+0(FP), R0
+bv:;MOVD	24(R0), R6;CMP	R6, R4;BHS	T;ADD	$16, R4, R7;MOVD	(R3)(R7), R7;CMP	R6, R7;BHS	T;ADD	$232, R7, R8;MOVW	(R3)(R8), R8;CMPW	R2, R8;BNE	bw;MOVD	(R3)(R4), R7;CBNZ	R7, bt;MOVD	416(RSP), R4;MOVD	(R3)(R4), R5;CMP	R6, R5;BHS	T;ADD	$232, R5, R5;MOVW	R2, (R3)(R5);MOVD	ZR, R2;JMP	by;bw:;MOVD	·_consts+1232(SB), R9;MOVW	(R3)(R9), R9;CMPW	$5, R9;BGE	bx;MOVD	416(RSP), R4;MOVD	$22, R2;JMP	by;bx:;MOVD	416(RSP), R9;MOVD	(R3)(R9), R10;CMP	R6, R10;BHS	T;ADD	$32, R10, R10;ADD	$32, R7, R7;MOVD	392(RSP), R11;SUB	$304, R11, R12;MOVD	(R3)(R10), R10;MOVD	(R3)(R7), R7;CMP	R12, R6;BLS	T;MOVW	R8, (R3)(R12);SUB	$296, R11, R6;MOVD	R7, (R3)(R6);SUB	$288, R11, R6;MOVW	R2, (R3)(R6);MOVD	24(R0), R6;MOVD	360(RSP), R7;CMP	R7, R6;BLS	T;SUB	$320, R11, R6;MOVD	$167810, R7;MOVD	R7, (R3)(R6);SUB	$312, R11, R6;MOVD	R10, (R3)(R6);MOVD	·_consts+1264(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R1, R6;MOVD	R6, 256(R0);SUB	$320, R11, R5;MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$1846304, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	32(R6), R4;MOVD	256(R6), R1;MOVD	R6, R0;MOVD	R4, R3;MOVD	$22, R2;MOVD	416(RSP), R4;by:;ADD	$616, R4, R5;MOVW	(R3)(R5), R6;ADD	R6<<3, R4, R4;ADD	$584, R4, R4;MOVD	24(R0), R6;CMP	R4, R6;BLS	T;MOVD	R5, 536(RSP);MOVD	R3, 544(RSP);MOVD	R1, 368(RSP);MOVW	R2, 260(RSP);MOVD	ZR, (R3)(R4);MOVW	(R3)(R5), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	440(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	392(RSP), R7;MOVW	260(RSP), R1;JMP	bp;bz:;MOVD	416(RSP), R2;ADD	$616, R2, R4;MOVW	(R3)(R4), R5;ADD	R5<<3, R2, R2;ADD	$584, R2, R2
+MOVD	m+0(FP), R5
+MOVD	24(R5), R6;CMP	R2, R6;BLS	T;MOVD	R4, 536(RSP);MOVD	R3, 544(RSP);MOVD	R0, 368(RSP);MOVD	ZR, (R3)(R2);MOVW	(R3)(R4), R2;ADD	$1, R2, R0;MOVD	$4, R1;STPW (R0, R1), 8(RSP);CALL Hp9(SB);MOVW 16(RSP), R0;MOVD	536(RSP), R2;MOVD	544(RSP), R3;MOVW	R0, (R3)(R2);MOVD	368(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	392(RSP), R7;MOVD	ZR, R1;JMP	bp;c0:
+MOVD	l0+8(FP), R0
+MOVD	344(RSP), R1;MOVD	320(RSP), R2;MOVD	R4, R7;MOVD	448(RSP), R9;MOVD	536(RSP), R10;MOVD	R5, R4;MOVD	R6, R3;MOVD	R8, R12;MOVD	328(RSP), R5;MOVD	520(RSP), R6;MOVD	408(RSP), R8;c1:;SUB	$1, R4, R11;TBZ	$63, R11, c2;MOVD	R3, 560(RSP);MOVW	R12, 256(RSP);MOVD	R7, R0;MOVD	R11, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	344(RSP), R1;MOVD	320(RSP), R2;MOVD	560(RSP), R3;MOVD	328(RSP), R5;MOVD	520(RSP), R6
+MOVD	m+0(FP), R7
+MOVD	408(RSP), R8;MOVD	448(RSP), R9;MOVD	536(RSP), R10;MOVW	256(RSP), R12;MOVD	R0, R11
+MOVD	l0+8(FP), R0
+c2:;MOVD	·_consts+1232(SB), R13;MOVW	(R3)(R13), R13;CMPW	$6, R13;BGT	c3;MOVD	·_consts+1248(SB), R13;MOVBU	(R3)(R13), R13;TBZ	$4, R13, c7;c3:;MOVD	·_consts+1264(SB), R13;MOVD	·_consts+192(SB), R14;MOVD	(R3)(R14), R14;MOVD	(R3)(R13), R13;CMP	R1, R14;BHI	c4;MOVD	·_consts+200(SB), R14;MOVD	(R3)(R14), R14;CMP	R1, R14;BHI	c5;c4:;MOVD	·_consts+1280(SB), R14;MOVD	(R3)(R14), R14;CMP	$4095, R1;CSET	HI, R15;MOVD	$4294967296, R16;CMP	R16, R1;CSET	LO, R16;AND	R15, R16, R15;CMPW	$0, R15;CSEL	NE, R14, ZR, R14;ADD	R2, R14, R14;ADD	$72, R14, R14;JMP	c6;c5:;MOVD	R13, 400(RSP);SUB	$1, R11, R2;MOVD	R2, 256(R7);MOVD	R7, R0;STP (R0, R1), 8(RSP);CALL Fn4873(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R11;MOVD	536(RSP), R4;MOVW	(R3)(R4), R12;MOVD	344(RSP), R1;MOVD	320(RSP), R2;MOVD	328(RSP), R5;MOVD	520(RSP), R6
+MOVD	m+0(FP), R7
+MOVD	408(RSP), R8;MOVD	448(RSP), R9;MOVD	R4, R10;MOVD	400(RSP), R13;MOVD	R0, R14
+MOVD	l0+8(FP), R0
+c6:;SUB	$8, R8, R15;MOVD	24(R7), R16;CMP	R15, R16;BLS	T;MOVW	R12, (R3)(R15);SUB	$16, R8, R12;MOVD	24(R7), R15;CMP	R12, R15;BLS	T;MOVD	R14, (R3)(R12);MOVD	24(R7), R12;CMP	R5, R12;BLS	T;SUB	$24, R8, R6;ADD	$446, R9, R8;MOVD	R8, (R3)(R6);MOVD	$169863, R6;MOVD	R6, (R3)(R5);SUB	$1, R11, R6;MOVD	R6, 256(R7);MOVD	R7, R0;MOVD	$65536, R1;MOVD	R13, R2;MOVD	ZR, R3;MOVD	$1848256, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R11;MOVD	344(RSP), R1;MOVD	R0, R7;c7:;SUB	$1, R11, R4;MOVD	R4, 256(R7);MOVD	R7, R0;MOVD	R1, R2;MOVD	ZR, R3;MOVD	$1278, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p45·Fn2275(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBZW	R0, c8;MOVD	32(R4), R6;MOVD	536(RSP), R7;MOVW	(R6)(R7), R8;AND	$-2, R8, R8;MOVW	R8, (R6)(R7);JMP	c9;c8:;SUB	$1, R5, R6;MOVD	R6, 256(R4);MOVD	448(RSP), R6;ADD	$32, R6, R2;MOVD	R4, R0;MOVD	344(RSP), R1;MOVD	$22, R3;MOVD	$169863, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn11683(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R5;MOVD	536(RSP), R7;MOVW	(R6)(R7), R8;MOVD	R0, R4;c9:;TBNZ	$0, R8, c0
+MOVD	l0+8(FP), R0
+MOVD	320(RSP), R2;MOVD	R7, R10;MOVD	R6, R3;MOVD	R8, R12;MOVD	520(RSP), R6;MOVD	R4, R7;MOVD	408(RSP), R8;ca:;AND	$-4, R12, R9;MOVW	R9, (R3)(R10);cb:;MOVD	R8, 64(R7);MOVD	24(R7), R4;CMP	R4, R2;BHS	T;ADD	$56, R2, R4;MOVD	(R3)(R4), R4;CBNZ	R4, ci;cc:;CBZ	R0, cg;SUB	$1, R5, R2;MOVD	R2, 256(R7);MOVD	R0, R1;MOVD	R7, R0;STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	520(RSP), R3;MOVHU	(R2)(R3), R4;MOVD	R4, R5;MOVD	$65471, R6;AND	R4, R6, R4;EOR	R5, R4, R5;MOVD	256(R0), R6;MOVH	R4, (R2)(R3);MOVH	R5, R3;TBNZ	$31, R3, cd
+MOVD	l0+8(FP), R1
+JMP	cf;cd:
+MOVD	l0+8(FP), R1
+ADD	$1880, R1, R3;MOVD	(R2)(R3), R3;CBZ	R3, ce;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn8445(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+ce:;ADD	$1888, R1, R3;MOVD	(R2)(R3), R2;CBZ	R2, cf;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn9971(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+cf:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R5;MOVD	R2, R7;cg:;MOVD	R5, R0;JMP	bz;ch:;MOVD	R1, R5;MOVD	R10, R4;ci:;SUB	$1, R5, R1;TBZ	$63, R1, cj;MOVD	R3, 552(RSP);MOVD	R4, 352(RSP);MOVD	R7, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	320(RSP), R2;MOVD	552(RSP), R3;MOVD	352(RSP), R4;MOVD	520(RSP), R6
+MOVD	m+0(FP), R7
+MOVD	R0, R1
+MOVD	l0+8(FP), R0
+cj:;MOVD	24(R7), R5;CMP	R5, R4;BHS	T;ADD	$16, R4, R8;ADD	$48, R4, R9;MOVBU	(R3)(R9), R9;MOVD	(R3)(R8), R10;TSTW	$3, R9;BNE	co;MOVD	(R3)(R4), R9;CBNZ	R9, ck;ADD	$8, R4, R9;MOVD	(R3)(R9), R9;CMP	R5, R9;BHS	T;MOVD	(R3)(R9), R5;CMP	R5, R4;BNE	cp;MOVD	ZR, R5;JMP	cl;ck:;CMP	R5, R9;BHS	T;ADD	$8, R9, R9;MOVD	(R3)(R9), R11;CMP	R11, R4;BNE	cp;ADD	$8, R4, R11;MOVD	(R3)(R11), R12;CMP	R5, R12;BHS	T;MOVD	(R3)(R12), R5;CMP	R5, R4;BNE	cp;MOVD	R12, (R3)(R9);MOVD	(R3)(R11), R9;MOVD	(R3)(R4), R5;cl:;MOVD	24(R7), R11;CMP	R11, R9;BHS	T;MOVD	R5, (R3)(R9);MOVD	(R3)(R8), R5;CBNZ	R5, cm;ADD	$24, R4, R5;MOVD	(R3)(R5), R5;MOVD	24(R7), R8;CMP	R8, R5;BHS	T;MOVD	(R3)(R5), R8;CMP	R8, R4;BNE	cp;MOVD	ZR, R8;JMP	cn;cm:;MOVD	24(R7), R9;CMP	R9, R5;BHS	T;ADD	$24, R5, R5;MOVD	(R3)(R5), R11;ADD	$16, R4, R12;CMP	R12, R11;BNE	cp;ADD	$24, R4, R11;MOVD	(R3)(R11), R12;CMP	R9, R12;BHS	T;MOVD	(R3)(R12), R9;CMP	R9, R4;BNE	cp;MOVD	R12, (R3)(R5);MOVD	(R3)(R11), R5;MOVD	(R3)(R8), R8;cn:;MOVD	24(R7), R9;CMP	R9, R5;BHS	T;MOVD	R8, (R3)(R5);ADD	$388, R2, R5;MOVW	(R3)(R5), R8;SUB	$1, R8, R8;MOVW	R8, (R3)(R5);ADD	$32, R4, R5;MOVD	(R3)(R5), R5;MOVD	24(R7), R8;CMP	R8, R5;BHS	T;MOVD	R10, 528(RSP);ADD	$428, R5, R5;MOVW	(R3)(R5), R6;SUB	$1, R6, R6;MOVW	R6, (R3)(R5);SUB	$1, R1, R3;MOVD	R3, 256(R7);MOVD	R7, R0;MOVD	$1749232, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R1
+MOVD	l0+8(FP), R0
+MOVD	320(RSP), R2;MOVD	520(RSP), R6
+MOVD	m+0(FP), R7
+MOVD	528(RSP), R10;co:;CBNZ	R10, ch;MOVD	R1, R5;JMP	cc;cp:;CALL Hp2(SB);cq:;HINT	$0;JMP	cq;cr:;HINT	$0;JMP	cr;cs:;MOVD	R16, R0;MOVD	Ty1(SB), R2;CALL	Tsig(SB);ct:;CALL	Tbnd(SB);JMP T;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn6611(SB), $688-20
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVW l1+16(FP), R2
+MOVD	256(R0), R3;TBZ	$63, R3, a0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l1+16(FP), R2
+MOVD	R0, R3
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R4;SUB	$224, R4, R5;MOVD	32(R0), R6;MOVD	R5, 64(R0);MOVD	24(R0), R7;CMP	R7, R1;BHS	T;ADD	$72, R1, R8;MOVD	(R6)(R8), R9;CMP	R5, R7;BLS	T;SUB	$8, R4, R7;MOVD	ZR, (R6)(R7);SUB	$16, R4, R10;MOVD	ZR, (R6)(R10);MOVD	·_consts+112(SB), R11;MOVD	(R6)(R11), R11;MOVD	24(R0), R12;CMP	R12, R11;BHS	T;MOVD	R4, 472(RSP);MOVD	R5, 352(RSP);MOVD	R8, 664(RSP);MOVD	R9, 480(RSP);MOVD	R7, 656(RSP);MOVD	R10, 648(RSP);MOVD	R11, 568(RSP);ADD	$1928, R11, R2;SUB	$1, R3, R3;ADD	$8, R1, R1;MOVD	R1, 640(RSP);MOVW	(R6)(R2), R1;MOVW	R1, 272(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	640(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, a1;MOVW	272(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	a2;a1:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	568(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	640(RSP), R3;a2:
+MOVW	l1+16(FP), R4
+CMPW	$2, R4;BEQ	a4
+MOVD	l0+8(FP), R4
+ADD	$112, R4, R5;MOVW	(R1)(R5), R6;TBNZ	$27, R6, a5;TBNZ	$31, R6, a3;MOVD	R5, 632(RSP);ADD	$112, R4, R7;MOVD	R7, 344(RSP);MOVD	480(RSP), R8;ADD	$1200, R8, R9;MOVD	R9, 552(RSP);ADD	$1248, R8, R10;MOVD	R10, 544(RSP);ADD	$1232, R8, R11;MOVD	R11, 536(RSP);ADD	$16, R4, R12;MOVD	R12, 320(RSP);ORR	$-2147483648, R6, R6;JMP	ai;a3:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$415544, R1;MOVD	$325154, R2;MOVD	$1534, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ag;a4:
+MOVD	l0+8(FP), R4
+a5:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	64(R0), R3;SUB	$32, R3, R4;MOVD	256(R0), R5;MOVD	R4, 64(R0);MOVD	24(R0), R6;MOVD	664(RSP), R7;MOVD	(R2)(R7), R7;CMP	R4, R6;BLS	T;MOVD	R3, 424(RSP);MOVD	R4, 328(RSP);MOVD	R7, 528(RSP);SUB	$8, R3, R1;MOVD	ZR, (R2)(R1);SUB	$16, R3, R1;MOVD	R1, 664(RSP);MOVD	ZR, (R2)(R1);SUB	$1, R5, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4644(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2
+MOVD	l0+8(FP), R3
+ADD	$136, R3, R4;MOVD	(R2)(R4), R4;MOVD	256(R1), R5;CMP	R4, R0;BNE	aa;MOVD	·_consts+1336(SB), R4;MOVD	(R2)(R4), R4;CMP	R4, R3;BNE	a6;SUB	$1, R5, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	$231507, R1;MOVD	$325154, R2;MOVD	$232, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	af;a6:;MOVD	R0, 504(RSP);SUB	$1, R5, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	$-1, R1;MOVD	$2726864, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn14684(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0)
+MOVD	l0+8(FP), R3
+ADD	$16, R3, R1;MOVD	424(RSP), R3;SUB	$16, R3, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL Fn8299(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3
+MOVD	l0+8(FP), R4
+ADD	$112, R4, R5;MOVD	256(R0), R6;MOVW	(R3)(R5), R7;TBNZ	$27, R7, a7;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$385134, R1;MOVD	$325154, R2;MOVD	$250, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ae;a7:;ORR	$67108864, R7, R2;MOVW	R2, (R3)(R5);SUB	$1, R6, R2;MOVD	R2, 256(R0);ADD	$112, R4, R1;STP (R0, R1), 8(RSP);CALL Fn11689(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	664(RSP), R4;MOVD	(R2)(R4), R1;CBZ	R1, a8;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p104·Fn11950(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;a8:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	504(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn2122(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+1312(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBZW	R3, a9;MOVD	24(R0), R3;MOVD	528(RSP), R5;CMP	R3, R5;BHS	T;ADD	$32, R5, R3;MOVD	(R2)(R3), R3;MOVD	328(RSP), R5;MOVD	R3, (R2)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	$470697, R1;MOVD	R5, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;a9:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	504(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p91·Fn2221(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	424(RSP), R3;MOVD	R3, 64(R0);JMP	ac;aa:;SUB	$1, R5, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	$231671, R1;MOVD	$325154, R2;MOVD	$231, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);ab:;HINT	$0;JMP	ab;ac:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$385449, R1;MOVD	$325154, R2;MOVD	$1801, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);ad:;HINT	$0;JMP	ad;ae:;HINT	$0;JMP	ae;af:;JMP	af;ag:;HINT	$0;JMP	ag;ah:
+MOVD	l0+8(FP), R4
+MOVD	R7, R5;MOVD	344(RSP), R7;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	536(RSP), R11;MOVD	320(RSP), R12;MOVD	R8, R6;MOVD	480(RSP), R8;ai:;MOVW	R6, 284(RSP);SUB	$1, R2, R13;TBZ	$63, R13, aj;MOVD	R1, 672(RSP);MOVD	R13, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	672(RSP), R1;MOVD	640(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	480(RSP), R8;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	536(RSP), R11;MOVD	320(RSP), R12;MOVD	R0, R13
+MOVD	m+0(FP), R0
+aj:;MOVD	472(RSP), R14;SUB	$24, R14, R15;MOVD	ZR, (R1)(R15);SUB	$32, R14, R16;MOVD	ZR, (R1)(R16);AND	$-1073741825, R6, R17;MOVW	R17, (R1)(R7);SUB	$40, R14, R19;MOVD	ZR, (R1)(R19);SUB	$48, R14, R20;MOVD	ZR, (R1)(R20);TBNZ	$0, R6, bs;MOVD	24(R0), R21;CMP	R21, R8;BHS	T;MOVD	R15, 624(RSP);MOVD	R16, 616(RSP);ADD	$1160, R8, R21;ADD	$1010, R8, R22;MOVHU	(R1)(R22), R23;MOVD	(R1)(R21), R21;MOVD	R21, 496(RSP);CBZW	R23, al;MOVH	ZR, (R1)(R22);CBZ	R8, cy;ADD	$193, R8, R17;MOVBU	(R1)(R17), R17;TBZ	$0, R17, ak;ADD	$1264, R8, R17;MOVD	(R1)(R17), R17;CBZ	R17, ak;MOVD	R19, 608(RSP);MOVD	R20, 600(RSP);SUB	$1, R13, R3;MOVD	R3, 256(R0);MOVD	R8, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p53·Fn6476(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R13;MOVD	640(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	480(RSP), R8;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	536(RSP), R11;MOVD	320(RSP), R12;MOVD	472(RSP), R14;MOVD	624(RSP), R15;MOVD	616(RSP), R16;MOVD	608(RSP), R19;MOVD	600(RSP), R20;MOVD	496(RSP), R21;ak:;MOVW	(R1)(R7), R17;al:;TSTW	$805306368, R17;BNE	cx;ADD	$1040, R8, R17;ADD	$48, R4, R22;ADD	$40, R4, R23;ADD	$64, R4, R24;MOVW	(R1)(R24), R24;MOVW	(R1)(R17), R25;MOVD	(R1)(R22), R26;MOVW	(R1)(R23), R30;SUB	$48, R14, R2;CMPW	$1, R24;BNE	an;MOVD	(R1)(R12), R24;MOVD	R24, (R1)(R2);CBZ	R24, am;MOVD	$1, R24;MOVW	R24, (R1)(R19);am:;MOVD	ZR, (R1)(R12);JMP	ap;an:;CMPW	$2, R24;BNE	cw;MOVD	(R1)(R12), R24;MOVD	R24, (R1)(R2);CBZ	R24, ao;MOVD	$2, R24;MOVW	R24, (R1)(R19);ao:;ADD	$32, R4, R19;MOVW	ZR, (R1)(R19);MOVD	ZR, (R1)(R12);ap:;ADD	$24, R4, R19;MOVD	R12, (R1)(R19);MOVD	ZR, (R1)(R22);MOVW	ZR, (R1)(R23);MOVD	(R1)(R20), R19;CBNZ	R19, aq;CBNZW	R30, cv;aq:;MOVD	64(R0), R20;SUB	$16, R20, R22;MOVD	R22, 64(R0);MOVD	24(R0), R23;CMP	R22, R23;BLS	T;MOVD	R17, 608(RSP);MOVW	R25, 256(RSP);MOVD	R26, 464(RSP);MOVW	R30, 260(RSP);MOVD	R19, 296(RSP);MOVD	R20, 456(RSP);SUB	$32, R14, R3;MOVD	R3, 488(RSP);SUB	$8, R20, R3;MOVD	R3, 600(RSP);MOVD	ZR, (R1)(R3);SUB	$12, R20, R3;MOVD	R3, 592(RSP);MOVW	ZR, (R1)(R3);SUB	$1, R13, R3;MOVD	R3, 256(R0);SUB	$8, R20, R1;SUB	$12, R20, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn4604(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	600(RSP), R4;MOVD	(R3)(R4), R4;MOVD	480(RSP), R5;ADD	$1240, R5, R6;ADD	$1232, R5, R7;MOVD	256(R0), R8;MOVD	488(RSP), R9;MOVD	R4, (R3)(R9);MOVD	592(RSP), R4;MOVWU	(R3)(R4), R4;MOVD	624(RSP), R9;MOVD	R4, (R3)(R9);MOVD	456(RSP), R4;MOVD	R4, 64(R0);MOVD	(R3)(R6), R4;MOVD	(R3)(R7), R10;CBZ	R10, ar;MOVD	616(RSP), R11;MOVD	536(RSP), R13;JMP	at;ar:;CBZ	R4, as;MOVD	616(RSP), R11;MOVD	536(RSP), R13;MOVD	ZR, R10;JMP	at;as:;MOVD	(R3)(R9), R11;MOVD	R11, (R3)(R6);MOVD	616(RSP), R11;MOVD	(R3)(R11), R12;MOVD	536(RSP), R13;MOVD	R12, (R3)(R13);MOVD	(R3)(R6), R4;MOVD	(R3)(R7), R10;at:;MOVD	·_consts+1344(SB), R7;MOVD	496(RSP), R12;CMP	$1000, R12;MOVD	$1000, R14;CSEL	HI, R12, R14, R12;MOVW	(R3)(R7), R7;CBZW	R7, br;ADD	$1216, R5, R7;MOVD	(R3)(R9), R14;MOVD	(R3)(R11), R15;MOVD	(R3)(R7), R7;CBNZ	R7, au;ADD	$1224, R5, R16;MOVD	(R3)(R16), R16;CBNZ	R16, au
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVW	260(RSP), R20;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;au:;ADD	$1168, R5, R16;MOVD	(R3)(R16), R17;ADD	$1176, R5, R19;SUB	R4, R14, R4;SUB	R10, R15, R10;ADD	R4->63, R10, R10;MOVW	260(RSP), R20;MOVWU	R20, R21;ADD	R17, R21, R17;MOVD	R17, (R3)(R16);MOVD	(R3)(R19), R21;MOVD	464(RSP), R22;ADD	R22, R21, R21;MOVD	R21, (R3)(R19);CMP	R10, R7;BEQ	av;BLE	aw
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;av:;ADD	$1224, R5, R7;MOVD	(R3)(R7), R7;MOVD	$1000000000, R10;ADD	R10, R4, R10;CMP	$0, R4;CSEL	LT, R10, R4, R4;CMP	R7, R4;BLT	bq;aw:;MOVD	(R3)(R9), R4;MOVD	R4, (R3)(R6);MOVD	(R3)(R11), R4;MOVD	R4, (R3)(R13);ADD	$1140, R5, R4;MOVW	(R3)(R4), R6;SUB	$1, R6, R6;CMPW	R21, R6;BLO	ax;MOVW	R21, (R3)(R4);ax:;ADD	$1144, R5, R4;MOVW	(R3)(R4), R6;CMPW	R21, R6;BHS	ay;MOVW	R21, (R3)(R4);ay:;ADD	$1136, R5, R4;MOVW	(R3)(R4), R6;CBZW	R6, az;MOVD	·_consts+1352(SB), R7;MOVW	(R3)(R7), R7;SUB	R6, R21, R10;MOVW	R10, R10;AND	$31, R7, R7;LSL	R7, R6, R6;MOVW	R6, R6;ADD	R6, R10, R6;MOVWU	R6, R6;LSR	R7, R6, R21;az:;MOVW	R21, (R3)(R4);ADD	$1108, R5, R6;MOVW	(R3)(R6), R7;SUB	$1, R7, R7;CMPW	R17, R7;BLO	b0;MOVW	R17, (R3)(R6);b0:;ADD	$1112, R5, R6;MOVW	(R3)(R6), R7;CMPW	R17, R7;BHS	b1;MOVW	R17, (R3)(R6);b1:;ADD	$1104, R5, R7;MOVW	(R3)(R7), R10;CBZW	R10, b2;MOVD	·_consts+1352(SB), R21;MOVW	(R3)(R21), R21;SUB	R10, R17, R22;MOVW	R22, R22;AND	$31, R21, R21;LSL	R21, R10, R10;MOVW	R10, R10;ADD	R10, R22, R10;MOVWU	R10, R10;LSR	R21, R10, R17;b2:;MOVD	ZR, (R3)(R19);MOVD	ZR, (R3)(R16);MOVW	R17, (R3)(R7);ADD	$1080, R5, R10;MOVW	(R3)(R10), R16;CBNZW	R16, b3
+MOVD	l0+8(FP), R1
+ADD	$116, R1, R16;MOVW	(R3)(R16), R16;JMP	b4;b3:;MOVD	·_consts+1352(SB), R17;MOVW	(R3)(R17), R17
+MOVD	l0+8(FP), R1
+ADD	$116, R1, R19;MOVW	(R3)(R19), R19;AND	$31, R17, R17;LSL	R17, R16, R21;SUB	R16, R21, R21;ADD	R19, R21, R19;MOVWU	R19, R19;LSR	R17, R19, R16;b4:;MOVW	R16, (R3)(R10);ADD	$116, R1, R16;MOVW	ZR, (R3)(R16);MOVD	·_consts+1312(SB), R16;MOVW	(R3)(R16), R16;CBNZW	R16, b5;MOVD	544(RSP), R23;JMP	bb;b5:;ADD	$1256, R5, R16;ADD	$1248, R5, R17;MOVD	(R3)(R16), R19;MOVD	(R3)(R17), R21;CBZ	R21, b6;MOVD	544(RSP), R23;JMP	b8;b6:;CBZ	R19, b7;MOVD	544(RSP), R23;MOVD	ZR, R21;JMP	b8;b7:;MOVD	(R3)(R9), R22;MOVD	R22, (R3)(R16);MOVD	(R3)(R11), R22;MOVD	544(RSP), R23;MOVD	R22, (R3)(R23);MOVD	(R3)(R16), R19;MOVD	(R3)(R17), R21;b8:;SUB	R19, R14, R14;SUB	R21, R15, R15;ADD	R14->63, R15, R15;MOVD	·_consts+1360(SB), R17;MOVD	(R3)(R17), R17;CMP	R15, R17;BEQ	b9;BGT	bb;JMP	ba;b9:;MOVD	·_consts+1368(SB), R15;MOVD	(R3)(R15), R15;MOVD	$1000000000, R17;ADD	R17, R14, R17;CMP	$0, R14;CSEL	LT, R17, R14, R14;CMP	R15, R14;BLT	bb;ba:;MOVD	(R3)(R9), R14;MOVD	R14, (R3)(R16);MOVD	(R3)(R11), R14;MOVD	R14, (R3)(R23);MOVD	608(RSP), R14;MOVW	(R3)(R14), R15;ADD	$32, R5, R16;MOVD	(R3)(R16), R16;MOVW	(R3)(R7), R17;MOVD	(R3)(R6), R6;ADD	$1120, R5, R19;MOVW	(R3)(R19), R19;MOVD	(R3)(R10), R21;ADD	$1088, R5, R22;MOVW	(R3)(R22), R22;MOVW	(R3)(R4), R24;ADD	$1148, R5, R25;MOVD	(R3)(R25), R25;MOVD	472(RSP), R26;SUB	$80, R26, R30;MOVD	R25, (R3)(R30);SUB	$84, R26, R25;MOVW	R24, (R3)(R25);SUB	$88, R26, R24;MOVW	R22, (R3)(R24);SUB	$96, R26, R22;MOVD	R21, (R3)(R22);SUB	$100, R26, R21;MOVW	R19, (R3)(R21);SUB	$108, R26, R19;MOVD	R6, (R3)(R19);SUB	$112, R26, R6;MOVW	R17, (R3)(R6);SUB	$128, R26, R6;MOVD	R16, (R3)(R6);SUB	$120, R26, R6;CMPW	$1, R15;MOVD	$346687, R15;MOVD	$358577, R16;CSEL	EQ, R15, R16, R15;MOVD	R15, (R3)(R6);MOVD	64(R0), R6;SUB	$16, R6, R15;MOVD	R15, 64(R0);MOVD	24(R0), R16;CMP	R15, R16;BLS	T;MOVD	R4, 600(RSP);MOVD	R7, 592(RSP);MOVD	R10, 584(RSP);MOVD	R6, 360(RSP);MOVD	R12, 288(RSP);SUB	$128, R26, R2;SUB	$8, R6, R4;MOVD	R2, (R3)(R4);SUB	$1, R8, R3;MOVD	R3, 256(R0);MOVD	$493696, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R8;MOVD	360(RSP), R4;MOVD	R4, 64(R0)
+MOVD	l0+8(FP), R1
+MOVD	600(RSP), R4;MOVD	480(RSP), R5;MOVD	592(RSP), R7;MOVD	624(RSP), R9;MOVD	584(RSP), R10;MOVD	616(RSP), R11;MOVD	288(RSP), R12;MOVD	536(RSP), R13;MOVW	260(RSP), R20;MOVD	544(RSP), R23;bb:;ADD	$1208, R5, R2;ADD	$1200, R5, R6;MOVD	(R3)(R2), R14;MOVD	(R3)(R6), R15;CBZ	R15, bc;MOVD	552(RSP), R17;JMP	be;bc:;CBZ	R14, bd;MOVD	552(RSP), R17;MOVD	ZR, R15;JMP	be;bd:;MOVD	(R3)(R9), R16;MOVD	R16, (R3)(R2);MOVD	(R3)(R11), R16;MOVD	552(RSP), R17;MOVD	R16, (R3)(R17);MOVD	(R3)(R2), R14;MOVD	(R3)(R6), R15;be:;MOVD	(R3)(R9), R6;SUB	R14, R6, R6;MOVD	(R3)(R11), R14;SUB	R15, R14, R14;ADD	R6->63, R14, R14;ADD	$1184, R5, R15;MOVD	(R3)(R15), R15;CMP	R14, R15;BEQ	bf;BLE	bg;MOVD	R1, R4;MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	R17, R9;MOVD	R23, R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;bf:;ADD	$1192, R5, R14;MOVD	(R3)(R14), R14;MOVD	$1000000000, R15;ADD	R6, R15, R15;CMP	$0, R6;CSEL	LT, R15, R6, R6;CMP	R14, R6;BLT	bp;bg:;MOVW	(R3)(R7), R6;ADD	$1116, R5, R7;MOVW	(R3)(R7), R7;CMPW	R6, R7;BHS	bh;MOVD	608(RSP), R7;JMP	bj;bh:;MOVW	(R3)(R4), R7;ADD	$1148, R5, R14;MOVW	(R3)(R14), R14;CMPW	R7, R14;BHS	bi;MOVD	608(RSP), R7;JMP	bj;bi:;MOVD	608(RSP), R7;MOVW	(R3)(R7), R14;CBZW	R14, bj;MOVD	$1, R6;MOVD	ZR, R4;JMP	bn;bj:;ADD	$1120, R5, R14;MOVW	(R3)(R14), R14;CMPW	R6, R14;BHI	bm;MOVW	(R3)(R4), R4;ADD	$1152, R5, R6;MOVW	(R3)(R6), R6;CMPW	R4, R6;BLS	bk;MOVW	(R3)(R10), R4;ADD	$1088, R5, R6;MOVW	(R3)(R6), R6;CMPW	R4, R6;BHI	bl;bk:;MOVW	(R3)(R7), R4;CMPW	$1, R4;MOVW	256(RSP), R4;MOVD	$1, R6;CSEL	EQ, R4, R6, R4;JMP	bn;bl:;MOVD	$1, R6;MOVW	256(RSP), R4;JMP	bn;bm:;MOVD	$1, R6;MOVW	256(RSP), R4;bn:;MOVW	(R3)(R7), R10;CMPW	R10, R4;BNE	bo;MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	R17, R9;MOVD	R23, R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVD	R4, R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVD	640(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;bo:;MOVW	R4, (R3)(R7);MOVD	(R3)(R11), R7;MOVD	R7, (R3)(R17);MOVD	(R3)(R9), R7;MOVD	R7, (R3)(R2);MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	R17, R9;MOVD	R23, R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVD	R4, R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	ZR, R17;MOVD	640(RSP), R3
+MOVD	l0+8(FP), R4
+MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;bp:;MOVD	R1, R4;MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	R17, R9;MOVD	R23, R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;bq:
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;br:
+MOVD	l0+8(FP), R4
+MOVD	632(RSP), R5;MOVW	284(RSP), R6;MOVD	344(RSP), R7;MOVD	552(RSP), R9;MOVD	544(RSP), R10;MOVD	R13, R11;MOVD	472(RSP), R14;MOVD	R3, R1;MOVD	R8, R13;MOVW	256(RSP), R2;MOVD	296(RSP), R15;MOVD	R12, R16;MOVD	$1, R17;MOVW	260(RSP), R20;MOVD	640(RSP), R3;MOVD	480(RSP), R8;MOVD	320(RSP), R12;JMP	bt;bs:;MOVD	$-1073741826, R2;AND	R2, R6, R2;MOVW	R2, (R1)(R7);MOVD	ZR, R2;MOVD	ZR, R15;MOVD	ZR, R16;MOVD	$1, R17;MOVD	ZR, R20;bt:;ADD	$80, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, bu;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$248, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);bu:;ADD	$84, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, bv;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$288, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);bv:;ADD	$88, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, bw;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$256, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);bw:;ADD	$92, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, bx;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$264, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);bx:;ADD	$96, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, by;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$296, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);by:;ADD	$100, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, bz;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$272, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);bz:;ADD	$104, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, c0;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$280, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);c0:;ADD	$108, R4, R19;MOVW	(R1)(R19), R21;CBZW	R21, c1;MOVD	24(R0), R22;CMP	R22, R8;BHS	T;ADD	$320, R8, R22;MOVD	(R1)(R22), R23;MOVWU	R21, R21;ADD	R23, R21, R21;MOVD	R21, (R1)(R22);MOVW	ZR, (R1)(R19);c1:;MOVD	24(R0), R19;CMP	R19, R8;BHS	T;ADD	$1048, R8, R19;MOVD	(R1)(R19), R21;CBZ	R21, c2;MOVD	ZR, (R1)(R19);ADD	$1096, R8, R19;MOVD	(R1)(R19), R22;ADD	R21, R22, R21;MOVD	R21, (R1)(R19);c2:;MOVW	R17, 248(RSP);MOVD	R15, 304(RSP);MOVW	R2, 264(RSP);MOVD	R16, 312(RSP);MOVW	R20, 252(RSP);ADD	$1056, R8, R19;MOVD	(R1)(R19), R21;CBZ	R21, c3;MOVD	ZR, (R1)(R19);ADD	$1128, R8, R19;MOVD	(R1)(R19), R22;ADD	R21, R22, R21;MOVD	R21, (R1)(R19);c3:;ADD	$1976, R8, R2;MOVD	R2, 624(RSP);SUB	$1, R13, R3;MOVD	(R1)(R2), R2;MOVD	R2, 408(RSP);MOVD	R3, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	284(RSP), R1;TBNZ	$0, R1, c4;MOVD	32(R0), R16;JMP	c6;c4:;MOVD	480(RSP), R3;ADD	$104, R3, R1;MOVD	R1, 520(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	480(RSP), R3;ADD	$128, R3, R4;MOVD	256(R0), R5;MOVW	(R2)(R4), R4;CBZW	R4, d8;ADD	$128, R3, R1;SUB	$1, R4, R6;MOVW	R6, (R2)(R1);CMPW	$1, R4;BNE	c5;SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R5;c5:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	520(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R2;c6:;MOVD	408(RSP), R1;CBZ	R1, cc;MOVD	64(R0), R17;SUB	$16, R17, R19;MOVD	R19, 64(R0);MOVD	·_consts+1288(SB), R20;MOVW	(R16)(R20), R20;CBNZW	R20, c7;MOVD	480(RSP), R1;JMP	cb;c7:;MOVD	480(RSP), R1;ADD	$296, R1, R20;MOVD	(R16)(R20), R20;ADD	$288, R1, R21;MOVD	(R16)(R21), R21;ADD	R20, R21, R20;ADD	$352, R1, R21;MOVD	(R16)(R21), R21;MOVD	624(RSP), R22;MOVD	(R16)(R22), R22;SUB	R21, R20, R23;CMP	R23, R22;BHS	cb;MOVD	R17, 400(RSP);MOVD	R19, 336(RSP);SUB	$1, R2, R4;MOVD	R4, 256(R0);ADD	$352, R1, R3;MOVD	R21, R1;MOVD	R20, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn14681(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, c8;MOVD	R4, R0;MOVD	480(RSP), R1;MOVD	400(RSP), R17;MOVD	R6, R2;MOVD	R5, R16;JMP	cb;c8:;MOVD	480(RSP), R2;ADD	$1272, R2, R2;MOVD	R2, 624(RSP);MOVD	(R5)(R2), R1;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p86·Fn2297(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBZW	R0, c9;MOVD	R2, R0;MOVD	480(RSP), R1;MOVD	400(RSP), R17;MOVD	R4, R2;MOVD	R3, R16;JMP	cb;c9:;MOVD	·_consts+1296(SB), R1;SUB	$1, R4, R4;MOVW	(R3)(R1), R1;MOVW	R1, 280(RSP);MOVD	R4, 256(R2);MOVD	R2, R0;MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn4599(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);MOVD	336(RSP), R4;CMP	R4, R2;BLS	T;MOVD	400(RSP), R5;SUB	$8, R5, R6;MOVD	256(R1), R7;MOVD	R0, (R3)(R6);MOVD	ZR, (R3)(R4);MOVW	280(RSP), R2;CBNZW	R2, ca;MOVD	624(RSP), R2;MOVD	(R3)(R2), R2;SUB	$1, R7, R3;MOVD	R3, 256(R1);MOVD	R1, R0;MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn2284(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R2;MOVD	480(RSP), R1;MOVD	400(RSP), R17;JMP	cb;ca:;MOVD	R0, 512(RSP);MOVD	R6, 616(RSP);SUB	$1, R7, R3;MOVD	R3, 256(R1);SUB	$8, R5, R3;MOVD	R3, 576(RSP);MOVWU	R2, R3;MOVD	$1000000000, R5;MUL	R3, R5, R3;MOVD	R1, R0;MOVD	R3, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn4608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	336(RSP), R5;MOVD	(R3)(R5), R1;SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	512(RSP), R2;MOVD	576(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p96·Fn633(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVD	624(RSP), R5;MOVD	(R3)(R5), R1;MOVD	616(RSP), R5;MOVD	(R3)(R5), R2;SUB	$1, R4, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p98·Fn2288(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R2;MOVD	480(RSP), R1;MOVD	400(RSP), R17;cb:;MOVD	R17, 64(R0);JMP	cd;cc:;MOVD	480(RSP), R1;cd:;MOVW	248(RSP), R3;CBNZW	R3, cr;ADD	$120, R1, R17;MOVW	(R16)(R17), R17;AND	$7, R17, R17;CMPW	$2, R17;BNE	cf;MOVW	R17, 276(RSP);SUB	$1, R2, R3;MOVD	R3, 256(R0);ADD	$124, R1, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15620(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVW	276(RSP), R6;CMPW	$2, R6;CBNZW	R0, ce;MOVD	R3, R0;MOVD	480(RSP), R1;MOVD	R4, R16;MOVD	R5, R2;MOVD	ZR, R17;JMP	cg;ce:;MOVD	R3, R0;MOVD	480(RSP), R1;MOVD	R5, R2;MOVD	R4, R16;cf:;CSET	EQ, R17;cg:;CBZW	R17, cr;MOVD	472(RSP), R17;SUB	$52, R17, R19;MOVW	ZR, (R16)(R19);SUB	$64, R17, R19;MOVW	264(RSP), R20;MOVW	R20, (R16)(R19);SUB	$60, R17, R19;MOVD	ZR, (R16)(R19);MOVD	·_consts+1312(SB), R19;MOVW	(R16)(R19), R19;CBZW	R19, ch;ADD	$32, R1, R3;MOVD	(R16)(R3), R3;ADD	$1104, R1, R4;MOVW	(R16)(R4), R4;ADD	$1112, R1, R5;MOVD	(R16)(R5), R5;ADD	$1120, R1, R6;MOVW	(R16)(R6), R6;ADD	$1080, R1, R7;MOVD	(R16)(R7), R7;ADD	$1088, R1, R8;MOVW	(R16)(R8), R8;ADD	$1136, R1, R9;MOVW	(R16)(R9), R9;ADD	$1148, R1, R10;MOVD	(R16)(R10), R10;SUB	$144, R17, R11;MOVD	R10, (R16)(R11);SUB	$148, R17, R10;MOVW	R9, (R16)(R10);SUB	$152, R17, R9;MOVW	R8, (R16)(R9);SUB	$160, R17, R8;MOVD	R7, (R16)(R8);SUB	$164, R17, R7;MOVW	R6, (R16)(R7);SUB	$172, R17, R6;MOVD	R5, (R16)(R6);SUB	$176, R17, R5;MOVW	R4, (R16)(R5);SUB	$192, R17, R4;MOVD	R3, (R16)(R4);SUB	$184, R17, R3;CMPW	$1, R20;MOVD	$346687, R4;MOVD	$358577, R5;CSEL	EQ, R4, R5, R4;MOVD	R4, (R16)(R3);MOVD	64(R0), R3;SUB	$16, R3, R4;MOVD	R4, 64(R0);MOVD	24(R0), R5;CMP	R4, R5;BLS	T;MOVD	R3, 392(RSP);SUB	$192, R17, R4;SUB	$8, R3, R3;MOVD	R4, (R16)(R3);SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	$493797, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R2;MOVD	392(RSP), R3;MOVD	R3, 64(R0);MOVD	480(RSP), R1;MOVD	472(RSP), R17;MOVW	264(RSP), R20;ch:;ADD	$632, R1, R19;MOVD	(R16)(R19), R16;SUB	$1, R2, R19;MOVD	R19, 256(R0);LDP	40(R0), (R19, R21);CMP	R21, R16;BHS	de;ADD	R16<<4, R19, R16;LDP	(R16), (R16, R26);MOVD	Ty0(SB), R19;CMP	R19, R16;BNE	dd;MOVD	(R26), R16;MOVD	ZR, 72(RSP);STP	(ZR, ZR), 80(RSP);STP	(ZR, ZR), 96(RSP);SUB	$64, R17, R4;MOVD	$1, R2;MOVD	$16, R3;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;MOVD	ZR, R9;MOVD	ZR, R10;MOVD	ZR, R11;MOVD	ZR, R12;MOVD	ZR, R13;MOVD	ZR, R14;MOVD	ZR, R15;CALL	(R16);MOVD	R0, 384(RSP)
+MOVD	m+0(FP), R16
+MOVD	32(R16), R17;MOVD	256(R16), R19;CBZW	R0, ci;MOVD	480(RSP), R3;ADD	$32, R3, R4;MOVD	(R17)(R4), R4;MOVD	472(RSP), R5;SUB	$208, R5, R6;MOVW	R0, (R17)(R6);MOVD	352(RSP), R2;MOVD	R4, (R17)(R2);SUB	$216, R5, R4;MOVW	264(RSP), R6;CMPW	$1, R6;MOVD	$346687, R7;MOVD	$358577, R8;CSEL	EQ, R7, R8, R7;MOVD	R7, (R17)(R4);MOVD	64(R16), R4;SUB	$16, R4, R7;MOVD	R7, 64(R16);MOVD	24(R16), R8;CMP	R7, R8;BLS	T;MOVD	R4, 376(RSP);SUB	$8, R4, R3;MOVD	R2, (R17)(R3);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$516471, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R17;MOVD	256(R0), R19;MOVD	376(RSP), R3;MOVD	R3, 64(R0);MOVD	384(RSP), R0
+MOVD	m+0(FP), R16
+ci:;MOVW	264(RSP), R1;CBNZW	R1, cj;MOVD	64(R16), R3;MOVD	480(RSP), R4;ADD	$1016, R4, R5;ADD	$1024, R4, R6;MOVD	ZR, (R17)(R6);MOVD	ZR, (R17)(R5);MOVD	R3, 64(R16);ADD	$1064, R4, R3;MOVW	(R17)(R3), R5;ADD	$1, R5, R5;MOVW	R5, (R17)(R3);CBZW	R0, co;ADD	$1068, R4, R3;MOVW	(R17)(R3), R5;ADD	$1, R5, R5;MOVW	R5, (R17)(R3);JMP	co;cj:;CMPW	$1, R1;BNE	d7;MOVD	312(RSP), R3;UBFX	$29, R3, $32, R4;MOVD	$2305843009, R5;MUL	R4, R5, R4;LSR	$32, R4, R5;MOVD	$3294967296, R6;MADD	R6, R3, R5, R3;AND	$4294967295, R3, R3;MOVD	$1000000000, R5;SUB	R5, R3, R5;MOVD	480(RSP), R6;ADD	$1016, R6, R7;MOVD	$999999999, R8;CMP	R8, R3;CSET	HI, R8;CSEL	HI, R5, R3, R3;MOVD	656(RSP), R5;MOVD	R3, (R17)(R5);MOVWU	R8, R3;ADD	R4>>32, R3, R3;MOVD	648(RSP), R4;MOVD	R3, (R17)(R4);MOVD	64(R16), R3;SUB	$16, R3, R2;MOVD	R2, 64(R16);MOVD	472(RSP), R8;CMP	$16, R8;BEQ	ck;SUB	$16, R8, R9;MOVD	(R17)(R5), R10;ADD	$1024, R6, R11;MOVD	R10, (R17)(R11);MOVD	(R17)(R9), R9;MOVD	R9, (R17)(R7);MOVD	(R17)(R5), R7;CBZ	R7, cl;MOVD	·_consts+1312(SB), R9;MOVW	(R17)(R9), R9;CBZW	R9, cl;ADD	$32, R6, R9;MOVD	24(R16), R10;MOVD	(R17)(R9), R9;CMP	R2, R10;BLS	T;MOVD	R3, 368(RSP);SUB	$8, R3, R3;MOVD	R7, (R17)(R3);MOVD	R9, (R17)(R2);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	$490768, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R19;MOVD	368(RSP), R3;MOVD	480(RSP), R6;MOVD	R0, R16;JMP	cl;ck:;ADD	$1024, R6, R2;MOVD	ZR, (R17)(R2);MOVD	ZR, (R17)(R7);cl:;MOVD	R3, 64(R16);ADD	$992, R6, R1;MOVD	R1, 448(RSP);SUB	$1, R19, R2;MOVD	R2, 256(R16);MOVD	R16, R0;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	480(RSP), R3;ADD	$1008, R3, R4;MOVHU	(R2)(R4), R5;ADD	$1, R5, R5;ADD	$1012, R3, R6;MOVD	256(R0), R7;MOVH	R5, (R2)(R4);MOVBU	(R2)(R6), R4;TBNZ	$1, R4, cm;ADD	$1032, R3, R4;MOVD	(R2)(R4), R2;CBZ	R2, cm;SUB	$1, R7, R2;MOVD	R2, 256(R0);ADD	$1032, R3, R1;STP (R0, R1), 8(RSP);CALL Fn11689(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R7;cm:;SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	448(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	480(RSP), R3;ADD	$1072, R3, R4;MOVW	(R2)(R4), R5;ADD	$1, R5, R5;MOVD	256(R0), R6;MOVW	R5, (R2)(R4);MOVD	384(RSP), R1;CBNZW	R1, cn;MOVD	R3, R4;MOVD	R0, R16;MOVD	R6, R19;JMP	co;cn:;ADD	$1076, R3, R4;MOVW	(R2)(R4), R5;ADD	$1, R5, R5;MOVW	R5, (R2)(R4);MOVD	R3, R4;MOVD	R0, R16;MOVD	R6, R19;co:;ADD	$124, R4, R1;MOVD	R1, 440(RSP);SUB	$1, R19, R3;MOVD	R3, 256(R16);MOVD	R16, R0;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, cp;MOVD	32(R3), R6;JMP	cq;cp:;MOVD	480(RSP), R2;ADD	$104, R2, R1;MOVD	R1, 432(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	440(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	432(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R4;MOVD	R0, R3;cq:;MOVD	R3, R0;MOVD	480(RSP), R1;MOVD	R4, R2;MOVD	R6, R16;cr:;MOVD	304(RSP), R3;CBZ	R3, cs;SUB	$1, R2, R6;MOVD	R6, 256(R0);MOVD	R3, R2;MOVW	252(RSP), R3;MOVW	264(RSP), R4;MOVD	$1, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);MOVW R5, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p3·Fn6613(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R16;MOVD	256(R0), R2;MOVD	480(RSP), R1;cs:;MOVD	·_consts+112(SB), R3;MOVD	(R16)(R3), R3;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;MOVD	R3, 560(RSP);ADD	$1928, R3, R1;SUB	$1, R2, R2;MOVW	(R16)(R1), R1;MOVW	R1, 268(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	640(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, ct;MOVW	268(RSP), R7;ORR	$805306368, R7, R7;MOVWU	R7, R7;MOVD	R7, (R1)(R3);JMP	cu;ct:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	560(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	640(RSP), R3;cu:;MOVD	632(RSP), R7;MOVW	(R1)(R7), R8;TBZ	$31, R8, d6;MOVD	$2013265919, R9;TSTW	R9, R8;BNE	ah;JMP	cz;cv:;SUB	$1, R13, R4;MOVD	R4, 256(R0);MOVD	$379537, R1;MOVD	$325154, R2;MOVD	$1588, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	di;cw:;SUB	$1, R13, R4;MOVD	R4, 256(R0);MOVD	$385449, R1;MOVD	$328166, R2;MOVD	$356, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	dh;cx:;SUB	$1, R13, R4;MOVD	R4, 256(R0);MOVD	$420034, R1;MOVD	$325154, R2;MOVD	$1577, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	dg;cy:;SUB	$1, R13, R4;MOVD	R4, 256(R0);MOVD	$352761, R1;MOVD	$330216, R2;MOVD	$1992, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	df;cz:;AND	$134217728, R8, R7;MOVD	344(RSP), R9;MOVW	R7, (R1)(R9);TBNZ	$27, R8, d5;MOVD	64(R0), R7;SUB	$32, R7, R8;MOVD	R8, 64(R0)
+MOVD	l0+8(FP), R10
+CMN	$112, R10;BNE	d0;SUB	$16, R7, R3;MOVD	24(R0), R4;CMP	R3, R4;BLS	T;MOVD	$1206, R4;MOVW	R4, (R1)(R3);MOVD	24(R0), R3;CMP	R8, R3;BLS	T;SUB	$24, R7, R3;MOVD	$329778, R4;MOVD	R4, (R1)(R3);MOVD	$102341, R3;MOVD	R3, (R1)(R8);SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	$291676, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	dc;d0:;MOVD	R7, 416(RSP);MOVD	·_consts+184(SB), R8;MOVBU	(R1)(R8), R8;TBZ	$0, R8, d4;MOVD	·_consts+192(SB), R8;MOVD	(R1)(R8), R8;CMP	R9, R8;BHI	d1;MOVD	·_consts+200(SB), R8;MOVD	(R1)(R8), R8;CMP	R9, R8;BHI	d2;d1:;MOVD	·_consts+1280(SB), R8;MOVD	(R1)(R8), R8;MOVD	$4294967296, R11;CMP	R11, R9;CSEL	LO, R8, ZR, R8;CMP	$4095, R9;CSEL	HI, R8, ZR, R8;ADD	R10, R8, R8;ADD	$112, R8, R8;JMP	d3;d2:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R9, R1;STP (R0, R1), 8(RSP);CALL Fn4873(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R3, R2;MOVD	R0, R8
+MOVD	m+0(FP), R0
+d3:;SUB	$1, R2, R7;MOVD	R7, 256(R0);MOVD	$20971584, R1;MOVD	R8, R2;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);MOVD R6, 56(RSP);CALL Fn10625(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	344(RSP), R9;d4:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R9, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn2473(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R0, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	R2, R0;MOVD	344(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);MOVD R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p96·Fn2516(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	416(RSP), R3;MOVD	R3, 64(R0);SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1388, R1
+MOVD	l0+8(FP), R2
+MOVD	ZR, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1573(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;JMP	ac;d5:
+MOVD	l0+8(FP), R4
+JMP	a5;d6:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$358200, R1;MOVD	$325154, R2;MOVD	$1779, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	db;d7:;SUB	$1, R19, R4;MOVD	R4, 256(R16);MOVD	R16, R0;MOVD	$385449, R1;MOVD	$325154, R2;MOVD	$1761, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	da;d8:;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$377836, R1;MOVD	$330216, R2;MOVD	$4306, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);d9:;HINT	$0;JMP	d9;da:;JMP	da;db:;JMP	db;dc:;JMP	dc;dd:;MOVD	R16, R0;MOVD	R19, R1;MOVD	Ty1(SB), R2;CALL	Tsig(SB);de:;MOVD	R16, R0;MOVD	R21, R1;CALL	Tbnd(SB);JMP T;df:;HINT	$0;JMP	df;dg:;JMP	dg;dh:;JMP	dh;di:;JMP	di;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn6837(SB), $624-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD l2+24(FP), R3
+MOVD	256(R0), R6;TBZ	$63, R6, a0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	l2+24(FP), R3
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R7;SUB	$688, R7, R5;MOVD	32(R0), R8;MOVD	R5, 64(R0);CBNZ	R1, a1;MOVD	ZR, R9;JMP	a2;a1:;MOVD	24(R0), R9;CMP	R9, R1;BHS	T;ADD	$16, R1, R9;MOVD	(R8)(R9), R9;a2:;MOVD	R7, 368(RSP);CBNZ	R9, a3;MOVD	24(R0), R9;CMP	R5, R9;BLS	T;MOVD	$167750, R7;MOVD	R7, (R8)(R5);MOVD	·_consts+1384(SB), R7;MOVD	(R8)(R7), R2;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858384, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	$6, R1;JMP	bv;a3:;MOVD	R5, 344(RSP);MOVD	R9, 224(RSP);ADD	$16, R9, R1;MOVD	R1, 200(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	224(RSP), R4;CMP	R2, R4;BHS	T;ADD	$56, R4, R6;MOVD	256(R0), R7;MOVW	(R3)(R6), R6;CBZW	R6, a4;MOVD	344(RSP), R6;CMP	R6, R2;BLS	T;MOVD	368(RSP), R6;SUB	$192, R6, R8;MOVD	$167750, R9;MOVD	R9, (R3)(R8);SUB	$184, R6, R8;MOVD	R4, (R3)(R8);MOVD	·_consts+1384(SB), R8;MOVD	(R3)(R8), R2;SUB	$1, R7, R7;MOVD	R7, 256(R0);SUB	$192, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858400, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	$6, R1;JMP	bv;a4:;SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3
+MOVD	l1+16(FP), R4
+MOVD	$2150132090, R5;CMP	R5, R4;BLE	ah;MOVD	$3223873847, R5;CMP	R5, R4;BLE	ab;MOVD	$3223873848, R5;CMP	R5, R4;BEQ	a6;MOVD	$3223873915, R5;CMP	R5, R4;BNE	a5;MOVD	$1, R1;JMP	be;a5:;MOVD	$3224135992, R2;CMP	R2, R4;BNE	b9;a6:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	224(RSP), R3;ADD	$32, R3, R3;MOVW	(R2)(R3), R3;MOVD	256(R0), R4;CMPW	$2, R3;BNE	aa;MOVD	24(R0), R5
+MOVD	l2+24(FP), R6
+CMP	R5, R6;BHS	T;ADD	$32, R6, R5;MOVD	$1, R7;MOVW	R7, (R2)(R5);ADD	$24, R6, R5;MOVD	$137438953475, R7;MOVD	R7, (R2)(R5);ADD	$16, R6, R5;MOVD	$32, R7;MOVD	R7, (R2)(R5)
+MOVD	l1+16(FP), R5
+MOVD	$3224135992, R7;CMP	R7, R5;BEQ	a7;ADD	$36, R6, R5;MOVWU	(R2)(R5), R5;JMP	a8;a7:;ADD	$36, R6, R7;MOVD	(R2)(R7), R5;a8:;CBNZ	R5, a9;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R7;MOVD	R2, R6;MOVD	ZR, R1;JMP	bv;a9:;SUB	$1, R4, R4;MOVD	R4, 256(R0);ADD	$16, R6, R1;MOVD	R5, R2;MOVD	$4, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4915(SB);MOVW 40(RSP), R0;MOVW	R0, 136(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R4
+MOVD	256(R4), R7;MOVD	R4, R6;MOVW	136(RSP), R1;JMP	bv;aa:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	200(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R2, R0;JMP	b9;ab:;MOVD	$2150132091, R5;CMP	R5, R4;BEQ	ba;MOVD	$3223087483, R5;CMP	R5, R4;BNE	ac;MOVD	$1, R1;JMP	be;ac:;MOVD	$3223349572, R5;CMP	R5, R4;BNE	b9
+MOVD	l0+8(FP), R1
+CBNZ	R1, ad;MOVD	ZR, R4;JMP	ae;ad:;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;ADD	$232, R1, R4;MOVW	(R2)(R4), R4;ae:;MOVD	24(R0), R5
+MOVD	l2+24(FP), R6
+CMP	R5, R6;BHS	T;ADD	$16, R6, R5;MOVW	R4, (R2)(R5);MOVD	64(R0), R2;MOVD	R2, 360(RSP);SUB	$16, R2, R2;MOVD	R2, 192(RSP);MOVD	R2, 64(R0);SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn7281(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBZ	R0, af;MOVD	24(R2), R5;CMP	R5, R0;BHS	T;ADD	$92, R0, R1;MOVW	(R3)(R1), R1;JMP	ag;af:;MOVD	24(R2), R6;MOVD	192(RSP), R5;CMP	R5, R6;BLS	T;MOVD	$80639, R6;MOVD	R6, (R3)(R5);MOVD	·_consts+1384(SB), R6;MOVD	(R3)(R6), R6;SUB	$1, R4, R7;MOVD	R7, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	R6, R2;MOVD	$16, R3;MOVD	$1858432, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	32(R6), R3;MOVD	256(R6), R4;MOVD	R6, R2;MOVD	$1500, R1;ag:;MOVD	360(RSP), R5;MOVD	R5, 64(R2)
+MOVD	l2+24(FP), R5
+ADD	$20, R5, R6;MOVD	$72, R8;MOVW	R8, (R3)(R6);ADD	$24, R5, R5;MOVW	R1, (R3)(R5);MOVD	R2, R6;MOVD	ZR, R1;MOVD	R4, R7;JMP	bv;ah:;MOVD	$2149607692, R5;SUB	R5, R4, R5;CMP	$40, R5;BHI	b8;CMPW	$36, R5;BGT	aw;MOVD	$2149607693, R6;SUB	R6, R4, R4;CMPW	$2, R4;BLS	b9;CMPW	$4, R5;BNE	av;MOVD	24(R0), R4
+MOVD	l0+8(FP), R1
+CMP	R4, R1;BHS	T;ADD	$190, R1, R4;MOVD	R4, 592(RSP);MOVHU	(R2)(R4), R2;MOVD	R2, R5;TBNZ	$0, R5, ao;TBNZ	$6, R2, ai;MOVD	R0, R6;MOVD	ZR, R1;MOVD	R3, R7;JMP	bv;ai:;CBNZ	R1, aj;MOVD	$22, R1;JMP	an;aj:;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	592(RSP), R3;MOVHU	(R2)(R3), R4;MOVD	R4, R5;MOVD	$65471, R6;AND	R4, R6, R4;EOR	R5, R4, R5;MOVD	256(R0), R6;MOVH	R4, (R2)(R3);MOVH	R5, R3;TBNZ	$31, R3, ak
+MOVD	l0+8(FP), R1
+JMP	am;ak:
+MOVD	l0+8(FP), R1
+ADD	$1880, R1, R3;MOVD	(R2)(R3), R3;CBZ	R3, al;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn8445(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+al:;ADD	$1888, R1, R3;MOVD	(R2)(R3), R2;CBZ	R2, am;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn9971(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+am:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R2, R0;MOVD	ZR, R1;an:;MOVD	R0, R6;MOVD	R3, R7;JMP	bv;ao:;TBZ	$6, R2, ap;MOVD	R0, R6;MOVD	ZR, R1;MOVD	R3, R7;JMP	bv;ap:;CBNZ	R1, aq;MOVD	$22, R1;JMP	au;aq:;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	592(RSP), R3;MOVHU	(R2)(R3), R4;ORR	$64, R4, R5;EOR	R4, R5, R4;MOVD	256(R0), R6;MOVH	R5, (R2)(R3);MOVH	R4, R3;TBNZ	$31, R3, ar
+MOVD	l0+8(FP), R1
+JMP	at;ar:
+MOVD	l0+8(FP), R1
+ADD	$1880, R1, R3;MOVD	(R2)(R3), R3;CBZ	R3, as;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn8445(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+as:;ADD	$1888, R1, R3;MOVD	(R2)(R3), R2;CBZ	R2, at;SUB	$1, R6, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn9971(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6
+MOVD	l0+8(FP), R1
+at:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R2, R0;MOVD	ZR, R1;au:;MOVD	R0, R6;MOVD	R3, R7;JMP	bv;av:;CMPW	$5, R5;BGE	b9;JMP	b4;aw:;CMPW	$38, R5;BGT	ax;MOVD	R0, R6;MOVD	ZR, R1;MOVD	R3, R7;JMP	bv;ax:;CMPW	$39, R5;BEQ	b9;CMPW	$40, R5;BNE	b4;MOVD	24(R0), R4
+MOVD	l2+24(FP), R5
+CMP	R4, R5;BHS	T;ADD	$16, R5, R4;MOVD	R4, 592(RSP);MOVD	64(R0), R5;MOVD	R5, 352(RSP);SUB	$16, R5, R5;MOVD	R5, 184(RSP);SUB	$1, R3, R3;MOVW	(R2)(R4), R2;MOVW	R2, 132(RSP);MOVD	R5, 64(R0);MOVD	R3, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn7281(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;CBZ	R0, ay;MOVD	24(R2), R5;CMP	R5, R0;BHS	T;ADD	$92, R0, R5;MOVW	(R3)(R5), R5;JMP	az;ay:;MOVD	24(R2), R6;MOVD	184(RSP), R5;CMP	R5, R6;BLS	T;MOVD	$80639, R6;MOVD	R6, (R3)(R5);MOVD	·_consts+1384(SB), R6;MOVD	(R3)(R6), R6;SUB	$1, R4, R7;MOVD	R7, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	R6, R2;MOVD	$16, R3;MOVD	$1858432, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	32(R6), R3;MOVD	256(R6), R4;MOVD	R6, R2;MOVD	$1500, R5;az:;MOVD	352(RSP), R6;MOVD	R6, 64(R2);MOVW	132(RSP), R6;CMPW	R6, R5;BHS	b0;MOVD	R2, R6;MOVD	$22, R1;MOVD	R4, R7;JMP	bv;b0:;MOVD	592(RSP), R5;MOVW	(R3)(R5), R5;CMPW	$72, R5;BGE	b1;MOVD	R2, R6;MOVD	$22, R1;MOVD	R4, R7;JMP	bv;b1:
+MOVD	l0+8(FP), R0
+CBNZ	R0, b2;MOVD	$22, R0;JMP	b3;b2:;MOVD	24(R2), R6;CMP	R6, R0;BHS	T;ADD	$232, R0, R1;MOVW	R5, (R3)(R1);MOVD	ZR, R0;b3:;MOVD	R2, R6;MOVD	R0, R1;MOVD	R4, R7;JMP	bv;b4:
+MOVD	l0+8(FP), R1
+CBZ	R1, b7;SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6450(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6345(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3)
+MOVD	l0+8(FP), R1
+CMP	R2, R1;BHS	T;ADD	$190, R1, R4;MOVHU	(R3)(R4), R5;ORR	$1, R5, R6;EOR	R5, R6, R5;MOVD	256(R0), R7;MOVH	R6, (R3)(R4);MOVH	R5, R4;TBZ	$31, R4, b6;ADD	$1880, R1, R4;MOVD	(R3)(R4), R2;CBZ	R2, b5;SUB	$1, R7, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn8445(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+b5:;ADD	$1888, R1, R4;MOVD	(R3)(R4), R2;CBZ	R2, b6;SUB	$1, R7, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn9971(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R7
+MOVD	l0+8(FP), R1
+b6:;SUB	$1, R7, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R2, R0;b7:;MOVD	R0, R6;MOVD	ZR, R1;MOVD	R3, R7;JMP	bv;b8:;MOVD	$2149345659, R1;CMP	R1, R4;BEQ	ba;b9:;MOVD	R0, R6;MOVD	$102, R1;MOVD	R3, R7;JMP	bv;ba:;SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R2;MOVD	(R3)(R2), R2;CBNZ	R2, bb;MOVD	·_consts+760(SB), R4;MOVD	(R3)(R4), R2;bb:;MOVD	R2, 208(RSP);MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	$1001344, R1;STP (R0, R1), 8(RSP);CALL Fn1718(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	208(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R5;ADD	$24, R4, R4;MOVD	(R3)(R4), R3;MOVD	R3, 216(RSP);SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$5, R1;MOVD	$96, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2629(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	216(RSP), R2;CMP	R4, R2;BHS	T;MOVD	(R5)(R2), R3;MOVD	256(R0), R4;MOVD	208(RSP), R1;CMP	R3, R1;BEQ	bc;SUB	$1, R4, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11270(SB);CALL Hp2(SB);JMP	eg;bc:;ADD	$40, R2, R2;MOVD	(R5)(R2), R1;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn10806(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	208(RSP), R3;ADD	$1572, R3, R3;MOVD	R0, R1;MOVD	R2, R0;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11493(SB);MOVW 32(RSP), R0;MOVW	R0, 160(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1001344, R1;STP (R0, R1), 8(RSP);CALL Fn1719(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	160(RSP), R1;CBZW	R1, bd;MOVD	R0, R6;MOVD	R2, R7;JMP	bv;bd:;MOVD	32(R0), R4;MOVD	R2, R3;MOVD	ZR, R1;MOVD	R4, R2
+MOVD	l1+16(FP), R4
+be:;AND	$-1073741825, R4, R4;MOVD	$2149345659, R5;CMP	R5, R4;BEQ	bf;MOVD	24(R0), R4
+MOVD	l2+24(FP), R5
+CMP	R4, R5;BHS	T;ADD	$32, R5, R4;ADD	$24, R5, R6;ADD	$16, R5, R5;MOVD	(R2)(R4), R4;MOVD	(R2)(R6), R6;MOVD	(R2)(R5), R5;JMP	bg;bf:;MOVD	24(R0), R4
+MOVD	l2+24(FP), R5
+CMP	R4, R5;BHS	T;ADD	$24, R5, R7;MOVWU	(R2)(R7), R4;ADD	$20, R5, R7;MOVWU	(R2)(R7), R6;ADD	$16, R5, R7;MOVWU	(R2)(R7), R5;bg:;CBZW	R1, bh;MOVD	R0, R6;MOVD	ZR, R1;MOVD	R3, R7;JMP	bv;bh:;CMP	$1, R5;BEQ	bi;MOVD	R0, R6;MOVD	$102, R1;MOVD	R3, R7;JMP	bv;bi:;MOVD	R3, 400(RSP);MOVD	R2, 600(RSP);MOVD	R6, 472(RSP);MOVD	R4, 480(RSP);MOVD	368(RSP), R4;SUB	$168, R4, R1;MOVD	R1, 584(RSP);MOVD	ZR, R2;MOVD	$160, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	472(RSP), R4;CMP	$160, R4;BHS	bj;MOVD	480(RSP), R0;JMP	bk;bj:;MOVD	480(RSP), R0;CBNZ	R0, bl;bk:;MOVD	368(RSP), R6;SUB	$640, R6, R7
+MOVD	m+0(FP), R8
+MOVD	24(R8), R9;CMP	R7, R9;BLS	T;MOVD	600(RSP), R9;MOVD	R4, (R9)(R7);SUB	$632, R6, R7;MOVD	$160, R10;MOVD	R10, (R9)(R7);MOVD	24(R8), R7;MOVD	344(RSP), R10;CMP	R10, R7;BLS	T;SUB	$656, R6, R7;MOVD	$161509, R10;MOVD	R10, (R9)(R7);SUB	$648, R6, R7;MOVD	R0, (R9)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R9)(R7), R2;MOVD	400(RSP), R7;SUB	$1, R7, R7;MOVD	R7, 256(R8);SUB	$656, R6, R5;MOVD	R8, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858848, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	bt;bl:;MOVD	400(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R5
+MOVD	R4, 256(R5);MOVD	R0, R1;MOVD	584(RSP), R2;MOVD	$160, R3;MOVD	R5, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4914(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBZW	R0, bm;MOVD	24(R4), R7;MOVD	344(RSP), R8;CMP	R8, R7;BLS	T;MOVW	R0, 156(RSP);MOVD	368(RSP), R7;SUB	$208, R7, R8;MOVD	$161509, R9;MOVD	R9, (R5)(R8);SUB	$200, R7, R8;MOVW	R0, (R5)(R8);MOVD	·_consts+1384(SB), R8;MOVD	(R5)(R8), R2;SUB	$1, R6, R6;MOVD	R6, 256(R4);SUB	$208, R7, R5;MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858896, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	156(RSP), R1;JMP	bu;bm:;MOVD	24(R4), R7;MOVD	344(RSP), R8;CMP	R8, R7;BLS	T;MOVD	368(RSP), R7;SUB	$152, R7, R9;SUB	$168, R7, R10;MOVD	(R5)(R10), R10;SUB	$160, R7, R11;MOVD	(R5)(R11), R11;MOVD	(R5)(R9), R9;ORR	R10, R11, R12;CBNZ	R12, br;SUB	$144, R7, R11;MOVD	(R5)(R11), R11;ORR	R11, R9, R12;CBNZ	R12, bq;SUB	$136, R7, R8;MOVBU	(R5)(R8), R8;CBZW	R8, bp;SUB	$121, R7, R8;MOVB	ZR, (R5)(R8);MOVD	64(R4), R8;SUB	$48, R8, R9;MOVD	R9, 64(R4);MOVD	24(R4), R10;CMP	R9, R10;BLS	T;MOVD	R8, 376(RSP);SUB	$136, R7, R1;MOVD	R1, 464(RSP);SUB	$16, R8, R7;MOVD	R7, 592(RSP);MOVB	ZR, (R5)(R7);SUB	$24, R8, R7;MOVD	ZR, (R5)(R7);SUB	$32, R8, R7;MOVD	ZR, (R5)(R7);SUB	$36, R8, R7;MOVD	R7, 576(RSP);MOVW	ZR, (R5)(R7);SUB	$1, R6, R5;MOVD	R5, 256(R4);SUB	$32, R8, R2;MOVD	R2, 584(RSP);SUB	$36, R8, R5;MOVD	R4, R0;MOVD	$17, R3;MOVD	R5, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p89·Fn6349(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	32(R5), R6;MOVD	256(R5), R7;TBZ	$31, R0, bn;MOVD	ZR, R0;JMP	bx;bn:;MOVD	592(RSP), R1;MOVB	ZR, (R6)(R1);SUB	$1, R7, R1;MOVD	R1, 256(R5);MOVD	R5, R0;MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn6669(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	·_consts+1400(SB), R2;MOVD	256(R0), R3;MOVD	(R1)(R2), R2;CBZ	R2, bo;MOVD	576(RSP), R4;MOVW	(R1)(R4), R4;MOVW	R4, 128(RSP);JMP	e9;bo:;MOVD	ZR, R1;JMP	bw;bp:;SUB	$624, R7, R8;MOVD	$196618, R9;MOVD	R9, (R5)(R8);MOVD	·_consts+1384(SB), R8;MOVD	(R5)(R8), R2;SUB	$1, R6, R6;MOVD	R6, 256(R4);SUB	$624, R7, R5;MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858512, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	$22, R1;JMP	bv;bq:;MOVD	ZR, R0;JMP	bs;br:;SUB	$144, R7, R12;MOVD	(R5)(R12), R12;MOVD	R11, R0;MOVD	R12, R11;bs:;SUB	$240, R7, R8;MOVD	R0, (R5)(R8);SUB	$232, R7, R8;MOVD	R9, (R5)(R8);SUB	$224, R7, R8;MOVD	R11, (R5)(R8);SUB	$256, R7, R8;MOVD	$161509, R9;MOVD	R9, (R5)(R8);SUB	$248, R7, R8;MOVD	R10, (R5)(R8);MOVD	·_consts+1384(SB), R8;MOVD	(R5)(R8), R2;SUB	$1, R6, R6;MOVD	R6, 256(R4);SUB	$256, R7, R5;MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858928, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;bt:;MOVD	$22, R1;bu:;MOVD	24(R0), R8;MOVD	344(RSP), R9;CMP	R9, R8;BLS	T;MOVW	R1, 152(RSP);MOVD	368(RSP), R8;SUB	$672, R8, R9;MOVD	$196618, R10;MOVD	R10, (R6)(R9);SUB	$664, R8, R9;MOVW	R1, (R6)(R9);MOVD	·_consts+1384(SB), R9;MOVD	(R6)(R9), R2;SUB	$1, R7, R6;MOVD	R6, 256(R0);SUB	$672, R8, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858448, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVW	152(RSP), R1;bv:;MOVD	368(RSP), R2;MOVD	R2, 64(R6);MOVD	R7, 256(R6);MOVD	R1, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+bw:;MOVD	R1, 424(RSP);SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p103·Fn6671(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	R0, R5;MOVD	424(RSP), R0;bx:;MOVD	376(RSP), R8;MOVD	R8, 64(R5);CBZ	R0, cq
+MOVD	l0+8(FP), R1
+CBNZ	R1, by;MOVD	ZR, R8;JMP	bz;by:;MOVD	24(R5), R8;CMP	R8, R1;BHS	T;ADD	$16, R1, R8;MOVD	(R6)(R8), R8;bz:;MOVD	R0, 304(RSP);CBZ	R8, cp;MOVD	24(R5), R9;CMP	R9, R0;BHS	T;ADD	$552, R0, R10;MOVW	(R6)(R10), R11;CMP	R9, R8;BHS	T;ADD	$32, R8, R9;MOVW	(R6)(R9), R12;CMPW	$2, R12;BEQ	c1;CMPW	$18, R11;BHI	c0;MOVD	R11, R12;AND	$31, R12, R12;MOVD	$1, R13;LSL	R12, R13, R12;MOVD	$425984, R13;TSTW	R13, R12;BNE	c2;c0:;ADD	$32, R0, R8;MOVD	(R6)(R8), R8;MOVD	368(RSP), R9;SUB	$272, R9, R10;MOVW	R11, (R6)(R10);SUB	$288, R9, R10;MOVD	$196618, R11;MOVD	R11, (R6)(R10);SUB	$280, R9, R10;MOVD	R8, (R6)(R10);MOVD	·_consts+1384(SB), R8;MOVD	(R6)(R8), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$288, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858720, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$22, R1;JMP	cr;c1:;CMPW	$2, R11;BNE	co;ADD	$196, R0, R11;MOVW	(R6)(R11), R11;UBFX	$10, R11, $1, R11;CBNZW	R11, cn;c2:;ADD	$556, R0, R11;MOVW	(R6)(R11), R12;CMPW	$11, R12;BEQ	cm;MOVD	R10, 592(RSP);MOVD	R9, 576(RSP);MOVD	R11, 568(RSP);MOVD	R8, 312(RSP);ADD	$40, R8, R2;MOVD	R2, 560(RSP);ADD	$16, R8, R1;MOVD	R1, 488(RSP);SUB	$1, R7, R3;ADD	$56, R8, R4;MOVD	R4, 552(RSP);MOVD	(R6)(R2), R2;MOVD	R2, 296(RSP);MOVD	R3, 256(R5);MOVD	R5, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	552(RSP), R4;MOVW	(R2)(R4), R4;CBNZW	R4, cl;MOVD	312(RSP), R6;ADD	$48, R6, R7;MOVD	R7, 552(RSP);MOVD	(R2)(R7), R8;CBNZ	R8, c3;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;JMP	cf;c3:;MOVD	304(RSP), R9;CMP	R8, R9;BEQ	ck;MOVD	64(R0), R8;MOVD	R8, 392(RSP);SUB	$48, R8, R10;MOVD	R10, 280(RSP);MOVD	R10, 64(R0);ADD	$88, R6, R11;MOVD	(R2)(R7), R1;MOVD	R1, 256(RSP);MOVD	560(RSP), R12;MOVD	(R2)(R12), R13;MOVD	R13, 176(RSP);MOVW	(R2)(R11), R14;CBZW	R14, c4;MOVD	R11, 544(RSP);SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn6459(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	280(RSP), R10;MOVD	560(RSP), R12;MOVD	176(RSP), R13;c4:;ADD	$192, R6, R11;MOVBU	(R2)(R11), R11;CMPW	$1, R11;BNE	c6;CBZ	R1, c6;MOVD	24(R0), R11;CMP	R11, R1;BHS	T;ADD	$195, R1, R14;MOVBU	(R2)(R14), R14;TBZ	$2, R14, c5;ADD	$1312, R1, R4;MOVD	(R2)(R4), R4;CMP	R11, R4;BHS	T;ADD	$1168, R4, R4;MOVD	(R2)(R4), R4;CMP	R11, R4;BHS	T;ADD	$16, R4, R4;MOVD	(R2)(R4), R1;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn14109(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	280(RSP), R10;MOVD	560(RSP), R12;MOVD	176(RSP), R13;JMP	c6;c5:;ADD	$32, R1, R14;MOVD	(R2)(R14), R14;CMP	R10, R11;BLS	T;SUB	$16, R8, R6;MOVD	$186471, R7;MOVD	R7, (R2)(R6);SUB	$8, R8, R6;MOVD	R14, (R2)(R6);MOVD	·_consts+1384(SB), R6;MOVD	(R2)(R6), R2;SUB	$1, R3, R6;MOVD	R6, 256(R0);SUB	$16, R8, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859664, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	280(RSP), R10;MOVD	560(RSP), R12;MOVD	176(RSP), R13;c6:;MOVD	576(RSP), R11;MOVW	(R2)(R11), R14;CMPW	$2, R14;BNE	c9;ADD	$84, R6, R14;MOVW	(R2)(R14), R15;CBZW	R15, c9;MOVD	R14, 544(RSP);SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	R13, R1;MOVD	$1053056, R2;MOVD	$6, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn7326(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, c7;MOVD	R4, R0;JMP	c8;c7:;MOVD	24(R4), R7;MOVD	176(RSP), R8;CMP	R7, R8;BHS	T;ADD	$32, R8, R9;MOVD	392(RSP), R10;SUB	$32, R10, R11;MOVD	(R5)(R9), R9;CMP	R11, R7;BLS	T;MOVW	R0, (R5)(R11);MOVD	24(R4), R7;MOVD	280(RSP), R11;CMP	R11, R7;BLS	T;MOVD	$228265, R7;MOVD	R7, (R5)(R11);SUB	$40, R10, R7;MOVD	R9, (R5)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R5)(R7), R2;SUB	$1, R6, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859520, R4;MOVD	R11, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;c8:;MOVD	544(RSP), R7;MOVW	ZR, (R5)(R7);MOVD	256(RSP), R1;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	176(RSP), R13;MOVD	R5, R2;MOVD	R6, R3;MOVD	312(RSP), R6;c9:;ADD	$80, R6, R10;MOVW	(R2)(R10), R14;CBZW	R14, ca;MOVD	R10, 544(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R13, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn7346(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	176(RSP), R13;ca:;ADD	$76, R6, R10;MOVW	(R2)(R10), R14;CBZW	R14, cb;MOVD	R10, 544(RSP);SUB	$1, R3, R4;MOVD	R4, 256(R0);MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn6451(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	176(RSP), R13;cb:;ADD	$72, R6, R10;MOVW	(R2)(R10), R14;CBZW	R14, cc;MOVD	R10, 544(RSP);MOVD	ZR, (R2)(R7);SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6470(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	256(RSP), R1;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	176(RSP), R13;cc:;ADD	$68, R6, R10;MOVW	(R2)(R10), R14;CBZW	R14, cd;MOVD	R10, 544(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn6454(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	176(RSP), R13;cd:;ADD	$64, R6, R10;MOVW	(R2)(R10), R14;CBZW	R14, ce;MOVD	R10, 544(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	R13, R1;STP (R0, R1), 8(RSP);CALL Fn6470(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	544(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	392(RSP), R8;MOVD	304(RSP), R9;MOVD	576(RSP), R11;MOVD	560(RSP), R12;ce:;MOVD	R8, 64(R0);cf:;MOVD	24(R0), R8;MOVD	296(RSP), R10;CMP	R8, R10;BHS	T;ADD	$120, R10, R8;MOVW	(R2)(R8), R8;AND	$7, R8, R8;CMPW	$2, R8;BNE	ch;MOVW	R8, 144(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);ADD	$124, R10, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15620(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVW	144(RSP), R6;CMPW	$2, R6;CBNZW	R0, cg;MOVD	R3, R0;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	304(RSP), R9;MOVD	296(RSP), R10;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	R4, R2;MOVD	R5, R3;MOVD	ZR, R8;JMP	ci;cg:;MOVD	R3, R0;MOVD	312(RSP), R6;MOVD	552(RSP), R7;MOVD	304(RSP), R9;MOVD	296(RSP), R10;MOVD	576(RSP), R11;MOVD	560(RSP), R12;MOVD	R5, R3;MOVD	R4, R2;ch:;CSET	EQ, R8;ci:;CBZW	R8, cj;ADD	$64, R6, R4;MOVD	$1, R5;MOVW	R5, (R2)(R4);ADD	$1480, R9, R1;MOVD	R1, 416(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	304(RSP), R3;ADD	$1468, R3, R4;MOVD	256(R0), R5;MOVW	(R2)(R4), R4;CBZW	R4, d6;ADD	$1468, R3, R1;MOVD	R1, 456(RSP);JMP	e6;cj:;MOVD	368(RSP), R6;SUB	$560, R6, R7;MOVD	$196596, R8;MOVD	R8, (R2)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R3, R7;MOVD	R7, 256(R0);SUB	$560, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859104, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	ct;ck:;MOVD	368(RSP), R6;SUB	$368, R6, R7;MOVD	$196596, R8;MOVD	R8, (R2)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R3, R7;MOVD	R7, 256(R0);SUB	$368, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859056, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$37, R1;JMP	cr;cl:;MOVD	368(RSP), R6;SUB	$352, R6, R7;MOVD	$196596, R8;MOVD	R8, (R2)(R7);SUB	$344, R6, R7;MOVD	312(RSP), R8;MOVD	R8, (R2)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R3, R7;MOVD	R7, 256(R0);SUB	$352, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859024, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$6, R1;JMP	cr;cm:;ADD	$32, R0, R8;MOVD	(R6)(R8), R8;MOVD	368(RSP), R9;SUB	$576, R9, R10;MOVD	$196618, R11;MOVD	R11, (R6)(R10);SUB	$568, R9, R10;MOVD	R8, (R6)(R10);MOVD	·_consts+1384(SB), R8;MOVD	(R6)(R8), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$576, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858800, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$22, R1;JMP	cr;cn:;ADD	$32, R0, R8;MOVD	(R6)(R8), R8;MOVD	368(RSP), R9;SUB	$336, R9, R10;MOVD	$196618, R11;MOVD	R11, (R6)(R10);SUB	$328, R9, R10;MOVD	R8, (R6)(R10);MOVD	·_consts+1384(SB), R8;MOVD	(R6)(R8), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$336, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858672, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$22, R1;JMP	cr;co:;ADD	$32, R0, R8;MOVD	(R6)(R8), R8;MOVD	368(RSP), R9;SUB	$304, R9, R10;MOVW	R11, (R6)(R10);SUB	$320, R9, R10;MOVD	$196618, R11;MOVD	R11, (R6)(R10);SUB	$312, R9, R10;MOVD	R8, (R6)(R10);MOVD	·_consts+1384(SB), R8;MOVD	(R6)(R8), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$320, R9, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858592, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$22, R1;JMP	cr;cp:;MOVD	368(RSP), R8;SUB	$592, R8, R9;MOVD	$196618, R10;MOVD	R10, (R6)(R9);MOVD	·_consts+1384(SB), R9;MOVD	(R6)(R9), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$592, R8, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858576, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	$2, R1;JMP	cr;cq:;MOVD	368(RSP), R8;SUB	$608, R8, R9;MOVD	$196618, R10;MOVD	R10, (R6)(R9);SUB	$600, R8, R9;MOVD	464(RSP), R10;MOVD	R10, (R6)(R9);MOVD	·_consts+1384(SB), R9;MOVD	(R6)(R9), R2;SUB	$1, R7, R6;MOVD	R6, 256(R5);SUB	$608, R8, R6;MOVD	R5, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1858544, R4;MOVD	R6, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	$2, R1;JMP	bv;cr:;MOVW	R1, 124(RSP);MOVD	304(RSP), R3;ADD	$124, R3, R1;MOVD	R1, 440(RSP);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBNZW	R0, cs;MOVD	304(RSP), R2;ADD	$104, R2, R1;MOVD	R1, 432(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	440(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn11688(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	432(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R4;MOVD	R2, R3;cs:;MOVD	R3, R6;MOVW	124(RSP), R1;MOVD	R4, R7;JMP	bv;ct:;MOVD	$6, R1;cu:;MOVW	R1, 164(RSP);MOVD	64(R0), R8;MOVD	R8, 320(RSP);SUB	$48, R8, R9;MOVD	R9, 272(RSP);MOVD	R9, 64(R0);MOVD	312(RSP), R10;ADD	$88, R10, R11;MOVD	552(RSP), R12;MOVD	(R6)(R12), R13;MOVD	R13, 248(RSP);MOVD	560(RSP), R14;MOVD	(R6)(R14), R14;MOVD	R14, 512(RSP);MOVW	(R6)(R11), R15;CBZW	R15, cv;MOVD	R11, 592(RSP);SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	R13, R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn6459(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	592(RSP), R4;MOVW	ZR, (R6)(R4);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	272(RSP), R9;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;cv:;ADD	$192, R10, R11;MOVBU	(R6)(R11), R11;CMPW	$1, R11;BNE	cx;CBZ	R13, cx;MOVD	24(R0), R11;CMP	R11, R13;BHS	T;ADD	$195, R13, R15;MOVBU	(R6)(R15), R15;TBZ	$2, R15, cw;ADD	$1312, R13, R3;MOVD	(R6)(R3), R3;CMP	R11, R3;BHS	T;ADD	$1168, R3, R3;MOVD	(R6)(R3), R3;CMP	R11, R3;BHS	T;ADD	$16, R3, R3;MOVD	(R6)(R3), R1;SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn14109(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	272(RSP), R9;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;JMP	cx;cw:;ADD	$32, R13, R15;MOVD	(R6)(R15), R15;CMP	R9, R11;BLS	T;SUB	$16, R8, R9;MOVD	$186471, R10;MOVD	R10, (R6)(R9);SUB	$8, R8, R9;MOVD	R15, (R6)(R9);MOVD	·_consts+1384(SB), R9;MOVD	(R6)(R9), R2;SUB	$1, R7, R6;MOVD	R6, 256(R0);SUB	$16, R8, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859664, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	272(RSP), R9;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;cx:;MOVD	576(RSP), R4;MOVW	(R6)(R4), R4;CMPW	$2, R4;BNE	d0;ADD	$84, R10, R4;MOVW	(R6)(R4), R5;CBZW	R5, d0;MOVD	R4, 592(RSP);SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	R14, R1;MOVD	$1053056, R2;MOVD	$6, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn7326(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, cy;MOVD	R4, R0;JMP	cz;cy:;MOVD	24(R4), R7;MOVD	512(RSP), R8;CMP	R7, R8;BHS	T;ADD	$32, R8, R9;MOVD	320(RSP), R10;SUB	$32, R10, R11;MOVD	(R5)(R9), R9;CMP	R11, R7;BLS	T;MOVW	R0, (R5)(R11);MOVD	24(R4), R7;MOVD	272(RSP), R11;CMP	R11, R7;BLS	T;MOVD	$228265, R7;MOVD	R7, (R5)(R11);SUB	$40, R10, R7;MOVD	R9, (R5)(R7);MOVD	·_consts+1384(SB), R7;MOVD	(R5)(R7), R2;SUB	$1, R6, R6;MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859520, R4;MOVD	R11, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	256(R0), R6;cz:;MOVD	592(RSP), R4;MOVW	ZR, (R5)(R4);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;MOVD	R6, R7;MOVD	R5, R6;d0:;ADD	$80, R10, R4;MOVW	(R6)(R4), R5;CBZW	R5, d1;MOVD	R4, 592(RSP);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	R14, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn7346(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	592(RSP), R3;MOVW	ZR, (R6)(R3);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;d1:;ADD	$76, R10, R4;MOVW	(R6)(R4), R5;CBZW	R5, d2;MOVD	R4, 592(RSP);SUB	$1, R7, R4;MOVD	R4, 256(R0);MOVD	R13, R1;MOVD	ZR, R2;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn6451(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	592(RSP), R4;MOVW	ZR, (R6)(R4);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	312(RSP), R10;MOVD	552(RSP), R12;MOVD	248(RSP), R13;MOVD	512(RSP), R14;d2:;ADD	$72, R10, R3;MOVW	(R6)(R3), R4;CBZW	R4, d3;MOVD	R3, 592(RSP);MOVD	ZR, (R6)(R12);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	R13, R1;STP (R0, R1), 8(RSP);CALL Fn6470(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	592(RSP), R2;MOVW	ZR, (R6)(R2);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	312(RSP), R10;MOVD	248(RSP), R13;MOVD	512(RSP), R14;d3:;ADD	$68, R10, R3;MOVW	(R6)(R3), R4;CBZW	R4, d4;MOVD	R3, 592(RSP);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	R13, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn6454(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	592(RSP), R3;MOVW	ZR, (R6)(R3);MOVW	164(RSP), R1;MOVD	320(RSP), R8;MOVD	312(RSP), R10;MOVD	512(RSP), R14;d4:;ADD	$64, R10, R2;MOVW	(R6)(R2), R3;CBZW	R3, d5;MOVD	R2, 592(RSP);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	R14, R1;STP (R0, R1), 8(RSP);CALL Fn6470(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R7;MOVD	592(RSP), R3;MOVW	ZR, (R2)(R3);MOVD	320(RSP), R8;d5:;MOVD	R8, 64(R0);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVW	164(RSP), R1;JMP	cr;d6:;ADD	$1472, R3, R3;MOVD	296(RSP), R4;MOVD	R4, (R2)(R3);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	416(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	312(RSP), R3;ADD	$68, R3, R4;MOVD	304(RSP), R5;ADD	$120, R5, R6;MOVD	R6, 544(RSP);MOVD	256(R0), R7;MOVD	$1, R8;MOVW	R8, (R2)(R4);MOVW	(R2)(R6), R4;AND	$7, R4, R4;CMPW	$2, R4;BNE	d8;MOVW	R4, 140(RSP);SUB	$1, R7, R3;MOVD	R3, 256(R0);ADD	$124, R5, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15620(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVW	140(RSP), R6;CMPW	$2, R6;CBNZW	R0, d7;MOVD	R3, R0;MOVD	312(RSP), R3;MOVD	544(RSP), R6;MOVD	$1, R8;MOVD	R4, R2;MOVD	R5, R7;MOVD	ZR, R9;MOVD	304(RSP), R5;JMP	d9;d7:;MOVD	R3, R0;MOVD	312(RSP), R3;MOVD	544(RSP), R6;MOVD	$1, R8;MOVD	R5, R7;MOVD	R4, R2;MOVD	304(RSP), R5;d8:;CSET	EQ, R9;d9:;CBNZW	R9, da;MOVD	368(RSP), R6;SUB	$544, R6, R8;MOVD	$196596, R9;MOVD	R9, (R2)(R8);MOVD	·_consts+1384(SB), R8;MOVD	(R2)(R8), R2;SUB	$1, R7, R7;MOVD	R7, 256(R0);SUB	$544, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859200, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	ct;da:;ADD	$72, R3, R3;MOVW	R8, (R2)(R3);MOVD	552(RSP), R3;MOVD	R5, (R2)(R3);SUB	$1, R7, R2;MOVD	R2, 256(R0);MOVD	416(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	304(RSP), R3;ADD	$1464, R3, R4;MOVD	256(R0), R5;MOVW	(R2)(R4), R4;CBZW	R4, db;ADD	$1464, R3, R1;MOVD	R1, 448(RSP);JMP	e3;db:;ADD	$1456, R3, R4;MOVD	312(RSP), R6;MOVD	R6, (R2)(R4);ADD	$1448, R3, R3;MOVD	$1502, R4;MOVD	R4, (R2)(R3);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	416(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	312(RSP), R3;ADD	$76, R3, R4;MOVD	256(R0), R5;MOVD	$1, R6;MOVW	R6, (R2)(R4);MOVD	64(R0), R4;SUB	$64, R4, R7;MOVD	R7, 64(R0);MOVD	296(RSP), R1;CBNZ	R1, dc;MOVD	$22, R7;JMP	dh;dc:;MOVD	R4, 384(RSP);MOVD	R7, 288(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6469(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBZW	R0, dg;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	296(RSP), R1;ADD	$1928, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R5;CBNZ	R5, dd;MOVD	304(RSP), R6;JMP	de;dd:;MOVD	304(RSP), R6;CMP	R5, R6;BEQ	df;de:;MOVD	R2, 600(RSP);MOVD	R3, 536(RSP);MOVD	R5, 232(RSP);MOVD	R6, R7;JMP	dw;df:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;JMP	dv;dg:;MOVD	32(R2), R6;MOVD	R2, R0;MOVD	296(RSP), R1;MOVD	384(RSP), R4;MOVD	R6, R2;MOVD	$6, R7;MOVD	R3, R5;MOVD	312(RSP), R3;MOVD	$1, R6;dh:;MOVD	R4, 64(R0);CBNZW	R7, du;ADD	$80, R3, R7;MOVW	R6, (R2)(R7);MOVD	·_consts+1416(SB), R7;MOVW	(R2)(R7), R7;CBZW	R7, di;ADD	$32, R1, R7;MOVD	(R2)(R7), R7;MOVD	304(RSP), R8;ADD	$32, R8, R8;MOVD	(R2)(R8), R8;MOVD	368(RSP), R9;SUB	$432, R9, R10;MOVD	R8, (R2)(R10);SUB	$448, R9, R8;MOVD	$196596, R10;MOVD	R10, (R2)(R8);SUB	$440, R9, R8;MOVD	R7, (R2)(R8);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R5, R7;MOVD	R7, 256(R0);SUB	$448, R9, R5;MOVD	$65536, R1;MOVD	R6, R3;MOVD	$1859344, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	296(RSP), R1;MOVD	312(RSP), R3;MOVD	$1, R6;di:;MOVD	576(RSP), R7;MOVW	(R2)(R7), R8;CMPW	$2, R8;BNE	dn;MOVD	368(RSP), R6;SUB	$4, R6, R8;MOVH	ZR, (R2)(R8);SUB	$8, R6, R8;MOVW	ZR, (R2)(R8);MOVD	64(R0), R8;SUB	$272, R8, R9;MOVD	R9, 64(R0);SUB	$8, R6, R10;CMP	$8, R6;BNE	dj;MOVD	$22, R4;JMP	dm;dj:;MOVD	24(R0), R4;CMP	R9, R4;BLS	T;MOVD	R10, 408(RSP);MOVD	R8, 336(RSP);MOVD	R9, 240(RSP);MOVD	R5, 528(RSP);MOVD	R2, 608(RSP);SUB	$8, R8, R4;MOVD	R4, 592(RSP);MOVD	ZR, (R2)(R4);MOVD	R9, R1;MOVD	ZR, R2;MOVD	$256, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	304(RSP), R4;ADD	$160, R4, R4;MOVD	608(RSP), R5;MOVD	(R5)(R4), R1;MOVD	R1, 496(RSP);MOVD	528(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	256(R0), R6;MOVD	496(RSP), R1;CMP	R4, R1;BHS	T;ADD	$24, R1, R7;MOVD	(R5)(R7), R2;CMP	R4, R2;BHS	T;MOVBU	(R5)(R2), R3;CBZ	R3, dk;MOVD	R6, 400(RSP);MOVD	240(RSP), R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R0
+MOVD	496(RSP), R1;MOVD	400(RSP), R6;dk:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	336(RSP), R2;SUB	$8, R2, R2;MOVD	240(RSP), R1;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn6555(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	R3, 600(RSP);MOVD	592(RSP), R4;MOVD	(R3)(R4), R4;MOVD	256(R2), R5;MOVD	R5, 400(RSP);CMP	$6, R4;BNE	dl;MOVD	408(RSP), R1;MOVD	$6, R3;MOVD	R0, R4;MOVD	R2, R0;MOVD	R4, R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R0
+MOVD	296(RSP), R1;MOVD	312(RSP), R3;MOVD	368(RSP), R6;MOVD	576(RSP), R7;MOVD	336(RSP), R8;MOVD	408(RSP), R10;MOVD	600(RSP), R2;MOVD	400(RSP), R5;MOVD	ZR, R4;JMP	dm;dl:;MOVD	R2, R0;MOVD	408(RSP), R1;MOVD	ZR, R2;MOVD	$6, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB)
+MOVD	m+0(FP), R0
+MOVD	296(RSP), R1;MOVD	312(RSP), R3;MOVD	368(RSP), R6;MOVD	576(RSP), R7;MOVD	336(RSP), R8;MOVD	408(RSP), R10;MOVD	600(RSP), R2;MOVD	400(RSP), R5;MOVD	$40, R4;dm:;MOVD	R8, 64(R0);CBNZW	R4, dt;SUB	$1, R5, R6;MOVD	R6, 256(R0);MOVD	R10, R2;MOVD	$6, R3;MOVD	ZR, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);CALL Fn7327(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	32(R6), R7;MOVD	256(R6), R8;CBNZW	R0, ds;MOVD	312(RSP), R9;ADD	$84, R9, R10;MOVD	$1, R2;MOVW	R2, (R7)(R10);MOVD	R6, R0;MOVD	R9, R3;MOVD	$1, R6;MOVD	R7, R2;MOVD	R8, R5;MOVD	576(RSP), R7;dn:;ADD	$192, R3, R8;MOVBU	(R2)(R8), R8;CMPW	$1, R8;BNE	dq;MOVD	64(R0), R8;MOVD	R8, 328(RSP);SUB	$16, R8, R9;MOVD	R9, 64(R0);MOVD	304(RSP), R10;ADD	$195, R10, R11;MOVBU	(R2)(R11), R11;TBZ	$2, R11, do;ADD	$1312, R10, R4;MOVD	(R2)(R4), R4;MOVD	24(R0), R9;CMP	R9, R4;BHS	T;ADD	$1168, R4, R4;MOVD	(R2)(R4), R4;CMP	R9, R4;BHS	T;ADD	$16, R4, R3;MOVD	(R2)(R3), R1;SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	R6, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn14109(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;JMP	dp;do:;ADD	$32, R10, R6;MOVD	24(R0), R11;MOVD	(R2)(R6), R6;CMP	R9, R11;BLS	T;MOVD	$186471, R7;MOVD	R7, (R2)(R9);SUB	$8, R8, R7;MOVD	R6, (R2)(R7);MOVD	·_consts+1384(SB), R6;MOVD	(R2)(R6), R2;SUB	$1, R5, R6;MOVD	R6, 256(R0);MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859664, R4;MOVD	R9, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;dp:;MOVD	328(RSP), R2;MOVD	R2, 64(R0);MOVD	R3, R5;dq:;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6644(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;MOVD	$1503, R2;MOVD	312(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn6457(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	304(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	312(RSP), R3;ADD	$88, R3, R4;MOVD	256(R0), R5;MOVD	$1, R6;MOVW	R6, (R2)(R4);MOVD	544(RSP), R4;MOVW	(R2)(R4), R4;AND	$7, R4, R4;CMPW	$2, R4;BNE	dr;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	488(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	ZR, R1;JMP	cr;dr:;MOVD	304(RSP), R6;ADD	$32, R6, R6;MOVD	(R2)(R6), R6;MOVD	368(RSP), R7;SUB	$528, R7, R8;MOVD	$196596, R9;MOVD	R9, (R2)(R8);SUB	$520, R7, R8;MOVD	R6, (R2)(R8);MOVD	·_consts+1384(SB), R6;MOVD	(R2)(R6), R2;SUB	$1, R5, R6;MOVD	R6, 256(R0);SUB	$528, R7, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859472, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;JMP	ct;ds:;MOVW	R0, 148(RSP);MOVD	296(RSP), R9;ADD	$32, R9, R9;MOVD	(R7)(R9), R9;MOVD	368(RSP), R10;SUB	$496, R10, R11;MOVW	R0, (R7)(R11);SUB	$512, R10, R11;MOVD	$196596, R12;MOVD	R12, (R7)(R11);SUB	$504, R10, R11;MOVD	R9, (R7)(R11);MOVD	·_consts+1384(SB), R9;MOVD	(R7)(R9), R2;SUB	$1, R8, R7;MOVD	R7, 256(R6);SUB	$512, R10, R5;MOVD	R6, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859424, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	148(RSP), R1;JMP	cu;dt:;MOVW	R4, 172(RSP);MOVD	304(RSP), R7;ADD	$32, R7, R7;MOVD	(R2)(R7), R7;SUB	$464, R6, R8;MOVW	R4, (R2)(R8);SUB	$480, R6, R8;MOVD	$196596, R9;MOVD	R9, (R2)(R8);SUB	$472, R6, R8;MOVD	R7, (R2)(R8);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R5, R7;MOVD	R7, 256(R0);SUB	$480, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859376, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	172(RSP), R1;JMP	cu;du:;MOVW	R7, 168(RSP);MOVD	368(RSP), R6;SUB	$416, R6, R8;MOVD	$196596, R9;MOVD	R9, (R2)(R8);SUB	$408, R6, R8;MOVW	R7, (R2)(R8);MOVD	·_consts+1384(SB), R7;MOVD	(R2)(R7), R2;SUB	$1, R5, R7;MOVD	R7, 256(R0);SUB	$416, R6, R5;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1859296, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVW	168(RSP), R1;JMP	cu;dv:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6470(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	296(RSP), R1;MOVD	312(RSP), R3;MOVD	384(RSP), R4;MOVD	$1, R6;MOVD	ZR, R7;JMP	dh;dw:;SUB	$1, R4, R4;TBZ	$63, R4, dx;MOVD	R6, 504(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	296(RSP), R1;MOVD	600(RSP), R2;MOVD	536(RSP), R3;MOVD	232(RSP), R5;MOVD	504(RSP), R6;MOVD	304(RSP), R7;MOVD	R0, R4
+MOVD	m+0(FP), R0
+dx:;CMP	R1, R6;BEQ	e1;MOVD	24(R0), R8;CMP	R8, R6;BHS	T;ADD	$1928, R6, R6;MOVD	(R2)(R6), R6;CBNZ	R6, dw;ADD	$1928, R1, R6;ADD	$1944, R1, R8;MOVD	ZR, (R2)(R8);ADD	$1936, R1, R9;MOVD	ZR, (R2)(R9);MOVD	ZR, (R2)(R6);CMP	R1, R7;BEQ	dy;MOVD	R8, 536(RSP);MOVD	R9, 520(RSP);MOVD	R7, (R2)(R3);SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p95·Fn6641(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	304(RSP), R3;ADD	$224, R3, R4;MOVBU	(R2)(R4), R5;MOVD	296(RSP), R6;ADD	$1940, R6, R7;ADD	$197, R3, R8;ADD	$192, R3, R9;ADD	$1948, R6, R10;ADD	$196, R3, R11;ADD	$32, R6, R12;ADD	$32, R3, R13;MOVD	384(RSP), R14;SUB	$32, R14, R15;MOVD	256(R0), R16;MOVD	520(RSP), R17;MOVW	R5, (R2)(R17);MOVD	592(RSP), R5;MOVW	(R2)(R5), R17;MOVW	R17, (R2)(R7);MOVD	568(RSP), R7;MOVW	(R2)(R7), R7;MOVD	536(RSP), R17;MOVW	R7, (R2)(R17);MOVBU	(R2)(R8), R7;MOVW	(R2)(R9), R8;MOVBU	(R2)(R10), R9;AND	$2, R7, R7;UBFX	$14, R8, $1, R8;AND	$252, R9, R9;ORR	R8, R9, R8;ORR	R8, R7, R7;MOVB	R7, (R2)(R10);MOVW	(R2)(R11), R8;MOVD	$251, R9;AND	R7, R9, R7;UBFX	$13, R8, $19, R8;AND	$4, R8, R8;ORR	R7, R8, R7;MOVB	R7, (R2)(R10);MOVD	24(R0), R7;MOVD	(R2)(R12), R8;MOVD	(R2)(R13), R9;MOVD	(R2)(R5), R5;MOVBU	(R2)(R4), R4;CMP	R15, R7;BLS	T;MOVW	R4, (R2)(R15);SUB	$28, R14, R4;MOVD	R5, (R2)(R4);MOVD	24(R0), R4;MOVD	288(RSP), R5;CMP	R5, R4;BLS	T;SUB	$40, R14, R3;MOVD	R9, (R2)(R3);SUB	$48, R14, R3;MOVD	R8, (R2)(R3);SUB	$1, R16, R3;MOVD	R3, 256(R0);SUB	$48, R14, R2;MOVD	$508957, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;MOVD	296(RSP), R1;dy:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	232(RSP), R1;CBZ	R1, e0;MOVD	304(RSP), R3;CMP	R1, R3;BEQ	dz;MOVD	32(R0), R4;MOVD	296(RSP), R5;ADD	$32, R5, R6;MOVD	24(R0), R7;MOVD	(R4)(R6), R6;CMP	R7, R1;BHS	T;ADD	$32, R1, R8;MOVD	(R4)(R8), R8;MOVD	288(RSP), R9;CMP	R9, R7;BLS	T;MOVD	384(RSP), R3;SUB	$56, R3, R3;MOVD	R8, (R4)(R3);MOVD	R6, (R4)(R9);SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	$451848, R1;MOVD	R9, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	232(RSP), R1;dz:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p92·Fn6642(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;e0:;SUB	$1, R2, R7;MOVD	R7, 256(R0);MOVD	296(RSP), R1;MOVD	$2, R2;MOVD	$25, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVD R4, 32(RSP);STPW (R5, R6), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p90·Fn6462(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;JMP	dv;e1:;ADD	$32, R1, R3;ADD	$32, R7, R5;MOVD	24(R0), R6;MOVD	(R2)(R3), R3;MOVD	(R2)(R5), R5;MOVD	288(RSP), R8;CMP	R8, R6;BLS	T;MOVD	384(RSP), R6;SUB	$8, R6, R7;MOVD	R5, (R2)(R7);SUB	$16, R6, R5;MOVD	R3, (R2)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R0);SUB	$16, R6, R2;MOVD	$455715, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	296(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;JMP	dv;e2:;MOVD	304(RSP), R3;MOVD	R7, R5;e3:;SUB	$1, R5, R6;TBZ	$63, R6, e4;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	448(RSP), R1;MOVD	R0, R6
+MOVD	m+0(FP), R0
+e4:;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	416(RSP), R2;MOVD	$23, R3;MOVD	$177079, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn11683(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	448(RSP), R1;MOVW	(R6)(R1), R8;CBNZW	R8, e2;MOVD	304(RSP), R3;MOVD	R6, R2;MOVD	R7, R5;JMP	db;e5:;MOVD	304(RSP), R3;MOVD	R7, R5;e6:;SUB	$1, R5, R6;TBZ	$63, R6, e7;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	456(RSP), R1;MOVD	R0, R6
+MOVD	m+0(FP), R0
+e7:;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	416(RSP), R2;MOVD	$23, R3;MOVD	$96163, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn11683(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	456(RSP), R1;MOVW	(R6)(R1), R8;CBNZW	R8, e5;MOVD	304(RSP), R3;MOVD	R7, R5;MOVD	R6, R2;JMP	d6;e8:;MOVD	R4, R0;MOVD	R8, R4;MOVD	R6, R3;MOVD	R7, R2;MOVD	R5, R1;e9:;MOVD	R2, 264(RSP);SUB	$1, R3, R5;TBZ	$63, R5, ea;MOVD	R1, 600(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	600(RSP), R1;MOVD	264(RSP), R2;MOVW	128(RSP), R4;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ea:;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;ADD	$24, R2, R4;MOVD	(R1)(R4), R2;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	584(RSP), R1;MOVD	$17, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p81·Fn4463(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBZW	R0, eb;MOVD	264(RSP), R1;MOVW	128(RSP), R8;JMP	ec;eb:;MOVD	264(RSP), R1;ADD	$186, R1, R7;MOVH	(R5)(R7), R7;MOVW	128(RSP), R8;CMPW	R8, R7;BEQ	ed;ec:;ADD	$56, R1, R7;MOVD	(R5)(R7), R7;CBNZ	R7, e8;MOVD	R4, R0;MOVD	R6, R3;MOVD	ZR, R1;JMP	bw;ed:;SUB	$1, R6, R2;MOVD	R2, 256(R4);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Fn6469(SB);MOVW 24(RSP), R0;CBZW	R0, ee;MOVD	264(RSP), R0;JMP	ef;ee:;MOVD	ZR, R0;ef:
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R0, R1;MOVD	R2, R0;JMP	bw;eg:;HINT	$0;JMP	eg;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn7275(SB), $896-28
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD	256(R0), R9;TBZ	$63, R9, a0
+MOVD	R1, l0+8(FP)
+MOVD	R9, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	R0, R9
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R10;SUB	$112, R10, R11;MOVD	32(R0), R12;MOVD	R11, 64(R0);MOVD	24(R0), R13;CMP	R11, R13;BLS	T;SUB	$8, R10, R13;MOVD	ZR, (R12)(R13);SUB	$16, R10, R14;MOVD	ZR, (R12)(R14);SUB	$24, R10, R14;MOVD	ZR, (R12)(R14);SUB	$32, R10, R14;MOVD	ZR, (R12)(R14);MOVD	24(R0), R14;CMP	R14, R1;BHS	T;MOVW	(R12)(R1), R15;CMPW	$2, R15;BNE	a4;ADD	$4, R1, R15;MOVW	(R12)(R15), R15;CMPW	$344, R15;BLO	a3;ADD	$44, R1, R15;MOVW	(R12)(R15), R15;CBZW	R15, a2;ADD	$32, R1, R16;MOVD	(R12)(R16), R16;CBZ	R16, a1;MOVD	R10, 448(RSP);MOVD	R11, 320(RSP);MOVD	R13, 872(RSP);MOVD	R14, 864(RSP);MOVW	R15, 236(RSP);MOVD	R16, 296(RSP);MOVD	R9, 536(RSP);ADD	$336, R1, R17;ADD	$328, R1, R19;ADD	$326, R1, R20;ADD	$324, R1, R21;ADD	$320, R1, R22;ADD	$312, R1, R23;ADD	$304, R1, R24;ADD	$296, R1, R25;ADD	$288, R1, R26;ADD	$280, R1, R30;ADD	$272, R1, R3;ADD	$264, R1, R4;ADD	$256, R1, R5;ADD	$248, R1, R6;ADD	$240, R1, R7;ADD	$232, R1, R8;ADD	$224, R1, R2;ADD	$216, R1, R11;ADD	$192, R1, R13;ADD	$184, R1, R15;ADD	$176, R1, R10;ADD	$168, R1, R0;ADD	$152, R1, R9;ADD	$144, R1, R14;ADD	$130, R1, R16;MOVD	R16, 856(RSP);ADD	$128, R1, R16;MOVD	R16, 848(RSP);ADD	$120, R1, R16;MOVD	R16, 840(RSP);ADD	$112, R1, R16;MOVD	R16, 832(RSP);ADD	$104, R1, R16;MOVD	R16, 824(RSP);ADD	$96, R1, R16;MOVD	R16, 816(RSP);ADD	$92, R1, R16;MOVD	R16, 808(RSP);ADD	$88, R1, R16;MOVD	R16, 800(RSP);ADD	$80, R1, R16;MOVD	R16, 792(RSP);ADD	$72, R1, R16;MOVD	R16, 784(RSP);ADD	$64, R1, R16;MOVD	R16, 776(RSP);ADD	$56, R1, R16;MOVD	R16, 768(RSP);ADD	$52, R1, R16;MOVD	R16, 760(RSP);ADD	$48, R1, R16;MOVD	R16, 752(RSP);ADD	$40, R1, R16;MOVD	R16, 744(RSP);ADD	$24, R1, R16;MOVD	R16, 736(RSP);ADD	$16, R1, R16;ADD	$8, R1, R1;MOVD	(R12)(R17), R17;MOVD	R17, 640(RSP);MOVW	(R12)(R19), R19;MOVW	R19, 192(RSP);MOVHU	(R12)(R20), R20;MOVH	R20, 170(RSP);MOVHU	(R12)(R21), R21;MOVW	(R12)(R22), R22;MOVD	(R12)(R23), R23;MOVD	R23, 440(RSP);MOVW	(R12)(R24), R24;MOVW	R24, 232(RSP);MOVD	(R12)(R25), R25;MOVD	R25, 632(RSP);MOVD	(R12)(R26), R26;MOVD	R26, 432(RSP);MOVD	(R12)(R30), R30;MOVD	R30, 424(RSP);MOVD	(R12)(R3), R3;MOVD	(R12)(R4), R4;MOVD	(R12)(R5), R5;MOVD	(R12)(R6), R6;MOVD	(R12)(R7), R7;MOVD	(R12)(R8), R8;MOVD	(R12)(R2), R2;MOVD	(R12)(R11), R11;MOVD	R11, 520(RSP);MOVD	(R12)(R13), R13;MOVD	R13, 512(RSP);MOVD	(R12)(R15), R15;MOVD	R15, 504(RSP);MOVD	(R12)(R10), R10;MOVD	R10, 496(RSP);MOVD	(R12)(R0), R0;MOVD	(R12)(R9), R9;MOVD	(R12)(R14), R14;MOVD	856(RSP), R20;MOVHU	(R12)(R20), R20;MOVH	R20, 168(RSP);MOVD	848(RSP), R19;MOVHU	(R12)(R19), R19;MOVH	R19, 166(RSP);MOVD	840(RSP), R19;MOVD	(R12)(R19), R19;MOVD	832(RSP), R20;MOVD	(R12)(R20), R20;MOVD	824(RSP), R24;MOVD	(R12)(R24), R24;MOVD	R24, 464(RSP);MOVD	816(RSP), R25;MOVD	(R12)(R25), R25;MOVD	R25, 456(RSP);MOVD	808(RSP), R30;MOVW	(R12)(R30), R30;MOVW	R30, 184(RSP);MOVD	800(RSP), R30;MOVW	(R12)(R30), R30;MOVD	792(RSP), R26;MOVD	(R12)(R26), R26;MOVD	784(RSP), R17;MOVD	(R12)(R17), R17;MOVD	776(RSP), R23;MOVD	(R12)(R23), R23;MOVD	768(RSP), R11;MOVD	(R12)(R11), R11;MOVD	760(RSP), R10;MOVW	(R12)(R10), R10;MOVW	R10, 180(RSP);MOVD	752(RSP), R10;MOVW	(R12)(R10), R10;MOVD	744(RSP), R15;MOVW	(R12)(R15), R15;MOVD	736(RSP), R13;MOVW	(R12)(R13), R13;MOVD	(R12)(R16), R16;MOVW	(R12)(R1), R1;MOVD	296(RSP), R25;MOVD	864(RSP), R24;CMP	R24, R25;BHS	T;MOVD	R12, 880(RSP);MOVH	R21, 164(RSP);MOVW	R22, 188(RSP);MOVD	R3, 416(RSP);MOVD	R4, 408(RSP);MOVD	R5, 400(RSP);MOVD	R6, 392(RSP);MOVD	R7, 384(RSP);MOVD	R8, 376(RSP);MOVD	R2, 528(RSP);MOVD	R0, 488(RSP);MOVD	R9, 624(RSP);MOVD	R14, 616(RSP);MOVD	R19, 480(RSP);MOVD	R20, 472(RSP);MOVW	R30, 244(RSP);MOVD	R26, 608(RSP);MOVD	R17, 584(RSP);MOVD	R23, 600(RSP);MOVD	R11, 592(RSP);MOVW	R10, 196(RSP);MOVW	R15, 220(RSP);MOVW	R13, 176(RSP);MOVD	R16, 672(RSP);MOVW	R1, 172(RSP);MOVD	536(RSP), R24;MOVD	ZR, 712(RSP);JMP	a7;a1:;MOVD	$22, R1;JMP	a5;a2:;MOVD	$22, R1;JMP	a5;a3:;MOVD	$22, R1;JMP	a5;a4:;MOVD	$22, R1;a5:;MOVD	R10, 64(R0);MOVD	R9, 256(R0);MOVD	R1, R0
+MOVW R0, r0+24(FP)
+RET	(R30)
+a6:;ADD	$1, R20, R3;MOVD	472(RSP), R20;MOVD	R3, 712(RSP);MOVD	416(RSP), R3;a7:;SUB	$1, R24, R24;TBZ	$63, R24, a8
+MOVD	m+0(FP), R0
+MOVD	R24, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVW	172(RSP), R1;MOVD	528(RSP), R2;MOVD	416(RSP), R3;MOVD	408(RSP), R4;MOVD	400(RSP), R5;MOVD	392(RSP), R6;MOVD	384(RSP), R7;MOVD	376(RSP), R8;MOVD	624(RSP), R9;MOVW	196(RSP), R10;MOVD	592(RSP), R11;MOVD	880(RSP), R12;MOVW	176(RSP), R13;MOVD	616(RSP), R14;MOVW	220(RSP), R15;MOVD	672(RSP), R16;MOVD	584(RSP), R17;MOVD	480(RSP), R19;MOVD	472(RSP), R20;MOVHU	164(RSP), R21;MOVW	188(RSP), R22;MOVD	600(RSP), R23;MOVD	296(RSP), R25;MOVD	608(RSP), R26;MOVW	244(RSP), R30;MOVD	R0, R24;MOVD	488(RSP), R0;a8:;MOVD	712(RSP), R20;ADD	R20, R25, R3;MOVBU	(R12)(R3), R3;CBNZW	R3, a6;CMP	$15, R20;BHI	at;SUB	$1, R10, R20;CMPW	$254, R20;BHI	as;MOVD	R21, R20;TSTW	$7, R20;BNE	ar;MOVD	$1073741824, R20;CMPW	R20, R1;BLO	a9;TBZ	$31, R1, aq;a9:;TBNZ	$0, R1, ai;TBNZ	$31, R1, aa;CBNZ	R17, ab
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;aa:;CBNZ	R17, ah;MOVD	$1354, R17;ab:;CMPW	$0, R30;CSET	NE, R11;TSTW	$31, R30;CSET	EQ, R20;TSTW	R11, R20;BNE	ac;MOVWU	R30, R11;FMOVD	R11, F0;VCNT	V0.B8, V0.B8;VUADDLV	V0.B8, V0;FMOVD	F0, R11;CMPW	$2, R11;BLO	ad;ac:;MOVD	448(RSP), R9;SUB	$48, R9, R10;MOVD	$290, R11;MOVW	R11, (R12)(R10);SUB	$56, R9, R10;MOVD	$332353, R11;MOVD	R11, (R12)(R10);SUB	$64, R9, R10;MOVW	R30, (R12)(R10)
+MOVD	m+0(FP), R0
+MOVD	64(R0), R10;SUB	$16, R10, R11;MOVD	R11, 64(R0);MOVD	24(R0), R13;CMP	R11, R13;BLS	T;SUB	$8, R10, R11;SUB	$64, R9, R9;MOVD	R9, (R12)(R11);SUB	$1, R24, R9;MOVD	R9, 256(R0);SUB	$8, R10, R2;MOVD	$241977, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	cs;ad:;TBZ	$1, R1, ag;CBZ	R14, af;CBZ	R9, ae;MOVD	ZR, R11;JMP	aj;ae:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;af:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;ag:;MOVD	ZR, R11;MOVD	ZR, R9;MOVD	ZR, R14;JMP	aj;ah:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;ai:;TBNZ	$31, R1, ap;CBZ	R11, ao;TBNZ	$1, R1, an;MOVD	ZR, R17;MOVD	ZR, R30;MOVD	ZR, R23;MOVD	ZR, R26;MOVD	ZR, R9;MOVD	ZR, R14;aj:;MOVD	$32767, R20;CMPW	R20, R15;BHI	am;MOVD	448(RSP), R20;SUB	$72, R20, R3;MOVW	R15, (R12)(R3);SUB	$80, R20, R3;MOVD	R25, (R12)(R3)
+MOVD	m+0(FP), R21
+MOVD	64(R21), R3;SUB	$32, R3, R1;MOVD	R1, 64(R21);MOVD	24(R21), R4;CMP	R1, R4;BLS	T;MOVD	R3, 336(RSP);MOVD	R23, 552(RSP);MOVD	R11, 544(RSP);MOVD	R17, 680(RSP);MOVW	R30, 216(RSP);MOVD	R26, 560(RSP);MOVD	R9, 576(RSP);MOVD	R14, 568(RSP);SUB	$80, R20, R2;SUB	$24, R3, R7;MOVD	R2, (R12)(R7);SUB	$8, R3, R7;MOVD	R7, 864(RSP);MOVD	$24, R8;MOVD	R8, (R12)(R7);SUB	$16, R3, R7;MOVD	R7, 856(RSP);SUB	$32, R20, R8;MOVD	R8, 728(RSP);MOVD	R8, (R12)(R7);SUB	$1, R24, R7;MOVD	R7, 256(R21);SUB	$16, R3, R4;MOVD	R21, R0;MOVD	$232598, R1;MOVD	$3333, R3;MOVD	$10, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);STPW (R5, R6), 48(RSP);CALL Fn1415(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R8;MOVD	864(RSP), R9;MOVD	(R7)(R9), R9;CBZ	R9, ak;MOVD	856(RSP), R6;MOVD	(R7)(R6), R6;MOVD	24(R0), R9;CMP	R9, R6;BHS	T;MOVB	ZR, (R7)(R6);ak:;MOVD	336(RSP), R6;MOVD	R6, 64(R0);MOVD	672(RSP), R1;CBNZ	R1, al;MOVD	24(R0), R6;MOVD	728(RSP), R4;CMP	R4, R6;BLS	T;MOVD	R7, 880(RSP);MOVD	R4, R1;MOVD	$24, R2;JMP	co;al:;MOVW	176(RSP), R2;JMP	au;am:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;an:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;ao:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;ap:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;aq:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;ar:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;as:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;at:
+MOVD	m+0(FP), R0
+MOVD	448(RSP), R10;MOVD	$22, R1;MOVD	R24, R9;JMP	a5;au:;SUB	$1, R8, R6;MOVD	R6, 256(R0);MOVD	448(RSP), R6;SUB	$8, R6, R5;MOVWU	R2, R3;MOVD	R1, R2;MOVD	728(RSP), R4;MOVW	236(RSP), R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);STP (R4, R5), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p49·Fn6592(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBNZW	R0, av;MOVD	32(R6), R4;MOVD	872(RSP), R5;MOVD	(R4)(R5), R8;MOVD	24(R6), R9;CMP	R9, R8;BHS	T;ADD	$24, R8, R8;MOVD	(R4)(R8), R1;MOVD	296(RSP), R2;CMP	R9, R2;BHS	T;MOVD	R4, 880(RSP);MOVD	R1, 272(RSP);MOVD	R2, R0;MOVD	$16, R3;JMP	ax;av:;MOVD	448(RSP), R10;MOVD	R0, R1;MOVD	R7, R9;MOVD	R6, R0;JMP	a5;aw:;SUB	$1, R3, R3;ADD	$1, R2, R2;ax:;SUB	$1, R7, R7;TBZ	$63, R7, ay;MOVD	R2, 696(RSP);MOVD	R3, 656(RSP);MOVD	R6, R0;MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	272(RSP), R1;MOVD	696(RSP), R2;MOVD	656(RSP), R3;MOVD	880(RSP), R4;MOVD	872(RSP), R5
+MOVD	m+0(FP), R6
+MOVD	R0, R7;MOVD	296(RSP), R0;ay:;MOVBU	(R4)(R2), R8;CBZW	R8, az;CMP	$1, R3;BNE	aw;ADD	$16, R0, R2;az:;SUB	R0, R2, R3;CMP	$16, R3;BLO	b0;SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R0, R2;MOVD	$16, R3;MOVD	R6, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4925(SB);MOVD 40(RSP), R0;MOVD	272(RSP), R4;ADD	$15, R4, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);CMP	R4, R5;BLS	T;MOVD	256(R0), R7;MOVB	ZR, (R6)(R4);JMP	b1;b0:;MOVD	R3, 688(RSP);SUB	$1, R7, R4;MOVD	R4, 256(R6);MOVD	R0, R2;MOVD	R6, R0;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4925(SB);MOVD 40(RSP), R0;MOVD	688(RSP), R4;MOVD	272(RSP), R5;ADD	R5, R4, R4
+MOVD	m+0(FP), R0
+LDP	24(R0), (R5, R6);CMP	R4, R5;BLS	T;MOVD	256(R0), R7;MOVB	ZR, (R6)(R4);b1:;MOVD	872(RSP), R8;MOVD	(R6)(R8), R9;MOVD	24(R0), R10;CMP	R10, R9;BHS	T;ADD	$556, R9, R10;MOVW	188(RSP), R11;MOVW	R11, (R6)(R10);ADD	$552, R9, R10;MOVW	236(RSP), R11;MOVW	R11, (R6)(R10);ADD	$224, R9, R10;MOVW	196(RSP), R11;MOVB	R11, (R6)(R10);ADD	$608, R9, R10;MOVD	552(RSP), R11;MOVD	R11, (R6)(R10);ADD	$600, R9, R10;MOVD	544(RSP), R11;MOVD	R11, (R6)(R10);ADD	$186, R9, R10;MOVW	220(RSP), R11;MOVH	R11, (R6)(R10);ADD	$592, R9, R10;MOVD	680(RSP), R11;MOVD	R11, (R6)(R10);ADD	$880, R9, R10;MOVD	480(RSP), R12;MOVD	R12, (R6)(R10);ADD	$872, R9, R10;MOVD	472(RSP), R12;MOVD	R12, (R6)(R10);ADD	$848, R9, R10;MOVD	464(RSP), R12;MOVD	R12, (R6)(R10);ADD	$840, R9, R10;MOVD	456(RSP), R12;MOVD	R12, (R6)(R10);ADD	$832, R9, R10;MOVW	216(RSP), R12;MOVW	R12, (R6)(R10);ADD	$616, R9, R10;MOVD	560(RSP), R12;MOVD	R12, (R6)(R10);ADD	$896, R9, R10;MOVD	512(RSP), R12;MOVD	R12, (R6)(R10);ADD	$888, R9, R10;MOVD	504(RSP), R12;MOVD	R12, (R6)(R10);ADD	$864, R9, R10;MOVD	496(RSP), R12;MOVD	R12, (R6)(R10);ADD	$856, R9, R10;MOVD	488(RSP), R12;MOVD	R12, (R6)(R10);ADD	$632, R9, R10;MOVD	576(RSP), R12;MOVD	R12, (R6)(R10);ADD	$624, R9, R10;MOVD	568(RSP), R12;MOVD	R12, (R6)(R10);ADD	$712, R9, R10;MOVD	384(RSP), R12;MOVD	R12, (R6)(R10);ADD	$704, R9, R10;MOVD	376(RSP), R12;MOVD	R12, (R6)(R10);ADD	$696, R9, R10;MOVD	528(RSP), R12;MOVD	R12, (R6)(R10);ADD	$664, R9, R10;MOVD	520(RSP), R12;MOVD	R12, (R6)(R10);ADD	$680, R9, R10;MOVD	392(RSP), R12;MOVD	R12, (R6)(R10);ADD	$688, R9, R10;MOVD	440(RSP), R12;MOVD	R12, (R6)(R10);ADD	$16, R9, R10;MOVD	400(RSP), R12;MOVD	R12, (R6)(R10);ADD	$640, R9, R10;MOVD	408(RSP), R12;MOVD	R12, (R6)(R10);ADD	$648, R9, R10;MOVD	416(RSP), R12;MOVD	R12, (R6)(R10);ADD	$656, R9, R10;ADD	$672, R9, R12;ADD	$736, R9, R13;ADD	$2349, R9, R14;ADD	$2317, R9, R15;ADD	$2325, R9, R16;ADD	$2333, R9, R17;ADD	$2341, R9, R19;ADD	$32, R9, R9;MOVD	448(RSP), R20;SUB	$96, R20, R21;MOVD	640(RSP), R22;CMP	$0, R22;MOVD	$1708, R23;CSEL	EQ, R23, R22, R22;MOVD	R22, (R6)(R10);MOVD	432(RSP), R10;MOVD	R10, (R6)(R12);MOVD	424(RSP), R10;MOVD	R10, (R6)(R13);MOVB	ZR, (R6)(R14);MOVD	ZR, (R6)(R15);MOVD	ZR, (R6)(R16);MOVD	ZR, (R6)(R17);MOVD	ZR, (R6)(R19);MOVD	(R6)(R9), R9;MOVD	728(RSP), R10;MOVD	R10, (R6)(R21);MOVD	64(R0), R10;SUB	$32, R10, R12;MOVD	R12, 64(R0);MOVD	24(R0), R13;CMP	R12, R13;BLS	T;MOVD	R10, 328(RSP);SUB	$96, R20, R2;SUB	$24, R10, R8;MOVD	R2, (R6)(R8);SUB	$16, R10, R8;MOVD	R8, 864(RSP);SUB	$1, R7, R7;SUB	$16, R10, R4;SUB	$8, R10, R10;MOVD	R10, 856(RSP);MOVD	$24, R11;MOVD	R11, (R6)(R10);MOVD	R9, (R6)(R8);MOVD	R7, 256(R0);MOVD	$135897, R1;MOVD	$3333, R3;MOVD	$10, R5;MOVD	ZR, R6;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);STPW (R5, R6), 48(RSP);CALL Fn1415(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R8;MOVD	856(RSP), R9;MOVD	(R7)(R9), R9;CBZ	R9, b2;MOVD	864(RSP), R3;MOVD	(R7)(R3), R3;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;MOVB	ZR, (R7)(R3);b2:;MOVD	328(RSP), R3;MOVD	R3, 64(R0);MOVD	872(RSP), R3;MOVD	(R7)(R3), R4;MOVD	24(R0), R5;CMP	R5, R4;BHS	T;ADD	$688, R4, R5;MOVD	(R7)(R5), R6;CBNZ	R6, b3;ADD	$680, R4, R6;MOVD	(R7)(R6), R6;CBZ	R6, b3;CMP	$1710, R6;MOVD	$1270, R6;MOVD	$1709, R9;CSEL	EQ, R6, R9, R6;MOVD	R6, (R7)(R5);b3:;ADD	$840, R4, R5;MOVD	(R7)(R5), R5;ADD	$848, R4, R6;MOVD	(R7)(R6), R9;ADD	$840, R4, R10;CMP	R5, R9;BLO	b4;CBNZ	R5, b5;MOVD	R9, (R7)(R10);JMP	b5;b4:;MOVD	R5, (R7)(R6);MOVD	R5, R9;b5:;ADD	$856, R4, R5;MOVD	(R7)(R5), R5;ADD	$864, R4, R11;MOVD	(R7)(R11), R12;ADD	$856, R4, R13;CMP	R5, R12;BLO	b6;CBNZ	R5, b7;MOVD	R12, (R7)(R13);JMP	b7;b6:;MOVD	R5, (R7)(R11);MOVD	R5, R12;b7:;CBZ	R9, b8;CBNZ	R12, b9;MOVD	(R7)(R6), R5;MOVD	R5, (R7)(R11);MOVD	(R7)(R10), R5;MOVD	R5, (R7)(R13);MOVD	(R7)(R11), R12;JMP	b9;b8:;MOVD	(R7)(R11), R5;MOVD	R5, (R7)(R6);MOVD	(R7)(R13), R5;MOVD	R5, (R7)(R10);MOVD	(R7)(R6), R9;b9:;CMP	R12, R9;CSEL	HI, R9, R12, R5;CBZ	R5, ba;ADD	$240, R4, R6;MOVD	$4294967295, R9;CMP	R9, R5;MOVD	$4294967295, R9;CSEL	LO, R5, R9, R5;MOVW	R5, (R7)(R6);ba:;ADD	$872, R4, R5;MOVD	(R7)(R5), R5;ADD	$880, R4, R6;MOVD	(R7)(R6), R9;ADD	$872, R4, R10;CMP	R5, R9;BHS	bc;MOVD	R5, (R7)(R6);ADD	$888, R4, R5;MOVD	(R7)(R5), R5;ADD	$896, R4, R9;MOVD	(R7)(R9), R11;CMP	R5, R11;BHS	bb;MOVD	R5, (R7)(R9);JMP	bi;bb:;ADD	$888, R4, R12;MOVD	$1, R9;JMP	be;bc:;CBNZ	R5, bd;MOVD	R9, (R7)(R10);bd:;ADD	$888, R4, R5;MOVD	(R7)(R5), R5;ADD	$896, R4, R11;MOVD	(R7)(R11), R12;ADD	$888, R4, R13;CMP	R5, R12;BLO	bg;MOVD	R12, R11;MOVD	R13, R12;be:;CBNZ	R5, bf;MOVD	24(R0), R5;CMP	R5, R12;BHS	T;MOVD	R11, (R7)(R12);bf:;CBZ	R9, bh;CBNZ	R11, bi;MOVD	24(R0), R5;MOVD	(R7)(R6), R6;CMP	R5, R12;BHS	T;ADD	$8, R12, R5;MOVD	R6, (R7)(R5);MOVD	(R7)(R10), R5;MOVD	R5, (R7)(R12);JMP	bi;bg:;MOVD	R5, (R7)(R11);CBNZ	R9, bi;MOVD	R13, R12;bh:;MOVD	24(R0), R5;CMP	R5, R12;BHS	T;ADD	$8, R12, R5;MOVD	(R7)(R5), R5;MOVD	R5, (R7)(R6);MOVD	(R7)(R12), R5;MOVD	R5, (R7)(R10);bi:;ADD	$640, R4, R5;MOVD	(R7)(R5), R6;CBNZ	R6, bj;MOVD	$1364, R6;MOVD	R6, (R7)(R5);bj:;SUB	$1, R8, R3;MOVD	R3, 256(R0);ADD	$192, R4, R2;MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14689(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	872(RSP), R5;MOVD	(R4)(R5), R6;CMP	R3, R6;BHS	T;ADD	$592, R6, R7;MOVD	256(R0), R8;MOVD	(R4)(R7), R7;CBZ	R7, bl;SUB	$1, R8, R3;MOVD	R3, 256(R0);ADD	$192, R6, R2;MOVD	$128, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	872(RSP), R5;MOVD	(R4)(R5), R6;MOVD	256(R0), R7;CMP	R3, R6;BHS	T;ADD	$608, R6, R8;MOVD	(R4)(R8), R9;CBNZ	R9, bk;MOVD	$1711, R9;MOVD	R9, (R4)(R8);bk:;ADD	$600, R6, R10;MOVD	R9, (R4)(R10);MOVD	R7, R8;bl:;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$624, R6, R7;MOVD	(R4)(R7), R7;CBZ	R7, bm;SUB	$1, R8, R3;MOVD	R3, 256(R0);ADD	$192, R6, R2;MOVD	$256, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R8;MOVD	872(RSP), R3;MOVD	(R4)(R3), R6;MOVD	R3, R5;bm:;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$584, R6, R7;MOVD	$1712, R9;MOVD	R9, (R4)(R7);ADD	$576, R6, R7;MOVD	$1381, R9;MOVD	R9, (R4)(R7);MOVW	172(RSP), R1;TBZ	$0, R1, bn;ADD	$608, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, cf;ADD	$592, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, cf;ADD	$616, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, cf;ADD	$624, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, cf;ADD	$632, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, cf;bn:;TBZ	$1, R1, bp;ADD	$624, R6, R7;MOVD	(R4)(R7), R7;CBZ	R7, bo;ADD	$632, R6, R7;MOVD	(R4)(R7), R7;CBNZ	R7, bp;bo:;SUB	$1, R8, R4;MOVD	R4, 256(R0);MOVD	$415015, R1;MOVD	$332337, R2;MOVD	$473, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	cm;bp:;MOVD	R6, 312(RSP);MOVD	64(R0), R7;MOVD	R7, 368(RSP);SUB	$16, R7, R9;MOVD	R9, 248(RSP);MOVD	R9, 64(R0);ADD	$1280, R6, R10;MOVD	R10, 864(RSP);MOVW	(R4)(R10), R11;CBZW	R11, bq;MOVW	ZR, (R4)(R10);ADD	$1288, R6, R5;MOVD	(R4)(R5), R2;MOVD	ZR, (R4)(R5);SUB	$1, R8, R4;MOVD	R4, 256(R0);MOVWU	R11, R3;MOVD	$1000032, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn1050(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R8;MOVW	172(RSP), R1;MOVD	872(RSP), R5;MOVD	312(RSP), R6;MOVD	368(RSP), R7;MOVD	248(RSP), R9;MOVD	864(RSP), R10;bq:;MOVD	632(RSP), R2;CBZ	R2, br;MOVW	232(RSP), R3;CBZW	R3, br;SUB	$1, R8, R6;MOVWU	R3, R3;MOVD	R3, 648(RSP);MOVD	R6, 256(R0);MOVD	R9, R1;MOVD	$1000032, R2;MOVD	$32768, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);MOVD R5, 48(RSP);CALL Fn1044(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R6, R7);MOVD	248(RSP), R8;CMP	R8, R6;BLS	T;MOVD	R7, 880(RSP);MOVD	(R7)(R8), R1;MOVD	312(RSP), R4;ADD	$1288, R4, R4;MOVD	256(R0), R5;MOVD	R5, 536(RSP);MOVD	864(RSP), R5;MOVW	232(RSP), R6;MOVW	R6, (R7)(R5);MOVD	R1, (R7)(R4);MOVD	632(RSP), R2;MOVD	648(RSP), R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB)
+MOVD	m+0(FP), R0
+MOVD	872(RSP), R5;MOVD	368(RSP), R7;MOVD	536(RSP), R8;MOVD	880(RSP), R4;br:;MOVD	R7, 64(R0);MOVD	(R4)(R5), R3;SUB	$1, R8, R4;MOVD	R4, 256(R0);ADD	$196, R3, R2;MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14689(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	872(RSP), R5;MOVD	(R4)(R5), R6;CMP	R3, R6;BHS	T;ADD	$1432, R6, R7;ADD	$1420, R6, R8;MOVHU	168(RSP), R9;MOVW	R9, 228(RSP);MOVHU	166(RSP), R10;MOVW	R10, 224(RSP);MOVD	256(R0), R11;MOVD	680(RSP), R12;MOVD	R12, (R4)(R7);MOVD	ZR, (R4)(R8);MOVW	172(RSP), R1;TBZ	$31, R1, bv;ADD	$192, R6, R7;MOVBU	(R4)(R7), R4;TBZ	$7, R4, bu;TBZ	$0, R1, bs;SUB	$1, R11, R4;MOVD	R4, 256(R0);MOVD	$412287, R1;MOVD	$332337, R2;MOVD	$486, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	cl;bs:;SUB	$1, R11, R3;MOVD	R3, 256(R0);ADD	$192, R6, R2;MOVD	$67108864, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);MOVD	872(RSP), R5;MOVD	(R4)(R5), R6;CMP	R3, R6;BHS	T;ADD	$1424, R6, R7;ADD	$1422, R6, R8;ADD	$1420, R6, R9;ADD	$600, R6, R10;ADD	$196, R6, R11;MOVD	256(R0), R12;MOVW	192(RSP), R13;MOVW	R13, (R4)(R7);MOVHU	170(RSP), R7;MOVH	R7, (R4)(R8);MOVHU	164(RSP), R7;MOVH	R7, (R4)(R9);MOVD	$1353, R7;MOVD	R7, (R4)(R10);MOVBU	(R4)(R11), R7;TBZ	$3, R7, bt;SUB	$1, R12, R4;MOVD	R4, 256(R0);MOVD	$381587, R1;MOVD	$332337, R2;MOVD	$509, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ck;bt:;MOVD	·_consts+1432(SB), R3;MOVHU	(R4)(R3), R3;LDP	·_consts+1448(SB), (R7, R8);MOVW	(R4)(R7), R7;MOVHU	(R4)(R8), R8;CMPW	$1, R7;MOVW	228(RSP), R7;CSEL	EQ, R3, R7, R9;MOVW	224(RSP), R3;CSEL	EQ, R8, R3, R10;MOVW	172(RSP), R1;MOVD	R12, R11;JMP	bw;bu:;SUB	$1, R11, R4;MOVD	R4, 256(R0);MOVD	$341032, R1;MOVD	$332337, R2;MOVD	$485, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	cj;bv:;MOVD	·_consts+1472(SB), R3;MOVD	(R4)(R5), R6;MOVW	(R4)(R3), R3;TBNZ	$0, R3, bw;SUB	$1, R11, R3;MOVD	R3, 256(R0);ADD	$196, R6, R2;MOVD	$8, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R12;MOVD	872(RSP), R3;MOVD	(R4)(R3), R6;MOVW	172(RSP), R5;ORR	$4, R5, R1;MOVD	R3, R5;MOVD	R12, R11;MOVW	224(RSP), R10;MOVW	228(RSP), R9;bw:;MOVD	24(R0), R3;CMP	R3, R6;BHS	T;MOVW	R1, 240(RSP);MOVW	R10, 208(RSP);MOVW	R9, 212(RSP);ADD	$600, R6, R3;MOVD	(R4)(R3), R3;ADD	$1440, R6, R7;MOVD	R3, (R4)(R7);TBZ	$2, R1, bx;SUB	$1, R11, R3;MOVD	R3, 256(R0);ADD	$196, R6, R2;MOVD	$4, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R11;MOVW	240(RSP), R1;MOVD	872(RSP), R5;MOVW	212(RSP), R9;MOVW	208(RSP), R10;bx:;TBZ	$30, R1, by;MOVD	(R4)(R5), R3;SUB	$1, R11, R4;MOVD	R4, 256(R0);ADD	$192, R3, R2;MOVD	$16, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R11;by:;MOVD	64(R0), R3;MOVD	R3, 360(RSP);SUB	$16, R3, R3;MOVD	R3, 720(RSP);MOVD	R3, 64(R0);SUB	$1, R11, R3;MOVD	R3, 256(R0);MOVD	$1769840, R1;MOVD	$32772, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1057(SB);MOVD 32(RSP), R0;MOVD	R0, 264(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3);ADD	$16, R0, R1;MOVD	R3, R0;MOVD	ZR, R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn15616(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	264(RSP), R1;MOVD	$1722368, R2;MOVD	$2741312, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn1134(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);CALL github·com∕goccy∕xnuwasm2go∕p100·Fn8424(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R3
+LDP	24(R3), (R4, R5);MOVD	264(RSP), R6;CMP	R4, R6;BHS	T;ADD	$104, R6, R7;MOVD	256(R3), R8;MOVD	R0, (R5)(R7);CBNZ	R0, bz;SUB	$1, R8, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$352073, R1;MOVD	$327846, R2;MOVD	$889, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ci;bz:;MOVD	24(R3), R7;MOVD	720(RSP), R9;CMP	R9, R7;BLS	T;MOVD	R6, (R5)(R9);SUB	$1, R8, R6;MOVD	R6, 256(R3);MOVD	R3, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	ZR, R3;MOVD	$1942368, R4;MOVD	R9, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	256(R0), R7;MOVD	360(RSP), R8;MOVD	R8, 64(R0);MOVD	872(RSP), R8;MOVD	(R6)(R8), R9;MOVD	24(R0), R10;CMP	R10, R9;BHS	T;ADD	$824, R9, R10;MOVD	264(RSP), R11;MOVD	R11, (R6)(R10);CBNZ	R11, c0;MOVD	448(RSP), R10;SUB	$104, R10, R10;MOVD	R9, (R6)(R10);MOVD	320(RSP), R9;MOVD	$229446, R10;MOVD	R10, (R6)(R9);MOVD	64(R0), R10;SUB	$16, R10, R11;MOVD	R11, 64(R0);MOVD	24(R0), R12;CMP	R11, R12;BLS	T;SUB	$8, R10, R11;MOVD	R9, (R6)(R11);SUB	$1, R7, R9;MOVD	R9, 256(R0);SUB	$8, R10, R2;MOVD	$126096, R1;MOVD	ZR, R3;MOVD	ZR, R4;MOVD	ZR, R5;MOVD	ZR, R6;MOVD	ZR, R7;MOVD	ZR, R8;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);STP (R6, R7), 56(RSP);MOVD R8, 72(RSP);CALL Fn765(SB);CALL Hp2(SB);JMP	ch;c0:;ADD	$84, R11, R3;MOVD	$1000000, R4;MOVW	184(RSP), R5;MULW	R5, R4, R4;MOVW	R4, (R6)(R3);MOVD	(R6)(R10), R3;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$36, R3, R3;MOVW	180(RSP), R4;MOVW	R4, (R6)(R3);MOVD	64(R0), R3;MOVD	R3, 352(RSP);SUB	$16, R3, R4;MOVD	R4, 64(R0);MOVW	208(RSP), R5;AND	$65535, R5, R5;CBZW	R5, c1;MOVW	212(RSP), R6;AND	$65535, R6, R6;CBNZW	R6, c2;c1:;SUB	$1, R7, R3;MOVD	R3, 256(R0);ADD	$192, R9, R2;MOVD	$-3, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14689(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;JMP	c3;c2:;MOVD	R9, 280(RSP);MOVW	R5, 204(RSP);MOVW	R6, 200(RSP);MOVD	R4, 256(RSP);SUB	$1, R7, R3;MOVD	R3, 256(R0);ADD	$192, R9, R2;MOVD	$2, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	280(RSP), R4;ADD	$780, R4, R5;ADD	$796, R4, R6;ADD	$32, R4, R4;MOVD	256(R0), R7;MOVW	204(RSP), R8;CMPW	$100, R8;MOVD	$100, R9;CSEL	LO, R8, R9, R9;MOVH	R9, (R3)(R5);MOVW	200(RSP), R5;MOVD	$20000, R9;CMPW	R9, R5;MOVD	$20000, R9;CSEL	LO, R5, R9, R9;MOVD	$1000, R10;MULW	R10, R9, R9;MOVW	R9, (R3)(R6);MOVD	24(R0), R6;MOVD	(R3)(R4), R4;MOVD	256(RSP), R2;CMP	R2, R6;BLS	T;MOVD	352(RSP), R6;SUB	$4, R6, R9;MOVW	R5, (R3)(R9);SUB	$8, R6, R5;MOVW	R8, (R3)(R5);MOVD	R4, (R3)(R2);SUB	$1, R7, R3;MOVD	R3, 256(R0);MOVD	$438225, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p97·Fn18712(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;c3:;MOVD	352(RSP), R5;MOVD	R5, 64(R0);MOVD	872(RSP), R5;MOVD	(R3)(R5), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$824, R6, R8;MOVD	(R3)(R8), R8;CMP	R7, R8;BHS	T;MOVD	R3, 880(RSP);ADD	$92, R8, R7;MOVD	$2048, R8;MOVW	R8, (R3)(R7);ADD	$120, R6, R6;MOVD	$1, R7;MOVW	R7, (R3)(R6);MOVD	·_consts+1488(SB), R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);SUB	$1, R4, R1;TBZ	$63, R1, c4;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	880(RSP), R3;MOVD	872(RSP), R5;MOVD	R0, R1
+MOVD	m+0(FP), R0
+c4:;MOVD	·_consts+1480(SB), R4;MOVD	(R3)(R4), R6;MOVD	$9223372036854775807, R7;CMP	R7, R6;BEQ	c5;ADD	$1, R6, R6;MOVD	R6, (R3)(R4);c5:;MOVW	240(RSP), R2;TBNZ	$3, R2, c7;MOVD	·_consts+1496(SB), R4;MOVD	(R3)(R4), R6;ADD	$1, R6, R6;MOVD	R6, (R3)(R4);SUB	$1, R1, R1;TBZ	$63, R1, c6;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	880(RSP), R3;MOVD	872(RSP), R5;MOVD	$9223372036854775807, R7;MOVD	R0, R1
+MOVD	m+0(FP), R0
+c6:;MOVD	·_consts+1568(SB), R4;MOVD	(R3)(R4), R6;CMP	R7, R6;BEQ	c8;ADD	$1, R6, R6;MOVD	R6, (R3)(R4);JMP	c8;c7:;MOVD	(R3)(R5), R3;SUB	$1, R1, R4;MOVD	R4, 256(R0);ADD	$196, R3, R2;MOVD	$64, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R1;MOVD	872(RSP), R5;c8:;MOVD	(R3)(R5), R4;MOVD	24(R0), R6;CMP	R6, R4;BHS	T;ADD	$556, R4, R6;MOVW	(R3)(R6), R6;CMPW	$12, R6;BNE	c9;SUB	$1, R1, R3;MOVD	R3, 256(R0);ADD	$196, R4, R2;MOVD	$16384, R1;MOVD R0, 8(RSP);MOVW R1, 16(RSP);MOVD R2, 24(RSP);CALL Fn14690(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	·_consts+1504(SB), R4;MOVD	256(R0), R1;MOVD	$1, R5;MOVB	R5, (R3)(R4);MOVD	872(RSP), R4;MOVD	(R3)(R4), R5;MOVD	R5, R4;MOVD	872(RSP), R5;c9:;MOVD	64(R0), R6;SUB	$16, R6, R7;MOVD	R7, 64(R0);MOVD	24(R0), R8;CMP	R8, R4;BHS	T;MOVD	R6, 344(RSP);MOVD	R7, 304(RSP);MOVD	R4, 288(RSP);ADD	$552, R4, R9;MOVD	R9, 864(RSP);MOVW	(R3)(R9), R10;CMPW	$31, R10;BHI	ca;MOVWU	R10, R11;CMP	R11>>3, R8;BLS	T;MOVD	·_consts+1520(SB), R8;ADD	R11>>3, R8, R8;MOVBU	(R3)(R8), R3;MOVWU	R3, R3;AND	$7, R10, R8;LSR	R8, R3, R3;TBNZ	$0, R3, cb;ca:;SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	R4, R1;MOVD	$131072, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6544(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	288(RSP), R1;MOVD	$67108864, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6572(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;JMP	cc;cb:;SUB	$1, R1, R3;MOVD	R3, 256(R0);MOVD	R4, R1;MOVD	$131072, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6572(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	288(RSP), R1;MOVD	$67108864, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6544(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;cc:;MOVD	·_consts+1536(SB), R6;MOVW	(R3)(R6), R6;CMPW	$0, R6;BGT	cd;MOVD	864(RSP), R6;MOVW	(R3)(R6), R6;CMPW	$15, R6;BEQ	cd;MOVD	R0, R6;JMP	ce;cd:;MOVD	288(RSP), R6;ADD	$196, R6, R7;ADD	$32, R6, R6;MOVD	24(R0), R8;MOVW	(R3)(R7), R7;MOVD	(R3)(R6), R6;MOVD	304(RSP), R5;CMP	R5, R8;BLS	T;MOVD	R6, (R3)(R5);MOVD	344(RSP), R6;SUB	$8, R6, R8;UBFX	$26, R7, $1, R9;MOVW	R9, (R3)(R8);SUB	$4, R6, R6;UBFX	$17, R7, $1, R7;MOVW	R7, (R3)(R6);MOVD	·_consts+1552(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R4, R6;MOVD	R6, 256(R0);MOVD	$65536, R1;MOVD	ZR, R3;MOVD	$1871024, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	32(R6), R3;MOVD	256(R6), R4;ce:;MOVD	344(RSP), R2;MOVD	R2, 64(R6);MOVD	·_consts+1560(SB), R2;MOVD	(R3)(R2), R5;ADD	$1, R5, R5;MOVD	R5, (R3)(R2);MOVD	872(RSP), R2;MOVD	(R3)(R2), R2;MOVD	24(R6), R7;CMP	R7, R2;BHS	T;ADD	$2368, R2, R7;MOVD	R5, (R3)(R7);MOVD	24(R6), R5
+MOVD	l1+16(FP), R7
+CMP	R5, R7;BHS	T;MOVD	R2, (R3)(R7);MOVD	R6, R0;MOVD	448(RSP), R10;MOVD	ZR, R1;MOVD	R4, R9;JMP	a5;cf:;SUB	$1, R8, R4;MOVD	R4, 256(R0);MOVD	$414721, R1;MOVD	$332337, R2;MOVD	$471, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);cg:;HINT	$0;JMP	cg;ch:;HINT	$0;JMP	ch;ci:;HINT	$0;JMP	ci;cj:;HINT	$0;JMP	cj;ck:;JMP	ck;cl:;HINT	$0;JMP	cl;cm:;HINT	$0;JMP	cm;cn:;SUB	$1, R2, R2;ADD	$1, R4, R4;MOVD	R6, R8;co:;SUB	$1, R8, R6;TBZ	$63, R6, cp;MOVD	R4, 704(RSP);MOVD	R2, 664(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	728(RSP), R1;MOVD	664(RSP), R2;MOVD	704(RSP), R4;MOVD	880(RSP), R7;MOVD	R0, R6
+MOVD	m+0(FP), R0
+cp:;MOVBU	(R7)(R4), R8;CBZW	R8, cq;CMP	$1, R2;BNE	cn;MOVD	448(RSP), R7;SUB	$8, R7, R4;JMP	cr;cq:;MOVD	448(RSP), R7;cr:;SUB	R7, R4, R9;ADD	$32, R9, R2;MOVD	R6, R8;JMP	au;cs:;HINT	$0;JMP	cs;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn7463(SB), $256-44
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVD l3+32(FP), R4
+MOVD	256(R0), R1;TBZ	$63, R1, a0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l3+32(FP), R4
+MOVD	R0, R1
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R2;SUB	$800, R2, R3;MOVD	32(R0), R5;MOVD	R3, 64(R0);MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	R2, 128(RSP);MOVD	R3, 208(RSP);SUB	$4, R2, R2;MOVD	R2, 232(RSP);MOVW	ZR, (R5)(R2);SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R4;MOVD	(R3)(R4), R4;CBNZ	R4, a1;MOVD	·_consts+760(SB), R5;MOVD	(R3)(R5), R4;a1:;MOVD	R4, 192(RSP);MOVD	256(R1), R5;CBNZ	R4, a2;MOVD	$-1, R8;JMP	a4;a2:;MOVD	·_consts+1592(SB), R6;MOVD	(R3)(R6), R2;SUB	$1, R5, R5;MOVD	R5, 256(R1);MOVD	R1, R0;MOVD	$25, R1;MOVD	R4, R3;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2566(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	·_consts+760(SB), R5;MOVD	(R4)(R5), R5;MOVD	256(R0), R6;MOVD	192(RSP), R7;CMP	R5, R7;BNE	a3;MOVD	R0, R1;MOVD	ZR, R8;MOVD	R6, R5;MOVD	R4, R3;MOVD	R7, R4;JMP	a4;a3:;MOVD	24(R0), R5;CMP	R5, R7;BHS	T;ADD	$96, R7, R8;MOVW	(R4)(R8), R8;MOVD	R0, R1;MOVD	R6, R5;MOVD	R4, R3;MOVD	R7, R4;a4:;MOVD	24(R1), R6
+MOVD	l3+32(FP), R7
+CMP	R6, R7;BHS	T;MOVW	R8, 120(RSP);ADD	$48, R7, R6;MOVD	R6, 224(RSP);MOVD	(R3)(R6), R9;CBZ	R9, ad;SUB	$1, R5, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;ADD	$24, R0, R2;MOVD	(R3)(R2), R2;CBNZ	R2, a5;MOVD	·_consts+760(SB), R4;MOVD	(R3)(R4), R2;a5:;MOVD	R2, 168(RSP);MOVD	256(R1), R2;SUB	$1, R2, R2;MOVD	R2, 256(R1);MOVD	R1, R0;MOVD	$1001344, R1;STP (R0, R1), 8(RSP);CALL Fn1718(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	168(RSP), R4;CMP	R2, R4;BHS	T;MOVD	256(R0), R5;ADD	$24, R4, R4;MOVD	(R3)(R4), R3;MOVD	R3, 176(RSP);SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$5, R1;MOVD	$96, R2;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);CALL Fn2629(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	176(RSP), R2;CMP	R4, R2;BHS	T;MOVD	(R5)(R2), R3;MOVD	256(R0), R4;MOVD	168(RSP), R1;CMP	R3, R1;BNE	ak;ADD	$40, R2, R2;MOVD	(R5)(R2), R1;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn10806(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	168(RSP), R3;ADD	$1572, R3, R3;MOVD	R0, R1;MOVD	R2, R0;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11493(SB);MOVW 32(RSP), R0;MOVW	R0, 124(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$1001344, R1;STP (R0, R1), 8(RSP);CALL Fn1719(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	124(RSP), R1;CBNZW	R1, a6;MOVD	32(R0), R6;JMP	ab;a6:;SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn2709(SB);MOVD 16(RSP), R0
+MOVD	m+0(FP), R1
+LDP	24(R1), (R2, R3);CMP	R2, R0;BHS	T;MOVD	256(R1), R4;ADD	$8, R0, R5;MOVD	(R3)(R5), R3;MOVD	R3, 144(RSP);SUB	$1, R4, R4;MOVD	R4, 256(R1);MOVD	R1, R0;MOVD	R3, R1;MOVD	$10004, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p78·Fn19051(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;CBZW	R0, a7;MOVD	32(R3), R6;JMP	a9;a7:;SUB	$1, R4, R2;MOVD	R2, 256(R3);MOVD	R3, R0;MOVD	144(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn10755(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, a8;MOVD	32(R2), R6;MOVD	ZR, R0;JMP	aa;a8:;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	144(RSP), R1;MOVD	$10004, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p78·Fn19052(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R6;MOVD	256(R3), R4;CMPW	$0, R0;CSET	NE, R0;a9:;MOVD	R3, R2;MOVD	R4, R3;aa:;CBNZW	R0, aj;MOVD	R2, R0;MOVD	R3, R2;ab:;MOVD	224(RSP), R7;MOVD	(R6)(R7), R8;CBNZ	R8, ac;MOVD	R0, R1;MOVD	R2, R5;JMP	ad;ac:
+MOVD	l3+32(FP), R8
+ADD	$56, R8, R9;MOVD	(R6)(R9), R9;CMP	$324, R9;BNE	ai;MOVD	R0, R1;MOVD	R2, R5;ad:;MOVD	R5, 184(RSP);MOVD	128(RSP), R4;SUB	$328, R4, R4;MOVD	R4, 216(RSP);MOVD	R1, R0;MOVD	R4, R1;MOVD	$2732848, R2;MOVD	$324, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Hp4(SB);MOVD	184(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	128(RSP), R4;SUB	$4, R4, R4
+MOVD	l3+32(FP), R1
+MOVD	216(RSP), R2;MOVD	$324, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p94·Fn11782(SB);MOVW 48(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	32(R4), R5;MOVD	256(R4), R6;CBNZW	R0, ah;MOVD	232(RSP), R7;MOVW	(R5)(R7), R7;CBZW	R7, ag;MOVD	224(RSP), R7;MOVD	(R5)(R7), R7;CBZ	R7, af;MOVD	128(RSP), R7;SUB	$328, R7, R8;MOVW	(R5)(R8), R9;CMPW	$7, R9;BHI	ae;MOVD	R8, 232(RSP);CBZW	R9, ao;MOVD	·_consts+1616(SB), R10;ADD	R10, R7, R10;MOVD	24(R4), R11;CMP	R10, R11;BLS	T;MOVD	R5, 240(RSP);MOVW	R9, 112(RSP);MOVD	ZR, R0;JMP	bf;ae:;MOVD	·_consts+1608(SB), R9;MOVD	24(R4), R10;MOVD	(R5)(R9), R2;MOVD	192(RSP), R9;CMP	R10, R9;BHS	T;ADD	$1421, R9, R10;MOVBU	(R5)(R10), R10;ADD	$1404, R9, R11;SUB	$784, R7, R12;SUB	$776, R7, R13;SUB	$772, R7, R14;SUB	$792, R7, R7;SUB	$1, R6, R6;ADD	$1421, R9, R9;CMPW	$0, R10;CSEL	NE, R9, R11, R9;MOVD	R9, (R5)(R12);MOVW	120(RSP), R9;MOVW	R9, (R5)(R13);MOVW	(R5)(R8), R8;MOVW	R8, (R5)(R14);MOVD	208(RSP), R8;MOVD	$170597, R9;MOVD	R9, (R5)(R8);MOVD	R9, (R5)(R7);MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909152, R4;MOVD	R8, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;af:;MOVD	ZR, R0;JMP	am;ag:;MOVD	ZR, R0;JMP	am;ah:;MOVD	·_consts+1608(SB), R7;MOVD	24(R4), R8;MOVD	(R5)(R7), R2;MOVD	192(RSP), R7;CMP	R8, R7;BHS	T;MOVW	R0, 116(RSP);ADD	$1421, R7, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R7, R9;MOVD	128(RSP), R10;SUB	$420, R10, R11;MOVW	R0, (R5)(R11);SUB	$424, R10, R11;MOVW	120(RSP), R12;MOVW	R12, (R5)(R11);SUB	$432, R10, R11;SUB	$440, R10, R12;SUB	$448, R10, R13;SUB	$1, R6, R6;SUB	$448, R10, R10;ADD	$1421, R7, R7;CMPW	$0, R8;CSEL	NE, R7, R9, R7;MOVD	R7, (R5)(R11);MOVD	$170597, R7;MOVD	R7, (R5)(R12);MOVD	R7, (R5)(R13);MOVD	R6, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909088, R4;MOVD	R10, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	R6, R4;MOVD	R7, R6;MOVW	116(RSP), R0;JMP	am;ai:;MOVD	·_consts+1608(SB), R7;MOVD	24(R0), R8;MOVD	(R6)(R7), R7;MOVD	192(RSP), R10;CMP	R8, R10;BHS	T;ADD	$1421, R10, R8;MOVBU	(R6)(R8), R8;ADD	$1404, R10, R11;MOVD	128(RSP), R12;SUB	$384, R12, R13;MOVD	R9, (R6)(R13);SUB	$392, R12, R9;MOVW	120(RSP), R13;MOVW	R13, (R6)(R9);SUB	$400, R12, R9;SUB	$408, R12, R13;SUB	$416, R12, R14;SUB	$1, R2, R15;SUB	$416, R12, R5;ADD	$1421, R10, R10;CMPW	$0, R8;CSEL	NE, R10, R11, R8;MOVD	R8, (R6)(R9);MOVD	$170597, R8;MOVD	R8, (R6)(R13);MOVD	R8, (R6)(R14);MOVD	R15, 256(R0);MOVD	$65536, R1;MOVD	R7, R2;MOVD	$16, R3;MOVD	$1909040, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;aj:;MOVD	·_consts+1608(SB), R7;MOVD	24(R2), R8;MOVD	(R6)(R7), R7;MOVD	192(RSP), R9;CMP	R8, R9;BHS	T;ADD	$1421, R9, R8;MOVBU	(R6)(R8), R8;ADD	$1404, R9, R10;MOVD	128(RSP), R11;SUB	$344, R11, R12;MOVW	120(RSP), R13;MOVW	R13, (R6)(R12);SUB	$352, R11, R12;SUB	$360, R11, R13;SUB	$368, R11, R14;SUB	$1, R3, R15;SUB	$368, R11, R5;ADD	$1421, R9, R9;CMPW	$0, R8;CSEL	NE, R9, R10, R8;MOVD	R8, (R6)(R12);MOVD	$170597, R8;MOVD	R8, (R6)(R13);MOVD	R8, (R6)(R14);MOVD	R15, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	R7, R2;MOVD	$16, R3;MOVD	$1908992, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;MOVD	R6, R4;MOVD	R7, R6;MOVD	$1, R0;JMP	am;ak:;SUB	$1, R4, R3;MOVD	R3, 256(R0);STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn11270(SB);CALL Hp2(SB);al:;HINT	$0;JMP	al;am:;MOVD	128(RSP), R1;MOVD	R1, 64(R4);MOVD	R6, 256(R4)
+MOVW R0, r0+40(FP)
+RET	(R30)
+an:;MOVD	R6, R4;MOVD	R7, R6;MOVD	$22, R0;JMP	am;ao:;MOVD	64(R4), R3;MOVD	R3, 200(RSP);SUB	$16, R3, R9;MOVD	R9, 64(R4);MOVD	·_consts+112(SB), R10;MOVD	·_consts+1632(SB), R11;MOVBU	(R5)(R11), R11;MOVD	(R5)(R10), R1;MOVD	R1, 152(RSP);TBNZ	$6, R11, ap;MOVD	R9, 160(RSP);SUB	$1, R6, R1;MOVD	R1, 256(R4);MOVD	R4, R0;MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn4674(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	256(R1), R2;CBNZW	R0, aq;MOVD	24(R1), R3;MOVD	160(RSP), R4;CMP	R4, R3;BLS	T;MOVD	200(RSP), R3;SUB	$8, R3, R3;SUB	$1, R2, R5;MOVD	32(R1), R6;MOVD	$772, R7;MOVW	R7, (R6)(R3);MOVD	$332462, R3;MOVD	R3, (R6)(R4);MOVD	R5, 256(R1);MOVD	R1, R0;MOVD	$281385, R1;MOVD	R4, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	bd;ap:;SUB	$1, R6, R3;MOVD	R3, 256(R4);MOVD	R4, R0;MOVD	$2732400, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1219(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	R0, R1;aq:;SUB	$1, R2, R6;MOVD	R6, 256(R1);MOVD	R1, R0;MOVD	$2732408, R1;MOVD	$917503, R2;MOVD	$524288, R3;MOVD	$2, R4;MOVD	ZR, R5;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);STPW (R4, R5), 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p91·Fn4629(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;CBZW	R0, ar;MOVD	32(R6), R4;JMP	at;ar:;SUB	$1, R7, R3;MOVD	R3, 256(R6);MOVD	R6, R0;MOVD	$2732400, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p67·Fn1176(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, as;MOVD	R3, R6;MOVD	R5, R7;JMP	au;as:;MOVD	R3, R6;MOVD	R5, R7;at:;MOVD	24(R6), R5;MOVD	152(RSP), R8;CMP	R5, R8;BHS	T;ADD	$1928, R8, R8;MOVW	(R4)(R8), R8;MOVD	·_consts+1640(SB), R9;MOVW	R8, (R4)(R9);au:;MOVD	R4, 240(RSP);MOVD	R7, 184(RSP);MOVD	200(RSP), R4;MOVD	R4, 64(R6);MOVD	R6, R0;MOVD	$2732852, R1;MOVD	ZR, R2;MOVD	$320, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	·_consts+1656(SB), R4;MOVD	232(RSP), R5;MOVD	240(RSP), R6;MOVW	(R6)(R5), R5;MOVW	R5, (R6)(R4);CBZW	R5, bb;MOVD	128(RSP), R2;SUB	$324, R2, R3;MOVD	·_consts+1648(SB), R4;SUB	$292, R2, R7;SUB	$300, R2, R8;SUB	$308, R2, R9;SUB	$316, R2, R10;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R4);MOVD	(R6)(R7), R4;MOVD	·_consts+1680(SB), R7;MOVD	R4, (R6)(R7);MOVD	(R6)(R8), R4;MOVD	·_consts+1688(SB), R7;MOVD	R4, (R6)(R7);MOVD	(R6)(R9), R4;MOVD	·_consts+1696(SB), R7;MOVD	R4, (R6)(R7);MOVD	(R6)(R10), R4;MOVD	·_consts+1664(SB), R7;MOVD	R4, (R6)(R7);CBZW	R3, av;MOVD	$1000, R4;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	aw;av:;MOVD	$1000, R4;MOVD	ZR, R3;aw:;MOVD	·_consts+1704(SB), R7;MOVW	R3, (R6)(R7);CMPW	$1, R5;BEQ	bb;SUB	$284, R2, R3;MOVD	·_consts+1672(SB), R7;SUB	$252, R2, R8;SUB	$260, R2, R9;SUB	$268, R2, R10;SUB	$276, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1728(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1736(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1744(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1712(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, ax;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	ay;ax:;MOVD	ZR, R3;ay:;MOVD	·_consts+1752(SB), R7;MOVW	R3, (R6)(R7);CMPW	$2, R5;BEQ	bb;SUB	$244, R2, R3;MOVD	·_consts+1720(SB), R7;SUB	$212, R2, R8;SUB	$220, R2, R9;SUB	$228, R2, R10;SUB	$236, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1776(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1784(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1792(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1760(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, az;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	b0;az:;MOVD	ZR, R3;b0:;MOVD	·_consts+1800(SB), R7;MOVW	R3, (R6)(R7);CMPW	$3, R5;BEQ	bb;SUB	$204, R2, R3;MOVD	·_consts+1768(SB), R7;SUB	$172, R2, R8;SUB	$180, R2, R9;SUB	$188, R2, R10;SUB	$196, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1824(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1832(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1840(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1808(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, b1;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	b2;b1:;MOVD	ZR, R3;b2:;MOVD	·_consts+1848(SB), R7;MOVW	R3, (R6)(R7);CMPW	$4, R5;BEQ	bb;SUB	$164, R2, R3;MOVD	·_consts+1816(SB), R7;SUB	$132, R2, R8;SUB	$140, R2, R9;SUB	$148, R2, R10;SUB	$156, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1872(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1880(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1888(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1856(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, b3;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	b4;b3:;MOVD	ZR, R3;b4:;MOVD	·_consts+1896(SB), R7;MOVW	R3, (R6)(R7);CMPW	$5, R5;BEQ	bb;SUB	$124, R2, R3;MOVD	·_consts+1864(SB), R7;SUB	$92, R2, R8;SUB	$100, R2, R9;SUB	$108, R2, R10;SUB	$116, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1920(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1928(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1936(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1904(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, b5;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	b6;b5:;MOVD	ZR, R3;b6:;MOVD	·_consts+1944(SB), R7;MOVW	R3, (R6)(R7);CMPW	$6, R5;BEQ	bb;SUB	$84, R2, R3;MOVD	·_consts+1912(SB), R7;SUB	$52, R2, R8;SUB	$60, R2, R9;SUB	$68, R2, R10;SUB	$76, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+1968(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+1976(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+1984(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+1952(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, b7;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	b8;b7:;MOVD	ZR, R3;b8:;MOVD	·_consts+1992(SB), R7;MOVW	R3, (R6)(R7);CMPW	$7, R5;BEQ	bb;SUB	$44, R2, R3;MOVD	·_consts+1960(SB), R7;SUB	$12, R2, R8;SUB	$20, R2, R9;SUB	$28, R2, R10;SUB	$36, R2, R11;MOVD	(R6)(R3), R3;MOVD	R3, (R6)(R7);MOVD	(R6)(R8), R7;MOVD	·_consts+2016(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R9), R7;MOVD	·_consts+2024(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R10), R7;MOVD	·_consts+2032(SB), R8;MOVD	R7, (R6)(R8);MOVD	(R6)(R11), R7;MOVD	·_consts+2000(SB), R8;MOVD	R7, (R6)(R8);CBZW	R3, b9;MULW	R3, R4, R3;SUB	$999, R3, R3;JMP	ba;b9:;MOVD	ZR, R3;ba:;MOVD	·_consts+2040(SB), R4;MOVW	R3, (R6)(R4);CMPW	$8, R5;BEQ	bb;CALL Hp2(SB);JMP	bc;bb:;MOVD	184(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	$2732400, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R6;MOVD	ZR, R0;JMP	am;bc:;JMP	bc;bd:;HINT	$0;JMP	bd;be:;MOVD	R6, R0;MOVD	R1, R6;bf:;SUB	$1, R6, R1;TBZ	$63, R1, bg;MOVD	R0, 136(RSP);MOVD	R4, R0;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	240(RSP), R5;MOVD	128(RSP), R7;MOVD	232(RSP), R8;MOVW	112(RSP), R9;MOVD	R0, R1;MOVD	136(RSP), R0;bg:;ADD	R7, R0, R6;SUB	$324, R6, R10;MOVW	(R5)(R10), R11;SUB	$1, R11, R12;CMPW	$11, R12;BHS	bt;SUB	$314, R6, R10;MOVBU	(R5)(R10), R10;CMPW	$30, R10;BNE	bh;SUB	$316, R6, R10;MOVBU	(R5)(R10), R11;CMPW	$129, R11;BHS	bn;SUB	$315, R6, R10;MOVBU	(R5)(R10), R11;CMPW	$28, R11;BNE	bm;SUB	$313, R6, R10;MOVHU	(R5)(R10), R11;CBNZW	R11, bl;SUB	$311, R6, R10;MOVW	(R5)(R10), R11;CBNZW	R11, bk;SUB	$291, R6, R6;MOVW	(R5)(R6), R10;CBZW	R10, bi;JMP	bj;bh:;CMPW	$2, R10;BNE	bs;SUB	$316, R6, R10;MOVBU	(R5)(R10), R11;CMPW	$33, R11;BHS	br;SUB	$315, R6, R10;MOVBU	(R5)(R10), R11;CMPW	$16, R11;BNE	bq;SUB	$313, R6, R6;MOVHU	(R5)(R6), R10;CBNZW	R10, bp;bi:;ADD	$40, R0, R6;UBFIZ	$3, R9, $32, R10;ADD	R10<<2, R10, R10;CMP	R6, R10;BNE	be;JMP	bo;bj:;MOVD	·_consts+1608(SB), R8;MOVD	24(R4), R9;MOVD	(R5)(R8), R2;MOVD	192(RSP), R8;CMP	R9, R8;BHS	T;ADD	$1421, R8, R9;MOVBU	(R5)(R9), R9;ADD	$1404, R8, R10;SUB	$560, R7, R11;SUB	$552, R7, R12;SUB	$548, R7, R13;SUB	$576, R7, R14;SUB	$568, R7, R15;SUB	$1, R1, R16;SUB	$576, R7, R7;ADD	$1421, R8, R8;CMPW	$0, R9;CSEL	NE, R8, R10, R8;MOVD	R8, (R5)(R11);MOVW	120(RSP), R8;MOVW	R8, (R5)(R12);MOVW	(R5)(R6), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909728, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bk:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$528, R7, R11;SUB	$520, R7, R12;SUB	$516, R7, R13;SUB	$544, R7, R14;SUB	$536, R7, R15;SUB	$1, R1, R16;SUB	$544, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVW	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909664, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bl:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$496, R7, R11;SUB	$488, R7, R12;SUB	$484, R7, R13;SUB	$512, R7, R14;SUB	$504, R7, R15;SUB	$1, R1, R16;SUB	$512, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVHU	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909600, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bm:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$464, R7, R11;SUB	$456, R7, R12;SUB	$452, R7, R13;SUB	$480, R7, R14;SUB	$472, R7, R15;SUB	$1, R1, R16;SUB	$480, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVBU	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909536, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bn:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$592, R7, R11;SUB	$584, R7, R12;SUB	$580, R7, R13;SUB	$608, R7, R14;SUB	$600, R7, R15;SUB	$1, R1, R16;SUB	$608, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVBU	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909488, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bo:;MOVD	R1, R6;JMP	ao;bp:;MOVD	·_consts+1608(SB), R8;MOVD	24(R4), R9;MOVD	(R5)(R8), R2;MOVD	192(RSP), R8;CMP	R9, R8;BHS	T;ADD	$1421, R8, R9;MOVBU	(R5)(R9), R9;ADD	$1404, R8, R10;SUB	$656, R7, R11;SUB	$648, R7, R12;SUB	$644, R7, R13;SUB	$672, R7, R14;SUB	$664, R7, R15;SUB	$1, R1, R16;SUB	$672, R7, R7;ADD	$1421, R8, R8;CMPW	$0, R9;CSEL	NE, R8, R10, R8;MOVD	R8, (R5)(R11);MOVW	120(RSP), R8;MOVW	R8, (R5)(R12);MOVHU	(R5)(R6), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909424, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bq:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$624, R7, R11;SUB	$616, R7, R12;SUB	$612, R7, R13;SUB	$640, R7, R14;SUB	$632, R7, R15;SUB	$1, R1, R16;SUB	$640, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVBU	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909376, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;br:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$688, R7, R11;SUB	$680, R7, R12;SUB	$676, R7, R13;SUB	$704, R7, R14;SUB	$696, R7, R15;SUB	$1, R1, R16;SUB	$704, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVBU	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909328, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bs:;MOVD	R4, R6;MOVD	R1, R7;JMP	an;bt:;CBZW	R11, bu;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R8;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R8, R6;BHS	T;ADD	$1421, R6, R8;MOVBU	(R5)(R8), R8;ADD	$1404, R6, R9;SUB	$752, R7, R11;SUB	$744, R7, R12;SUB	$740, R7, R13;SUB	$768, R7, R14;SUB	$760, R7, R15;SUB	$1, R1, R16;SUB	$768, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R8;CSEL	NE, R6, R9, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVW	(R5)(R10), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909280, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;bu:;MOVD	·_consts+1608(SB), R6;MOVD	24(R4), R9;MOVD	(R5)(R6), R2;MOVD	192(RSP), R6;CMP	R9, R6;BHS	T;ADD	$1421, R6, R9;MOVBU	(R5)(R9), R9;ADD	$1404, R6, R10;SUB	$720, R7, R11;SUB	$712, R7, R12;SUB	$708, R7, R13;SUB	$736, R7, R14;SUB	$728, R7, R15;SUB	$1, R1, R16;SUB	$736, R7, R7;ADD	$1421, R6, R6;CMPW	$0, R9;CSEL	NE, R6, R10, R6;MOVD	R6, (R5)(R11);MOVW	120(RSP), R6;MOVW	R6, (R5)(R12);MOVW	(R5)(R8), R6;MOVW	R6, (R5)(R13);MOVD	$170597, R6;MOVD	R6, (R5)(R14);MOVD	R6, (R5)(R15);MOVD	R16, 256(R4);MOVD	R4, R0;MOVD	$65536, R1;MOVD	$16, R3;MOVD	$1909200, R4;MOVD	R7, R5;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R7;JMP	an;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn8945(SB), $64-24
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVD	256(R0), R3;TBZ	$63, R3, a0;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	R0, R3
+MOVD	m+0(FP), R0
+a0:;CBZ	R2, c7;MOVD	24(R0), R4;CMP	R4, R2;BHS	T;MOVD	32(R0), R4;ADD	$120, R2, R5;MOVW	(R4)(R5), R4;AND	$7, R4, R4;CMPW	$2, R4;BNE	c7;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	256(R0), R4
+MOVD	l0+8(FP), R5
+CMP	R2, R5;BHS	T;ADD	$92, R5, R6;MOVW	(R3)(R6), R7;TBNZ	$0, R7, a1
+MOVD	l1+16(FP), R8
+MOVD	$144, R1;JMP	a9;a1:;ADD	$96, R5, R8;MOVBU	(R3)(R8), R8;TBZ	$0, R8, a2;MOVD	$2136, R1;JMP	a3;a2:;MOVD	$2144, R1;a3:
+MOVD	l1+16(FP), R8
+ADD	R8, R1, R9;CMP	R9, R2;BLS	T;MOVD	(R3)(R9), R9;TBNZ	$14, R7, a6;CMP	R2, R9;BHS	T;ADD	$16, R9, R2;MOVD	(R3)(R2), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R2);MOVW	(R3)(R6), R2;AND	$3, R2, R7;CMPW	$3, R7;BEQ	a5;TBZ	$8, R2, a4;MOVD	$56, R1;JMP	a9;a4:;MOVD	$40, R1;JMP	a9;a5:;MOVD	$32, R1;JMP	a9;a6:;CMP	R2, R9;BHS	T;ADD	$8, R9, R2;MOVD	(R3)(R2), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R2);MOVW	(R3)(R6), R2;AND	$3, R2, R7;CMPW	$3, R7;BEQ	a8;TBZ	$8, R2, a7;MOVD	$48, R1;JMP	a9;a7:;MOVD	$40, R1;JMP	a9;a8:;MOVD	$24, R1;a9:;ADD	$96, R5, R2;MOVHU	(R3)(R2), R7;TBZ	$0, R7, aa;MOVD	$2136, R7;JMP	ab;aa:;MOVD	$2144, R7;ab:;ADD	R8, R7, R7;MOVD	24(R0), R9;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R7;ADD	R7, R1, R7;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);MOVW	(R3)(R6), R7;AND	$3, R7, R9;CMPW	$3, R9;BNE	ao;TBZ	$6, R7, ae;MOVD	·_consts+2200(SB), R7;MOVW	(R3)(R7), R9;ADD	$1, R9, R9;MOVW	R9, (R3)(R7);MOVHU	(R3)(R2), R7;TBZ	$0, R7, ac;MOVD	$2136, R1;JMP	ad;ac:;MOVD	$2144, R1;ad:;ADD	R8, R1, R7;MOVD	24(R0), R9;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R7;CMP	R9, R7;BHS	T;ADD	$80, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);ae:;MOVBU	(R3)(R6), R7;TBZ	$7, R7, ah;MOVD	·_consts+2192(SB), R7;MOVW	(R3)(R7), R9;ADD	$1, R9, R9;MOVW	R9, (R3)(R7);MOVHU	(R3)(R2), R7;TBZ	$0, R7, af;MOVD	$2136, R1;JMP	ag;af:;MOVD	$2144, R1;ag:;ADD	R8, R1, R7;MOVD	24(R0), R9;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R7;CMP	R9, R7;BHS	T;ADD	$88, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);ah:;ADD	$24, R5, R7;MOVBU	(R3)(R6), R9;MOVW	(R3)(R7), R7;TSTW	$192, R9;BNE	aj;CBNZW	R7, ai;ADD	$28, R5, R7;MOVW	(R3)(R7), R7;CBZW	R7, ao;ai:;MOVD	·_consts+2208(SB), R7;MOVW	(R3)(R7), R9;ADD	$1, R9, R9;MOVW	R9, (R3)(R7);MOVD	$96, R1;JMP	al;aj:;CBNZW	R7, ak;ADD	$28, R5, R7;MOVW	(R3)(R7), R7;CBNZW	R7, ak;MOVD	·_consts+2224(SB), R7;MOVW	(R3)(R7), R9;ADD	$1, R9, R9;MOVW	R9, (R3)(R7);MOVD	$112, R1;JMP	al;ak:;MOVD	·_consts+2216(SB), R7;MOVW	(R3)(R7), R9;ADD	$1, R9, R9;MOVW	R9, (R3)(R7);MOVD	$104, R1;al:;MOVHU	(R3)(R2), R7;TBZ	$0, R7, am;MOVD	$2136, R7;JMP	an;am:;MOVD	$2144, R7;an:;ADD	R8, R7, R7;MOVD	24(R0), R9;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R7;ADD	R7, R1, R7;CMP	R7, R9;BLS	T;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);ao:;MOVHU	(R3)(R2), R7;MOVD	R7, R9;TBNZ	$1, R9, c6;MOVD	·_consts+2240(SB), R9;MOVD	(R3)(R9), R9;TBNZ	$0, R7, ay;ADD	$2144, R8, R7;MOVD	(R3)(R7), R10;MOVD	24(R0), R11;CMP	R11, R10;BHS	T;MOVD	R9, (R3)(R10);ADD	$8, R5, R9;MOVW	(R3)(R6), R10;AND	$3, R10, R10;MOVD	(R3)(R9), R9;MOVD	(R3)(R7), R7;CMPW	$3, R10;BEQ	at;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$288, R7, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R9;MOVD	R9, (R3)(R10);ADD	$16, R5, R9;MOVD	(R3)(R9), R9;ADD	$304, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$296, R7, R9;MOVD	(R3)(R9), R10;ADD	$32, R5, R11;MOVWU	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$36, R5, R9;MOVWU	(R3)(R9), R9;ADD	$312, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$40, R5, R9;MOVW	(R3)(R9), R9;ADD	$48, R5, R10;MOVW	(R3)(R10), R10;ADD	$52, R5, R11;MOVW	(R3)(R11), R11;ADD	$56, R5, R12;MOVW	(R3)(R12), R12;ADD	$320, R7, R13;MOVD	(R3)(R13), R14;ADD	R9, R10, R9;ADD	R9, R11, R9;ADD	R9, R12, R9;ADD	$60, R5, R10;MOVWU	R9, R9;ADD	R14, R9, R9;MOVD	R9, (R3)(R13);MOVW	(R3)(R10), R9;UBFX	$5, R9, $27, R10;CBZW	R10, aq;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	aq;ADD	$328, R7, R10;UBFX	$5, R9, $27, R9;MOVD	(R3)(R10), R11;CBZ	R11, ap;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;ap:;MOVD	R9, (R3)(R10);aq:;ADD	$68, R5, R9;MOVW	(R3)(R9), R9;UBFX	$4, R9, $28, R10;CBZW	R10, as;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	as;ADD	$336, R7, R10;UBFX	$4, R9, $28, R9;MOVD	(R3)(R10), R11;CBZ	R11, ar;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;ar:;MOVD	R9, (R3)(R10);as:;ADD	$44, R5, R9;MOVWU	(R3)(R9), R9;ADD	$344, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);MOVBU	(R3)(R2), R9;TBZ	$2, R9, b8;ADD	$360, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);JMP	b8;at:;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$184, R7, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R9;MOVD	R9, (R3)(R10);ADD	$200, R7, R9;MOVD	(R3)(R9), R10;ADD	$16, R5, R11;MOVD	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$32, R5, R9;MOVWU	(R3)(R9), R9;ADD	$192, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$208, R7, R9;MOVD	(R3)(R9), R10;ADD	$36, R5, R11;MOVWU	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$216, R7, R9;MOVD	(R3)(R9), R10;ADD	$40, R5, R11;MOVW	(R3)(R11), R11;ADD	$48, R5, R12;MOVW	(R3)(R12), R12;ADD	$52, R5, R13;MOVW	(R3)(R13), R13;ADD	$56, R5, R14;MOVW	(R3)(R14), R14;ADD	R11, R12, R11;ADD	R11, R13, R11;ADD	R11, R14, R11;ADD	$60, R5, R12;MOVWU	R11, R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);MOVW	(R3)(R12), R9;UBFX	$5, R9, $27, R10;CBZW	R10, av;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	av;ADD	$224, R7, R10;UBFX	$5, R9, $27, R9;MOVD	(R3)(R10), R11;CBZ	R11, au;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;au:;MOVD	R9, (R3)(R10);av:;ADD	$68, R5, R9;MOVW	(R3)(R9), R9;UBFX	$4, R9, $28, R10;CBZW	R10, ax;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	ax;ADD	$232, R7, R10;UBFX	$4, R9, $28, R9;MOVD	(R3)(R10), R11;CBZ	R11, aw;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;aw:;MOVD	R9, (R3)(R10);ax:;ADD	$240, R7, R9;MOVD	(R3)(R9), R10;ADD	$44, R5, R11;MOVWU	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);MOVBU	(R3)(R2), R9;TBZ	$2, R9, b8;ADD	$256, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);JMP	b8;ay:;ADD	$2136, R8, R7;MOVD	(R3)(R7), R10;MOVD	24(R0), R11;CMP	R11, R10;BHS	T;MOVD	R9, (R3)(R10);ADD	$8, R5, R9;MOVW	(R3)(R6), R10;AND	$3, R10, R10;MOVD	(R3)(R9), R9;MOVD	(R3)(R7), R7;CMPW	$3, R10;BEQ	b3;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$288, R7, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R9;MOVD	R9, (R3)(R10);ADD	$16, R5, R9;MOVD	(R3)(R9), R9;ADD	$304, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$296, R7, R9;MOVD	(R3)(R9), R10;ADD	$32, R5, R11;MOVWU	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$36, R5, R9;MOVWU	(R3)(R9), R9;ADD	$312, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$320, R7, R9;MOVD	(R3)(R9), R10;ADD	$40, R5, R11;MOVW	(R3)(R11), R11;ADD	$48, R5, R12;MOVW	(R3)(R12), R12;ADD	$52, R5, R13;MOVW	(R3)(R13), R13;ADD	$56, R5, R14;MOVW	(R3)(R14), R14;ADD	R11, R12, R11;ADD	R11, R13, R11;ADD	R11, R14, R11;ADD	$60, R5, R12;MOVWU	R11, R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);MOVW	(R3)(R12), R9;UBFX	$5, R9, $27, R10;CBZW	R10, b0;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	b0;ADD	$328, R7, R10;UBFX	$5, R9, $27, R9;MOVD	(R3)(R10), R11;CBZ	R11, az;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;az:;MOVD	R9, (R3)(R10);b0:;ADD	$68, R5, R9;MOVW	(R3)(R9), R9;UBFX	$4, R9, $28, R10;CBZW	R10, b2;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	b2;ADD	$336, R7, R10;UBFX	$4, R9, $28, R9;MOVD	(R3)(R10), R11;CBZ	R11, b1;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;b1:;MOVD	R9, (R3)(R10);b2:;ADD	$44, R5, R9;MOVWU	(R3)(R9), R9;ADD	$344, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);MOVBU	(R3)(R2), R9;TBZ	$2, R9, b8;ADD	$360, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);JMP	b8;b3:;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;ADD	$184, R7, R10;MOVD	(R3)(R10), R11;ADD	R9, R11, R9;MOVD	R9, (R3)(R10);ADD	$200, R7, R9;MOVD	(R3)(R9), R10;ADD	$16, R5, R11;MOVD	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$32, R5, R9;MOVWU	(R3)(R9), R9;ADD	$192, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);ADD	$208, R7, R9;MOVD	(R3)(R9), R10;ADD	$36, R5, R11;MOVWU	(R3)(R11), R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);ADD	$216, R7, R9;MOVD	(R3)(R9), R10;ADD	$40, R5, R11;MOVW	(R3)(R11), R11;ADD	$48, R5, R12;MOVW	(R3)(R12), R12;ADD	$52, R5, R13;MOVW	(R3)(R13), R13;ADD	$56, R5, R14;MOVW	(R3)(R14), R14;ADD	R11, R12, R11;ADD	R11, R13, R11;ADD	R11, R14, R11;ADD	$60, R5, R12;MOVWU	R11, R11;ADD	R10, R11, R10;MOVD	R10, (R3)(R9);MOVW	(R3)(R12), R9;UBFX	$5, R9, $27, R10;CBZW	R10, b5;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	b5;ADD	$224, R7, R10;UBFX	$5, R9, $27, R9;MOVD	(R3)(R10), R11;CBZ	R11, b4;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R9, R11, R11;LSR	$4, R11, R9;b4:;MOVD	R9, (R3)(R10);b5:;ADD	$68, R5, R9;MOVW	(R3)(R9), R9;UBFX	$4, R9, $28, R10;CBZW	R10, b7;ADD	$64, R5, R10;MOVW	(R3)(R10), R10;CMPW	$16, R10;BLO	b7;ADD	$232, R7, R10;UBFX	$4, R9, $28, R9;MOVD	(R3)(R10), R11;CBZ	R11, b6;LSL	$4, R11, R12;SUB	R11, R12, R11;ADD	R11, R9, R11;LSR	$4, R11, R9;b6:;MOVD	R9, (R3)(R10);b7:;ADD	$44, R5, R9;MOVWU	(R3)(R9), R9;ADD	$240, R7, R10;MOVD	(R3)(R10), R11;ADD	R11, R9, R9;MOVD	R9, (R3)(R10);MOVBU	(R3)(R2), R9;TBZ	$2, R9, b8;ADD	$256, R7, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);b8:;MOVHU	(R3)(R2), R7;TBZ	$4, R7, bd;TBZ	$0, R7, b9;MOVD	$2136, R1;JMP	ba;b9:;MOVD	$2144, R1;ba:;ADD	R8, R1, R7;MOVD	24(R0), R9;CMP	R7, R9;BLS	T;MOVW	(R3)(R6), R6;AND	$3, R6, R6;MOVD	(R3)(R7), R7;CMPW	$3, R6;BNE	bb;MOVD	$248, R1;JMP	bc;bb:;MOVD	$352, R1;bc:;ADD	R7, R1, R6;CMP	R6, R9;BLS	T;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bd:;MOVHU	(R3)(R2), R6;TBZ	$5, R6, bg;TBZ	$0, R6, be;MOVD	$2136, R1;JMP	bf;be:;MOVD	$2144, R1;bf:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$120, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bg:;MOVHU	(R3)(R2), R6;TBZ	$6, R6, bj;TBZ	$0, R6, bh;MOVD	$2136, R1;JMP	bi;bh:;MOVD	$2144, R1;bi:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$160, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bj:;MOVHU	(R3)(R2), R6;TBZ	$7, R6, bm;TBZ	$0, R6, bk;MOVD	$2136, R1;JMP	bl;bk:;MOVD	$2144, R1;bl:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$168, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bm:;MOVHU	(R3)(R2), R6;TBZ	$8, R6, bp;TBZ	$0, R6, bn;MOVD	$2136, R1;JMP	bo;bn:;MOVD	$2144, R1;bo:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$136, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bp:;MOVHU	(R3)(R2), R6;TBZ	$9, R6, bs;TBZ	$0, R6, bq;MOVD	$2136, R1;JMP	br;bq:;MOVD	$2144, R1;br:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$128, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bs:;ADD	$88, R5, R6;MOVW	(R3)(R6), R6;CBZW	R6, bv;MOVHU	(R3)(R2), R6;TBZ	$0, R6, bt;MOVD	$2136, R1;JMP	bu;bt:;MOVD	$2144, R1;bu:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$64, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);bv:;ADD	$84, R5, R6;MOVW	(R3)(R6), R6;CBZW	R6, by;MOVHU	(R3)(R2), R6;TBZ	$0, R6, bw;MOVD	$2136, R1;JMP	bx;bw:;MOVD	$2144, R1;bx:;ADD	R8, R1, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVD	(R3)(R6), R6;CMP	R7, R6;BHS	T;ADD	$72, R6, R6;MOVD	(R3)(R6), R7;ADD	$1, R7, R7;MOVD	R7, (R3)(R6);by:;ADD	$8, R5, R6;MOVD	(R3)(R6), R6;ADD	$2176, R8, R7;MOVD	(R3)(R7), R9;ADD	R9, R6, R6;MOVD	R6, (R3)(R7);ADD	$16, R5, R6;MOVD	(R3)(R6), R6;ADD	$2184, R8, R7;MOVD	(R3)(R7), R9;ADD	R9, R6, R6;MOVD	R6, (R3)(R7);ADD	$32, R5, R6;MOVWU	(R3)(R6), R6;ADD	$2192, R8, R7;MOVD	(R3)(R7), R9;ADD	R9, R6, R6;MOVD	R6, (R3)(R7);ADD	$36, R5, R6;MOVWU	(R3)(R6), R6;ADD	$2208, R8, R7;MOVD	(R3)(R7), R9;ADD	R9, R6, R6;MOVD	R6, (R3)(R7);ADD	$76, R5, R6;MOVW	(R3)(R6), R7;CBZW	R7, bz;MOVD	$8000, R9;MULW	R7, R9, R7;MOVW	R7, (R3)(R6);ADD	$2168, R8, R6;MOVD	(R3)(R6), R10;MOVWU	R7, R7;CMP	R10, R7;CSEL	LO, R10, R7, R7;MOVD	R7, (R3)(R6);bz:;ADD	$80, R5, R6;MOVW	(R3)(R6), R7;CBZW	R7, c0;MOVD	$8000, R9;MULW	R9, R7, R7;MOVW	R7, (R3)(R6);ADD	$2160, R8, R6;MOVD	(R3)(R6), R9;MOVWU	R7, R7;CMP	R9, R7;CSEL	LO, R9, R7, R7;MOVD	R7, (R3)(R6);c0:;ADD	$60, R5, R6;MOVW	(R3)(R6), R6;UBFX	$5, R6, $27, R7;CBZW	R7, c2;ADD	$64, R5, R7;MOVW	(R3)(R7), R7;CMPW	$16, R7;BLO	c2;ADD	$2232, R8, R7;UBFX	$5, R6, $27, R6;MOVD	(R3)(R7), R9;CBZ	R9, c1;LSL	$4, R9, R10;SUB	R9, R10, R9;ADD	R6, R9, R9;LSR	$4, R9, R6;c1:;MOVD	R6, (R3)(R7);c2:;ADD	$68, R5, R6;MOVW	(R3)(R6), R6;UBFX	$4, R6, $28, R7;CBZW	R7, c4;ADD	$64, R5, R7;MOVW	(R3)(R7), R7;CMPW	$16, R7;BLO	c4;ADD	$2224, R8, R7;UBFX	$4, R6, $28, R6;MOVD	(R3)(R7), R9;CBZ	R9, c3;LSL	$4, R9, R10;SUB	R9, R10, R9;ADD	R9, R6, R9;LSR	$4, R9, R6;c3:;MOVD	R6, (R3)(R7);c4:;ADD	$72, R5, R6;MOVWU	(R3)(R6), R6;ADD	$2256, R8, R7;MOVD	(R3)(R7), R9;ADD	$1, R9, R9;MOVD	R9, (R3)(R7);ADD	$2240, R8, R7;MOVD	(R3)(R7), R9;CMP	R9, R6;CSEL	HI, R9, R6, R10;CMP	$0, R9;CSEL	EQ, R6, R10, R6;MOVD	R6, (R3)(R7);MOVBU	(R3)(R2), R2;TBZ	$3, R2, c5;ADD	$2248, R8, R2;MOVD	(R3)(R2), R6;ADD	$1, R6, R6;MOVD	R6, (R3)(R2);c5:;MOVD	(R3)(R5), R2;ADD	$2272, R8, R6;MOVD	(R3)(R6), R7;ADD	R7, R2, R2;MOVD	R2, (R3)(R6);ADD	$1896, R8, R2;MOVD	(R3)(R2), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$120, R6, R6;MOVD	(R3)(R6), R7;ADD	$104, R5, R9;MOVD	(R3)(R9), R9;ADD	R7, R9, R7;MOVD	R7, (R3)(R6);MOVD	(R3)(R2), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$128, R6, R6;MOVD	(R3)(R6), R7;ADD	$112, R5, R9;MOVD	(R3)(R9), R9;ADD	R7, R9, R7;MOVD	R7, (R3)(R6);MOVD	(R3)(R2), R6;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$136, R6, R6;MOVD	(R3)(R6), R7;ADD	$120, R5, R9;MOVD	(R3)(R9), R9;ADD	R7, R9, R7;MOVD	R7, (R3)(R6);MOVD	(R3)(R2), R2;MOVD	24(R0), R6;CMP	R6, R2;BHS	T;ADD	$128, R5, R5;MOVD	(R3)(R5), R5;ADD	$144, R2, R2;MOVD	(R3)(R2), R6;ADD	R6, R5, R5;MOVD	R5, (R3)(R2);c6:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	R8, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;MOVD	R2, R0;c7:;MOVD	R3, 256(R0)
+RET	(R30)
+T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn9744(SB), $880-36
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVD l1+16(FP), R2
+MOVW l2+24(FP), R3
+MOVD	256(R0), R4;TBZ	$63, R4, a0;MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVD	R0, R4
+MOVD	m+0(FP), R0
+a0:;MOVD	64(R0), R5;SUB	$272, R5, R6;MOVD	32(R0), R7;MOVD	R6, 64(R0);MOVD	24(R0), R8;CMP	R6, R8;BLS	T;SUB	$8, R5, R8;MOVW	ZR, (R7)(R8);SUB	$16, R5, R9;MOVD	ZR, (R7)(R9);SUB	$24, R5, R10;MOVD	ZR, (R7)(R10);SUB	$32, R5, R11;MOVD	ZR, (R7)(R11);SUB	$40, R5, R12;MOVW	ZR, (R7)(R12);SUB	$48, R5, R13;MOVD	ZR, (R7)(R13);SUB	$56, R5, R14;MOVD	ZR, (R7)(R14);SUB	$64, R5, R15;MOVD	ZR, (R7)(R15);SUB	$72, R5, R16;MOVD	ZR, (R7)(R16);SUB	$80, R5, R17;MOVD	ZR, (R7)(R17);SUB	$84, R5, R19;MOVW	ZR, (R7)(R19);CBZ	R2, bs;MOVD	R5, 464(RSP);MOVD	R6, 488(RSP);MOVD	R8, 840(RSP);MOVD	R9, 832(RSP);MOVD	R10, 824(RSP);MOVD	R11, 816(RSP);MOVD	R12, 808(RSP);MOVD	R13, 800(RSP);MOVD	R14, 792(RSP);MOVD	R15, 784(RSP);MOVD	R16, 776(RSP);MOVD	R17, 768(RSP);MOVD	R19, 760(RSP);MOVD	·_consts+2264(SB), R20;MOVW	(R7)(R20), R20;CMPW	$2, R20;BLT	a1;SUB	$1, R4, R2;MOVD	R2, 256(R0);ADD	$120, R1, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4)
+MOVD	l0+8(FP), R5
+CMP	R3, R5;BHS	T;ADD	$48, R5, R6;MOVD	(R4)(R6), R6;CMP	R3, R6;BHS	T;MOVD	256(R2), R7;ADD	$32, R6, R6;MOVD	(R4)(R6), R6;ADD	$264, R5, R8;MOVW	(R4)(R8), R8;MOVD	464(RSP), R9;SUB	$100, R9, R10
+MOVW	l2+24(FP), R11
+MOVW	R11, (R4)(R10);SUB	$104, R9, R10;MOVW	R8, (R4)(R10);SUB	$112, R9, R8;MOVD	R6, (R4)(R8);SUB	$120, R9, R6;MOVD	R0, (R4)(R6);SUB	$128, R9, R6;MOVD	$74036, R8;MOVD	R8, (R4)(R6);SUB	$1, R7, R6;MOVD	R6, 256(R2);SUB	$128, R9, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$2, R3;MOVD	$1992992, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVW	l2+24(FP), R3
+MOVD	464(RSP), R5;MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	776(RSP), R16;MOVD	768(RSP), R17;MOVD	760(RSP), R19;a1:;MOVD	24(R0), R20;CMP	R20, R1;BHS	T;ADD	$264, R1, R20;MOVW	(R7)(R20), R21;AND	$-29, R21, R22;MOVW	R22, (R7)(R20);MOVD	24(R0), R22;CMP	R22, R2;BHS	T;MOVD	R20, 752(RSP);ADD	$190, R2, R23;MOVD	R23, 744(RSP);MOVHU	(R7)(R23), R24;MOVD	R24, R25;TBNZ	$3, R25, a4;ADD	$2064, R2, R25;MOVD	(R7)(R25), R25;CBZ	R25, a2;CMP	R22, R25;BHS	T;ADD	$552, R25, R22;MOVW	(R7)(R22), R22;CMPW	$1, R22;BEQ	a3;a2:;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$410090, R1;MOVD	$333045, R2;MOVD	$3927, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;JMP	dp;a3:;ADD	$577, R25, R22;MOVBU	(R7)(R22), R22;TBZ	$1, R22, a4;ADD	$194, R2, R22;MOVHU	(R7)(R22), R22;MOVD	$8198, R25;TSTW	R25, R22;BNE	a4;ADD	$552, R2, R22;MOVW	(R7)(R22), R22;SUB	$17, R22, R22;CMPW	$2, R22;BLO	a4;MOVD	$65, R22;AND	R22, R24, R22;CMPW	$65, R22;BNE	a4;ADD	$224, R2, R22;MOVBU	(R7)(R22), R22;AND	$255, R22, R22;CMPW	$56, R22;BNE	a5;a4:;MOVD	$-543, R22;AND	R21, R22, R21;MOVW	R21, (R7)(R20);TSTW	$8, R3;CSET	EQ, R21;JMP	a6;a5:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p69·Fn10031(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7
+MOVD	l0+8(FP), R2
+ADD	$265, R2, R3;MOVBU	(R7)(R3), R3;AND	$2, R3, R3;MOVD	256(R0), R4;UBFX	$1, R3, $31, R21;MOVD	R2, R1
+MOVD	l1+16(FP), R2
+MOVD	464(RSP), R5;MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	776(RSP), R16;MOVD	768(RSP), R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVD	744(RSP), R23;a6:;MOVW	R21, 264(RSP);MOVH	(R7)(R23), R22;TBNZ	$31, R22, a7;MOVD	ZR, R3;JMP	dy;a7:;ADD	$132, R1, R22;MOVW	(R7)(R22), R22;SUB	$68, R5, R24;MOVW	R22, (R7)(R24);MOVD	$16777216, R22;MOVW	R22, (R7)(R16);MOVD	$767, R22;MOVD	R22, (R7)(R17);MOVD	$-1, R17;MOVB	R17, (R7)(R24);SUB	$80, R5, R17;MOVD	R17, 312(RSP);MOVW	(R7)(R17), R22;CBZW	R22, aa;AND	$255, R22, R16;CMPW	$254, R16;BNE	a8;UBFX	$8, R22, $24, R3;UBFX	$8, R22, $8, R7;MOVB	R3, R3;CMPW	$191, R7;MOVD	$5, R7;MOVD	$14, R16;CSEL	HI, R7, R16, R7;CMNW	$64, R3;MOVD	$2, R3;CSEL	LT, R3, R7, R3;JMP	ad;a8:;CMPW	$255, R16;BNE	ab;UBFX	$8, R22, $4, R3;SUB	$1, R3, R3;CMPW	$5, R3;BHS	a9;MOVD	24(R0), R16;MOVW	R3, R3;CMP	R16, R3;BHS	T;MOVD	·_consts+2304(SB), R16;ADD	R3, R16, R16;MOVBU	(R7)(R16), R3;JMP	ad;a9:;MOVD	$14, R3;JMP	ad;aa:;SUB	$76, R5, R22;MOVW	(R7)(R22), R22;CBNZW	R22, ab;MOVW	(R7)(R16), R16;CBNZW	R16, ab;MOVW	(R7)(R24), R16;MOVD	$16777216, R22;CMPW	R22, R16;BEQ	ao;ab:;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$602028, R1;MOVD	R17, R2;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, ac;MOVD	32(R4), R2;MOVD	464(RSP), R6;SUB	$65, R6, R7;MOVBU	(R2)(R7), R2;CMPW	$1, R2;MOVD	$2, R2;MOVD	$14, R7;CSEL	EQ, R2, R7, R3;MOVD	R4, R0
+MOVD	l1+16(FP), R2
+MOVD	R5, R4;JMP	ad;ac:;MOVD	R4, R0
+MOVD	l1+16(FP), R2
+MOVD	R5, R4;MOVD	$14, R3;ad:;MOVW	R3, 248(RSP);SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l1+16(FP), R1
+ADD	$2064, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, an;MOVW	248(RSP), R5;CMPW	$1, R5;BNE	ae;MOVD	$4, R5;JMP	ag;ae:;CMPW	$2, R5;BNE	af;MOVD	$8, R5;JMP	ag;af:;CMPW	$5, R5;BNE	ah;MOVD	$20, R5;ag:;ADD	R3, R5, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVW	(R2)(R3), R2;JMP	ai;ah:;MOVD	ZR, R2;ai:;MOVW	R2, 276(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2312(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBNZW	R3, aj
+MOVD	l0+8(FP), R1
+MOVD	464(RSP), R5;MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	312(RSP), R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	ZR, R3;MOVD	R2, R7
+MOVD	l1+16(FP), R2
+JMP	aq;aj:;MOVD	312(RSP), R3;MOVBU	(R2)(R3), R5;CMPW	$254, R5;BNE	ak;MOVD	464(RSP), R5;SUB	$79, R5, R6;MOVB	(R2)(R6), R6;CMNW	$64, R6;BLT	al
+MOVD	l0+8(FP), R1
+MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	R3, R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	ZR, R3;MOVD	R2, R7
+MOVD	l1+16(FP), R2
+JMP	aq;ak:;CMPW	$255, R5;BNE	am;MOVD	464(RSP), R5;SUB	$79, R5, R6;MOVBU	(R2)(R6), R6;AND	$15, R6, R7;AND	$240, R6, R6;CMPW	$48, R6;CSET	NE, R6;CMPW	$2, R7;CSET	EQ, R8;TSTW	R6, R8;BNE	al;CMPW	$1, R7;BEQ	al
+MOVD	l0+8(FP), R1
+MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	R3, R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	ZR, R3;MOVD	R2, R7
+MOVD	l1+16(FP), R2
+JMP	aq;al:;MOVW	276(RSP), R6;AND	$65280, R6, R8;UBFX	$8, R8, $24, R8;ORR	R6<<8, R8, R6;SUB	$78, R5, R8;MOVH	R6, (R2)(R8)
+MOVD	l0+8(FP), R1
+MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	R3, R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	ZR, R3;MOVD	R2, R7
+MOVD	l1+16(FP), R2
+JMP	aq;am:
+MOVD	l0+8(FP), R1
+MOVD	464(RSP), R5;MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	R3, R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	ZR, R3;MOVD	R2, R7
+MOVD	l1+16(FP), R2
+JMP	aq;an:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R4
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	464(RSP), R5;MOVD	488(RSP), R6;MOVD	840(RSP), R8;MOVD	832(RSP), R9;MOVD	824(RSP), R10;MOVD	816(RSP), R11;MOVD	808(RSP), R12;MOVD	800(RSP), R13;MOVD	792(RSP), R14;MOVD	784(RSP), R15;MOVD	312(RSP), R17;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	$22, R3;JMP	aq;ao:;MOVBU	(R7)(R23), R3;TBZ	$3, R3, ap;MOVD	ZR, R3;JMP	aq;ap:;MOVD	$22, R3;aq:;MOVW	R3, (R7)(R19);CBZW	R3, as;SUB	$144, R5, R2;MOVD	$74036, R3;MOVD	R3, (R7)(R2);MOVD	64(R0), R2;SUB	$16, R2, R3;MOVD	R3, 64(R0);MOVD	24(R0), R6;CMP	R3, R6;BLS	T;MOVD	R2, 424(RSP);MOVD	R3, 296(RSP);SUB	$144, R5, R1;SUB	$8, R2, R2;MOVD	R1, (R7)(R2);MOVD	R1, (R7)(R3);SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD	424(RSP), R1;SUB	$8, R1, R2;MOVD	$472740, R1;MOVD	$121, R3;MOVD	ZR, R4;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVW R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p7·Fn1416(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R1;SUB	$1, R1, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4672(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	296(RSP), R3;MOVD	(R1)(R3), R4;SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD	$3131904, R1;MOVD	ZR, R2;MOVD	$472740, R3;MOVD	ZR, R5;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);STP (R3, R4), 32(RSP);MOVD R5, 48(RSP);CALL github·com∕goccy∕xnuwasm2go∕p101·Fn15589(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	424(RSP), R3;MOVD	R3, 64(R0);MOVD	760(RSP), R3;MOVW	(R1)(R3), R1;CBNZW	R1, ar;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$384226, R1;MOVD	$333045, R2;MOVD	$2411, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	f9;ar:;MOVD	ZR, R1;JMP	bv;as:;CBNZW	R21, at;SUB	$1, R4, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5077(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R4;MOVD	464(RSP), R5;at:;SUB	$84, R5, R3;MOVD	R3, 520(RSP);MOVD	64(R0), R5;MOVD	R5, 456(RSP);SUB	$32, R5, R5;MOVD	R5, 400(RSP);MOVD	R5, 64(R0);MOVW	ZR, (R7)(R3);SUB	$1, R4, R3;MOVD	R3, 256(R0);MOVD	$1777008, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1057(SB);MOVD 32(RSP), R0;MOVD	R0, 280(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3)
+MOVD	l1+16(FP), R1
+MOVD	312(RSP), R2;MOVD	R0, R4;MOVD	ZR, R5;MOVD	R3, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);CALL Fn9891(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, au;MOVD	R3, R0;MOVD	280(RSP), R1;JMP	aw;au:;MOVD	520(RSP), R6;MOVW	R0, (R4)(R6);MOVD	24(R3), R7;MOVD	280(RSP), R2;CMP	R7, R2;BHS	T;MOVD	(R4)(R2), R8;CBZ	R8, av;MOVD	456(RSP), R6;SUB	$8, R6, R8;CMP	R8, R7;BLS	T;MOVD	$3466, R7;MOVW	R7, (R4)(R8);SUB	$16, R6, R7;MOVD	24(R3), R8;CMP	R7, R8;BLS	T;MOVD	$325396, R8;MOVD	R8, (R4)(R7);MOVD	24(R3), R7;MOVD	400(RSP), R8;CMP	R8, R7;BLS	T;SUB	$24, R6, R6;MOVD	R2, (R4)(R6);MOVD	$211141, R6;MOVD	R6, (R4)(R8);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$257765, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	f8;av:;SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$1777008, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	ZR, R1;aw:;MOVD	456(RSP), R6;MOVD	R6, 64(R0);CBNZ	R1, az;MOVD	·_consts+2264(SB), R6;MOVW	(R4)(R6), R6;CMPW	$0, R6;BLE	ax;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	312(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4
+MOVD	l1+16(FP), R5
+ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	464(RSP), R6;SUB	$256, R6, R7;MOVD	R5, (R3)(R7);MOVD	760(RSP), R5;MOVW	(R3)(R5), R5;SUB	$248, R6, R7;MOVW	R5, (R3)(R7);MOVD	488(RSP), R5;MOVD	$74036, R7;MOVD	R7, (R3)(R5);SUB	$264, R6, R6;MOVD	R0, (R3)(R6);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1993040, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;ax:;MOVD	760(RSP), R6;MOVW	(R4)(R6), R4;CBNZW	R4, ay;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$384226, R1;MOVD	$333045, R2;MOVD	$2169, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	f7;ay:;MOVD	R5, R2;MOVD	ZR, R1;JMP	bv;az:;MOVD	24(R0), R3;CMP	R3, R1;BHS	T;MOVD	R1, 408(RSP);MOVD	(R4)(R1), R1;MOVD	R1, 304(RSP);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9918(SB);MOVD	·_consts+112(SB), R3
+MOVD	m+0(FP), R0
+LDP	24(R0), (R4, R5);MOVD	(R5)(R3), R3;CMP	R4, R3;BHS	T;MOVD	R3, 608(RSP);MOVD	256(R0), R1;ADD	$1928, R3, R2;SUB	$1, R1, R1
+MOVD	l0+8(FP), R3
+ADD	$8, R3, R3;MOVD	R3, 776(RSP);MOVW	(R5)(R2), R2;MOVW	R2, 192(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	776(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, b0;MOVW	192(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	b1;b0:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	608(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	776(RSP), R3;b1:
+MOVD	l0+8(FP), R4
+ADD	$336, R4, R5;ADD	$336, R4, R6;MOVD	(R1)(R5), R7;CBZ	R7, b2;MOVD	24(R0), R8;CMP	R8, R7;BHS	T;ADD	$16, R7, R8;MOVD	(R1)(R8), R8;CMP	R6, R8;BNE	dp;MOVD	408(RSP), R8;ADD	$8, R8, R9;MOVD	R7, (R1)(R9);MOVD	(R1)(R6), R7;MOVD	24(R0), R9;CMP	R9, R7;BHS	T;ADD	$16, R7, R7;ADD	$8, R8, R9;MOVD	R9, (R1)(R7);JMP	b3;b2:;MOVD	408(RSP), R7;ADD	$8, R7, R8;MOVD	ZR, (R1)(R8);MOVD	R7, R8;b3:;MOVD	R6, 320(RSP);MOVD	R5, 768(RSP);MOVD	R8, (R1)(R5);ADD	$16, R8, R3;MOVD	R6, (R1)(R3);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	464(RSP), R3;SUB	$24, R3, R4;MOVD	R4, 448(RSP);SUB	$8, R3, R5;MOVD	R5, 632(RSP);MOVD	256(R0), R6;MOVD	784(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	816(RSP), R8;MOVD	ZR, (R2)(R8);MOVD	808(RSP), R9;MOVW	ZR, (R2)(R9);MOVD	840(RSP), R10;MOVW	ZR, (R2)(R10);MOVD	$7708, R11;MOVH	R11, (R2)(R7);MOVD	·_consts+2320(SB), R12;MOVD	(R2)(R12), R12;MOVD	792(RSP), R13;MOVD	R12, (R2)(R13);MOVD	·_consts+2328(SB), R12;MOVD	(R2)(R12), R12;MOVD	800(RSP), R14;MOVD	R12, (R2)(R14);MOVH	R11, (R2)(R8);MOVD	·_consts+2336(SB), R11;MOVD	(R2)(R11), R11;MOVD	824(RSP), R12;MOVD	R11, (R2)(R12);MOVD	·_consts+2344(SB), R11;MOVD	(R2)(R11), R11;MOVD	832(RSP), R15;MOVD	R11, (R2)(R15);MOVD	·_consts+2312(SB), R11;MOVW	(R2)(R11), R11;CMPW	$0, R11;CSEL	EQ, R5, ZR, R11;MOVD	R11, 392(RSP);MOVW	(R2)(R4), R16;CBZW	R16, b6;AND	$255, R16, R17;CMPW	$254, R17;BNE	b4;UBFX	$8, R16, $24, R2;UBFX	$8, R16, $8, R16;MOVB	R2, R2;CMPW	$191, R16;MOVD	$5, R16;MOVD	$14, R17;CSEL	HI, R16, R17, R16;CMNW	$64, R2;MOVD	$2, R2;CSEL	LT, R2, R16, R2;JMP	b9;b4:;CMPW	$255, R17;BNE	b7;UBFX	$8, R16, $4, R16;SUB	$1, R16, R16;CMPW	$5, R16;BHS	b5;MOVD	24(R0), R17;MOVW	R16, R16;CMP	R17, R16;BHS	T;MOVD	·_consts+2304(SB), R17;ADD	R16, R17, R16;MOVBU	(R2)(R16), R2;JMP	b9;b5:;MOVD	$14, R2;JMP	b9;b6:;SUB	$20, R3, R16;MOVW	(R2)(R16), R16;CBNZW	R16, b7;MOVW	(R2)(R15), R16;CBNZW	R16, b7;SUB	$12, R3, R16;MOVW	(R2)(R16), R16;MOVD	$16777216, R17;CMPW	R17, R16;BEQ	bn;b7:;SUB	$1, R6, R5;MOVD	R5, 256(R0);MOVD	$602028, R1;MOVD	R4, R2;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, b8;MOVD	32(R4), R3;MOVD	464(RSP), R7;SUB	$9, R7, R8;MOVBU	(R3)(R8), R3;CMPW	$1, R3;MOVD	$2, R3;MOVD	$14, R8;CSEL	EQ, R3, R8, R2;MOVD	R4, R0;MOVD	R5, R6;JMP	b9;b8:;MOVD	R4, R0;MOVD	R5, R6;MOVD	$14, R2;b9:;MOVW	R2, 244(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l1+16(FP), R1
+ADD	$2064, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, bl;MOVW	244(RSP), R5;CMPW	$1, R5;BNE	ba;MOVD	$4, R5;JMP	bc;ba:;CMPW	$2, R5;BNE	bb;MOVD	$8, R5;JMP	bc;bb:;CMPW	$5, R5;BNE	bd;MOVD	$20, R5;bc:;ADD	R3, R5, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVW	(R2)(R3), R2;JMP	be;bd:;MOVD	ZR, R2;be:;MOVW	R2, 260(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	392(RSP), R1;CBNZ	R1, bf;MOVW	260(RSP), R4;JMP	bg;bf:;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;MOVW	260(RSP), R4;MOVW	R4, (R2)(R1);bg:;MOVD	·_consts+2312(SB), R5;MOVW	(R2)(R5), R5;CBNZW	R5, bh;MOVD	448(RSP), R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	ZR, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bh:;MOVD	448(RSP), R5;MOVBU	(R2)(R5), R6;CMPW	$254, R6;BNE	bi;MOVD	464(RSP), R6;SUB	$23, R6, R7;MOVB	(R2)(R7), R7;CMNW	$64, R7;BLT	bj;MOVD	R5, R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	ZR, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bi:;CMPW	$255, R6;BNE	bk;MOVD	464(RSP), R6;SUB	$23, R6, R7;MOVBU	(R2)(R7), R7;AND	$15, R7, R8;AND	$240, R7, R7;CMPW	$48, R7;CSET	NE, R7;CMPW	$2, R8;CSET	EQ, R9;TSTW	R7, R9;BNE	bj;CMPW	$1, R8;BEQ	bj;MOVD	R5, R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	ZR, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bj:;AND	$65280, R4, R7;UBFX	$8, R7, $24, R7;ORR	R4<<8, R7, R4;SUB	$22, R6, R7;MOVH	R4, (R2)(R7);MOVD	R5, R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	ZR, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bk:;MOVD	R5, R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	ZR, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bl:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	392(RSP), R1;CBNZ	R1, bm;MOVD	448(RSP), R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	$22, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bm:;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;MOVW	ZR, (R2)(R1);MOVD	448(RSP), R4;MOVD	632(RSP), R5;MOVD	784(RSP), R7;MOVD	816(RSP), R8;MOVD	808(RSP), R9;MOVD	840(RSP), R10;MOVD	824(RSP), R12;MOVD	792(RSP), R13;MOVD	800(RSP), R14;MOVD	832(RSP), R15;MOVD	744(RSP), R16;MOVD	$22, R1;MOVD	R3, R6;MOVD	464(RSP), R3;JMP	bq;bn:;MOVD	744(RSP), R16;MOVBU	(R2)(R16), R17;TBZ	$3, R17, bp;CBNZ	R11, bo;MOVD	ZR, R1;JMP	bq;bo:;MOVD	24(R0), R17;CMP	R17, R11;BHS	T;MOVW	ZR, (R2)(R11);MOVD	ZR, R1;JMP	bq;bp:;MOVD	$22, R1;bq:;MOVD	760(RSP), R11;MOVW	R1, (R2)(R11);CBZW	R1, br;MOVD	R6, R2;MOVD	304(RSP), R1;JMP	bv;br:
+MOVD	l0+8(FP), R17
+ADD	$48, R17, R19;MOVD	(R2)(R19), R20;MOVD	24(R0), R21;CMP	R21, R20;BHS	T;MOVD	R19, 736(RSP);ADD	$184, R20, R3;MOVHU	(R2)(R3), R2;MOVW	R2, 172(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	464(RSP), R2;SUB	$32, R2, R1;MOVD	R1, 728(RSP)
+MOVD	l0+8(FP), R2
+ADD	$112, R2, R2;MOVD	R2, 624(RSP);MOVD	ZR, R2;MOVD	ZR, R3;MOVW	172(RSP), R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL Fn6992(SB);MOVD 40(RSP), R0;MOVD	R0, 672(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	672(RSP), R1;CBZ	R1, bu;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;ADD	$24, R1, R5;MOVD	(R2)(R5), R5;MOVD	448(RSP), R6;CMP	R6, R4;BLS	T;ADD	$8, R5, R5;CMP	R5, R4;BLS	T;MOVD	R2, 848(RSP);MOVD	R6, R4;MOVD	$4, R7;JMP	f2;bs:;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	$355009, R1;MOVD	$333045, R2;MOVD	$2097, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);bt:;HINT	$0;JMP	bt;bu:;MOVD	736(RSP), R4;MOVD	(R2)(R4), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$184, R5, R4;MOVHU	(R2)(R4), R2;MOVW	R2, 232(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	464(RSP), R2;SUB	$64, R2, R4;MOVW	232(RSP), R7;CMPW	$0, R7;MOVD	$16777216, R2;CSEL	NE, R2, ZR, R2;MOVD	$257, R3;ORR	R3, R2, R5;MOVD	$1, R1;MOVD	728(RSP), R2;MOVD	624(RSP), R3;MOVD	ZR, R6;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);MOVD R6, 56(RSP);MOVW R7, 64(RSP);CALL Fn6995(SB);MOVW 72(RSP), R0;MOVW	R0, 208(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVW	208(RSP), R5;MOVW	R5, (R2)(R4);CBZW	R5, by;MOVD	R3, R2;MOVD	304(RSP), R1;bv:;MOVD	R1, 288(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p40·Fn9735(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	288(RSP), R1;bw:;CBZ	R1, bx;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9896(SB)
+MOVD	m+0(FP), R3
+MOVD	32(R3), R2;MOVD	256(R3), R4;MOVD	R3, R0;MOVD	R4, R3;bx:;MOVD	760(RSP), R1;MOVW	(R2)(R1), R1;MOVD	464(RSP), R2;MOVD	R2, 64(R0);MOVD	R3, 256(R0);MOVD	R1, R0
+MOVW R0, r0+32(FP)
+RET	(R30)
+by:;MOVD	64(R0), R4;MOVD	R4, 480(RSP);SUB	$32, R4, R4;MOVD	R4, 384(RSP);MOVD	R4, 64(R0);MOVD	520(RSP), R4;MOVW	ZR, (R2)(R4);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$1777008, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1057(SB);MOVD 32(RSP), R0;MOVD	R0, 704(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3)
+MOVD	l1+16(FP), R1
+MOVD	448(RSP), R2;MOVD	R0, R4;MOVD	ZR, R5;MOVD	R3, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);CALL Fn9891(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, bz;MOVD	R3, R0;MOVD	704(RSP), R1;JMP	c1;bz:;MOVD	520(RSP), R6;MOVW	R0, (R4)(R6);MOVD	24(R3), R7;MOVD	704(RSP), R2;CMP	R7, R2;BHS	T;MOVD	(R4)(R2), R8;CBZ	R8, c0;MOVD	480(RSP), R6;SUB	$8, R6, R8;CMP	R8, R7;BLS	T;MOVD	$3466, R7;MOVW	R7, (R4)(R8);SUB	$16, R6, R7;MOVD	24(R3), R8;CMP	R7, R8;BLS	T;MOVD	$325396, R8;MOVD	R8, (R4)(R7);MOVD	24(R3), R7;MOVD	384(RSP), R8;CMP	R8, R7;BLS	T;SUB	$24, R6, R6;MOVD	R2, (R4)(R6);MOVD	$211141, R6;MOVD	R6, (R4)(R8);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$257765, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	f0;c0:;SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$1777008, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	ZR, R1;c1:;MOVD	480(RSP), R6;MOVD	R6, 64(R0);CBZ	R1, c7;MOVD	·_consts+112(SB), R2;MOVD	(R4)(R2), R2;MOVD	24(R0), R3;CMP	R3, R2;BHS	T;MOVD	R2, 584(RSP);MOVD	R1, 376(RSP);ADD	$1928, R2, R1;SUB	$1, R5, R2;MOVW	(R4)(R1), R1;MOVW	R1, 168(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	776(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, c2;MOVW	168(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	c3;c2:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	584(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	776(RSP), R3;c3:;MOVD	768(RSP), R4;MOVD	(R1)(R4), R5;CBZ	R5, c4;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$16, R5, R7;MOVD	(R1)(R7), R7;MOVD	320(RSP), R8;CMP	R8, R7;BNE	dp;MOVD	376(RSP), R7;CMP	R6, R7;BHS	T;ADD	$8, R7, R6;MOVD	R5, (R1)(R6);MOVD	(R1)(R8), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$16, R5, R5;ADD	$8, R7, R6;MOVD	R6, (R1)(R5);JMP	c5;c4:;MOVD	24(R0), R5;MOVD	376(RSP), R6;CMP	R5, R6;BHS	T;ADD	$8, R6, R5;MOVD	ZR, (R1)(R5);MOVD	R6, R7;MOVD	320(RSP), R8;c5:;MOVD	R7, (R1)(R4);MOVD	24(R0), R5;CMP	R5, R7;BHS	T;ADD	$16, R7, R3;MOVD	R8, (R1)(R3);SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	264(RSP), R1;CBNZW	R1, c6;SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5077(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;c6:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2812112, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB);MOVD	·_consts+2352(SB), R2
+MOVD	m+0(FP), R0
+LDP	24(R0), (R3, R4);CMP	R2, R3;BLS	T;MOVD	R4, 848(RSP);MOVD	256(R0), R5;MOVD	$2812992, R1;MOVD	$256, R2;JMP	cc;c7:;MOVD	·_consts+2264(SB), R6;MOVW	(R4)(R6), R6;CMPW	$0, R6;BLE	c8;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	448(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4
+MOVD	l1+16(FP), R5
+ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	464(RSP), R6;SUB	$224, R6, R7;MOVD	R5, (R3)(R7);MOVD	760(RSP), R5;MOVW	(R3)(R5), R5;SUB	$216, R6, R7;MOVW	R5, (R3)(R7);SUB	$240, R6, R5;MOVD	$74036, R7;MOVD	R7, (R3)(R5);SUB	$232, R6, R5;MOVD	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$240, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1993088, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;c8:;MOVD	760(RSP), R6;MOVW	(R4)(R6), R4;CBNZW	R4, c9;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$384226, R1;MOVD	$333045, R2;MOVD	$2229, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ca;c9:;MOVD	R5, R2;MOVD	304(RSP), R1;JMP	bv;ca:;JMP	ca;cb:;SUB	$1, R2, R2;ADD	$1, R1, R1;cc:;SUB	$1, R5, R5;TBZ	$63, R5, cd;MOVD	R1, 664(RSP);MOVD	R2, 504(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	664(RSP), R1;MOVD	504(RSP), R2;MOVD	848(RSP), R4;MOVD	R0, R5
+MOVD	m+0(FP), R0
+cd:;MOVBU	(R4)(R1), R6;CBZW	R6, ce;CMP	$1, R2;BNE	cb;MOVD	$2813248, R1;ce:;MOVD	·_consts+2312(SB), R6;MOVD	64(R0), R7;SUB	$224, R7, R8;MOVD	$2812992, R9;SUB	R9, R1, R10;MOVW	(R4)(R6), R6;MOVD	R8, 64(R0);CMP	R9, R1;BEQ	cg;MOVW	R6, 164(RSP);MOVD	R7, 472(RSP);MOVD	R8, 416(RSP);MOVD	·_consts+2352(SB), R11;MOVBU	(R4)(R11), R11;CMPW	$46, R11;BEQ	cf;MOVD	R10, 616(RSP);MOVD	$1, R1;JMP	ex;cf:;MOVD	ZR, R1;JMP	ep;cg:;MOVD	$-1, R1;ch:;MOVW	R1, 268(RSP);MOVD	R7, 64(R0);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	$2812112, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVW	268(RSP), R1;CBNZW	R1, cr;MOVD	64(R0), R4;MOVD	R4, 440(RSP);SUB	$32, R4, R4;MOVD	R4, 368(RSP);MOVD	R4, 64(R0);MOVD	520(RSP), R4;MOVW	ZR, (R2)(R4);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$1777008, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1057(SB);MOVD 32(RSP), R0;MOVD	R0, 688(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3)
+MOVD	l1+16(FP), R1
+MOVD	448(RSP), R2;MOVD	R0, R4;MOVD	ZR, R5;MOVD	R3, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);CALL Fn9891(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, ci;MOVD	R3, R0;MOVD	688(RSP), R1;JMP	ck;ci:;MOVD	520(RSP), R6;MOVW	R0, (R4)(R6);MOVD	24(R3), R7;MOVD	688(RSP), R2;CMP	R7, R2;BHS	T;MOVD	(R4)(R2), R8;CBZ	R8, cj;MOVD	440(RSP), R6;SUB	$8, R6, R8;CMP	R8, R7;BLS	T;MOVD	$3466, R7;MOVW	R7, (R4)(R8);SUB	$16, R6, R7;MOVD	24(R3), R8;CMP	R7, R8;BLS	T;MOVD	$325396, R8;MOVD	R8, (R4)(R7);MOVD	24(R3), R7;MOVD	368(RSP), R8;CMP	R8, R7;BLS	T;SUB	$24, R6, R6;MOVD	R2, (R4)(R6);MOVD	$211141, R6;MOVD	R6, (R4)(R8);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$257765, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	eo;cj:;SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$1777008, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	ZR, R1;ck:;MOVD	440(RSP), R6;MOVD	R6, 64(R0);CBZ	R1, cp;MOVD	·_consts+112(SB), R2;MOVD	(R4)(R2), R2;MOVD	24(R0), R3;CMP	R3, R2;BHS	T;MOVD	R2, 568(RSP);MOVD	R1, 360(RSP);ADD	$1928, R2, R1;SUB	$1, R5, R2;MOVW	(R4)(R1), R1;MOVW	R1, 188(RSP);MOVD	R2, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	776(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, cl;MOVW	188(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	cm;cl:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	568(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;cm:;MOVD	768(RSP), R3;MOVD	(R1)(R3), R4;CBZ	R4, cn;MOVD	24(R0), R5;CMP	R5, R4;BHS	T;ADD	$16, R4, R6;MOVD	(R1)(R6), R6;MOVD	320(RSP), R7;CMP	R7, R6;BNE	dp;MOVD	360(RSP), R6;CMP	R5, R6;BHS	T;ADD	$8, R6, R5;MOVD	R4, (R1)(R5);MOVD	(R1)(R7), R4;MOVD	24(R0), R5;CMP	R5, R4;BHS	T;ADD	$16, R4, R4;ADD	$8, R6, R5;MOVD	R5, (R1)(R4);JMP	co;cn:;MOVD	24(R0), R4;MOVD	360(RSP), R5;CMP	R4, R5;BHS	T;ADD	$8, R5, R4;MOVD	ZR, (R1)(R4);MOVD	R5, R6;MOVD	320(RSP), R7;co:;MOVD	R6, (R1)(R3);MOVD	24(R0), R4;CMP	R4, R6;BHS	T;ADD	$16, R6, R3;MOVD	R7, (R1)(R3);SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R6;MOVD	R2, R4;MOVD	R3, R5;JMP	cs;cp:;MOVD	·_consts+2264(SB), R6;MOVW	(R4)(R6), R6;CMPW	$0, R6;BLE	cq;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	448(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4
+MOVD	l1+16(FP), R5
+ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	464(RSP), R6;SUB	$160, R6, R7;MOVD	R5, (R3)(R7);MOVD	760(RSP), R5;MOVW	(R3)(R5), R5;SUB	$152, R6, R7;MOVW	R5, (R3)(R7);SUB	$176, R6, R5;MOVD	$74036, R7;MOVD	R7, (R3)(R5);SUB	$168, R6, R5;MOVD	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$176, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1993136, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;cq:;MOVD	760(RSP), R6;MOVW	ZR, (R4)(R6);JMP	cs;cr:;MOVD	760(RSP), R6;MOVD	R2, R4;MOVD	R3, R5;cs:;MOVD	·_consts+2368(SB), R7;MOVD	(R4)(R7), R7;MOVD	832(RSP), R8;MOVD	R7, (R4)(R8);MOVD	·_consts+2376(SB), R7;MOVD	(R4)(R7), R7;MOVD	448(RSP), R2;MOVD	R7, (R4)(R2);MOVD	·_consts+2312(SB), R7;MOVW	(R4)(R7), R7;CMPW	$0, R7;MOVD	632(RSP), R7;CSEL	EQ, R7, ZR, R7;MOVD	R7, 352(RSP);MOVW	(R4)(R2), R9;CBZW	R9, cv;AND	$255, R9, R10;CMPW	$254, R10;BNE	ct;UBFX	$8, R9, $24, R3;UBFX	$8, R9, $8, R4;MOVB	R3, R3;CMPW	$191, R4;MOVD	$5, R4;MOVD	$14, R9;CSEL	HI, R4, R9, R4;CMNW	$64, R3;MOVD	$2, R3;CSEL	LT, R3, R4, R3;JMP	cy;ct:;CMPW	$255, R10;BNE	cw;UBFX	$8, R9, $4, R3;SUB	$1, R3, R3;CMPW	$5, R3;BHS	cu;MOVD	24(R0), R9;MOVW	R3, R3;CMP	R9, R3;BHS	T;MOVD	·_consts+2304(SB), R9;ADD	R3, R9, R9;MOVBU	(R4)(R9), R3;JMP	cy;cu:;MOVD	$14, R3;JMP	cy;cv:;MOVD	464(RSP), R9;SUB	$20, R9, R10;MOVW	(R4)(R10), R10;CBNZW	R10, cw;MOVW	(R4)(R8), R10;CBNZW	R10, cw;SUB	$12, R9, R10;MOVW	(R4)(R10), R10;MOVD	$16777216, R11;CMPW	R11, R10;BEQ	dc;cw:;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$602028, R1;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cx;MOVD	32(R4), R2;MOVD	464(RSP), R6;SUB	$9, R6, R7;MOVBU	(R2)(R7), R2;CMPW	$1, R2;MOVD	$2, R2;MOVD	$14, R7;CSEL	EQ, R2, R7, R3;MOVD	R4, R0;JMP	cy;cx:;MOVD	R4, R0;MOVD	$14, R3;cy:;MOVW	R3, 240(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0)
+MOVD	l1+16(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2
+MOVD	l1+16(FP), R1
+ADD	$2064, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, da;MOVW	240(RSP), R5;CMPW	$1, R5;BNE	cz;MOVD	$4, R5;JMP	d1;cz:;CMPW	$2, R5;BNE	d0;MOVD	$8, R5;JMP	d1;d0:;CMPW	$5, R5;BNE	d2;MOVD	$20, R5;d1:;ADD	R3, R5, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVW	(R2)(R3), R2;JMP	d3;d2:;MOVD	ZR, R2;d3:;MOVW	R2, 256(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	352(RSP), R1;CBNZ	R1, d4;MOVW	256(RSP), R4;JMP	d5;d4:;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;MOVW	256(RSP), R4;MOVW	R4, (R2)(R1);d5:;MOVD	·_consts+2312(SB), R5;MOVW	(R2)(R5), R5;CBNZW	R5, d6;MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	ZR, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;d6:;MOVD	448(RSP), R5;MOVBU	(R2)(R5), R6;CMPW	$254, R6;BNE	d7;MOVD	464(RSP), R6;SUB	$23, R6, R7;MOVB	(R2)(R7), R7;CMNW	$64, R7;BLT	d8;MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	ZR, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;d7:;CMPW	$255, R6;BNE	d9;MOVD	464(RSP), R6;SUB	$23, R6, R7;MOVBU	(R2)(R7), R7;AND	$15, R7, R8;AND	$240, R7, R7;CMPW	$48, R7;CSET	NE, R7;CMPW	$2, R8;CSET	EQ, R9;TSTW	R7, R9;BNE	d8;CMPW	$1, R8;BEQ	d8;MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	ZR, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;d8:;AND	$65280, R4, R7;UBFX	$8, R7, $24, R7;ORR	R4<<8, R7, R7;SUB	$22, R6, R8;MOVH	R7, (R2)(R8);MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	ZR, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;d9:;MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	ZR, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;da:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	352(RSP), R1;CBNZ	R1, db;MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	$22, R1;MOVD	R3, R5;MOVD	R2, R4;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;db:;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;MOVW	ZR, (R2)(R1);MOVD	760(RSP), R6;MOVD	832(RSP), R8;MOVD	464(RSP), R9;MOVD	R2, R4;MOVD	$22, R1;MOVD	R3, R5;MOVD	448(RSP), R2;MOVD	744(RSP), R3;JMP	df;dc:;MOVD	744(RSP), R3;MOVBU	(R4)(R3), R10;TBZ	$3, R10, de;CBNZ	R7, dd;MOVD	ZR, R1;JMP	df;dd:;MOVD	24(R0), R10;CMP	R10, R7;BHS	T;MOVW	ZR, (R4)(R7);MOVD	ZR, R1;JMP	df;de:;MOVD	$22, R1;df:;MOVW	R1, (R4)(R6);CBZW	R1, dg;MOVD	R5, R2;MOVD	304(RSP), R1;JMP	bv;dg:;MOVD	736(RSP), R7;MOVD	(R4)(R7), R10;MOVD	24(R0), R11;CMP	R11, R10;BHS	T;ADD	$184, R10, R2;MOVHU	(R4)(R2), R2;MOVW	R2, 184(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	728(RSP), R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVW	184(RSP), R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL Fn6992(SB);MOVD 40(RSP), R0;MOVD	R0, 648(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	648(RSP), R1;CBZ	R1, dh;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;ADD	$24, R1, R5;MOVD	(R2)(R5), R5;MOVD	448(RSP), R6;CMP	R6, R4;BLS	T;ADD	$8, R5, R5;CMP	R5, R4;BLS	T;MOVD	R2, 864(RSP);MOVD	R6, R4;MOVD	$4, R7;JMP	ej;dh:;MOVD	736(RSP), R4;MOVD	(R2)(R4), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$184, R5, R4;MOVHU	(R2)(R4), R2;MOVW	R2, 200(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	464(RSP), R2;SUB	$64, R2, R4;MOVW	200(RSP), R7;CMPW	$0, R7;MOVD	$16777216, R2;CSEL	NE, R2, ZR, R2;MOVD	$257, R3;ORR	R3, R2, R5;MOVD	$1, R1;MOVD	728(RSP), R2;MOVD	624(RSP), R3;MOVD	ZR, R6;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);MOVD R6, 56(RSP);MOVW R7, 64(RSP);CALL Fn6995(SB);MOVW 72(RSP), R0;MOVW	R0, 196(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVW	196(RSP), R5;MOVW	R5, (R2)(R4);CBZW	R5, di;MOVD	R3, R2;MOVD	304(RSP), R1;JMP	bv;di:;MOVD	64(R0), R4;MOVD	R4, 432(RSP);SUB	$32, R4, R4;MOVD	R4, 344(RSP);MOVD	R4, 64(R0);MOVD	520(RSP), R4;MOVW	ZR, (R2)(R4);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$1777008, R1;MOVD	$4, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn1057(SB);MOVD 32(RSP), R0;MOVD	R0, 680(RSP)
+MOVD	m+0(FP), R3
+MOVD	256(R3), R4;SUB	$1, R4, R4;MOVD	R4, 256(R3)
+MOVD	l1+16(FP), R1
+MOVD	448(RSP), R2;MOVD	R0, R4;MOVD	ZR, R5;MOVD	R3, R0;MOVD	ZR, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);CALL Fn9891(SB);MOVW 56(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBNZW	R0, dj;MOVD	R3, R0;MOVD	680(RSP), R1;JMP	dl;dj:;MOVD	520(RSP), R6;MOVW	R0, (R4)(R6);MOVD	24(R3), R6;MOVD	680(RSP), R2;CMP	R6, R2;BHS	T;MOVD	(R4)(R2), R7;CBZ	R7, dk;MOVD	432(RSP), R7;SUB	$8, R7, R8;CMP	R8, R6;BLS	T;MOVD	$3466, R6;MOVW	R6, (R4)(R8);SUB	$16, R7, R6;MOVD	24(R3), R8;CMP	R6, R8;BLS	T;MOVD	$325396, R8;MOVD	R8, (R4)(R6);MOVD	24(R3), R6;MOVD	344(RSP), R8;CMP	R8, R6;BLS	T;SUB	$24, R7, R6;MOVD	R2, (R4)(R6);MOVD	$211141, R6;MOVD	R6, (R4)(R8);SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$257765, R1;MOVD	R8, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn764(SB);CALL Hp2(SB);JMP	eh;dk:;SUB	$1, R5, R4;MOVD	R4, 256(R3);MOVD	R3, R0;MOVD	$1777008, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn2608(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	ZR, R1;dl:;MOVD	432(RSP), R6;MOVD	R6, 64(R0);CBNZ	R1, do;MOVD	·_consts+2264(SB), R6;MOVW	(R4)(R6), R6;CMPW	$0, R6;BLE	dm;SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	448(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4
+MOVD	l1+16(FP), R5
+ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	464(RSP), R6;SUB	$192, R6, R7;MOVD	R5, (R3)(R7);MOVD	760(RSP), R5;MOVW	(R3)(R5), R5;SUB	$184, R6, R7;MOVW	R5, (R3)(R7);SUB	$208, R6, R5;MOVD	$74036, R7;MOVD	R7, (R3)(R5);SUB	$200, R6, R5;MOVD	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$208, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1993184, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;dm:;MOVD	760(RSP), R6;MOVW	(R4)(R6), R4;CBNZW	R4, dn;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	$384226, R1;MOVD	$333045, R2;MOVD	$2306, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	eg;dn:;MOVD	R5, R2;MOVD	304(RSP), R1;JMP	bv;do:;MOVD	R1, 336(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	768(RSP), R4;MOVD	(R2)(R4), R5;CBZ	R5, dr;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$16, R5, R7;MOVD	(R2)(R7), R7;MOVD	320(RSP), R8;CMP	R8, R7;BEQ	dq;dp:;CALL Hp2(SB);JMP	ef;dq:;MOVD	336(RSP), R7;CMP	R6, R7;BHS	T;ADD	$8, R7, R6;MOVD	R5, (R2)(R6);MOVD	(R2)(R8), R5;MOVD	24(R0), R6;CMP	R6, R5;BHS	T;ADD	$16, R5, R5;ADD	$8, R7, R6;MOVD	R6, (R2)(R5);JMP	ds;dr:;MOVD	24(R0), R5;MOVD	336(RSP), R6;CMP	R5, R6;BHS	T;ADD	$8, R6, R5;MOVD	ZR, (R2)(R5);MOVD	R6, R7;MOVD	320(RSP), R8;ds:;MOVD	R7, (R2)(R4);MOVD	24(R0), R4;CMP	R4, R7;BHS	T;ADD	$16, R7, R4;MOVD	R8, (R2)(R4);SUB	$1, R3, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	464(RSP), R3;SUB	$56, R3, R4;MOVD	256(R0), R5;MOVD	808(RSP), R6;MOVW	ZR, (R2)(R6);MOVD	800(RSP), R6;MOVD	ZR, (R2)(R6);MOVD	792(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	·_consts+2384(SB), R7;MOVD	(R2)(R7), R7;MOVD	R7, (R2)(R4);MOVD	·_consts+2392(SB), R4;MOVD	(R2)(R4), R4;MOVD	R4, (R2)(R6);MOVD	840(RSP), R4;MOVW	ZR, (R2)(R4);MOVD	832(RSP), R4;MOVD	ZR, (R2)(R4);MOVD	·_consts+2400(SB), R6;MOVD	(R2)(R6), R6;MOVD	R6, (R2)(R4);MOVD	824(RSP), R4;MOVD	ZR, (R2)(R4);MOVD	·_consts+2408(SB), R4;MOVD	(R2)(R4), R4;MOVD	448(RSP), R6;MOVD	R4, (R2)(R6);MOVD	784(RSP), R4;MOVD	ZR, (R2)(R4);MOVD	816(RSP), R7;MOVD	ZR, (R2)(R7);MOVD	$7708, R8;MOVH	R8, (R2)(R4);MOVH	R8, (R2)(R7);MOVD	736(RSP), R4;MOVD	(R2)(R4), R7;MOVD	24(R0), R8;CMP	R8, R7;BHS	T;ADD	$184, R7, R3;MOVHU	(R2)(R3), R2;MOVW	R2, 180(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	728(RSP), R1;MOVD	ZR, R2;MOVD	ZR, R3;MOVW	180(RSP), R4;STP (R0, R1), 8(RSP);STPW (R2, R3), 24(RSP);MOVW R4, 32(RSP);CALL Fn6992(SB);MOVD 40(RSP), R0;MOVD	R0, 640(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	640(RSP), R1;CBZ	R1, dw;MOVD	24(R0), R4;CMP	R4, R1;BHS	T;ADD	$24, R1, R5;MOVD	(R2)(R5), R5;MOVD	448(RSP), R6;CMP	R6, R4;BLS	T;ADD	$8, R5, R5;CMP	R5, R4;BLS	T;SUB	$1, R3, R3;TBZ	$63, R3, dt;MOVD	R2, 856(RSP);MOVD	R5, 544(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	640(RSP), R1;MOVD	856(RSP), R2;MOVD	544(RSP), R5;MOVD	448(RSP), R6;MOVD	R0, R3
+MOVD	m+0(FP), R0
+dt:;MOVBU	(R2)(R6), R4;MOVBU	(R2)(R5), R5;CMPW	R4, R5;BEQ	du;SUB	R5, R4, R4;JMP	dv;du:;MOVD	ZR, R4;dv:;MOVW	R4, 228(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6991(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVW	228(RSP), R1;CBNZW	R1, dx
+MOVD	l0+8(FP), R1
+MOVD	l1+16(FP), R2
+MOVD	464(RSP), R5;MOVD	760(RSP), R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	R3, R7;MOVD	304(RSP), R3;JMP	dy;dw:;MOVD	R3, R4;MOVD	R2, R3;dx:;MOVD	736(RSP), R2;MOVD	(R3)(R2), R2;MOVD	24(R0), R5;CMP	R5, R2;BHS	T;ADD	$184, R2, R2;MOVHU	(R3)(R2), R2;MOVW	R2, 224(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	464(RSP), R2;SUB	$64, R2, R4;MOVW	224(RSP), R7;CMPW	$0, R7;MOVD	$16777216, R2;CSEL	NE, R2, ZR, R2;MOVD	$257, R3;ORR	R3, R2, R5;MOVD	$1, R1;MOVD	728(RSP), R2;MOVD	624(RSP), R3;MOVD	ZR, R6;MOVD R0, 8(RSP);MOVW R1, 16(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);MOVW R5, 48(RSP);MOVD R6, 56(RSP);MOVW R7, 64(RSP);CALL Fn6995(SB);MOVW 72(RSP), R0;MOVW	R0, 220(RSP)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	$2727912, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	760(RSP), R4;MOVW	220(RSP), R5;MOVW	R5, (R2)(R4);CBNZW	R5, ed
+MOVD	l0+8(FP), R1
+MOVD	464(RSP), R5;MOVD	R4, R19;MOVD	752(RSP), R20;MOVW	264(RSP), R21;MOVD	744(RSP), R23;MOVD	R2, R7;MOVD	R3, R4
+MOVD	l1+16(FP), R2
+MOVD	304(RSP), R3;dy:;MOVD	·_consts+2280(SB), R6;MOVW	(R7)(R6), R8;ADD	$1, R8, R8;MOVW	R8, (R7)(R6);MOVD	·_consts+112(SB), R6;MOVD	(R7)(R6), R6;MOVD	24(R0), R8;CMP	R8, R6;BHS	T;MOVD	R6, 536(RSP);MOVD	R3, 328(RSP);ADD	$1928, R6, R2;SUB	$1, R4, R3;ADD	$8, R1, R1;MOVD	R1, 840(RSP);MOVW	(R7)(R2), R1;MOVW	R1, 176(RSP);MOVD	R3, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	840(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, dz;MOVW	176(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	e0;dz:;SUB	$1, R2, R4;MOVD	R4, 256(R0)
+MOVD	l0+8(FP), R1
+MOVD	536(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;e0:;MOVD	744(RSP), R4;MOVHU	(R1)(R4), R4;MOVD	R4, R5;TBNZ	$3, R5, ec
+MOVD	l1+16(FP), R5
+ADD	$2064, R5, R6;MOVD	(R1)(R6), R6;CBZ	R6, e1;MOVD	24(R0), R7;CMP	R7, R6;BHS	T;ADD	$552, R6, R7;MOVW	(R1)(R7), R7;CMPW	$1, R7;BEQ	e2;e1:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	$410090, R1;MOVD	$333045, R2;MOVD	$3927, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	ee;e2:;ADD	$577, R6, R3;MOVBU	(R1)(R3), R3;TBZ	$1, R3, ec;ADD	$194, R5, R3;MOVHU	(R1)(R3), R3;MOVD	$8198, R6;TSTW	R6, R3;BNE	ec;ADD	$552, R5, R3;MOVW	(R1)(R3), R3;SUB	$17, R3, R3;CMPW	$2, R3;BLO	ec;MOVD	$65, R3;AND	R3, R4, R3;CMPW	$65, R3;BNE	ec;ADD	$224, R5, R3;MOVBU	(R1)(R3), R3;AND	$255, R3, R3;CMPW	$56, R3;BEQ	ec;MOVD	752(RSP), R3;MOVW	(R1)(R3), R3;TBNZ	$5, R3, ec;MOVD	$514, R4;TSTW	R3, R4;BEQ	ec;MOVD	464(RSP), R3;SUB	$88, R3, R3;MOVD	R3, 840(RSP);MOVW	ZR, (R1)(R3);SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	264(RSP), R1;CBZW	R1, e3
+MOVD	l0+8(FP), R1
+MOVD	ZR, R5;JMP	eb;e3:;MOVD	32(R0), R3
+MOVD	l0+8(FP), R1
+ADD	$265, R1, R4;MOVBU	(R3)(R4), R4;TBZ	$3, R4, e4;MOVD	ZR, R5;JMP	eb;e4:;MOVD	328(RSP), R4;CBNZ	R4, e5;MOVD	ZR, R5;JMP	e8;e5:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	328(RSP), R1;CMP	R2, R1;BHS	T;ADD	$88, R1, R2;MOVW	(R3)(R2), R2;CMPW	$2, R2;BEQ	e6;MOVD	ZR, R2;JMP	e7;e6:;ADD	$92, R1, R2;MOVW	(R3)(R2), R2;e7:;MOVW	R2, 216(RSP);MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R2
+MOVD	l0+8(FP), R1
+MOVD	328(RSP), R4;MOVW	216(RSP), R5;e8:;MOVD	·_consts+2288(SB), R6;MOVW	(R3)(R6), R6;CMPW	R6, R5;BNE	e9;MOVD	ZR, R5;JMP	ea;e9:;MOVW	R6, 212(RSP);MOVW	R5, 252(RSP);SUB	$1, R2, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5077(SB);MOVW 16(RSP), R0;AND	$2147483647, R0, R0;MOVW	212(RSP), R1;MOVW	252(RSP), R2;SUB	R2, R1, R1
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	R3, 848(RSP);MOVD	256(R2), R2;MOVD	R2, 528(RSP);STPW (R0, R1), 8(RSP);CALL Hp3(SB);MOVW 16(RSP), R0;MOVW	252(RSP), R1;ADD	R0, R1, R1
+MOVD	m+0(FP), R0
+MOVD	328(RSP), R4;MOVD	R1, R5;MOVD	848(RSP), R3;MOVD	528(RSP), R2
+MOVD	l0+8(FP), R1
+ea:;MOVD	840(RSP), R6;MOVW	R5, (R3)(R6);MOVD	464(RSP), R3;SUB	$88, R3, R5;eb:;SUB	$1, R2, R3;MOVD	R3, 256(R0);MOVD	R5, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p49·Fn10049(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	328(RSP), R1;JMP	bw;ec:;SUB	$1, R2, R2;MOVD	R2, 256(R0)
+MOVD	l0+8(FP), R1
+STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	328(RSP), R1;JMP	bw;ed:;MOVD	R3, R2;MOVD	304(RSP), R1;JMP	bv;ee:;HINT	$0;JMP	ee;ef:;HINT	$0;JMP	ef;eg:;HINT	$0;JMP	eg;eh:;JMP	eh;ei:;SUB	$1, R7, R7;ADD	$1, R6, R6;ADD	$1, R5, R5;ej:;SUB	$1, R3, R3;TBZ	$63, R3, ek;MOVD	R6, 560(RSP);MOVD	R5, 552(RSP);MOVD	R7, 496(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	648(RSP), R1;MOVD	864(RSP), R2;MOVD	448(RSP), R4;MOVD	552(RSP), R5;MOVD	560(RSP), R6;MOVD	496(RSP), R7;MOVD	R0, R3
+MOVD	m+0(FP), R0
+ek:;MOVBU	(R2)(R6), R8;MOVBU	(R2)(R5), R9;CMPW	R8, R9;BNE	el;CMP	$1, R7;BNE	ei;MOVD	ZR, R5;JMP	em;el:;SUB	R9, R8, R5;em:;MOVW	R5, 204(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6991(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVW	204(RSP), R1;CBNZW	R1, en;MOVD	R3, R2;MOVD	R4, R3;JMP	di;en:;MOVD	R3, R2;MOVD	R4, R3;JMP	dh;eo:;HINT	$0;JMP	eo;ep:;CMP	$63, R1;BLS	eq;MOVD	$-1, R1;JMP	ch;eq:;MOVD	24(R0), R9;CMP	R8, R9;BLS	T;SUB	$120, R7, R6;MOVD	ZR, (R4)(R6);SUB	$128, R7, R6;MOVD	ZR, (R4)(R6);SUB	$136, R7, R6;MOVD	ZR, (R4)(R6);SUB	$144, R7, R6;MOVD	R6, 720(RSP);MOVD	ZR, (R4)(R6);MOVD	ZR, (R4)(R8);SUB	$216, R7, R6;MOVD	ZR, (R4)(R6);SUB	$208, R7, R6;MOVD	ZR, (R4)(R6);SUB	$200, R7, R6;MOVD	ZR, (R4)(R6);SUB	$192, R7, R6;MOVD	ZR, (R4)(R6);SUB	$184, R7, R6;MOVD	ZR, (R4)(R6);SUB	$176, R7, R6;MOVD	ZR, (R4)(R6);SUB	$168, R7, R6;MOVD	ZR, (R4)(R6);SUB	$152, R7, R6;MOVD	R6, 712(RSP);MOVD	R1, (R4)(R6);SUB	$1, R5, R5;MOVD	R5, 256(R0);MOVD	$64, R2;MOVD	$2812992, R3;MOVD	R1, R4;MOVD	R8, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);MOVD R4, 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p96·Fn4472(SB);MOVD 48(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R5;MOVD	416(RSP), R6;MOVBU	(R5)(R6), R7;MOVD	256(R0), R8;CBZW	R7, er;MOVD	R5, 848(RSP);MOVD	R6, R1;JMP	et;er:;MOVD	R8, 528(RSP);MOVD	472(RSP), R4;SUB	$112, R4, R1;MOVD	R1, 576(RSP);MOVD	ZR, R2;MOVD	$112, R3;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);MOVD R3, 32(RSP);CALL Hp1(SB);MOVD	528(RSP), R4;SUB	$1, R4, R4
+MOVD	m+0(FP), R0
+MOVD	R4, 256(R0);MOVD	576(RSP), R1;STP (R0, R1), 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p95·Fn15674(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	472(RSP), R4;SUB	$152, R4, R2;MOVD	576(RSP), R1;MOVD	$8, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn15675(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	712(RSP), R6;MOVD	(R4)(R6), R3;SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVD	576(RSP), R1;MOVD	416(RSP), R2;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn15675(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R4;SUB	$1, R4, R4;MOVD	R4, 256(R0);MOVD	472(RSP), R4;SUB	$144, R4, R1;MOVD	576(RSP), R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p102·Fn15676(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R4;MOVD	256(R0), R5;MOVD	464(RSP), R6;SUB	$22, R6, R7;MOVD	ZR, (R4)(R7);SUB	$12, R6, R7;MOVD	$-1, R8;MOVB	R8, (R4)(R7);SUB	$14, R6, R7;MOVD	$512, R8;MOVH	R8, (R4)(R7);MOVD	448(RSP), R1;MOVD	$767, R7;MOVH	R7, (R4)(R1);MOVD	720(RSP), R7;MOVHU	(R4)(R7), R7;SUB	$11, R6, R8;MOVH	R7, (R4)(R8);MOVD	472(RSP), R7;SUB	$142, R7, R7;MOVBU	(R4)(R7), R7;SUB	$9, R6, R6;MOVB	R7, (R4)(R6);SUB	$1, R5, R4;MOVD	R4, 256(R0);MOVW	164(RSP), R4;CMPW	$0, R4;MOVD	632(RSP), R4;CSEL	EQ, R4, ZR, R3
+MOVD	l1+16(FP), R2
+STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn10139(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CMPW	$0, R0;CSETM	NE, R1;MOVD	R4, R0;MOVD	472(RSP), R7;JMP	ch;es:;MOVD	R4, R8;et:;SUB	$1, R8, R4;TBZ	$63, R4, eu;MOVW	R7, 272(RSP);MOVD	R6, 656(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	416(RSP), R1;MOVD	848(RSP), R5;MOVD	656(RSP), R6;MOVW	272(RSP), R7;MOVD	R0, R4
+MOVD	m+0(FP), R0
+eu:;SUB	$65, R7, R8;AND	$255, R8, R8;CMPW	$25, R8;BHI	ev;MOVD	24(R0), R8;CMP	R8, R6;BHS	T;ORR	$32, R7, R7;MOVB	R7, (R5)(R6);ev:;ADD	$1, R6, R6;MOVD	24(R0), R7;CMP	R6, R7;BLS	T;MOVBU	(R5)(R6), R7;CBNZW	R7, es;MOVD	R4, R8;JMP	er;ew:;ADD	$1, R1, R1;ex:;SUB	$1, R5, R5;TBZ	$63, R5, ey;MOVD	R1, 696(RSP);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	696(RSP), R1;MOVD	848(RSP), R4;MOVW	164(RSP), R6;MOVD	472(RSP), R7;MOVD	416(RSP), R8;MOVD	$2812992, R9;MOVD	616(RSP), R10;MOVD	R0, R5
+MOVD	m+0(FP), R0
+ey:;CMP	R10, R1;BHS	ez;ADD	R1, R9, R11;MOVD	24(R0), R12;CMP	R11, R12;BLS	T;MOVBU	(R4)(R11), R11;CMPW	$46, R11;BNE	ew;JMP	ep;ez:;MOVD	R10, R1;JMP	ep;f0:;HINT	$0;JMP	f0;f1:;SUB	$1, R7, R7;ADD	$1, R6, R6;ADD	$1, R5, R5;f2:;SUB	$1, R3, R3;TBZ	$63, R3, f3;MOVD	R6, 600(RSP);MOVD	R5, 592(RSP);MOVD	R7, 512(RSP);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	672(RSP), R1;MOVD	848(RSP), R2;MOVD	448(RSP), R4;MOVD	592(RSP), R5;MOVD	600(RSP), R6;MOVD	512(RSP), R7;MOVD	R0, R3
+MOVD	m+0(FP), R0
+f3:;MOVBU	(R2)(R6), R8;MOVBU	(R2)(R5), R9;CMPW	R8, R9;BNE	f4;CMP	$1, R7;BNE	f1;MOVD	ZR, R5;JMP	f5;f4:;SUB	R9, R8, R5;f5:;MOVW	R5, 236(RSP);SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn6991(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R4;MOVW	236(RSP), R1;CBNZW	R1, f6;MOVD	R3, R2;MOVD	R4, R3;JMP	by;f6:;MOVD	R3, R2;MOVD	R4, R3;JMP	bu;f7:;HINT	$0;JMP	f7;f8:;JMP	f8;f9:;HINT	$0;JMP	f9;T:;CALL Toob(SB)
+RET
+
+TEXT ·Fn9976(SB), $560-28
+NO_LOCAL_POINTERS
+MOVD m+0(FP), R0
+MOVD l0+8(FP), R1
+MOVW l1+16(FP), R2
+MOVW l2+20(FP), R3
+MOVD	256(R0), R6;TBZ	$63, R6, a0;MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0
+MOVD	l0+8(FP), R1
+MOVW	l1+16(FP), R2
+MOVW	l2+20(FP), R3
+MOVD	R0, R6
+MOVD	m+0(FP), R0
+a0:;MOVD	32(R0), R7;MOVD	64(R0), R8;MOVD	R8, 296(RSP);SUB	$304, R8, R5;MOVD	R5, 312(RSP);MOVD	R5, 64(R0);MOVD	·_consts+2424(SB), R9;MOVW	(R7)(R9), R9;CBZW	R9, a4;MOVD	·_consts+192(SB), R4;MOVD	(R7)(R4), R4;CMP	R4, R1;BLO	a1;MOVD	·_consts+200(SB), R4;MOVD	(R7)(R4), R4;CMP	R4, R1;BLO	a2;a1:;MOVD	·_consts+1280(SB), R4;MOVD	(R7)(R4), R4;MOVD	$4294967296, R9;CMP	R9, R1;CSEL	LO, R4, ZR, R4;CMP	$4095, R1;CSEL	HI, R4, ZR, R4;ADD	R4, R1, R4;JMP	a3;a2:;MOVD	R1, R4;a3:;SUB	$48, R8, R9;MOVD	24(R0), R10;CMP	R9, R10;BLS	T;MOVW	R2, (R7)(R9);MOVD	24(R0), R9;CMP	R5, R9;BLS	T;SUB	$56, R8, R9;MOVD	R4, (R7)(R9);SUB	$64, R8, R4;MOVD	$82882, R9;MOVD	R9, (R7)(R4);MOVD	64(R0), R4;SUB	$16, R4, R9;MOVD	R9, 64(R0);MOVD	24(R0), R10;CMP	R9, R10;BLS	T;MOVD	R4, 288(RSP);SUB	$64, R8, R2;SUB	$8, R4, R3;MOVD	R2, (R7)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	$515753, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;MOVD	288(RSP), R3;MOVD	R3, 64(R0)
+MOVD	l0+8(FP), R1
+MOVW	l1+16(FP), R2
+MOVW	l2+20(FP), R3
+MOVD	312(RSP), R5;MOVD	296(RSP), R8;a4:;MOVD	24(R0), R9;CMP	R9, R1;BHS	T;ADD	$30, R1, R10;ADD	$80, R1, R11;ADD	$16, R1, R12;MOVD	(R7)(R12), R12;MOVW	R2, R13;ADD	R12, R13, R12;MOVHU	(R7)(R10), R10;MOVD	(R7)(R11), R11;CMP	R12, R9;BLS	T;MOVD	R11, 280(RSP);MOVBU	(R7)(R12), R9;CMPW	$130, R9;MOVD	$28, R9;MOVD	$24, R12;CSEL	EQ, R9, R12, R9;CMPW	$27, R3;CSEL	HI, R9, R12, R9;MOVD	(R7)(R1), R12;CBNZ	R12, a5;ADD	$24, R1, R12;MOVW	(R7)(R12), R12;ADD	R2, R9, R9;CMPW	R9, R12;BGE	a8;MOVD	·_consts+2528(SB), R2;MOVD	(R7)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R7)(R2);CBZ	R11, br;MOVD	24(R0), R2;CMP	R2, R11;BHS	T;ADD	$2064, R11, R3;MOVD	(R7)(R3), R3;CBZ	R3, br;CMP	R2, R3;BHS	T;ADD	$112, R3, R2;MOVD	(R7)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R7)(R2);JMP	br;a5:;TBZ	$6, R10, a6;ADD	$24, R1, R12;MOVW	(R7)(R12), R12;ADD	R2, R9, R14;CMPW	R14, R12;BGE	a6;MOVD	R13, 496(RSP);MOVW	R9, 136(RSP);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	R14, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn12455(SB);MOVD 32(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;CBZ	R0, bs;MOVD	24(R3), R6;CMP	R6, R0;BHS	T;ADD	$30, R0, R8;MOVHU	(R4)(R8), R10
+MOVW	l1+16(FP), R2
+MOVW	l2+20(FP), R3
+MOVD	296(RSP), R8;MOVW	136(RSP), R9;MOVD	280(RSP), R11;MOVD	496(RSP), R13;MOVD	R0, R1;MOVD	R4, R7;MOVD	R5, R6
+MOVD	m+0(FP), R0
+MOVD	312(RSP), R5;a6:;MOVD	24(R0), R12;ADD	R2, R9, R9;CMP	R12, R1;BHS	T;ADD	$24, R1, R12;MOVW	(R7)(R12), R12;TBNZ	$0, R10, a7;CMPW	R9, R12;BGE	a8;MOVD	·_consts+2432(SB), R2;MOVD	(R7)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R7)(R2);JMP	br;a7:;CMPW	R9, R12;BLT	bq;a8:;TBNZ	$0, R10, a9;ADD	$224, R1, R9;JMP	aa;a9:;MOVD	24(R0), R9;CMP	R9, R1;BHS	T;ADD	$32, R1, R10;MOVD	(R7)(R10), R9;aa:;CBZ	R9, bp;MOVD	24(R0), R9;CMP	R9, R1;BHS	T;ADD	$16, R1, R10;MOVD	(R7)(R10), R10;ADD	R13, R10, R12;CMP	R12, R9;BLS	T;MOVBU	(R7)(R12), R13;SUB	$130, R13, R14;CMPW	$1, R14;BGT	bi;MOVD	R12, 240(RSP);MOVD	R7, 544(RSP);CMPW	$130, R13;BNE	b3;CBZ	R11, ab;CMP	R9, R11;BHS	T;ADD	$2064, R11, R13;MOVD	(R7)(R13), R13;CBZ	R13, ab;CMP	R9, R13;BHS	T;ADD	$376, R13, R9;MOVD	(R7)(R9), R13;ADD	$1, R13, R13;MOVD	R13, (R7)(R9);ab:;CMPW	$24, R3;BNE	b1;MOVD	24(R0), R9;CMP	R5, R9;BLS	T;SUB	$24, R8, R9;MOVD	R9, 536(RSP);MOVW	ZR, (R7)(R9);SUB	$32, R8, R13;MOVD	R13, 528(RSP);MOVD	ZR, (R7)(R13);SUB	$40, R8, R14;MOVD	ZR, (R7)(R14);MOVD	·_consts+2536(SB), R15;MOVW	(R7)(R15), R15;CBZW	R15, b0;MOVD	24(R0), R4;CMP	R4, R10;BHS	T;ADD	$8, R10, R5;MOVBU	(R7)(R5), R5;CMPW	$254, R5;BNE	ac;ADD	$9, R10, R5;MOVB	(R7)(R5), R5;CMNW	$64, R5;BLT	ad;JMP	az;ac:;CMPW	$255, R5;BNE	az;ADD	$9, R10, R5;MOVBU	(R7)(R5), R5;AND	$240, R5, R15;CMPW	$48, R15;BEQ	az;AND	$15, R5, R5;CMPW	$2, R5;BNE	az;ad:;MOVD	R14, 520(RSP);ADD	$8, R12, R5;ADD	$8, R12, R2;MOVD	R2, 192(RSP);MOVW	(R7)(R5), R5;CBNZW	R5, ah;ADD	$12, R12, R5;MOVW	(R7)(R5), R5;CBNZW	R5, ah;ADD	$16, R12, R5;MOVW	(R7)(R5), R5;CBNZW	R5, ah;ADD	$20, R12, R5;MOVW	(R7)(R5), R5;CBNZW	R5, ah;ADD	$32, R10, R4;MOVD	(R7)(R4), R4;SUB	$8, R8, R5;MOVD	R4, (R7)(R5);ADD	$24, R10, R4;MOVD	(R7)(R4), R4;SUB	$16, R8, R5;MOVD	R4, (R7)(R5);MOVD	·_consts+2312(SB), R4;SUB	$16, R8, R5;MOVW	(R7)(R4), R4;CBZW	R4, ag;MOVBU	(R7)(R5), R4;CMPW	$254, R4;BNE	ae;SUB	$15, R8, R4;MOVB	(R7)(R4), R4;CMNW	$64, R4;BLT	af;JMP	ag;ae:;CMPW	$255, R4;BNE	ag;SUB	$15, R8, R4;MOVBU	(R7)(R4), R4;AND	$15, R4, R10;AND	$240, R4, R4;CMPW	$48, R4;CSET	NE, R4;CMPW	$2, R10;CSET	EQ, R15;TSTW	R4, R15;BNE	af;CMPW	$1, R10;BNE	ag;af:;SUB	$14, R8, R4;MOVH	ZR, (R7)(R4);ag:;MOVD	24(R0), R4;CMP	R5, R4;BLS	T;MOVD	·_consts+2336(SB), R10;CMP	R4, R10;BHS	T;MOVD	$16, R1;MOVD	$602060, R3;JMP	fk;ah:;MOVW	(R7)(R2), R5;CBNZW	R5, ai;ADD	$12, R12, R5;MOVW	(R7)(R5), R5;CBNZW	R5, al;ADD	$16, R12, R5;MOVW	(R7)(R5), R5;CBNZW	R5, al;ADD	$20, R12, R5;MOVW	(R7)(R5), R5;MOVD	$16777216, R10;CMPW	R10, R5;BNE	al;CMP	R4, R11;BHS	T;ADD	$190, R11, R4;MOVBU	(R7)(R4), R4;TBNZ	$3, R4, ay;JMP	ay;ai:;AND	$255, R5, R10;CMPW	$254, R10;BNE	aj;UBFX	$8, R5, $24, R3;UBFX	$8, R5, $8, R4;MOVB	R3, R3;CMPW	$191, R4;MOVD	$5, R4;MOVD	$14, R5;CSEL	HI, R4, R5, R4;CMNW	$64, R3;MOVD	$2, R3;CSEL	LT, R3, R4, R3;JMP	an;aj:;CMPW	$255, R10;BNE	al;UBFX	$8, R5, $4, R3;SUB	$1, R3, R3;CMPW	$5, R3;BHS	ak;MOVW	R3, R3;CMP	R4, R3;BHS	T;MOVD	·_consts+2304(SB), R4;ADD	R3, R4, R4;MOVBU	(R7)(R4), R3;JMP	an;ak:;MOVD	$14, R3;JMP	an;al:;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$602028, R1;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, am;MOVD	32(R4), R2;MOVD	240(RSP), R7;ADD	$23, R7, R8;MOVBU	(R2)(R8), R2;CMPW	$1, R2;MOVD	$2, R2;MOVD	$14, R8;CSEL	EQ, R2, R8, R3;MOVD	R4, R0;MOVD	280(RSP), R11;MOVD	R5, R6;JMP	an;am:;MOVD	R4, R0;MOVD	280(RSP), R11;MOVD	R5, R6;MOVD	$14, R3;an:;MOVW	R3, 144(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R11, R1;STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	280(RSP), R1;CMP	R2, R1;BHS	T;ADD	$2064, R1, R4;MOVD	256(R0), R5;MOVD	(R3)(R4), R4;CBZ	R4, ax;MOVW	144(RSP), R6;CMPW	$1, R6;BNE	ao;MOVD	$4, R6;JMP	aq;ao:;CMPW	$2, R6;BNE	ap;MOVD	$8, R6;JMP	aq;ap:;CMPW	$5, R6;BNE	ar;MOVD	$20, R6;aq:;ADD	R4, R6, R4;CMP	R4, R2;BLS	T;MOVW	(R3)(R4), R2;JMP	as;ar:;MOVD	ZR, R2;as:;MOVW	R2, 156(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2312(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBNZW	R3, at;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R4, R6;MOVD	R2, R7;MOVD	192(RSP), R2;JMP	ay;at:;MOVD	192(RSP), R5;MOVBU	(R2)(R5), R6;CMPW	$254, R6;BNE	au;MOVD	240(RSP), R6;ADD	$9, R6, R7;MOVB	(R2)(R7), R7;CMNW	$64, R7;BLT	av;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	R6, R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R4, R6;MOVD	R2, R7;MOVD	R5, R2;JMP	ay;au:;CMPW	$255, R6;BNE	aw;MOVD	240(RSP), R6;ADD	$9, R6, R7;MOVBU	(R2)(R7), R7;AND	$15, R7, R8;AND	$240, R7, R7;CMPW	$48, R7;CSET	NE, R7;CMPW	$2, R8;CSET	EQ, R9;TSTW	R7, R9;BNE	av;CMPW	$1, R8;BEQ	av;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	R6, R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R4, R6;MOVD	R2, R7;MOVD	R5, R2;JMP	ay;av:;MOVW	156(RSP), R8;AND	$65280, R8, R9;UBFX	$8, R9, $24, R9;ORR	R8<<8, R9, R8;ADD	$10, R6, R9;MOVH	R8, (R2)(R9);MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	R6, R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R4, R6;MOVD	R2, R7;MOVD	R5, R2;JMP	ay;aw:;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R4, R6;MOVD	R2, R7;MOVD	R5, R2;JMP	ay;ax:;SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;MOVD	192(RSP), R2;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;ay:;MOVD	$1, R1;JMP	ea;az:;SUB	$1, R6, R2;MOVD	R2, 256(R0);ADD	$8, R10, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	280(RSP), R5;CMP	R3, R5;BHS	T;MOVD	256(R2), R6;ADD	$32, R5, R7;MOVD	(R4)(R7), R7;MOVD	296(RSP), R8;SUB	$272, R8, R9;MOVD	R7, (R4)(R9);SUB	$280, R8, R7;MOVD	R0, (R4)(R7);SUB	$288, R8, R7;MOVD	$69115, R9;MOVD	R9, (R4)(R7);SUB	$1, R6, R6;MOVD	R6, 256(R2);SUB	$288, R8, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1998320, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;JMP	dx;b0:;MOVD	24(R0), R10;CMP	R10, R11;BHS	T;ADD	$32, R11, R9;MOVD	(R7)(R9), R9;SUB	$296, R8, R8;MOVD	R9, (R7)(R8);MOVD	$69115, R8;MOVD	R8, (R7)(R5);SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1998288, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;JMP	dx;b1:;CMPW	$28, R3;BHS	b2;MOVD	ZR, R1;JMP	bt;b2:;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	R2, R4;MOVD	R3, R5;MOVD	R10, R2;MOVD	R1, R3;MOVD	R11, R1;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);STPW (R4, R5), 40(RSP);CALL github·com∕goccy∕xnuwasm2go∕p41·Fn9978(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R5;MOVD	R6, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;b3:;CMPW	$131, R13;BNE	bo;CBZ	R11, b4;CMP	R9, R11;BHS	T;ADD	$2064, R11, R13;MOVD	(R7)(R13), R13;CBZ	R13, b4;CMP	R9, R13;BHS	T;ADD	$384, R13, R9;MOVD	(R7)(R9), R13;ADD	$1, R13, R13;MOVD	R13, (R7)(R9);b4:;MOVD	·_consts+2536(SB), R9;MOVW	(R7)(R9), R9;CBZW	R9, bh;MOVD	24(R0), R2;CMP	R2, R11;BHS	T;ADD	$190, R11, R3;MOVBU	(R7)(R3), R4;TBNZ	$3, R4, bg;ADD	$117, R1, R4;MOVBU	(R7)(R4), R4;TBNZ	$5, R4, bf;CMP	R5, R2;BLS	T;SUB	$8, R8, R2;MOVD	ZR, (R7)(R2);SUB	$16, R8, R4;MOVD	ZR, (R7)(R4);MOVD	24(R0), R5;CMP	R5, R10;BHS	T;ADD	$8, R10, R5;MOVD	(R7)(R5), R5;SUB	$40, R8, R9;MOVD	R5, (R7)(R9);ADD	$16, R10, R5;MOVD	(R7)(R5), R5;SUB	$32, R8, R13;MOVD	R5, (R7)(R13);MOVD	·_consts+2312(SB), R5;MOVW	(R7)(R5), R5;CBZW	R5, b7;SUB	$40, R8, R5;MOVBU	(R7)(R5), R5;CMPW	$254, R5;BNE	b5;SUB	$39, R8, R5;MOVB	(R7)(R5), R5;CMNW	$64, R5;BLT	b6;JMP	b7;b5:;CMPW	$255, R5;BNE	b7;SUB	$39, R8, R5;MOVBU	(R7)(R5), R5;AND	$15, R5, R14;AND	$240, R5, R5;CMPW	$48, R5;CSET	NE, R5;CMPW	$2, R14;CSET	EQ, R15;TSTW	R5, R15;BNE	b6;CMPW	$1, R14;BNE	b7;b6:;SUB	$38, R8, R5;MOVH	ZR, (R7)(R5);b7:;SUB	$39, R8, R5;MOVB	(R7)(R5), R5;MOVBU	(R7)(R9), R14;ADD	$8, R10, R1;CMPW	$254, R14;BNE	b8;CMNW	$64, R5;BLT	ba;b8:;CMPW	$255, R14;BNE	b9;AND	$240, R5, R14;CMPW	$48, R14;BEQ	b9;AND	$15, R5, R5;CMPW	$2, R5;BEQ	ba;b9:;MOVW	(R7)(R9), R5;CBNZW	R5, be;SUB	$36, R8, R5;MOVW	(R7)(R5), R5;CBNZW	R5, be;MOVW	(R7)(R13), R5;CBNZW	R5, be;SUB	$28, R8, R5;MOVW	(R7)(R5), R5;CBNZW	R5, be;ba:;ADD	$32, R10, R5;MOVD	(R7)(R5), R5;MOVD	R5, (R7)(R2);ADD	$24, R10, R2;MOVD	(R7)(R2), R2;MOVD	R2, (R7)(R4);MOVD	·_consts+2312(SB), R2;SUB	$16, R8, R4;MOVW	(R7)(R2), R2;CBZW	R2, bd;MOVBU	(R7)(R4), R2;CMPW	$254, R2;BNE	bb;SUB	$15, R8, R2;MOVB	(R7)(R2), R2;CMNW	$64, R2;BLT	bc;JMP	bd;bb:;CMPW	$255, R2;BNE	bd;SUB	$15, R8, R2;MOVBU	(R7)(R2), R2;AND	$15, R2, R5;AND	$240, R2, R2;CMPW	$48, R2;CSET	NE, R2;CMPW	$2, R5;CSET	EQ, R14;TSTW	R2, R14;BNE	bc;CMPW	$1, R5;BNE	bd;bc:;SUB	$14, R8, R2;MOVH	ZR, (R7)(R2);bd:;ADD	$8, R12, R2;MOVBU	(R7)(R2), R2;CMPW	$255, R2;BNE	by;ADD	$8, R12, R2;MOVD	24(R0), R5;CMP	R2, R5;BLS	T;CMP	R4, R5;BLS	T;MOVD	R10, 216(RSP);MOVD	R3, 536(RSP);MOVD	R9, 528(RSP);MOVD	R13, 520(RSP);MOVD	R1, 352(RSP);MOVD	R2, 256(RSP);MOVD	R2, R5;MOVD	$16, R14;JMP	c0;be:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	280(RSP), R5;ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	296(RSP), R6;SUB	$80, R6, R7;MOVD	R5, (R3)(R7);SUB	$88, R6, R5;MOVD	R0, (R3)(R5);SUB	$96, R6, R5;MOVD	$87634, R7;MOVD	R7, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$96, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1998816, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R5;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;bf:;MOVD	ZR, R1;JMP	bt;bg:;MOVD	ZR, R1;JMP	bt;bh:;MOVD	24(R0), R9;CMP	R9, R11;BHS	T;ADD	$32, R11, R10;MOVD	(R7)(R10), R10;CMP	R5, R9;BLS	T;SUB	$200, R8, R9;MOVD	R10, (R7)(R9);SUB	$208, R8, R9;MOVD	$87634, R10;MOVD	R10, (R7)(R9);SUB	$1, R6, R6;MOVD	R6, 256(R0);SUB	$208, R8, R5;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1998784, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R6
+MOVD	256(R6), R5;MOVD	R6, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;bi:;CMPW	$132, R13;BNE	bl;CBNZ	R11, bj;MOVD	ZR, R1;JMP	bt;bj:;CMP	R9, R11;BHS	T;ADD	$2064, R11, R2;MOVD	(R7)(R2), R2;CBNZ	R2, bk;MOVD	ZR, R1;JMP	bt;bk:;CMP	R9, R2;BHS	T;ADD	$392, R2, R1;MOVD	(R7)(R1), R2;ADD	$1, R2, R2;MOVD	R2, (R7)(R1);MOVD	ZR, R1;JMP	bt;bl:;CMPW	$143, R13;BNE	bo;CBNZ	R11, bm;MOVD	ZR, R1;JMP	bt;bm:;CMP	R9, R11;BHS	T;ADD	$2064, R11, R2;MOVD	(R7)(R2), R2;CBNZ	R2, bn;MOVD	ZR, R1;JMP	bt;bn:;CMP	R9, R2;BHS	T;ADD	$384, R2, R1;MOVD	(R7)(R1), R2;ADD	$1, R2, R2;MOVD	R2, (R7)(R1);MOVD	ZR, R1;JMP	bt;bo:;MOVD	ZR, R1;JMP	bt;bp:;MOVD	·_consts+2520(SB), R1;MOVD	(R7)(R1), R2;ADD	$1, R2, R2;MOVD	R2, (R7)(R1);MOVD	$257, R1;JMP	bt;bq:;MOVD	·_consts+2432(SB), R2;MOVD	(R7)(R2), R3;ADD	$1, R3, R3;MOVD	R3, (R7)(R2);br:;CBNZ	R1, bw;JMP	bu;bs:;MOVD	·_consts+2432(SB), R1;MOVD	(R4)(R1), R2;ADD	$1, R2, R2;MOVD	R2, (R4)(R1);MOVD	R3, R0;MOVD	296(RSP), R8;MOVD	$257, R1;MOVD	R5, R6;bt:;MOVD	R8, 64(R0);MOVD	R6, 256(R0);MOVD	R1, R0
+MOVW R0, r0+24(FP)
+RET	(R30)
+bu:;MOVD	$257, R1;JMP	bt;bv:;MOVD	296(RSP), R8;MOVD	R3, R6;MOVD	R0, R1;MOVD	R2, R0;bw:;SUB	$1, R6, R2;TBZ	$63, R2, bx;MOVD	R1, 384(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	384(RSP), R1;MOVD	R0, R2
+MOVD	m+0(FP), R0
+bx:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn12418(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZ	R0, bv;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	R3, R6;JMP	bu;by:;SUB	$1, R6, R2;MOVD	R2, 256(R0);ADD	$24, R10, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	280(RSP), R5;ADD	$32, R5, R5;MOVD	(R3)(R5), R5;MOVD	296(RSP), R6;SUB	$112, R6, R7;MOVD	R5, (R3)(R7);SUB	$120, R6, R5;MOVD	R0, (R3)(R5);SUB	$128, R6, R5;MOVD	$87634, R7;MOVD	R7, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$128, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$1, R3;MOVD	$1998864, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;MOVD	296(RSP), R8;MOVD	ZR, R1;JMP	bt;bz:;SUB	$1, R14, R14;ADD	$1, R2, R2;ADD	$1, R4, R4;c0:;SUB	$1, R6, R6;TBZ	$63, R6, c1;MOVD	R2, 448(RSP);MOVD	R4, 440(RSP);MOVD	R14, 344(RSP);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	352(RSP), R1;MOVD	448(RSP), R2;MOVD	536(RSP), R3;MOVD	440(RSP), R4;MOVD	256(RSP), R5;MOVD	544(RSP), R7;MOVD	296(RSP), R8;MOVD	528(RSP), R9;MOVD	216(RSP), R10;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	520(RSP), R13;MOVD	344(RSP), R14;MOVD	R0, R6
+MOVD	m+0(FP), R0
+c1:;MOVBU	(R7)(R2), R15;MOVBU	(R7)(R4), R16;CMPW	R15, R16;BNE	c2;CMP	$1, R14;BNE	bz;MOVD	ZR, R14;c2:;CMPW	$0, R14;MOVD	$-1, R2;CSEL	NE, R14, R2, R2;MOVD	$4294967295, R4;CMP	R4, R14;CSEL	HI, R2, R14, R2;CBNZW	R2, by;CBNZ	R11, c3;MOVD	ZR, R2;JMP	c9;c3:;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R11, R1;STP (R0, R1), 8(RSP);CALL Fn6649(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	280(RSP), R1;ADD	$144, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, c5;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;MOVD	352(RSP), R1;MOVD	536(RSP), R3;MOVD	256(RSP), R5;MOVD	296(RSP), R8;MOVD	528(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	520(RSP), R13;MOVD	ZR, R2;JMP	c9;c4:;MOVD	280(RSP), R1;c5:;MOVD	R2, 184(RSP);SUB	$1, R4, R3;TBZ	$63, R3, c6;MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	184(RSP), R2;MOVD	R0, R3
+MOVD	m+0(FP), R0
+c6:;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1140(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	184(RSP), R1;CMP	R2, R1;BHS	T;ADD	$24, R1, R4;MOVD	(R3)(R4), R4;CMP	R2, R4;BHS	T;ADD	$1, R4, R5;MOVBU	(R3)(R5), R5;MOVD	256(R0), R6;CMPW	$30, R5;BNE	c7;ADD	$8, R4, R5;MOVBU	(R3)(R5), R5;CMPW	$254, R5;BNE	c7;ADD	$9, R4, R4;MOVB	(R3)(R4), R4;CMNW	$65, R4;BGT	c7;ADD	$264, R1, R4;MOVW	(R3)(R4), R3;TSTW	$7, R3;BEQ	c8;c7:;SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	184(RSP), R3;ADD	$56, R3, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R2;CBNZ	R2, c4;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	280(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;MOVD	352(RSP), R1;MOVD	536(RSP), R3;MOVD	256(RSP), R5;MOVD	296(RSP), R8;MOVD	528(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	520(RSP), R13;MOVD	ZR, R2;JMP	c9;c8:;SUB	$1, R6, R3;MOVD	R3, 256(R0);ADD	$16, R1, R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15618(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	184(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	280(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6645(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;MOVD	352(RSP), R1;MOVD	536(RSP), R3;MOVD	256(RSP), R5;MOVD	296(RSP), R8;MOVD	528(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	520(RSP), R13;MOVD	184(RSP), R2;c9:;CBNZ	R2, ca;MOVW	(R7)(R9), R2;CBNZW	R2, cg;SUB	$36, R8, R2;MOVW	(R7)(R2), R2;CBNZW	R2, cg;MOVW	(R7)(R13), R2;CBNZW	R2, cg;SUB	$28, R8, R2;MOVW	(R7)(R2), R2;CBNZW	R2, cg;MOVD	ZR, R1;JMP	bt;ca:;MOVD	R2, 176(RSP);SUB	$1, R6, R3;MOVD	R3, 256(R0);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	352(RSP), R4;CMP	R4, R2;BLS	T;MOVD	176(RSP), R1;ADD	$120, R1, R5;CMP	R5, R2;BLS	T;MOVD	R3, 544(RSP);MOVD	256(R0), R2;MOVD	$16, R6;JMP	cc;cb:;SUB	$1, R6, R6;ADD	$1, R4, R4;ADD	$1, R5, R5;cc:;SUB	$1, R2, R2;TBZ	$63, R2, cd;MOVD	R4, 432(RSP);MOVD	R5, 424(RSP);MOVD	R6, 336(RSP);MOVD	R2, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	176(RSP), R1;MOVD	544(RSP), R3;MOVD	432(RSP), R4;MOVD	424(RSP), R5;MOVD	336(RSP), R6;MOVD	R0, R2
+MOVD	m+0(FP), R0
+cd:;MOVBU	(R3)(R4), R7;MOVBU	(R3)(R5), R8;CMPW	R7, R8;BNE	ce;CMP	$1, R6;BNE	cb;MOVD	ZR, R6;ce:;MOVD	R6, 328(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	176(RSP), R2;ADD	$16, R2, R1;MOVD	328(RSP), R2;CMPW	$0, R2;MOVD	$-1, R3;CSEL	NE, R2, R3, R3;MOVD	$4294967295, R4;CMP	R4, R2;CSEL	HI, R3, R2, R2;MOVW	R2, 132(RSP);MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn15623(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	256(R2), R3;CBNZW	R0, cf;SUB	$1, R3, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	176(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6321(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	R0, R2;cf:;MOVW	132(RSP), R0;CBZW	R0, d2;MOVD	R2, R0;MOVD	256(RSP), R5;MOVD	R3, R6;cg:;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R5, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	280(RSP), R5;ADD	$32, R5, R5;MOVD	R5, 528(RSP);MOVD	(R3)(R5), R5;MOVD	296(RSP), R6;SUB	$144, R6, R7;MOVD	R5, (R3)(R7);SUB	$152, R6, R5;MOVD	R0, (R3)(R5);SUB	$160, R6, R5;MOVD	$87634, R7;MOVD	R7, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);SUB	$160, R6, R5;MOVD	R2, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$2, R3;MOVD	$1998912, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	256(RSP), R4;MOVW	(R2)(R4), R5;CBZW	R5, ch;MOVD	240(RSP), R6;JMP	ci;ch:;MOVD	240(RSP), R6;ADD	$12, R6, R7;MOVW	(R2)(R7), R7;CBNZW	R7, ci;ADD	$16, R6, R7;MOVW	(R2)(R7), R7;CBNZW	R7, ci;ADD	$20, R6, R7;MOVW	(R2)(R7), R7;CBNZW	R7, ci;MOVD	R3, R4;JMP	d1;ci:;CBZW	R5, cl;AND	$255, R5, R7;CMPW	$254, R7;BNE	cj;UBFX	$8, R5, $24, R2;UBFX	$8, R5, $8, R5;MOVB	R2, R2;CMPW	$191, R5;MOVD	$5, R5;MOVD	$14, R7;CSEL	HI, R5, R7, R5;CMNW	$64, R2;MOVD	$2, R2;CSEL	LT, R2, R5, R2;JMP	co;cj:;CMPW	$255, R7;BNE	cm;UBFX	$8, R5, $4, R5;SUB	$1, R5, R5;CMPW	$5, R5;BHS	ck;MOVD	24(R0), R7;MOVW	R5, R5;CMP	R7, R5;BHS	T;MOVD	·_consts+2304(SB), R7;ADD	R5, R7, R5;MOVBU	(R2)(R5), R2;JMP	co;ck:;MOVD	$14, R2;JMP	co;cl:;ADD	$12, R6, R5;MOVW	(R2)(R5), R5;CBNZW	R5, cm;ADD	$16, R6, R5;MOVW	(R2)(R5), R5;CBNZW	R5, cm;ADD	$20, R6, R5;MOVW	(R2)(R5), R5;MOVD	$16777216, R7;CMPW	R7, R5;BEQ	cz;cm:;SUB	$1, R3, R5;MOVD	R5, 256(R0);MOVD	$602028, R1;MOVD	R4, R2;MOVD	$15, R3;STP (R0, R1), 8(RSP);STP (R2, R3), 24(RSP);CALL Fn4455(SB);MOVW 40(RSP), R0
+MOVD	m+0(FP), R4
+MOVD	256(R4), R5;CBNZW	R0, cn;MOVD	32(R4), R6;MOVD	240(RSP), R7;ADD	$23, R7, R8;MOVBU	(R6)(R8), R6;CMPW	$1, R6;MOVD	$2, R6;MOVD	$14, R8;CSEL	EQ, R6, R8, R2;MOVD	R4, R0;MOVD	R5, R3;JMP	co;cn:;MOVD	R4, R0;MOVD	R5, R3;MOVD	$14, R2;co:;MOVW	R2, 140(RSP);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	280(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn6666(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	280(RSP), R1;ADD	$2064, R1, R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, cy;MOVW	140(RSP), R5;CMPW	$1, R5;BNE	cp;MOVD	$4, R5;JMP	cr;cp:;CMPW	$2, R5;BNE	cq;MOVD	$8, R5;JMP	cr;cq:;CMPW	$5, R5;BNE	cs;MOVD	$20, R5;cr:;ADD	R3, R5, R3;MOVD	24(R0), R5;CMP	R3, R5;BLS	T;MOVW	(R2)(R3), R2;JMP	ct;cs:;MOVD	ZR, R2;ct:;MOVW	R2, 148(RSP);SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2312(SB), R3;MOVD	256(R0), R4;MOVW	(R2)(R3), R3;CBNZW	R3, cu;MOVD	256(RSP), R3;MOVD	240(RSP), R5;JMP	d1;cu:;MOVD	256(RSP), R3;MOVBU	(R2)(R3), R5;CMPW	$254, R5;BNE	cv;MOVD	240(RSP), R5;ADD	$9, R5, R6;MOVB	(R2)(R6), R6;CMNW	$64, R6;BLT	cw;JMP	d1;cv:;CMPW	$255, R5;BNE	cx;MOVD	240(RSP), R5;ADD	$9, R5, R6;MOVBU	(R2)(R6), R6;AND	$15, R6, R7;AND	$240, R6, R6;CMPW	$48, R6;CSET	NE, R6;CMPW	$2, R7;CSET	EQ, R8;TSTW	R6, R8;BNE	cw;CMPW	$1, R7;BNE	d1;cw:;MOVW	148(RSP), R6;AND	$65280, R6, R7;UBFX	$8, R7, $24, R7;ORR	R6<<8, R7, R6;ADD	$10, R5, R7;MOVH	R6, (R2)(R7);JMP	d1;cx:;MOVD	240(RSP), R5;JMP	d1;cy:;SUB	$1, R4, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn6668(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;MOVD	240(RSP), R5;MOVD	R3, R4;MOVD	256(RSP), R3;JMP	d1;cz:;MOVD	536(RSP), R5;MOVBU	(R2)(R5), R2;TBZ	$3, R2, d0;MOVD	R6, R5;MOVD	R3, R4;MOVD	256(RSP), R3;JMP	d1;d0:;MOVD	R3, R4;d1:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2544(SB), R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBNZ	R3, d8;JMP	d3;d2:;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R3, R6;JMP	bt;d3:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	·_consts+2312(SB), R4;MOVD	256(R2), R5;MOVW	(R3)(R4), R4;CBZW	R4, d6;MOVD	256(RSP), R1;MOVBU	(R3)(R1), R1;CMPW	$254, R1;BNE	d4;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVB	(R3)(R4), R4;CMNW	$64, R4;BLT	d5;JMP	d6;d4:;CMPW	$255, R1;BNE	d6;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVBU	(R3)(R4), R4;AND	$15, R4, R6;AND	$240, R4, R4;CMPW	$48, R4;CSET	NE, R4;CMPW	$2, R6;CSET	EQ, R7;TSTW	R4, R7;BNE	d5;CMPW	$1, R6;BNE	d6;d5:;ADD	$10, R1, R1;MOVH	ZR, (R3)(R1);d6:;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;d7:;MOVD	32(R0), R5;MOVD	R2, R4;MOVD	R1, R3;MOVD	R5, R2;d8:;MOVD	R3, 208(RSP);SUB	$1, R4, R1;TBZ	$63, R1, d9;MOVD	R2, 544(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R2;MOVD	208(RSP), R3;MOVD	R0, R1
+MOVD	m+0(FP), R0
+d9:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$32, R3, R5;MOVD	·_consts+112(SB), R6;MOVD	(R2)(R6), R6;MOVD	(R2)(R5), R5;CMP	R4, R6;BHS	T;MOVD	R5, 512(RSP);MOVD	R6, 416(RSP);ADD	$1928, R6, R4;SUB	$1, R1, R1;ADD	$8, R3, R3;MOVD	R3, 536(RSP);MOVW	(R2)(R4), R2;MOVW	R2, 120(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	536(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, da;MOVW	120(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	db;da:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	208(RSP), R1;MOVD	416(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;db:;MOVD	208(RSP), R3;ADD	$72, R3, R4;MOVD	(R1)(R4), R4;MOVD	280(RSP), R5;CMP	R5, R4;BNE	dc;ADD	$48, R3, R4;MOVD	24(R0), R6;CMP	R4, R6;BLS	T;MOVD	256(RSP), R7;CMP	R7, R6;BLS	T;MOVD	R1, 544(RSP);MOVD	R7, R6;MOVD	$16, R8;JMP	de;dc:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	512(RSP), R1;CBNZ	R1, d7;MOVD	R2, R4;JMP	d3;dd:;SUB	$1, R8, R8;ADD	$1, R4, R4;ADD	$1, R7, R7;MOVD	R9, R2;de:;SUB	$1, R2, R9;TBZ	$63, R9, df;MOVD	R4, 408(RSP);MOVD	R7, 400(RSP);MOVD	R8, 392(RSP);MOVD	R9, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R1;MOVD	208(RSP), R3;MOVD	408(RSP), R4;MOVD	280(RSP), R5;MOVD	256(RSP), R6;MOVD	400(RSP), R7;MOVD	392(RSP), R8;MOVD	R0, R9
+MOVD	m+0(FP), R0
+df:;MOVBU	(R1)(R4), R10;MOVBU	(R1)(R7), R11;CMPW	R10, R11;BNE	dg;CMP	$1, R8;BNE	dd;MOVD	ZR, R8;dg:;CMPW	$0, R8;MOVD	$-1, R4;CSEL	NE, R8, R4, R4;MOVD	$4294967295, R7;CMP	R7, R8;CSEL	HI, R4, R8, R4;CBZW	R4, dh;MOVD	R9, R2;JMP	dc;dh:;SUB	$1, R9, R4;MOVD	R4, 256(R0);MOVD	R3, R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9918(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	208(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	208(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	208(RSP), R4;ADD	$104, R4, R5;MOVD	256(R0), R6;MOVD	(R3)(R5), R1;CBNZ	R1, di;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$353636, R1;MOVD	$333158, R2;MOVD	$1493, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	dw;di:;MOVD	R1, 160(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+LDP	24(R0), (R2, R3);MOVD	160(RSP), R1;CMP	R2, R1;BHS	T;MOVD	256(R0), R2;ADD	$48, R1, R4;MOVW	(R3)(R4), R3;MOVW	R3, 112(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVW	112(RSP), R3;CMPW	$2, R3;BEQ	ds;MOVD	32(R0), R3;MOVD	208(RSP), R1;ADD	$92, R1, R4;MOVW	ZR, (R3)(R4);ADD	$88, R1, R4;MOVW	(R3)(R4), R5;SUB	$2, R5, R6;CMPW	$1, R6;BLS	dj;CMPW	$4, R5;BEQ	dn;CMPW	$6, R5;BNE	do;dj:;MOVD	·_consts+2424(SB), R5;MOVW	(R3)(R5), R5;CBZW	R5, dn;MOVD	R4, 536(RSP);SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	256(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	·_consts+192(SB), R4;MOVD	(R3)(R4), R4;MOVD	256(R2), R5;MOVD	280(RSP), R6;CMP	R6, R4;BHI	dk;MOVD	·_consts+200(SB), R4;MOVD	(R3)(R4), R4;CMP	R6, R4;BHI	dl;dk:;MOVD	·_consts+1280(SB), R4;MOVD	(R3)(R4), R4;MOVD	$4294967296, R7;CMP	R7, R6;CSEL	LO, R4, ZR, R4;CMP	$4095, R6;CSEL	HI, R4, ZR, R4;ADD	R4, R6, R11;JMP	dm;dl:;MOVD	R6, R11;dm:;MOVD	528(RSP), R4;MOVD	(R3)(R4), R4;MOVD	296(RSP), R6;SUB	$168, R6, R7;MOVD	R4, (R3)(R7);SUB	$176, R6, R4;MOVD	R11, (R3)(R4);SUB	$184, R6, R4;MOVD	R0, (R3)(R4);SUB	$192, R6, R4;MOVD	$87634, R7;MOVD	R7, (R3)(R4);MOVD	64(R2), R4;SUB	$16, R4, R7;MOVD	R7, 64(R2);MOVD	24(R2), R8;CMP	R7, R8;BLS	T;MOVD	R4, 272(RSP);SUB	$192, R6, R6;SUB	$8, R4, R4;MOVD	R6, (R3)(R4);SUB	$1, R5, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	$510553, R1;MOVD	R6, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1423(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R2;MOVD	272(RSP), R4;MOVD	R4, 64(R0);MOVD	208(RSP), R1;MOVD	536(RSP), R4;dn:;MOVD	$4, R5;MOVW	R5, (R3)(R4);do:;SUB	$1, R2, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	208(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9896(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	·_consts+2312(SB), R4;MOVD	256(R2), R5;MOVW	(R3)(R4), R4;CBZW	R4, dr;MOVD	256(RSP), R1;MOVBU	(R3)(R1), R1;CMPW	$254, R1;BNE	dp;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVB	(R3)(R4), R4;CMNW	$64, R4;BLT	dq;JMP	dr;dp:;CMPW	$255, R1;BNE	dr;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVBU	(R3)(R4), R4;AND	$15, R4, R6;AND	$240, R4, R4;CMPW	$48, R4;CSET	NE, R4;CMPW	$2, R6;CSET	EQ, R7;TSTW	R4, R7;BNE	dq;CMPW	$1, R6;BNE	dr;dq:;ADD	$10, R1, R1;MOVH	ZR, (R3)(R1);dr:;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;ds:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	208(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	208(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9896(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	·_consts+2312(SB), R4;MOVD	256(R2), R5;MOVW	(R3)(R4), R4;CBZW	R4, dv;MOVD	256(RSP), R1;MOVBU	(R3)(R1), R1;CMPW	$254, R1;BNE	dt;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVB	(R3)(R4), R4;CMNW	$64, R4;BLT	du;JMP	dv;dt:;CMPW	$255, R1;BNE	dv;MOVD	240(RSP), R1;ADD	$9, R1, R4;MOVBU	(R3)(R4), R4;AND	$15, R4, R6;AND	$240, R4, R4;CMPW	$48, R4;CSET	NE, R4;CMPW	$2, R6;CSET	EQ, R7;TSTW	R4, R7;BNE	du;CMPW	$1, R6;BNE	dv;du:;ADD	$10, R1, R1;MOVH	ZR, (R3)(R1);dv:;MOVD	R2, R0;MOVD	296(RSP), R8;MOVD	ZR, R1;MOVD	R5, R6;JMP	bt;dw:;HINT	$0;JMP	dw;dx:;MOVD	296(RSP), R4;CMP	$40, R4;BNE	dy;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$352457, R1;MOVD	$333158, R2;MOVD	$1628, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	e9;dy:;SUB	$40, R4, R2;MOVD	R2, 168(RSP);MOVW	(R7)(R2), R3;CBNZW	R3, dz;SUB	$36, R4, R3;MOVW	(R7)(R3), R3;CBNZW	R3, dz;MOVD	528(RSP), R3;MOVW	(R7)(R3), R5;CBNZW	R5, dz;SUB	$28, R4, R5;MOVW	(R7)(R5), R5;CBZW	R5, e8;dz:;SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	$2802576, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	168(RSP), R4;MOVW	(R2)(R4), R4;CBZW	R4, e0;MOVD	·_consts+2448(SB), R5;MOVD	$1, R6;MOVB	R6, (R2)(R5);e0:;MOVD	296(RSP), R5;SUB	$36, R5, R6;MOVW	(R2)(R6), R6;CBZW	R6, e1;MOVD	·_consts+2464(SB), R6;MOVD	$1, R7;MOVB	R7, (R2)(R6);e1:;MOVD	528(RSP), R6;MOVW	(R2)(R6), R6;CBZW	R6, e2;MOVD	·_consts+2480(SB), R6;MOVD	$1, R7;MOVB	R7, (R2)(R6);e2:;SUB	$28, R5, R6;MOVW	(R2)(R6), R6;CBZW	R6, e3;MOVD	·_consts+2496(SB), R6;MOVD	$1, R7;MOVB	R7, (R2)(R6);e3:;MOVD	536(RSP), R6;MOVBU	(R2)(R6), R6;CMPW	$1, R6;BNE	e6;MOVD	·_consts+2504(SB), R6;MOVD	(R2)(R6), R6;CBNZ	R6, e4;SUB	$1, R3, R5;MOVD	R5, 256(R0);MOVD	$2388, R1;MOVD	$2389, R2;MOVD	$1, R3;MOVD	R3, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);STPW (R3, R4), 32(RSP);CALL github·com∕goccy∕xnuwasm2go∕p88·Fn2279(SB);MOVD 40(RSP), R0
+MOVD	m+0(FP), R5
+MOVD	32(R5), R2;MOVD	·_consts+2504(SB), R6;MOVD	256(R5), R3;MOVD	R0, (R2)(R6);MOVD	296(RSP), R5;MOVD	R0, R6
+MOVD	m+0(FP), R0
+e4:;MOVD	·_consts+2512(SB), R4;MOVBU	(R2)(R4), R7;CBNZW	R7, e7;MOVD	·_consts+2480(SB), R7;MOVBU	(R2)(R7), R7;CBNZW	R7, e5;MOVD	·_consts+2496(SB), R7;MOVBU	(R2)(R7), R7;TBZ	$0, R7, e7;e5:;MOVD	$1, R5;MOVB	R5, (R2)(R4);SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	R6, R1;STP (R0, R1), 8(RSP);CALL Fn2284(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;JMP	e7;e6:;SUB	$1, R3, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL github·com∕goccy∕xnuwasm2go∕p91·Fn9983(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;e7:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2802576, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	256(R2), R6;MOVD	R2, R0;MOVD	296(RSP), R4;e8:;MOVD	R4, R8;MOVD	ZR, R1;JMP	bt;e9:;JMP	e9;ea:;MOVD	24(R0), R4;CMP	R4, R11;BHS	T;ADD	$1888, R11, R4;MOVD	(R7)(R4), R4;CBNZ	R4, eb;SUB	$1, R6, R4;MOVD	R4, 256(R0);MOVD	$353636, R1;MOVD	$333158, R2;MOVD	$906, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn12537(SB);MOVW 40(RSP), R0;CALL Hp2(SB);JMP	fi;eb:;MOVD	R4, 376(RSP);MOVW	R1, 128(RSP);SUB	$1, R6, R2;MOVD	R2, 256(R0);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	376(RSP), R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL github·com∕goccy∕xnuwasm2go∕p64·Fn9967(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	256(R2), R4;MOVD	520(RSP), R5;MOVW	R0, (R3)(R5);SUB	$1, R4, R3;MOVD	R3, 256(R2);MOVD	R2, R0;MOVD	376(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R2
+MOVD	32(R2), R3;MOVD	R3, 544(RSP);MOVD	240(RSP), R4;ADD	$4, R4, R4;MOVHU	(R3)(R4), R3;UBFX	$8, R3, $24, R4;ORR	R3<<8, R4, R3;AND	$65535, R3, R0;MOVW	R0, 124(RSP);MOVD	256(R2), R2;MOVD	R2, 320(RSP);MOVD	$1000, R1;STPW (R0, R1), 8(RSP);CALL Hp7(SB);MOVW 16(RSP), R0;MOVW	124(RSP), R2;CMPW	$1000, R2;MOVD	$1, R2;CSEL	LO, R2, R0, R2;MOVW	R2, 108(RSP);MOVW	128(RSP), R0;CBZW	R0, ec;MOVD	320(RSP), R2;SUB	$1, R2, R2
+MOVD	m+0(FP), R0
+MOVD	R2, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	·_consts+2544(SB), R3;MOVD	256(R0), R4;MOVD	(R2)(R3), R3;CBZ	R3, f0;JMP	ev;ec:;MOVD	280(RSP), R6;ADD	$32, R6, R6;MOVD	544(RSP), R7;MOVD	(R7)(R6), R6;MOVD	296(RSP), R8;SUB	$216, R8, R9;MOVD	R6, (R7)(R9);SUB	$224, R8, R6;MOVD	$69115, R9;MOVD	R9, (R7)(R6);MOVD	320(RSP), R6;SUB	$1, R6, R6
+MOVD	m+0(FP), R0
+MOVD	R6, 256(R0);SUB	$224, R8, R5;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$2, R3;MOVD	$1998368, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R6;SUB	$1, R6, R6;MOVD	R6, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1177(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R6;MOVD	·_consts+2544(SB), R7;MOVD	256(R0), R8;MOVD	(R6)(R7), R7;CBNZ	R7, ed;MOVD	R8, R3;JMP	et;ed:;MOVD	528(RSP), R2;MOVW	(R6)(R2), R3;JMP	ef;ee:;MOVD	R3, R8;MOVD	R1, R7;MOVW	152(RSP), R3;MOVD	R2, R6;MOVD	528(RSP), R2;ef:;MOVD	R7, 200(RSP);MOVW	R3, 152(RSP);SUB	$1, R8, R1;TBZ	$63, R1, eg;MOVD	R6, 544(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	528(RSP), R2;MOVW	152(RSP), R3;MOVD	544(RSP), R6;MOVD	200(RSP), R7;MOVD	R0, R1
+MOVD	m+0(FP), R0
+eg:;MOVD	24(R0), R4;CMP	R4, R7;BHS	T;ADD	$32, R7, R2;SUB	$1, R1, R3;ADD	$72, R7, R4;MOVD	R4, 520(RSP);MOVD	(R6)(R2), R2;MOVD	R2, 512(RSP);MOVD	R3, 256(R0);MOVD	R7, R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	520(RSP), R3;MOVD	(R2)(R3), R4;MOVD	256(R0), R5;MOVD	280(RSP), R6;CMP	R6, R4;BEQ	eh;MOVD	200(RSP), R1;MOVW	152(RSP), R3;JMP	es;eh:;MOVD	64(R0), R4;MOVD	R4, 304(RSP);SUB	$80, R4, R7;MOVD	R7, 64(R0);MOVD	·_consts+2424(SB), R8;MOVW	(R2)(R8), R8;CBZW	R8, ei;MOVD	R7, 232(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	200(RSP), R2;ADD	$48, R2, R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	520(RSP), R5;MOVD	(R4)(R5), R5;MOVD	256(R2), R6;CMP	R3, R5;BHS	T;ADD	$32, R5, R5;MOVD	304(RSP), R7;SUB	$8, R7, R8;MOVD	(R4)(R5), R5;CMP	R8, R3;BLS	T;MOVW	108(RSP), R3;MOVW	R3, (R4)(R8);SUB	$16, R7, R8;MOVD	24(R2), R9;CMP	R8, R9;BLS	T;MOVD	R5, (R4)(R8);MOVD	24(R2), R5;MOVD	232(RSP), R8;CMP	R8, R5;BLS	T;SUB	$24, R7, R3;MOVD	R0, (R4)(R3);SUB	$32, R7, R3;MOVD	$147016, R5;MOVD	R5, (R4)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R2);SUB	$32, R7, R3;MOVD	R2, R0;MOVD	$476642, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	304(RSP), R4;MOVD	280(RSP), R6;MOVD	232(RSP), R7;ei:;MOVD	200(RSP), R1;ADD	$88, R1, R3;MOVW	(R2)(R3), R8;CMPW	$8, R8;BLS	ej;MOVW	108(RSP), R9;JMP	er;ej:;MOVD	R3, 520(RSP);MOVD	R8, R9;AND	$31, R9, R9;MOVD	$1, R10;LSL	R9, R10, R9;MOVD	$472, R10;TSTW	R10, R9;BEQ	ek;MOVW	108(RSP), R9;JMP	el;ek:;CMPW	$2, R8;BNE	eo;ADD	$92, R1, R8;MOVW	(R2)(R8), R8;SUB	$1, R8, R8;MOVW	108(RSP), R9;CMPW	R8, R9;BHI	en;el:;MOVD	·_consts+2424(SB), R8;MOVW	(R2)(R8), R8;CBZW	R8, em;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;SUB	$64, R4, R3;MOVD	$147016, R6;MOVD	R6, (R2)(R3);SUB	$1, R5, R3;MOVD	R3, 256(R0);SUB	$64, R4, R2;MOVD	$496155, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	520(RSP), R3;em:;MOVD	$2, R1;MOVW	R1, (R2)(R3);SUB	$1, R5, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5077(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	R2, 544(RSP);MOVD	200(RSP), R2;ADD	$92, R2, R2;MOVD	R2, 520(RSP);MOVD	256(R1), R1;MOVD	R1, 320(RSP);MOVW	108(RSP), R1;STPW (R0, R1), 8(RSP);CALL Hp3(SB);MOVW 16(RSP), R0;ADD	$1, R0, R1;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R1, (R3)(R2)
+MOVD	m+0(FP), R0
+MOVD	200(RSP), R1;MOVD	304(RSP), R4;MOVD	280(RSP), R6;MOVW	108(RSP), R9;MOVD	R3, R2;MOVD	320(RSP), R5;JMP	er;en:;MOVD	·_consts+2424(SB), R3;MOVW	(R2)(R3), R3;CBZW	R3, er;MOVD	24(R0), R3;CMP	R7, R3;BLS	T;SUB	$48, R4, R3;MOVD	$147016, R6;MOVD	R6, (R2)(R3);SUB	$1, R5, R3;MOVD	R3, 256(R0);SUB	$48, R4, R2;MOVD	$500817, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	200(RSP), R1;MOVD	304(RSP), R4;MOVD	280(RSP), R6;MOVW	108(RSP), R9;JMP	er;eo:;CMPW	$5, R8;BEQ	ep;MOVW	108(RSP), R9;JMP	er;ep:;MOVD	·_consts+2424(SB), R8;MOVW	(R2)(R8), R8;CBZW	R8, eq;MOVD	24(R0), R8;CMP	R7, R8;BLS	T;MOVD	$147016, R3;MOVD	R3, (R2)(R7);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$496172, R1;MOVD	R7, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R5;MOVD	200(RSP), R1;MOVD	520(RSP), R3;MOVD	304(RSP), R4;MOVD	280(RSP), R6;eq:;MOVD	$6, R7;MOVW	R7, (R2)(R3);MOVW	108(RSP), R9;er:;ADD	$92, R1, R7;MOVW	(R2)(R7), R2;MOVD	R4, 64(R0);MOVW	152(RSP), R4;ADD	R2, R4, R3;es:;MOVW	R3, 152(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;MOVD	512(RSP), R1;CBNZ	R1, ee;MOVD	528(RSP), R4;MOVW	152(RSP), R5;MOVW	R5, (R2)(R4);et:;SUB	$1, R3, R2;MOVD	R2, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R7;MOVD	256(R0), R6;JMP	dx;eu:;MOVD	32(R0), R5;MOVD	R2, R4;MOVD	R1, R3;MOVD	R5, R2;ev:;MOVD	R3, 248(RSP);SUB	$1, R4, R1;TBZ	$63, R1, ew;MOVD	R2, 544(RSP);STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R2;MOVD	248(RSP), R3;MOVD	R0, R1
+MOVD	m+0(FP), R0
+ew:;MOVD	24(R0), R4;CMP	R4, R3;BHS	T;ADD	$32, R3, R5;MOVD	·_consts+112(SB), R6;MOVD	(R2)(R6), R6;MOVD	(R2)(R5), R5;CMP	R4, R6;BHS	T;MOVD	R5, 512(RSP);MOVD	R6, 472(RSP);ADD	$1928, R6, R4;SUB	$1, R1, R1;ADD	$8, R3, R3;MOVD	R3, 520(RSP);MOVW	(R2)(R4), R2;MOVW	R2, 116(RSP);MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn4670(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;MOVD	520(RSP), R3;MOVD	(R1)(R3), R4;CBNZ	R4, ex;MOVW	116(RSP), R4;ORR	$805306368, R4, R4;MOVWU	R4, R4;MOVD	R4, (R1)(R3);JMP	ey;ex:;SUB	$1, R2, R4;MOVD	R4, 256(R0);MOVD	248(RSP), R1;MOVD	472(RSP), R2;MOVD	$1, R3;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);CALL Fn1139(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R1;MOVD	256(R0), R2;ey:;MOVD	248(RSP), R3;ADD	$72, R3, R4;MOVD	(R1)(R4), R5;MOVD	280(RSP), R6;CMP	R6, R5;BNE	ez;ADD	$48, R3, R5;MOVD	24(R0), R7;CMP	R5, R7;BLS	T;MOVD	192(RSP), R8;CMP	R8, R7;BLS	T;MOVD	R4, 520(RSP);MOVD	R5, 504(RSP);MOVD	R1, 544(RSP);MOVD	R5, R7;MOVD	R8, R9;MOVD	$16, R10;JMP	f6;ez:;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	R3, R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;MOVD	512(RSP), R1;CBNZ	R1, eu;MOVD	R2, R4;f0:;SUB	$1, R4, R2;MOVD	R2, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;f1:;MOVD	·_consts+2312(SB), R4;MOVW	(R2)(R4), R4;CBZW	R4, f4;MOVD	192(RSP), R4;MOVBU	(R2)(R4), R4;CMPW	$254, R4;BNE	f2;MOVD	240(RSP), R4;ADD	$9, R4, R5;MOVB	(R2)(R5), R5;CMNW	$64, R5;BLT	f3;JMP	f4;f2:;CMPW	$255, R4;BNE	f4;MOVD	240(RSP), R4;ADD	$9, R4, R5;MOVBU	(R2)(R5), R5;AND	$15, R5, R6;AND	$240, R5, R5;CMPW	$48, R5;CSET	NE, R5;CMPW	$2, R6;CSET	EQ, R7;TSTW	R5, R7;BNE	f3;CMPW	$1, R6;BNE	f4;f3:;ADD	$10, R4, R4;MOVH	ZR, (R2)(R4);f4:;MOVD	R2, R7;MOVD	R3, R6;JMP	dx;f5:;SUB	$1, R10, R10;ADD	$1, R5, R5;ADD	$1, R8, R8;MOVD	R11, R2;f6:;SUB	$1, R2, R11;TBZ	$63, R11, f7;MOVD	R5, 464(RSP);MOVD	R8, 456(RSP);MOVD	R10, 360(RSP);MOVD	R11, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	544(RSP), R1;MOVD	248(RSP), R3;MOVD	520(RSP), R4;MOVD	464(RSP), R5;MOVD	280(RSP), R6;MOVD	504(RSP), R7;MOVD	456(RSP), R8;MOVD	192(RSP), R9;MOVD	360(RSP), R10;MOVD	R0, R11
+MOVD	m+0(FP), R0
+f7:;MOVBU	(R1)(R5), R12;MOVBU	(R1)(R8), R13;CMPW	R12, R13;BNE	f8;CMP	$1, R10;BNE	f5;MOVD	ZR, R10;f8:;CMPW	$0, R10;MOVD	$-1, R5;CSEL	NE, R10, R5, R5;MOVD	$4294967295, R8;CMP	R8, R10;CSEL	HI, R5, R10, R5;CBZW	R5, f9;MOVD	R11, R2;JMP	ez;f9:;SUB	$1, R11, R4;MOVD	R4, 256(R0);MOVD	R3, R1;MOVD	$1, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9918(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	248(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	$2802192, R1;STP (R0, R1), 8(RSP);CALL Fn1186(SB);MOVW 24(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	248(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn1138(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R3;SUB	$1, R3, R3;MOVD	R3, 256(R0);MOVD	192(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R3
+MOVD	32(R3), R4;MOVD	256(R3), R5;MOVD	280(RSP), R6;ADD	$32, R6, R6;MOVD	(R4)(R6), R6;MOVD	296(RSP), R7;SUB	$240, R7, R8;MOVD	R6, (R4)(R8);SUB	$248, R7, R6;MOVD	R0, (R4)(R6);SUB	$256, R7, R6;MOVD	$69115, R8;MOVD	R8, (R4)(R6);SUB	$1, R5, R4;MOVD	R4, 256(R3);SUB	$256, R7, R5;MOVD	R3, R0;MOVD	$65536, R1;MOVD	$3131904, R2;MOVD	$2, R3;MOVD	$1998416, R4;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);MOVW R3, 32(RSP);STP (R4, R5), 40(RSP);CALL Fn15586(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	64(R0), R4;MOVD	R4, 264(RSP);SUB	$80, R4, R2;MOVD	256(R0), R5;MOVD	R2, 64(R0);MOVD	·_consts+2424(SB), R6;MOVW	(R3)(R6), R6;CBZW	R6, fa;MOVD	R2, 224(RSP);SUB	$1, R5, R2;MOVD	R2, 256(R0);MOVD	504(RSP), R1;STP (R0, R1), 8(RSP);CALL Fn9739(SB);MOVD 24(RSP), R0
+MOVD	m+0(FP), R2
+LDP	24(R2), (R3, R4);MOVD	520(RSP), R5;MOVD	(R4)(R5), R5;MOVD	256(R2), R6;CMP	R3, R5;BHS	T;ADD	$32, R5, R5;MOVD	264(RSP), R7;SUB	$8, R7, R8;MOVD	(R4)(R5), R5;CMP	R8, R3;BLS	T;MOVW	108(RSP), R3;MOVW	R3, (R4)(R8);SUB	$16, R7, R8;MOVD	24(R2), R9;CMP	R8, R9;BLS	T;MOVD	R5, (R4)(R8);MOVD	24(R2), R5;MOVD	224(RSP), R8;CMP	R8, R5;BLS	T;SUB	$24, R7, R3;MOVD	R0, (R4)(R3);SUB	$32, R7, R3;MOVD	$147016, R5;MOVD	R5, (R4)(R3);SUB	$1, R6, R3;MOVD	R3, 256(R2);SUB	$32, R7, R3;MOVD	R2, R0;MOVD	$476642, R1;MOVD	R3, R2;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	224(RSP), R2;MOVD	264(RSP), R4;fa:;MOVD	248(RSP), R1;ADD	$88, R1, R6;MOVW	(R3)(R6), R7;CMPW	$8, R7;BHI	fh;MOVD	R6, 520(RSP);MOVD	R7, R8;AND	$31, R8, R8;MOVD	$1, R9;LSL	R8, R9, R8;MOVD	$472, R9;TSTW	R9, R8;BEQ	fb;MOVW	108(RSP), R8;JMP	fc;fb:;CMPW	$2, R7;BNE	ff;ADD	$92, R1, R7;MOVW	(R3)(R7), R7;SUB	$1, R7, R7;MOVW	108(RSP), R8;CMPW	R7, R8;BHI	fe;fc:;MOVD	·_consts+2424(SB), R7;MOVW	(R3)(R7), R7;CBZW	R7, fd;MOVD	24(R0), R7;CMP	R2, R7;BLS	T;SUB	$64, R4, R6;MOVD	$147016, R7;MOVD	R7, (R3)(R6);SUB	$1, R5, R3;MOVD	R3, 256(R0);SUB	$64, R4, R2;MOVD	$496155, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	520(RSP), R6;fd:;MOVD	$2, R1;MOVW	R1, (R3)(R6);SUB	$1, R5, R1;MOVD	R1, 256(R0);MOVD R0, 8(RSP);CALL Fn5077(SB);MOVW 16(RSP), R0
+MOVD	m+0(FP), R1
+MOVD	32(R1), R2;MOVD	R2, 544(RSP);MOVD	248(RSP), R2;ADD	$92, R2, R2;MOVD	R2, 520(RSP);MOVD	256(R1), R1;MOVD	R1, 320(RSP);MOVW	108(RSP), R1;STPW (R0, R1), 8(RSP);CALL Hp3(SB);MOVW 16(RSP), R0;ADD	$1, R0, R1;MOVD	520(RSP), R2;MOVD	544(RSP), R3;MOVW	R1, (R3)(R2)
+MOVD	m+0(FP), R0
+MOVD	248(RSP), R1;MOVD	264(RSP), R4;MOVD	320(RSP), R5;JMP	fh;fe:;MOVD	·_consts+2424(SB), R6;MOVW	(R3)(R6), R6;CBZW	R6, fh;MOVD	24(R0), R6;CMP	R2, R6;BLS	T;SUB	$48, R4, R6;MOVD	$147016, R7;MOVD	R7, (R3)(R6);SUB	$1, R5, R3;MOVD	R3, 256(R0);SUB	$48, R4, R2;MOVD	$500817, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	248(RSP), R1;MOVD	264(RSP), R4;JMP	fh;ff:;CMPW	$5, R7;BNE	fh;MOVD	·_consts+2424(SB), R7;MOVW	(R3)(R7), R7;CBZW	R7, fg;MOVD	24(R0), R7;CMP	R2, R7;BLS	T;MOVD	$147016, R4;MOVD	R4, (R3)(R2);SUB	$1, R5, R3;MOVD	R3, 256(R0);MOVD	$496172, R1;STP (R0, R1), 8(RSP);MOVD R2, 24(RSP);CALL Fn1422(SB);MOVW 32(RSP), R0
+MOVD	m+0(FP), R0
+MOVD	32(R0), R3;MOVD	256(R0), R5;MOVD	248(RSP), R1;MOVD	264(RSP), R4;MOVD	520(RSP), R6;fg:;MOVD	$6, R2;MOVW	R2, (R3)(R6);fh:;ADD	$92, R1, R2;MOVW	(R3)(R2), R2;MOVD	R4, 64(R0);MOVD	528(RSP), R4;MOVW	R2, (R3)(R4);SUB	$1, R5, R2;MOVD	R2, 256(R0);STP (R0, R1), 8(RSP);CALL Fn1146(SB)
+MOVD	m+0(FP), R0
+MOVD	256(R0), R2;SUB	$1, R2, R2;MOVD	R2, 256(R0);MOVD	248(RSP), R1;MOVD	ZR, R2;STP (R0, R1), 8(RSP);MOVW R2, 24(RSP);CALL Fn9896(SB)
+MOVD	m+0(FP), R0
+MOVD	32(R0), R2;MOVD	256(R0), R3;JMP	f1;fi:;HINT	$0;JMP	fi;fj:;SUB	$1, R1, R1;ADD	$1, R5, R5;ADD	$1, R3, R3;MOVD	R4, R6;fk:;SUB	$1, R6, R4;TBZ	$63, R4, fl;MOVD	R5, 488(RSP);MOVD	R3, 480(RSP);MOVD	R1, 368(RSP);MOVD	R4, R1;STP (R0, R1), 8(RSP);CALL Hp0(SB);MOVD 24(RSP), R0;MOVD	368(RSP), R1;MOVD	192(RSP), R2;MOVD	480(RSP), R3;MOVD	488(RSP), R5;MOVD	544(RSP), R7;MOVD	296(RSP), R8;MOVD	536(RSP), R9;MOVD	280(RSP), R11;MOVD	240(RSP), R12;MOVD	528(RSP), R13;MOVD	520(RSP), R14;MOVD	R0, R4
+MOVD	m+0(FP), R0
+fl:;MOVBU	(R7)(R5), R6;MOVBU	(R7)(R3), R10;CMPW	R6, R10;BNE	fm;CMP	$1, R1;BNE	fj;MOVD	ZR, R1;fm:;CMPW	$0, R1;MOVD	$-1, R5;CSEL	NE, R1, R5, R5;MOVD	$4294967295, R6;CMP	R6, R1;CSEL	HI, R5, R1, R5;CBZW	R5, fn;MOVD	R4, R6;JMP	dx;fn:;MOVD	R4, R6;MOVD	ZR, R1;JMP	ea;T:;CALL Toob(SB)
+RET
+
+// gcasmABI0Keep: asm references forcing ABI0 wrappers for the
+// pure-Go fallback fns, so cross-chunk direct CALLs link.
+TEXT ·gcasmABI0Keep(SB), NOSPLIT, $0-0
+JMP ·Fn7917(SB);JMP ·Fn8001(SB)
+
+// Cross-chunk trampolines: local ABI0 entry points the fallback
+// bodies' Go calls bind to; each tail-jumps to the remote fn's spelled
+// symbol (no //go:linkname pull of an asm-referenced symbol).
+TEXT ·Fn12001(SB), NOSPLIT, $0-16
+JMP Fn12001(SB)
+
+TEXT ·Fn12461(SB), NOSPLIT, $0-32
+JMP Fn12461(SB)
+
+TEXT ·Fn12537(SB), NOSPLIT, $0-36
+JMP Fn12537(SB)
+
+TEXT ·Fn13198(SB), NOSPLIT, $0-52
+JMP Fn13198(SB)
+
+TEXT ·Fn1422(SB), NOSPLIT, $0-28
+JMP Fn1422(SB)
+
+TEXT ·Fn1423(SB), NOSPLIT, $0-24
+JMP Fn1423(SB)
+
+TEXT ·Fn4602(SB), NOSPLIT, $0-24
+JMP Fn4602(SB)
+
+TEXT ·Fn5077(SB), NOSPLIT, $0-12
+JMP Fn5077(SB)
+
+TEXT ·Fn764(SB), NOSPLIT, $0-24
+JMP Fn764(SB)
+
+TEXT ·Fn7798(SB), NOSPLIT, $0-28
+JMP Fn7798(SB)
+
+TEXT ·Fn7813(SB), NOSPLIT, $0-28
+JMP Fn7813(SB)
+
+TEXT ·Fn7818(SB), NOSPLIT, $0-28
+JMP Fn7818(SB)
+
+TEXT ·Fn7848(SB), NOSPLIT, $0-16
+JMP Fn7848(SB)
+
+TEXT ·Fn7915(SB), NOSPLIT, $0-60
+JMP Fn7915(SB)
+
+TEXT ·Fn8015(SB), NOSPLIT, $0-32
+JMP Fn8015(SB)
+
+TEXT ·Fn8019(SB), NOSPLIT, $0-40
+JMP Fn8019(SB)
+
+TEXT ·Fn11237_jtpc(SB), NOSPLIT|NOFRAME, $0-8
+MOVD $·Fn11237(SB), R0
+MOVD R0, ret+0(FP)
+RET
